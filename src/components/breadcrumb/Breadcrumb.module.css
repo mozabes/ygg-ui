@@ -1,0 +1,48 @@
+@layer ygg.base {
+  .breadcrumb {
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+  }
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .item {
+    display: inline-flex;
+    align-items: center;
+  }
+  .link {
+    color: var(--ygg-text-accent);
+    text-decoration: none;
+    border-radius: var(--ygg-border-radius-small);
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .link:focus-visible {
+    outline: 2px solid var(--ygg-input-focus-ring-color);
+    outline-offset: 2px;
+  }
+  .current {
+    color: var(--ygg-body-color);
+    font-weight: var(--ygg-font-weight-semibold);
+  }
+  .separator {
+    display: inline-flex;
+    color: var(--ygg-text-faint);
+    margin-inline: 0.5em;
+  }
+  .separatorSvg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

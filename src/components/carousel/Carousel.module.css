@@ -1,0 +1,70 @@
+@layer ygg.base {
+  .carousel {
+    position: relative;
+  }
+  .track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--ygg-carousel-per-view) - 1) * var(--ygg-carousel-gap)) / var(--ygg-carousel-per-view));
+    column-gap: var(--ygg-carousel-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    border-radius: var(--ygg-border-radius-large);
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track:focus-visible {
+    outline: 2px solid var(--ygg-input-focus-ring-color);
+    outline-offset: 2px;
+  }
+  .slide {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--ygg-panel-border-color);
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--ygg-panel-background-color) 85%, transparent);
+    backdrop-filter: blur(8px);
+    color: var(--ygg-body-color);
+    box-shadow: var(--ygg-shadow-medium);
+    cursor: pointer;
+    transition: opacity var(--ygg-transition-fast) ease;
+  }
+  .arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .prev { inset-inline-start: 0.5rem; }
+  .next { inset-inline-end: 0.5rem; }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-block-start: 0.75rem;
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ygg-border-radius-pill);
+    background-color: var(--ygg-input-border-color);
+    cursor: pointer;
+    transition: width var(--ygg-transition-medium) ease, background-color var(--ygg-transition-fast) ease;
+  }
+  .activeDot {
+    width: 1.25rem;
+    background-color: var(--ygg-color-primary-500);
+  }
+}

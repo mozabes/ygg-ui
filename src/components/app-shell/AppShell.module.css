@@ -1,0 +1,76 @@
+@layer ygg.base {
+  .shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-color: var(--ygg-surface-base-color);
+    color: var(--ygg-body-color);
+    font-family: var(--ygg-font-sans);
+  }
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0 1rem;
+    border-block-end: 1px solid var(--ygg-panel-border-color);
+    background-color: color-mix(in srgb, var(--ygg-surface-base-color) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .menu {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--ygg-border-radius-medium);
+    background: transparent;
+    color: var(--ygg-body-color);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .menu:hover {
+    background-color: var(--ygg-surface-raised-color);
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  .sidebar {
+    flex-shrink: 0;
+  }
+  /* The sidebar is sticky under the header. */
+  .wide:has(> .header) .sidebar > * {
+    inset-block-start: 3.5rem;
+    height: calc(100dvh - 3.5rem);
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  .aside {
+    flex-shrink: 0;
+    width: 18rem;
+    padding: 1.5rem 1rem;
+    border-inline-start: 1px solid var(--ygg-panel-border-color);
+  }
+  .footer {
+    padding: 1rem;
+    border-block-start: 1px solid var(--ygg-panel-border-color);
+    color: var(--ygg-text-muted);
+    font-size: var(--ygg-font-size-small);
+  }
+  .drawerNav {
+    height: 100%;
+  }
+  .drawerNav > * {
+    width: 100%;
+    height: 100%;
+    border-inline-end: 0;
+  }
+}

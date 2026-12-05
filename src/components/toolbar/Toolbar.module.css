@@ -1,0 +1,25 @@
+@layer ygg.base {
+  .toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-medium);
+    background-color: var(--ygg-panel-background-color);
+  }
+  .vertical {
+    flex-direction: column;
+  }
+  .separator {
+    align-self: stretch;
+    width: 1px;
+    margin: 0.25rem 0.125rem;
+    background-color: var(--ygg-panel-border-color);
+  }
+  .vertical .separator {
+    width: auto;
+    height: 1px;
+    margin: 0.125rem 0.25rem;
+  }
+}

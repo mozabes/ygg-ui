@@ -1,0 +1,14 @@
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './Collapsible.module.css';
+
+export type CollapsibleProps = PropsOf<'div', { open: boolean }>;
+
+/** Expand/collapse container, animated via CSS grid rows (no height measurement). */
+export function Collapsible({ open, children, className, ...rest }: CollapsibleProps) {
+  return (
+    <div {...rest} className={cx(styles.collapsible, open && styles.open, className)} inert={!open} aria-hidden={!open}>
+      <div className={styles.inner}>{children}</div>
+    </div>
+  );
+}

@@ -1,0 +1,58 @@
+@layer ygg.base {
+  .sheet {
+    position: fixed;
+    background-color: var(--ygg-panel-background-color);
+    border-color: var(--ygg-panel-border-color);
+    border-style: solid;
+    border-width: 0;
+    box-shadow: var(--ygg-shadow-large);
+    color: var(--ygg-text-strong);
+    font-family: var(--ygg-font-sans);
+    overflow: auto;
+    z-index: var(--ygg-z-index-drawer, 700);
+    transition: transform var(--ygg-transition-medium) ease;
+  }
+}
+
+@layer ygg.variant {
+  .start {
+    top: 0;
+    left: 0;
+    width: 20rem;
+    max-width: 100%;
+    height: 100%;
+    border-right-width: 1px;
+    transform: translateX(-100%);
+  }
+  .end {
+    top: 0;
+    right: 0;
+    width: 20rem;
+    max-width: 100%;
+    height: 100%;
+    border-left-width: 1px;
+    transform: translateX(100%);
+  }
+  .top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: 50vh;
+    border-bottom-width: 1px;
+    transform: translateY(-100%);
+  }
+  .bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 50vh;
+    border-top-width: 1px;
+    transform: translateY(100%);
+  }
+}
+
+@layer ygg.state {
+  .open {
+    transform: translate(0, 0);
+  }
+}

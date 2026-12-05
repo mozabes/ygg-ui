@@ -1,0 +1,42 @@
+@layer ygg.base {
+  .navbar {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-large);
+    padding: var(--ygg-spacing-small) var(--ygg-spacing-large);
+    background-color: var(--ygg-panel-background-color);
+    border-bottom: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    font-family: var(--ygg-font-sans);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    font-weight: var(--ygg-font-weight-bold);
+    font-size: var(--ygg-font-size-medium);
+    color: var(--ygg-text-strong);
+    flex-shrink: 0;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-medium);
+    flex: 1;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+    flex-shrink: 0;
+  }
+}
+
+@layer ygg.state {
+  .sticky {
+    position: sticky;
+    top: 0;
+    z-index: var(--ygg-z-index-dropdown, 900);
+  }
+}

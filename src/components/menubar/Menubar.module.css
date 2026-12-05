@@ -1,0 +1,33 @@
+@layer ygg.base {
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-2x-small);
+    padding: var(--ygg-spacing-3x-small) var(--ygg-spacing-small);
+    background-color: var(--ygg-panel-background-color);
+    border-bottom: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    font-family: var(--ygg-font-sans);
+  }
+
+  .trigger {
+    border: none;
+    background: transparent;
+    color: var(--ygg-text-muted);
+    font-family: inherit;
+    font-size: var(--ygg-font-size-small);
+    padding: var(--ygg-spacing-3x-small) var(--ygg-spacing-small);
+    border-radius: var(--ygg-border-radius-small);
+    cursor: pointer;
+  }
+
+  .trigger:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ygg-input-focus-ring-color);
+  }
+
+  [aria-expanded='true'] > .trigger,
+  .trigger:hover {
+    background-color: var(--ygg-surface-raised-color-hover);
+    color: var(--ygg-text-strong);
+  }
+}

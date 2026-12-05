@@ -1,0 +1,41 @@
+@layer ygg.base {
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--ygg-font-sans);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .label {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-text-muted);
+  }
+  .icon {
+    color: var(--ygg-text-faint);
+  }
+  .value {
+    font-size: var(--ygg-font-size-2x-large);
+    font-weight: var(--ygg-font-weight-semibold);
+    letter-spacing: var(--ygg-letter-spacing-dense);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--ygg-text-strong);
+  }
+  .bottom {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: var(--ygg-font-size-x-small);
+  }
+  .delta {
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-muted);
+  }
+  .good { color: var(--ygg-tint-success-foreground); }
+  .bad { color: var(--ygg-tint-danger-foreground); }
+  .help { color: var(--ygg-text-faint); }
+}

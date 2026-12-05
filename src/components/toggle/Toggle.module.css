@@ -1,0 +1,86 @@
+@layer ygg.base {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border: 1px solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-input-border-radius-medium);
+    background-color: transparent;
+    color: var(--ygg-color-neutral-300);
+    cursor: pointer;
+    font-family: var(--ygg-font-sans);
+    transition:
+      background-color var(--ygg-transition-fast) ease,
+      border-color var(--ygg-transition-fast) ease,
+      color var(--ygg-transition-fast) ease;
+  }
+
+  .toggle:not(.disabled):hover {
+    border-color: var(--ygg-input-border-color-hover);
+    color: var(--ygg-text-strong);
+  }
+
+  .toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+}
+
+@layer ygg.size {
+  .small {
+    height: var(--ygg-input-height-small);
+    padding-inline: var(--ygg-spacing-small);
+    font-size: var(--ygg-input-font-size-small);
+  }
+  .medium {
+    height: var(--ygg-input-height-medium);
+    padding-inline: var(--ygg-spacing-medium);
+    font-size: var(--ygg-input-font-size-medium);
+  }
+  .large {
+    height: var(--ygg-input-height-large);
+    padding-inline: var(--ygg-spacing-large);
+    font-size: var(--ygg-input-font-size-large);
+  }
+}
+
+@layer ygg.variant {
+  /* Pressed colours per tone, the filled tier's 600 fill under the role's 50. */
+  .primary {
+    --_fill: var(--ygg-color-primary-600);
+    --_label: var(--ygg-color-primary-50);
+  }
+  .success {
+    --_fill: var(--ygg-color-success-600);
+    --_label: var(--ygg-color-success-50);
+  }
+  .warning {
+    --_fill: var(--ygg-color-warning-600);
+    --_label: var(--ygg-color-warning-50);
+  }
+  .danger {
+    --_fill: var(--ygg-color-danger-600);
+    --_label: var(--ygg-color-danger-50);
+  }
+  /* Neutral inverts the page: strong text colour as the fill, the page colour as the label. */
+  .neutral {
+    --_fill: var(--ygg-text-strong);
+    --_label: var(--ygg-body-background-color);
+  }
+}
+
+@layer ygg.state {
+  /* Matches Button's filled tier: a `600` fill under the role's own `50` label. The old
+     pairing (a `500` fill under `text-strong`) measured 4.03:1, under the 4.5 threshold. */
+  .pressed {
+    background-color: var(--_fill);
+    border-color: var(--_fill);
+    color: var(--_label);
+  }
+
+  .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

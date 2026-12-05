@@ -1,0 +1,29 @@
+import type { ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './EmptyState.module.css';
+
+export type EmptyStateProps = PropsOf<
+  'div',
+  {
+    icon?: ReactNode;
+    title: ReactNode;
+    description?: ReactNode;
+  }
+>;
+
+/** `children` are the actions, rendered in a row under the text. */
+export function EmptyState({ icon, title, description, children, className, ...rest }: EmptyStateProps) {
+  return (
+    <div {...rest} className={cx(styles.emptyState, className)}>
+      {icon && (
+        <div className={styles.icon} aria-hidden="true">
+          {icon}
+        </div>
+      )}
+      <p className={styles.title}>{title}</p>
+      {description && <p className={styles.description}>{description}</p>}
+      {children && <div className={styles.actions}>{children}</div>}
+    </div>
+  );
+}

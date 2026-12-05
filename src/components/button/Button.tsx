@@ -1,0 +1,157 @@
+import type { ReactNode, MouseEvent } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './Button.module.css';
+
+export type ButtonVariant = 'default' | 'primary' | 'success' | 'neutral' | 'warning' | 'danger' | 'text';
+export type ButtonSize = 'small' | 'medium' | 'large';
+
+export type ButtonProps = PropsOf<
+  'button',
+  {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    pill?: boolean;
+    circle?: boolean;
+    /** Trailing dropdown chevron. */
+    caret?: boolean;
+    loading?: boolean;
+    /** Render as a link. */
+    href?: string;
+    target?: string;
+    rel?: string;
+    prefix?: ReactNode;
+    suffix?: ReactNode;
+    /** Stretch to the container's width. */
+    block?: boolean;
+    /** Dashed see-through outline, for "add another" actions. Overrides the variant's paint. */
+    dashed?: boolean;
+  }
+>;
+
+// Each variant maps to a tier class plus, for the filled tier, a role class that supplies
+// the fill/label custom properties. `styles.filled` carries the shared painting rules so the
+// four semantic roles don't each repeat them.
+const variantStyles: Record<ButtonVariant, string> = {
+  default: styles.default,
+  primary: cx(styles.filled, styles.primary),
+  success: cx(styles.filled, styles.success),
+  neutral: styles.neutral,
+  warning: cx(styles.filled, styles.warning),
+  danger: cx(styles.filled, styles.danger),
+  text: styles.text,
+};
+
+const sizeStyles: Record<ButtonSize, string> = {
+  small: styles.small,
+  medium: styles.medium,
+  large: styles.large,
+};
+
+const circleSizeStyles: Record<ButtonSize, string> = {
+  small: styles.circleSmall,
+  medium: styles.circleMedium,
+  large: styles.circleLarge,
+};
+
+export function Button({
+  variant = 'default',
+  size = 'medium',
+  pill = false,
+  circle = false,
+  caret = false,
+  loading = false,
+  disabled = false,
+  block = false,
+  dashed = false,
+  href,
+  target,
+  rel,
+  type = 'button',
+  prefix,
+  suffix,
+  children,
+  className,
+  onClick,
+  ref,
+  ...rest
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement & HTMLAnchorElement>) => {
+    if (isDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    onClick?.(event);
+  };
+
+  const interior = (
+    <>
+      {prefix && <span className={cx(styles.prefix, loading && styles.loadingHidden)}>{prefix}</span>}
+      <span className={cx(styles.label, loading && styles.loadingHidden)}>{children}</span>
+      {suffix && <span className={cx(styles.suffix, loading && styles.loadingHidden)}>{suffix}</span>}
+      {caret && (
+        <span className={cx(styles.caret, loading && styles.loadingHidden)}>
+          <svg viewBox="0 0 24 24" className={styles.caretSvg}>
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </span>
+      )}
+      {loading && (
+        <span className={styles.spinner}>
+          <span className={styles.spinnerIcon} />
+        </span>
+      )}
+    </>
+  );
+
+  const cls = cx(
+    styles.button,
+    sizeStyles[size],
+    variantStyles[variant],
+    pill && styles.pill,
+    circle && styles.circle,
+    circle && circleSizeStyles[size],
+    isDisabled && !loading && styles.disabled,
+    loading && styles.loading,
+    block && styles.block,
+    dashed && styles.dashed,
+    className,
+  );
+
+  if (href) {
+    return (
+      <a
+        className={cls}
+        href={href}
+        role="button"
+        target={target}
+        rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+        aria-label={rest['aria-label']}
+        aria-disabled={isDisabled}
+        aria-busy={loading || undefined}
+        tabIndex={disabled ? -1 : 0}
+        onClick={handleClick}
+      >
+        {interior}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      {...rest}
+      ref={ref}
+      className={cls}
+      type={type}
+      disabled={isDisabled}
+      aria-disabled={isDisabled}
+      aria-busy={loading || undefined}
+      onClick={handleClick}
+    >
+      {interior}
+    </button>
+  );
+}

@@ -1,0 +1,108 @@
+/* Shares TabBar's optional tokens: --ygg-nav-background, --ygg-nav-active-color,
+   --ygg-nav-indicator. */
+@layer ygg.base {
+  .rail {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ygg-spacing-small);
+    width: 5.5rem;
+    height: 100dvh;
+    padding: var(--ygg-spacing-medium) var(--ygg-spacing-2x-small);
+    box-sizing: border-box;
+    border-inline-end: var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color);
+    background: var(--ygg-nav-background, var(--ygg-panel-background-color));
+    font-family: var(--ygg-font-sans);
+    overflow-y: auto;
+  }
+
+  .header {
+    display: flex;
+    justify-content: center;
+    padding-block-end: var(--ygg-spacing-x-small);
+  }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-x-small);
+  }
+
+  .footer {
+    margin-block-start: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ygg-spacing-x-small);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ygg-spacing-3x-small);
+    padding: var(--ygg-spacing-3x-small) 0;
+    border: 0;
+    background: transparent;
+    color: var(--ygg-text-muted);
+    font: inherit;
+    font-size: var(--ygg-font-size-x-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--ygg-transition-fast) ease;
+  }
+  .item:hover {
+    color: var(--ygg-body-color);
+  }
+  .item:hover .icon {
+    background-color: var(--ygg-surface-raised-color-hover);
+  }
+  .item:focus-visible {
+    outline: none;
+  }
+  .item:focus-visible .icon {
+    box-shadow: 0 0 0 2px var(--ygg-input-focus-ring-color);
+  }
+
+  .icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 2rem;
+    border-radius: var(--ygg-border-radius-pill);
+    font-size: var(--ygg-font-size-x-large);
+    transition: background-color var(--ygg-transition-fast) ease;
+  }
+  .icon > svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--ygg-spacing-3x-small));
+    inset-inline-start: 55%;
+    font-size: var(--ygg-font-size-x-small);
+    line-height: 1;
+  }
+}
+
+@layer ygg.state {
+  .item[aria-current='page'] {
+    color: var(--ygg-nav-active-color, var(--ygg-tabs-active-color, var(--ygg-text-accent)));
+  }
+  .item[aria-current='page'] .icon,
+  .item[aria-current='page']:hover .icon {
+    background-color: var(--ygg-nav-indicator, var(--ygg-tint-primary-background));
+  }
+}

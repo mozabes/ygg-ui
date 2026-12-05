@@ -1,0 +1,20 @@
+@layer ygg.base {
+  .host {
+    display: inline-block;
+  }
+  .trigger {
+    display: inline-flex;
+  }
+  .tooltip {
+    max-width: 20rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--ygg-border-radius-small);
+    background-color: var(--ygg-color-neutral-800);
+    color: var(--ygg-color-neutral-50);
+    box-shadow: var(--ygg-shadow-medium);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+}

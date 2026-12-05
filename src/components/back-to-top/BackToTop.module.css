@@ -1,0 +1,42 @@
+@layer ygg.base {
+  .button {
+    position: fixed;
+    right: var(--ygg-spacing-large);
+    bottom: var(--ygg-spacing-large);
+    width: var(--ygg-input-height-medium);
+    height: var(--ygg-input-height-medium);
+    border-radius: var(--ygg-border-radius-circle);
+    border: 1px solid var(--ygg-panel-border-color);
+    background-color: var(--ygg-panel-background-color);
+    color: var(--ygg-body-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    pointer-events: none;
+    transition:
+      opacity var(--ygg-transition-fast) ease,
+      transform var(--ygg-transition-fast) ease;
+    z-index: var(--ygg-z-index-dropdown, 900);
+  }
+
+  .icon {
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@layer ygg.state {
+  .visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}

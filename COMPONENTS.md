@@ -1,0 +1,148 @@
+# ygg-ui component index
+
+One line per export, for whoever (or whichever agent) is building an app on ygg-ui. **Read this
+before hand-rolling a component**: if something here is close, use it and theme it; if it is
+close but missing a prop, add the prop to ygg-ui rather than forking it in the app. Storybook
+(`yarn storybook` in ygg-ui) shows every one, with tests.
+
+Apps point at this file from their own CLAUDE.md, e.g.
+`ygg-ui components: see ../ygg-ui/COMPONENTS.md before writing UI.`
+
+## Before you build it, check here
+
+| About to build... | Use |
+|---|---|
+| Bottom tab bar (phone nav) | `TabBar`, or `AppShell nav={...}` |
+| Side icon rail (desktop nav) | `NavRail`, or `AppShell nav={...}` |
+| Rail on desktop + tabs on phone | `AppShell nav={items}` (one list, both layouts) |
+| Router-aware links / active nav item | `LinkProvider` once at the root (see "Routing" below) |
+| Segmented sub-navigation by route | `Tabs` with `href` on each tab (`variant="pill"`) |
+| Segmented control by state | `ToggleGroup`, or `Tabs variant="pill"` when it switches panels |
+| Coloured choice buttons (RSVP yes/maybe/no) | `ToggleGroup` with per-option `tone`, `fill`, `size="large"` |
+| Page title row with back link + actions | `PageHeader` |
+| Icons | `HomeIcon`, `CalendarIcon`, ... (see Icon story); `<Icon>` for custom paths |
+| Photo with initials fallback | `Avatar` (`image`, `initials`, `label`) |
+| Count / status pill | `Badge` (counts), `Tag` (status) |
+| Key/value facts | `DescriptionList` |
+| Data table, sortable | `Table` (+ `StatusCell`, `NumberCell`, `UserCell`, ...) |
+| Headline number | `Stat` |
+| "Are you sure?" | `AlertDialog`, never `window.confirm` |
+| Bottom/side sheet that blocks the page | `Drawer` (`placement="bottom"` on phones) |
+| Non-blocking side panel | `Sheet` |
+| Button-styled anything | `Button` (variants: primary/success/warning/danger, default, neutral/text; `dashed`) |
+| Clickable card | `Card interactive` |
+| Empty list / failed load | `EmptyState` / `ErrorState` |
+| Flex row/column with gaps | `Stack` (`gap`, `padding`, `direction`, `grow`) |
+| Responsive grid | `Grid minColumnWidth="14rem"` |
+| Reading-width page column | `Container` |
+
+## Index
+
+### Actions
+- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`.
+- **CopyButton** — copies `value`, shows a tick.
+- **Toggle** — two-state button (`aria-pressed`), `tone` for the pressed colour.
+- **ToggleGroup** — segmented control; `single` like radios, `multiple` like checkboxes; per-option `tone`; `fill`.
+- **Toolbar**, ToolbarSeparator — roving-focus row of controls.
+
+### Typography
+- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` has `tone`, `size`, `weight`, `lines` (clamp).
+- **Code** — inline or block, `copyable`, `lineNumbers`.
+- **Link** — anchor; internal links route through LinkProvider, external get an icon.
+- **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
+- FormatNumber, FormatDate, RelativeTime, FormatBytes — `Intl` formatting as components.
+- **Icon** + ~60 named icons (`HomeIcon`, `CalendarIcon`, `UsersIcon`, `ChatIcon`, `PlusIcon`, `EditIcon`, `TrashIcon`, `ChevronLeftIcon`, ...) — 1em, `currentColor`, `label` makes them meaningful.
+
+### Layout
+- **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
+- **PageHeader** — back link, title, subtitle, actions, eyebrow.
+- **Container** — max-width column (`xSmall`..`xLarge`, `full`).
+- **Stack** — flexbox with token gaps/padding.
+- **Grid** — fixed `columns` or responsive `minColumnWidth`.
+- AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
+- **Card** — `header`, `footer`, `image`, `interactive`.
+
+### Forms
+- Form, FormField, Fieldset, Label — structure; FormField wires label/help/error.
+- **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `help`, `error` built in.
+- **Select** (native), **Combobox** (type to filter).
+- Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
+- Range, RangeSlider, Rating, ColorPicker.
+- **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings.
+- FileUpload — drop zone + list.
+
+### Data display
+- **Table** — columns/rows, sorting, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
+- **DescriptionList** — key/value pairs.
+- **Stat** — headline number with label and change.
+- Timeline, TreeView.
+- **Badge** (counts, dots), **Tag** (status labels, removable).
+- **Avatar**, AvatarGroup — image with initials fallback.
+- Progress (bar or ring), VirtualList, InfiniteScroll.
+
+### Media
+- Image (lazy, fade-in, fallback), Lightbox, Carousel (scroll-snap), MediaPlayer.
+
+### Feedback
+- **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).
+- **AlertDialog** — confirm destructive actions.
+- **ToastProvider** + `useToast()` — transient messages.
+- Spinner, Skeleton, **EmptyState**, ErrorState.
+
+### Overlays
+- **Dialog** — centred modal. **Drawer** — modal panel from an edge. **Sheet** — non-modal edge panel.
+- Popover, Tooltip, HoverCard.
+- **Dropdown** + **Menu**, MenuItem, MenuLabel, MenuDivider — action menus. ContextMenu — right-click.
+- CommandPalette, Tour.
+
+### Navigation
+- **TabBar** — phone bottom tabs (icon over label, badges, safe-area aware).
+- **NavRail** — desktop icon rail with header/footer slots.
+- **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
+- **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
+- Navbar, NavigationMenu, Menubar — desktop top navigation.
+- Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
+- Dock — floating row of icon buttons or links. BackToTop.
+
+### Utility
+- VisuallyHidden, FocusTrap, ThemeToggle.
+- Hooks: `useControllableState`, `useDisclosure`, `useMediaQuery`, `useHotkeys`, ...
+
+## Rules for app code
+
+### Routing
+
+Wrap the app once so every ygg-ui link uses the router and nav items light up on their own:
+
+```tsx
+import { Link, useLocation } from 'react-router';
+import { LinkProvider, matchHref, type LinkComponentProps } from '@mozabes/ygg-ui';
+
+const RouterLink = ({ href, ...rest }: LinkComponentProps) => <Link to={href} {...rest} />;
+
+export function YggRouting({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <LinkProvider component={RouterLink} isActive={(href, end) => matchHref(pathname, href, end)}>
+      {children}
+    </LinkProvider>
+  );
+}
+```
+
+Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
+
+### Styling
+
+- **Theme in one stylesheet** that overrides `--ygg-*` (see README / `Theming` story). Brand
+  colours a component should use belong in a `--ygg-*` role or component token, not in app
+  variables that screens reference directly.
+- **App CSS lays things out; it doesn't invent a scale.** In `*.module.css` use the tokens:
+  spacing `--ygg-spacing-{3x-small,2x-small,x-small,small,medium,large,x-large,2x-large,...}`,
+  type `--ygg-font-size-{2x-small..4x-large}`, `--ygg-font-weight-*`, radii
+  `--ygg-border-radius-{small,medium,large,x-large,pill,circle}`, colours from the chrome
+  groups (`--ygg-text-muted`, `--ygg-surface-raised-color`, `--ygg-panel-border-color`, tints).
+  No raw `px`/`rem` for spacing, font size or radius; no hex colours.
+- Lint it: `@mozabes/ygg-ui/stylelint` is a shareable stylelint config that enforces the above
+  (install `stylelint` in the app, then `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` scoped to
+  `**/*.module.css`).

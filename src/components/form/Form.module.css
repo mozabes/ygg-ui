@@ -1,0 +1,8 @@
+@layer ygg.base {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-large);
+    font-family: var(--ygg-font-sans);
+  }
+}

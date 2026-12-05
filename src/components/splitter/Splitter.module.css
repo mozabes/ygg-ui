@@ -1,0 +1,62 @@
+@layer ygg.base {
+  .splitter {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .horizontal {
+    grid-template-columns: var(--ygg-split) auto 1fr;
+  }
+  .vertical {
+    grid-template-rows: var(--ygg-split) auto 1fr;
+  }
+  .pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .handle {
+    position: relative;
+    background-color: var(--ygg-panel-border-color);
+    touch-action: none;
+    outline: none;
+    transition: background-color var(--ygg-transition-fast) ease;
+  }
+  .horizontal > .handle {
+    width: 1px;
+    cursor: col-resize;
+  }
+  .vertical > .handle {
+    height: 1px;
+    cursor: row-resize;
+  }
+  /* A wider invisible hit area than the 1px line. */
+  .handle::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .handle:hover,
+  .handle:focus-visible,
+  .handle:active {
+    background-color: var(--ygg-color-primary-500);
+  }
+  .horizontal > .handle:is(:hover, :focus-visible, :active) {
+    box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
+  }
+  .vertical > .handle:is(:hover, :focus-visible, :active) {
+    box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
+  }
+
+  /* Collapsed: the hidden pane gets a zero track but stays in the DOM. */
+  .horizontal.collapsed-first { grid-template-columns: 0 0 1fr; }
+  .horizontal.collapsed-second { grid-template-columns: 1fr 0 0; }
+  .vertical.collapsed-first { grid-template-rows: 0 0 1fr; }
+  .vertical.collapsed-second { grid-template-rows: 1fr 0 0; }
+  .collapsed-first > .pane:first-child,
+  .collapsed-second > .pane:last-child {
+    visibility: hidden;
+    overflow: hidden;
+  }
+}

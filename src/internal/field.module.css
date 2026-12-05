@@ -1,0 +1,132 @@
+/* Shared form-field layout and the input "chrome" (box, border, focus ring, sizes) reused by
+   Input, Textarea, Select, NumberInput, SearchInput, PasswordInput, Combobox, DatePicker... */
+
+@layer ygg.base {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-2x-small);
+    font-family: var(--ygg-font-sans);
+  }
+  .label {
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-input-label-color);
+  }
+  .required {
+    margin-inline-start: 0.2em;
+    color: var(--ygg-tint-danger-foreground);
+  }
+  .help,
+  .error {
+    font-size: var(--ygg-font-size-small);
+  }
+  .help {
+    color: var(--ygg-input-help-text-color);
+  }
+  .error {
+    color: var(--ygg-tint-danger-foreground);
+  }
+
+  /* The bordered box around a control. */
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    background-color: var(--ygg-input-background-color);
+    border: var(--ygg-input-border-width) solid var(--ygg-input-border-color);
+    color: var(--ygg-input-color);
+    transition:
+      border-color var(--ygg-transition-fast) ease,
+      background-color var(--ygg-transition-fast) ease,
+      box-shadow var(--ygg-transition-fast) ease;
+  }
+  .control:hover {
+    background-color: var(--ygg-input-background-color-hover);
+    border-color: var(--ygg-input-border-color-hover);
+  }
+  .control:focus-within {
+    border-color: var(--ygg-input-border-color-focus);
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+  .control:has(:invalid:user-invalid),
+  .control:has([aria-invalid='true']) {
+    border-color: var(--ygg-tint-danger-border);
+  }
+
+  /* The bare native element inside .control. */
+  .native {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .native::placeholder {
+    color: var(--ygg-input-placeholder-color);
+  }
+
+  .affix {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--ygg-input-placeholder-color);
+  }
+  .iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.15em;
+    border: 0;
+    border-radius: var(--ygg-border-radius-small);
+    background: transparent;
+    color: var(--ygg-input-placeholder-color);
+    font-size: inherit;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .iconButton:hover {
+    color: var(--ygg-input-color);
+  }
+}
+
+@layer ygg.size {
+  .small {
+    min-height: var(--ygg-input-height-small);
+    border-radius: var(--ygg-input-border-radius-small);
+    font-size: var(--ygg-input-font-size-small);
+    padding-inline: var(--ygg-input-spacing-small);
+  }
+  .medium {
+    min-height: var(--ygg-input-height-medium);
+    border-radius: var(--ygg-input-border-radius-medium);
+    font-size: var(--ygg-input-font-size-medium);
+    padding-inline: var(--ygg-input-spacing-medium);
+  }
+  .large {
+    min-height: var(--ygg-input-height-large);
+    border-radius: var(--ygg-input-border-radius-large);
+    font-size: var(--ygg-input-font-size-large);
+    padding-inline: var(--ygg-input-spacing-large);
+  }
+}
+
+@layer ygg.state {
+  .disabled {
+    opacity: 0.6;
+  }
+  .disabled .control,
+  .disabled .native {
+    cursor: not-allowed;
+  }
+  .disabled .control:hover {
+    background-color: var(--ygg-input-background-color);
+    border-color: var(--ygg-input-border-color);
+  }
+}

@@ -1,0 +1,16 @@
+@layer ygg.base {
+  .control {
+    position: relative;
+    padding-inline-end: 0;
+  }
+  .select {
+    padding-inline-end: 2.25em;
+    cursor: pointer;
+  }
+  .chevron {
+    position: absolute;
+    inset-inline-end: 0.75em;
+    pointer-events: none;
+    color: var(--ygg-input-placeholder-color);
+  }
+}

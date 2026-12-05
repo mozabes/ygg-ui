@@ -1,0 +1,59 @@
+@layer ygg.base {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    padding: 0.375em 0.75em;
+    border-radius: var(--ygg-border-radius-small);
+    user-select: none;
+    background-color: var(--ygg-tag-bg);
+    color: var(--ygg-tag-fg);
+  }
+  .pill {
+    border-radius: var(--ygg-border-radius-pill);
+  }
+  .remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15em;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    font-size: inherit;
+    line-height: 1;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .remove:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+  }
+  .remove:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--ygg-input-focus-ring-color);
+  }
+  .removeIcon {
+    width: 0.875em;
+    height: 0.875em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+}
+
+@layer ygg.variant {
+  .primary { --ygg-tag-bg: var(--ygg-tint-primary-background); --ygg-tag-fg: var(--ygg-tint-primary-foreground); }
+  .success { --ygg-tag-bg: var(--ygg-tint-success-background); --ygg-tag-fg: var(--ygg-tint-success-foreground); }
+  .warning { --ygg-tag-bg: var(--ygg-tint-warning-background); --ygg-tag-fg: var(--ygg-tint-warning-foreground); }
+  .danger { --ygg-tag-bg: var(--ygg-tint-danger-background); --ygg-tag-fg: var(--ygg-tint-danger-foreground); }
+  .neutral { --ygg-tag-bg: var(--ygg-tint-neutral-background); --ygg-tag-fg: var(--ygg-tint-neutral-foreground); }
+}

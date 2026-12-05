@@ -1,0 +1,136 @@
+/* Checkbox, Radio and Switch: the native <input> itself, restyled with appearance: none. */
+
+@layer ygg.base {
+  .choice {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-3x-small);
+    font-family: var(--ygg-font-sans);
+  }
+  .row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--ygg-body-color);
+    cursor: pointer;
+    user-select: none;
+  }
+  .help {
+    padding-inline-start: calc(var(--ygg-choice-size) + 0.5em);
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-input-help-text-color);
+  }
+
+  .box,
+  .radio,
+  .switch {
+    appearance: none;
+    flex-shrink: 0;
+    margin: 0;
+    width: var(--ygg-choice-size);
+    height: var(--ygg-choice-size);
+    border: var(--ygg-input-border-width) solid var(--ygg-input-border-color);
+    background-color: var(--ygg-input-background-color);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition:
+      background-color var(--ygg-transition-fast) ease,
+      border-color var(--ygg-transition-fast) ease,
+      box-shadow var(--ygg-transition-fast) ease;
+  }
+  .box:hover,
+  .radio:hover,
+  .switch:hover {
+    border-color: var(--ygg-input-border-color-hover);
+  }
+  .box:focus-visible,
+  .radio:focus-visible,
+  .switch:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+
+  /* Checkbox */
+  .box {
+    border-radius: var(--ygg-border-radius-small);
+  }
+  .box::before {
+    content: '';
+    width: 0.7em;
+    height: 0.7em;
+    background-color: var(--ygg-color-primary-50);
+    scale: 0;
+    transition: scale var(--ygg-transition-fast) ease;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .box:indeterminate::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E");
+  }
+  .box:checked,
+  .box:indeterminate {
+    background-color: var(--ygg-color-primary-600);
+    border-color: var(--ygg-color-primary-600);
+  }
+  .box:checked::before,
+  .box:indeterminate::before {
+    scale: 1;
+  }
+
+  /* Radio */
+  .radio {
+    border-radius: 50%;
+  }
+  .radio:checked {
+    border-color: var(--ygg-color-primary-600);
+    background-color: var(--ygg-color-primary-600);
+    box-shadow: inset 0 0 0 0.2em var(--ygg-input-background-color);
+  }
+  .radio:checked:focus-visible {
+    box-shadow:
+      inset 0 0 0 0.2em var(--ygg-input-background-color),
+      0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+
+  /* Switch */
+  .switch {
+    width: calc(var(--ygg-choice-size) * 1.8);
+    border-radius: var(--ygg-border-radius-pill);
+    place-content: center start;
+    padding: 2px;
+  }
+  .switch::before {
+    content: '';
+    width: calc(var(--ygg-choice-size) - 6px);
+    height: calc(var(--ygg-choice-size) - 6px);
+    border-radius: 50%;
+    background-color: var(--ygg-text-muted);
+    transition:
+      translate var(--ygg-transition-fast) ease,
+      background-color var(--ygg-transition-fast) ease;
+  }
+  .switch:checked {
+    background-color: var(--ygg-color-primary-600);
+    border-color: var(--ygg-color-primary-600);
+  }
+  .switch:checked::before {
+    background-color: var(--ygg-color-primary-50);
+    translate: calc(var(--ygg-choice-size) * 0.8) 0;
+  }
+}
+
+@layer ygg.size {
+  .small { --ygg-choice-size: 0.875rem; font-size: var(--ygg-font-size-small); }
+  .medium { --ygg-choice-size: 1.125rem; font-size: var(--ygg-font-size-medium); }
+  .large { --ygg-choice-size: 1.375rem; font-size: var(--ygg-font-size-large); }
+}
+
+@layer ygg.state {
+  .disabled {
+    opacity: 0.6;
+  }
+  .disabled .row,
+  .disabled input {
+    cursor: not-allowed;
+  }
+}

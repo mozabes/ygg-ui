@@ -1,0 +1,8 @@
+/* Force dark theme background on the Storybook story canvas */
+body,
+.sb-show-main,
+.docs-story {
+  background-color: var(--ygg-body-background-color, hsl(240 8% 6%)) !important;
+  color: var(--ygg-body-color, hsl(240 5% 84%));
+  font-family: var(--ygg-font-sans);
+}

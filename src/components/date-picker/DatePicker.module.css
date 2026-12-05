@@ -1,0 +1,15 @@
+@layer ygg.base {
+  .trigger {
+    width: 100%;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .placeholder {
+    color: var(--ygg-input-placeholder-color);
+  }
+  .icon {
+    flex-shrink: 0;
+    color: var(--ygg-input-placeholder-color);
+  }
+}

@@ -1,0 +1,36 @@
+@layer ygg.base {
+  .group {
+    display: flex;
+    gap: var(--ygg-spacing-x-small);
+  }
+
+  .box {
+    width: var(--ygg-input-height-medium);
+    height: var(--ygg-input-height-medium);
+    text-align: center;
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-input-font-size-large);
+    background-color: var(--ygg-input-background-color);
+    border: var(--ygg-input-border-width) solid var(--ygg-input-border-color);
+    border-radius: var(--ygg-input-border-radius-medium);
+    color: var(--ygg-input-color);
+    transition: border-color var(--ygg-transition-fast) ease, box-shadow var(--ygg-transition-fast) ease;
+  }
+
+  .box:focus {
+    outline: none;
+    border-color: var(--ygg-input-border-color-focus);
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+
+  .box:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@layer ygg.state {
+  .error {
+    border-color: var(--ygg-color-danger-500);
+  }
+}

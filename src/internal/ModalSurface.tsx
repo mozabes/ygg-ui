@@ -1,0 +1,95 @@
+import { useId, type ReactNode } from 'react';
+import { cx } from './cx';
+import type { PropsOf } from './props';
+import { CloseIcon } from './icons';
+import { useModal } from './overlay';
+import overlay from './overlay.module.css';
+import styles from './ModalSurface.module.css';
+
+export type ModalPlacement = 'center' | 'start' | 'end' | 'top' | 'bottom';
+export type ModalSize = 'small' | 'medium' | 'large' | 'full';
+
+export type ModalSurfaceProps = PropsOf<
+  'div',
+  {
+    open?: boolean;
+    onClose?: () => void;
+    /** Title, and the accessible name. */
+    label?: ReactNode;
+    /** Shown under the title; also the accessible description. */
+    description?: ReactNode;
+    /** Hide the title bar (keep `label` for the accessible name). */
+    noHeader?: boolean;
+    /** Pinned below the scrolling body, usually actions. */
+    footer?: ReactNode;
+    placement?: ModalPlacement;
+    size?: ModalSize;
+    closeOnBackdrop?: boolean;
+    closeOnEscape?: boolean;
+    /** Drop the body padding, for content that runs edge to edge. */
+    flush?: boolean;
+  }
+>;
+
+/**
+ * The one modal implementation behind Dialog, Drawer and CommandPalette: a native `<dialog>`
+ * opened with showModal(), holding the visible panel. Props go to the panel.
+ */
+export function ModalSurface({
+  open = false,
+  onClose,
+  label,
+  description,
+  noHeader = false,
+  footer,
+  placement = 'center',
+  size = 'medium',
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  flush = false,
+  children,
+  className,
+  ...rest
+}: ModalSurfaceProps) {
+  const { dialogProps } = useModal({ open, onClose, closeOnBackdrop, closeOnEscape });
+  const titleId = useId();
+  const descId = useId();
+  const plainLabel = typeof label === 'string' ? label : undefined;
+
+  return (
+    <dialog
+      {...dialogProps}
+      className={cx(overlay.modal, styles.modal, styles[placement])}
+      aria-label={noHeader ? plainLabel : undefined}
+      aria-labelledby={noHeader ? undefined : titleId}
+      aria-describedby={description ? descId : undefined}
+    >
+      <div {...rest} className={cx(styles.panel, styles[size], className)}>
+        {!noHeader && (
+          <header className={styles.header}>
+            <div className={styles.titles}>
+              <h2 id={titleId} className={styles.title}>
+                {label}
+              </h2>
+              {description && (
+                <p id={descId} className={styles.description}>
+                  {description}
+                </p>
+              )}
+            </div>
+            <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+              <CloseIcon />
+            </button>
+          </header>
+        )}
+        {noHeader && description && (
+          <p id={descId} className={styles.srOnly}>
+            {description}
+          </p>
+        )}
+        <div className={cx(styles.body, flush && styles.flush)}>{children}</div>
+        {footer && <footer className={styles.footer}>{footer}</footer>}
+      </div>
+    </dialog>
+  );
+}

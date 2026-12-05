@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Private_Learning.md
+*.log
+
+# npm pack output
+*.tgz
+
+# Style Dictionary interop check output
+tokens/.interop/
+
+# Yarn: real node_modules (see .yarnrc.yml), no Plug'n'Play.
+.yarn/*
+!.yarn/releases
+.pnp.*
+storybook-static/

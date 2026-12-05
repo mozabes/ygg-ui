@@ -1,0 +1,49 @@
+@layer ygg.base {
+  .avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--ygg-surface-raised-color-hover);
+    color: var(--ygg-body-color);
+    font-family: var(--ygg-font-sans);
+    font-weight: var(--ygg-font-weight-semibold);
+    user-select: none;
+    vertical-align: middle;
+  }
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .status {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    width: 0.625em;
+    height: 0.625em;
+    border-radius: 50%;
+    border: 2px solid var(--ygg-surface-base-color);
+  }
+  .circle { border-radius: 50%; }
+  .square { border-radius: var(--ygg-border-radius-medium); }
+
+  .group {
+    display: inline-flex;
+    align-items: center;
+  }
+  .group > .avatar {
+    box-shadow: 0 0 0 2px var(--ygg-surface-base-color);
+  }
+  .group > .avatar + .avatar {
+    margin-inline-start: -0.5em;
+  }
+}
+
+@layer ygg.size {
+  .small { width: 2rem; height: 2rem; font-size: 0.75rem; }
+  .medium { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+  .large { width: 3.5rem; height: 3.5rem; font-size: 1.25rem; }
+}

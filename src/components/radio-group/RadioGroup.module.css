@@ -1,0 +1,8 @@
+@layer ygg.base {
+  .group {
+    display: flex;
+    gap: var(--ygg-spacing-small);
+  }
+  .vertical { flex-direction: column; }
+  .horizontal { flex-direction: row; flex-wrap: wrap; gap: var(--ygg-spacing-medium); }
+}

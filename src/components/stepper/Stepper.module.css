@@ -1,0 +1,104 @@
+@layer ygg.base {
+  .stepper {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--ygg-font-sans);
+  }
+  .step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 0.625rem;
+  }
+  .marker {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 2px solid var(--ygg-input-border-color);
+    border-radius: 50%;
+    background-color: var(--ygg-surface-base-color);
+    color: var(--ygg-text-muted);
+    font: inherit;
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    cursor: pointer;
+    transition: background-color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
+  }
+  .marker:disabled {
+    cursor: default;
+  }
+  .marker:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-block-start: 0.3rem;
+  }
+  .label {
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-muted);
+  }
+  .description {
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-faint);
+  }
+
+  /* Connector to the next step. */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    background-color: var(--ygg-input-border-color);
+  }
+  .horizontal .step:not(:last-child)::after {
+    inset-block-start: 1rem;
+    inset-inline: 2.5rem 0.5rem;
+    height: 2px;
+  }
+  .horizontal .text {
+    padding-inline-end: 1rem;
+    background-color: var(--ygg-surface-base-color);
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+  }
+  .vertical {
+    flex-direction: column;
+  }
+  .vertical .step {
+    padding-block-end: 1.5rem;
+  }
+  .vertical .step:not(:last-child)::after {
+    inset-inline-start: calc(1rem - 1px);
+    inset-block: 2.25rem 0.25rem;
+    width: 2px;
+  }
+
+  .complete .marker {
+    border-color: var(--ygg-color-primary-600);
+    background-color: var(--ygg-color-primary-600);
+    color: var(--ygg-color-primary-50);
+  }
+  .complete:not(:last-child)::after {
+    background-color: var(--ygg-color-primary-600);
+  }
+  .current .marker {
+    border-color: var(--ygg-color-primary-500);
+    color: var(--ygg-text-accent);
+    box-shadow: 0 0 0 4px var(--ygg-tint-primary-background);
+  }
+  .current .label,
+  .complete .label {
+    color: var(--ygg-text-strong);
+  }
+}

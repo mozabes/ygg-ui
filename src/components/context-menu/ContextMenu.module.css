@@ -1,0 +1,10 @@
+@layer ygg.base {
+  .area {
+    display: contents;
+  }
+  /* Positioned at the pointer, not anchored. */
+  .panel {
+    position-anchor: none;
+    position-area: none;
+  }
+}

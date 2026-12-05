@@ -1,0 +1,32 @@
+@layer ygg.base {
+  .wrapper {
+    padding-inline: 0.25em;
+    gap: 0;
+  }
+  .input {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .step {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75em;
+    height: 1.75em;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ygg-border-radius-small);
+    background: transparent;
+    color: var(--ygg-text-muted);
+    font-size: 0.9em;
+    cursor: pointer;
+  }
+  .step:hover:not(:disabled) {
+    background-color: var(--ygg-surface-raised-color-hover);
+    color: var(--ygg-body-color);
+  }
+  .step:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

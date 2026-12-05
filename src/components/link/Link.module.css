@@ -1,0 +1,36 @@
+@layer ygg.base {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    color: var(--ygg-color-primary-400);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color var(--ygg-transition-fast) ease;
+  }
+
+  .link:hover {
+    color: var(--ygg-color-primary-300);
+  }
+
+  .icon {
+    width: 0.85em;
+    height: 0.85em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@layer ygg.variant {
+  .muted {
+    color: var(--ygg-color-neutral-300);
+    text-decoration: none;
+  }
+  .muted:hover {
+    color: var(--ygg-text-strong);
+    text-decoration: underline;
+  }
+}

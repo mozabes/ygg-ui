@@ -1,0 +1,119 @@
+@layer ygg.base {
+  .host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-small);
+    font-family: var(--ygg-font-sans);
+  }
+
+  .dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ygg-spacing-2x-small);
+    padding: var(--ygg-spacing-2x-large);
+    border: 2px dashed var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-large);
+    background-color: var(--ygg-panel-background-color);
+    color: var(--ygg-color-neutral-300);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--ygg-transition-fast) ease, background-color var(--ygg-transition-fast) ease;
+  }
+
+  .dropzone:hover {
+    border-color: var(--ygg-input-border-color-hover);
+  }
+
+  /* The file input inside is visually hidden, so its focus ring has to be drawn here. */
+  .dropzone:focus-within {
+    border-color: var(--ygg-input-border-color-focus);
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+
+  .icon {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .label {
+    font-size: var(--ygg-font-size-medium);
+    font-weight: var(--ygg-font-weight-semibold);
+  }
+
+  .helpText {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-input-help-text-color);
+  }
+
+  .hiddenInput {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .fileList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-2x-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fileItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ygg-spacing-2x-small) var(--ygg-spacing-small);
+    background-color: var(--ygg-panel-background-color);
+    border-radius: var(--ygg-border-radius-small);
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-text-strong);
+  }
+
+  .removeButton {
+    border: none;
+    background: transparent;
+    color: var(--ygg-color-neutral-400);
+    cursor: pointer;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+
+  .removeButton:hover {
+    color: var(--ygg-color-danger-400);
+  }
+}
+
+@layer ygg.state {
+  .dragging {
+    border-color: var(--ygg-color-primary-500);
+    background-color: var(--ygg-color-primary-950);
+  }
+
+  .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .fileName {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fileSize {
+    color: var(--ygg-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+}

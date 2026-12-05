@@ -1,0 +1,19 @@
+@layer ygg.base {
+  .grid {
+    display: grid;
+  }
+}
+
+@layer ygg.size {
+  .gapNone { gap: 0; }
+  .gap3xSmall { gap: var(--ygg-spacing-3x-small); }
+  .gap2xSmall { gap: var(--ygg-spacing-2x-small); }
+  .gapXSmall { gap: var(--ygg-spacing-x-small); }
+  .gapSmall { gap: var(--ygg-spacing-small); }
+  .gapMedium { gap: var(--ygg-spacing-medium); }
+  .gapLarge { gap: var(--ygg-spacing-large); }
+  .gapXLarge { gap: var(--ygg-spacing-x-large); }
+  .gap2xLarge { gap: var(--ygg-spacing-2x-large); }
+  .gap3xLarge { gap: var(--ygg-spacing-3x-large); }
+  .gap4xLarge { gap: var(--ygg-spacing-4x-large); }
+}

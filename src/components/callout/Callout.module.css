@@ -1,0 +1,51 @@
+@layer ygg.base {
+  .callout {
+    display: flex;
+    gap: var(--ygg-spacing-small);
+    padding: var(--ygg-spacing-medium);
+    border-left: 3px solid;
+    border-radius: var(--ygg-border-radius-medium);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    line-height: 1.6;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    font-size: 1.25em;
+    line-height: 1.4;
+  }
+
+  .title {
+    font-weight: var(--ygg-font-weight-semibold);
+    margin-bottom: var(--ygg-spacing-3x-small);
+  }
+}
+
+@layer ygg.variant {
+  .primary {
+    background-color: var(--ygg-tint-primary-background);
+    border-left-color: var(--ygg-tint-primary-border);
+    color: var(--ygg-tint-primary-foreground);
+  }
+  .success {
+    background-color: var(--ygg-tint-success-background);
+    border-left-color: var(--ygg-tint-success-border);
+    color: var(--ygg-tint-success-foreground);
+  }
+  .warning {
+    background-color: var(--ygg-tint-warning-background);
+    border-left-color: var(--ygg-tint-warning-border);
+    color: var(--ygg-tint-warning-foreground);
+  }
+  .danger {
+    background-color: var(--ygg-tint-danger-background);
+    border-left-color: var(--ygg-tint-danger-border);
+    color: var(--ygg-tint-danger-foreground);
+  }
+  .neutral {
+    background-color: var(--ygg-panel-background-color);
+    border-left-color: var(--ygg-tint-neutral-border);
+    color: var(--ygg-body-color);
+  }
+}

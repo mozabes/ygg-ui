@@ -1,0 +1,19 @@
+@layer ygg.base {
+  .host {
+    display: inline-block;
+  }
+  .trigger {
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .panel {
+    padding: 1rem;
+  }
+}
+
+@layer ygg.state {
+  .disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

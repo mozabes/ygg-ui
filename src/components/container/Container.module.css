@@ -1,0 +1,32 @@
+@layer ygg.base {
+  .container {
+    width: 100%;
+    padding-inline: var(--ygg-spacing-medium);
+    box-sizing: border-box;
+  }
+
+  .centered {
+    margin-inline: auto;
+  }
+}
+
+@layer ygg.size {
+  .xSmall {
+    max-width: 30rem;
+  }
+  .small {
+    max-width: 40rem;
+  }
+  .medium {
+    max-width: 56rem;
+  }
+  .large {
+    max-width: 72rem;
+  }
+  .xLarge {
+    max-width: 88rem;
+  }
+  .full {
+    max-width: none;
+  }
+}

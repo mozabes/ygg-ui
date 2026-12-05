@@ -1,0 +1,16 @@
+@layer ygg.base {
+  .spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    border: 0.125em solid var(--ygg-spinner-track-color);
+    border-block-start-color: var(--ygg-spinner-indicator-color);
+    animation: ygg-spin 750ms linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes ygg-spin {
+    to { transform: rotate(360deg); }
+  }
+}

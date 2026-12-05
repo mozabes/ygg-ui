@@ -1,0 +1,86 @@
+@layer ygg.base {
+  /* Sit near the top of the viewport rather than dead centre. */
+  .palette {
+    align-self: flex-start;
+    margin-block-start: 12vh;
+    max-height: 70vh;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    border-block-end: 1px solid var(--ygg-panel-border-color);
+  }
+  .searchIcon {
+    flex-shrink: 0;
+    color: var(--ygg-text-faint);
+    font-size: 1.1rem;
+  }
+  .input {
+    flex: 1;
+    height: 3.25rem;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ygg-text-strong);
+    font: inherit;
+    font-size: var(--ygg-font-size-medium);
+  }
+  .input::placeholder {
+    color: var(--ygg-input-placeholder-color);
+  }
+  .list {
+    overflow-y: auto;
+    padding: 0.375rem;
+  }
+  .group {
+    padding: 0.625rem 0.75rem 0.25rem;
+    font-size: var(--ygg-font-size-x-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ygg-text-faint);
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--ygg-border-radius-medium);
+    color: var(--ygg-body-color);
+    cursor: pointer;
+  }
+  .active {
+    background-color: var(--ygg-surface-raised-color-hover);
+  }
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--ygg-text-muted);
+  }
+  .text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .label {
+    font-size: var(--ygg-font-size-small);
+  }
+  .description {
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-faint);
+  }
+  .shortcut {
+    font-family: var(--ygg-font-mono);
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-faint);
+  }
+  .empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-text-muted);
+  }
+}

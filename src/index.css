@@ -1,0 +1,44 @@
+/* Global entry point. Cascade layer order is declared once, here, first — this is what
+   guarantees deterministic style precedence across every component regardless of which
+   .module.css files got imported in what order (replaces StyleX's per-property merge order). */
+@layer ygg.base, ygg.size, ygg.variant, ygg.state, ygg.override;
+
+@import './styles/tokens.css';
+@import './styles/themes/dark.css';
+@import './styles/themes/light.css';
+@import './styles/themes/omarchy-tokyo-night.css';
+@import './styles/themes/omarchy-current.css';
+
+/* Page defaults from the theme, so an app's only styling job is its theme stylesheet. In the
+   base layer, so any unlayered rule in the app still wins. */
+@layer ygg.base {
+  html {
+    /* `--ygg-body-background` may be any background (gradients, images); defaults to the colour. */
+    background: var(--ygg-body-background, var(--ygg-body-background-color));
+    background-attachment: fixed;
+    color: var(--ygg-body-color);
+    font-family: var(--ygg-font-sans);
+    line-height: var(--ygg-line-height-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Roadmap item: honour prefers-reduced-motion library-wide rather than asking
+   every component to remember. Near-zero rather than zero so transitionend and
+   animationend still fire - components that wait on them to unmount an overlay
+   would otherwise hang open forever. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A modal <dialog> is open: stop the page behind it from scrolling (see internal/overlay.ts). */
+:root:has(dialog[open]:modal) {
+  overflow: hidden;
+}

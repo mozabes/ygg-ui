@@ -1,0 +1,60 @@
+@layer ygg.base {
+  .stack {
+    display: flex;
+  }
+  .row {
+    flex-direction: row;
+  }
+  .column {
+    flex-direction: column;
+  }
+  .wrap {
+    flex-wrap: wrap;
+  }
+  /* Take the free space in a flex parent (a screen that fills the viewport, a panel body). */
+  .grow {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+@layer ygg.size {
+  .gapNone { gap: 0; }
+  .gap3xSmall { gap: var(--ygg-spacing-3x-small); }
+  .gap2xSmall { gap: var(--ygg-spacing-2x-small); }
+  .gapXSmall { gap: var(--ygg-spacing-x-small); }
+  .gapSmall { gap: var(--ygg-spacing-small); }
+  .gapMedium { gap: var(--ygg-spacing-medium); }
+  .gapLarge { gap: var(--ygg-spacing-large); }
+  .gapXLarge { gap: var(--ygg-spacing-x-large); }
+  .gap2xLarge { gap: var(--ygg-spacing-2x-large); }
+  .gap3xLarge { gap: var(--ygg-spacing-3x-large); }
+  .gap4xLarge { gap: var(--ygg-spacing-4x-large); }
+  .padNone { padding: 0; }
+  .pad3xSmall { padding: var(--ygg-spacing-3x-small); }
+  .pad2xSmall { padding: var(--ygg-spacing-2x-small); }
+  .padXSmall { padding: var(--ygg-spacing-x-small); }
+  .padSmall { padding: var(--ygg-spacing-small); }
+  .padMedium { padding: var(--ygg-spacing-medium); }
+  .padLarge { padding: var(--ygg-spacing-large); }
+  .padXLarge { padding: var(--ygg-spacing-x-large); }
+  .pad2xLarge { padding: var(--ygg-spacing-2x-large); }
+  .pad3xLarge { padding: var(--ygg-spacing-3x-large); }
+  .pad4xLarge { padding: var(--ygg-spacing-4x-large); }
+}
+
+@layer ygg.variant {
+  .alignStart { align-items: flex-start; }
+  .alignCenter { align-items: center; }
+  .alignEnd { align-items: flex-end; }
+  .alignStretch { align-items: stretch; }
+  .alignBaseline { align-items: baseline; }
+
+  .justifyStart { justify-content: flex-start; }
+  .justifyCenter { justify-content: center; }
+  .justifyEnd { justify-content: flex-end; }
+  .justifyBetween { justify-content: space-between; }
+  .justifyAround { justify-content: space-around; }
+  .justifyEvenly { justify-content: space-evenly; }
+}

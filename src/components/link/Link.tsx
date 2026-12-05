@@ -1,0 +1,35 @@
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import { useLinkComponent } from './LinkProvider';
+import styles from './Link.module.css';
+
+export type LinkVariant = 'default' | 'muted';
+export type LinkProps = PropsOf<'a', { variant?: LinkVariant; external?: boolean }>;
+
+/**
+ * An `<a>`. External links (or target=_blank) get rel=noopener and an icon. Internal links render
+ * through the LinkProvider's component, so they use the app's router.
+ */
+export function Link({ variant = 'default', external = false, target, rel, children, className, ...rest }: LinkProps) {
+  const isExternal = external || target === '_blank';
+  const Routed = useLinkComponent();
+  const A = isExternal || rest.href === undefined ? 'a' : Routed;
+  return (
+    <A
+      href={rest.href as string}
+      {...rest}
+      target={target ?? (isExternal ? '_blank' : undefined)}
+      rel={rel ?? (isExternal ? 'noopener noreferrer' : undefined)}
+      className={cx(styles.link, variant === 'muted' && styles.muted, className)}
+    >
+      {children}
+      {isExternal && (
+        <svg viewBox="0 0 24 24" className={styles.icon} aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      )}
+    </A>
+  );
+}

@@ -1,0 +1,42 @@
+@layer ygg.base {
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ygg-card-background, var(--ygg-panel-background-color));
+    border: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-large);
+    overflow: hidden;
+    color: var(--ygg-text-strong);
+    font-family: var(--ygg-font-sans);
+    box-shadow: var(--ygg-card-shadow, var(--ygg-shadow-small));
+  }
+  .interactive {
+    cursor: pointer;
+    transition: box-shadow var(--ygg-transition-fast) ease, translate var(--ygg-transition-fast) ease;
+  }
+  .interactive:hover {
+    box-shadow: var(--ygg-shadow-medium);
+    translate: 0 -1px;
+  }
+  .image {
+    overflow: hidden;
+  }
+  .image > :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .header,
+  .body,
+  .footer {
+    padding: var(--ygg-card-body-padding, var(--ygg-spacing-small) var(--ygg-spacing-medium));
+  }
+  .header {
+    font-size: var(--ygg-font-size-large);
+    font-weight: var(--ygg-font-weight-semibold);
+  }
+  .body {
+    flex: 1 1 auto;
+    font-size: var(--ygg-font-size-small);
+  }
+}

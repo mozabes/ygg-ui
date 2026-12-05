@@ -1,0 +1,39 @@
+@layer ygg.base {
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ygg-spacing-2x-small);
+    padding: var(--ygg-spacing-2x-small);
+    background-color: var(--ygg-panel-background-color);
+    border: 1px solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-x-large, 1rem);
+    box-shadow: var(--ygg-shadow-large);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: none;
+    border-radius: var(--ygg-border-radius-large);
+    background: transparent;
+    color: var(--ygg-color-neutral-300);
+    cursor: pointer;
+    transition: transform var(--ygg-transition-fast) ease, background-color var(--ygg-transition-fast) ease, color var(--ygg-transition-fast) ease;
+  }
+
+  .item:hover {
+    transform: translateY(-0.25rem) scale(1.1);
+    background-color: var(--ygg-surface-raised-color-hover);
+    color: var(--ygg-text-strong);
+  }
+}
+
+@layer ygg.state {
+  .active {
+    color: var(--ygg-color-primary-400);
+    background-color: var(--ygg-color-primary-950);
+  }
+}

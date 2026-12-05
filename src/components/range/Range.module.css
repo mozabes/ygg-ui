@@ -1,0 +1,75 @@
+@layer ygg.base {
+  .wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 1.5rem;
+  }
+  .range {
+    --track: 0.375rem;
+    --thumb: 1.125rem;
+    appearance: none;
+    width: 100%;
+    height: var(--track);
+    margin: 0;
+    border-radius: var(--ygg-border-radius-pill);
+    background: linear-gradient(
+      to right,
+      var(--ygg-color-primary-500) var(--ygg-range-pct),
+      var(--ygg-surface-raised-color-hover) var(--ygg-range-pct)
+    );
+    cursor: pointer;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 50%;
+    border: 2px solid var(--ygg-color-primary-500);
+    background-color: var(--ygg-color-neutral-50);
+    box-shadow: var(--ygg-shadow-small);
+    transition: scale var(--ygg-transition-fast) ease;
+  }
+  .range::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 50%;
+    border: 2px solid var(--ygg-color-primary-500);
+    background-color: var(--ygg-color-neutral-50);
+  }
+  .range:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--ygg-input-focus-ring-color);
+  }
+  .range:disabled {
+    cursor: not-allowed;
+  }
+
+  .bubble {
+    position: absolute;
+    /* Track the thumb centre: offset by half a thumb at each end. */
+    left: calc(var(--ygg-range-pct) + (0.5 - var(--ygg-range-pct) / 100%) * 1.125rem);
+    translate: -50% 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--ygg-border-radius-small);
+    background-color: var(--ygg-color-neutral-800);
+    color: var(--ygg-color-neutral-50);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-x-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--ygg-transition-fast) ease;
+  }
+  .top { bottom: calc(100% + 0.25rem); }
+  .bottom { top: calc(100% + 0.25rem); }
+  .wrap:has(.range:focus-visible, .range:active) .bubble {
+    opacity: 1;
+  }
+}

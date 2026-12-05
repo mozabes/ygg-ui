@@ -1,0 +1,118 @@
+import { createContext, useContext, type ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import { ChevronLeftIcon, ChevronRightIcon } from '../../internal/icons';
+import { useControllableState } from '../../hooks/useControllableState';
+import { Divider } from '../divider/Divider';
+import { RoutedLink, useIsLinkActive } from '../link/LinkProvider';
+import styles from './Sidebar.module.css';
+
+const SidebarContext = createContext(true);
+
+export type SidebarProps = PropsOf<
+  'aside',
+  {
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    header?: ReactNode;
+    footer?: ReactNode;
+    /** Hide the collapse toggle. */
+    noToggle?: boolean;
+  }
+>;
+
+/** Collapsible navigation column; collapsed it becomes an icon rail. Sticky, full height. */
+export function Sidebar({
+  open,
+  defaultOpen = true,
+  onOpenChange,
+  header,
+  footer,
+  noToggle = false,
+  children,
+  className,
+  ...rest
+}: SidebarProps) {
+  const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  return (
+    <SidebarContext.Provider value={isOpen}>
+      <aside
+        aria-label="Sidebar navigation"
+        {...rest}
+        className={cx(styles.sidebar, !isOpen && styles.collapsed, className)}
+        data-state={isOpen ? 'open' : 'collapsed'}
+      >
+        {header && <div className={styles.header}>{header}</div>}
+        <nav className={styles.nav}>{children}</nav>
+        <div className={styles.bottom}>
+          {footer && <div className={styles.footer}>{footer}</div>}
+          {!noToggle && (
+            <button
+              type="button"
+              className={styles.toggle}
+              onClick={() => setOpen(!isOpen)}
+              aria-label={isOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+            </button>
+          )}
+        </div>
+      </aside>
+    </SidebarContext.Provider>
+  );
+}
+
+export type SidebarItemProps = PropsOf<
+  'a',
+  {
+    label: ReactNode;
+    active?: boolean;
+    disabled?: boolean;
+    /** Usually an icon; stays visible when collapsed. */
+    prefix?: ReactNode;
+    suffix?: ReactNode;
+    onClick?: () => void;
+    /** With a LinkProvider `isActive`: match `href` exactly rather than as a prefix. */
+    end?: boolean;
+  }
+>;
+
+export function SidebarItem({ label, href, active: activeProp, end = false, disabled = false, prefix, suffix, onClick, className, ...rest }: SidebarItemProps) {
+  const isOpen = useContext(SidebarContext);
+  const active = useIsLinkActive()(href, end, activeProp);
+  const cls = cx(styles.item, active && styles.active, disabled && styles.disabled, className);
+  const title = !isOpen && typeof label === 'string' ? label : undefined;
+  const body = (
+    <>
+      {prefix && <span className={styles.icon}>{prefix}</span>}
+      <span className={styles.label}>{label}</span>
+      {suffix && <span className={styles.suffix}>{suffix}</span>}
+    </>
+  );
+  if (href && !disabled) {
+    return (
+      <RoutedLink {...rest} href={href} className={cls} title={title} aria-current={active ? 'page' : undefined} onClick={onClick}>
+        {body}
+      </RoutedLink>
+    );
+  }
+  return (
+    <button type="button" className={cls} title={title} aria-current={active ? 'page' : undefined} disabled={disabled} onClick={onClick}>
+      {body}
+    </button>
+  );
+}
+
+export function SidebarLabel({ children, className, ...rest }: PropsOf<'div'>) {
+  return (
+    <div {...rest} className={cx(styles.groupLabel, className)}>
+      {children}
+    </div>
+  );
+}
+
+export function SidebarDivider() {
+  return <Divider spacing="small" />;
+}

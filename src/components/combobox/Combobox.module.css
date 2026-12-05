@@ -1,0 +1,57 @@
+@layer ygg.base {
+  .control {
+    padding-inline-end: 0.5em;
+  }
+  .chevron {
+    flex-shrink: 0;
+    color: var(--ygg-input-placeholder-color);
+    transition: rotate var(--ygg-transition-fast) ease;
+    pointer-events: none;
+  }
+  .chevronOpen {
+    rotate: 180deg;
+  }
+  .panel {
+    width: anchor-size(width);
+    max-height: 18rem;
+    overflow-y: auto;
+  }
+  .list {
+    padding: 0.25rem;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.625rem;
+    border-radius: var(--ygg-border-radius-small);
+    cursor: pointer;
+  }
+  .active {
+    background-color: var(--ygg-surface-raised-color-hover);
+  }
+  .text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .description {
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-faint);
+  }
+  .check {
+    color: var(--ygg-text-accent);
+  }
+  .empty {
+    padding: 0.75rem;
+    color: var(--ygg-text-muted);
+    text-align: center;
+  }
+}
+
+@layer ygg.state {
+  .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,75 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Card } from './Card';
+import { Button } from '../button/Button';
+
+const meta: Meta<typeof Card> = {
+  title: 'Components/Card',
+  component: Card,
+};
+
+export default meta;
+type Story = StoryObj<typeof Card>;
+
+export const Default: Story = {
+  args: {
+    children: 'This is a basic card with just body content.',
+  },
+};
+
+export const WithHeader: Story = {
+  args: {
+    header: <strong>Card Header</strong>,
+    children: 'This card has a header and body content.',
+  },
+};
+
+export const WithHeaderAndFooter: Story = {
+  args: {
+    header: <strong>Card Header</strong>,
+    children: 'This card has a header, body, and footer.',
+    footer: (
+      <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
+        <Button variant="default">Cancel</Button>
+        <Button variant="primary">Save</Button>
+      </div>
+    ),
+  },
+};
+
+export const WithImage: Story = {
+  args: {
+    image: (
+      <img
+        src="https://placehold.co/600x200/1a1a2e/e0e0e8?text=Card+Image"
+        alt="Placeholder"
+        style={{ width: '100%', display: 'block' }}
+      />
+    ),
+    header: <strong>Image Card</strong>,
+    children: 'A card with an image slot at the top.',
+  },
+};
+
+export const FullExample: Story = {
+  args: {
+    image: (
+      <img
+        src="https://placehold.co/600x180/1a1a2e/e0e0e8?text=Feature"
+        alt="Feature"
+        style={{ width: '100%', display: 'block' }}
+      />
+    ),
+    header: <strong>Full Card</strong>,
+    children: (
+      <p style={{ margin: 0 }}>
+        This card demonstrates all available slots: image, header, body, and footer.
+      </p>
+    ),
+    footer: (
+      <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
+        <Button variant="default">Dismiss</Button>
+        <Button variant="primary">Learn More</Button>
+      </div>
+    ),
+  },
+};

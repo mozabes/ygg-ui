@@ -1,0 +1,84 @@
+@layer ygg.base {
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--ygg-font-sans);
+  }
+  .item {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding-block-end: 1.5rem;
+  }
+  .item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(0.75rem - 1px);
+    inset-block: 1.6rem 0.2rem;
+    width: 2px;
+    border-radius: 1px;
+    background-color: var(--ygg-panel-border-color);
+  }
+  .marker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .marker::after {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--ygg-timeline-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ygg-timeline-color) 22%, transparent);
+  }
+  .iconMarker {
+    border-radius: 50%;
+    background-color: var(--ygg-surface-raised-color);
+    color: var(--ygg-timeline-color);
+    font-size: 0.8rem;
+  }
+  .iconMarker::after {
+    display: none;
+  }
+  .body {
+    flex: 1;
+    min-width: 0;
+    padding-block-start: 0.1rem;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .title {
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-strong);
+  }
+  .time {
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .description {
+    margin-block-start: 0.25rem;
+    font-size: var(--ygg-font-size-small);
+    line-height: 1.6;
+    color: var(--ygg-text-muted);
+  }
+}
+
+@layer ygg.variant {
+  .primary { --ygg-timeline-color: var(--ygg-color-primary-500); }
+  .success { --ygg-timeline-color: var(--ygg-color-success-500); }
+  .warning { --ygg-timeline-color: var(--ygg-color-warning-500); }
+  .danger { --ygg-timeline-color: var(--ygg-color-danger-500); }
+  .neutral { --ygg-timeline-color: var(--ygg-color-neutral-400); }
+}

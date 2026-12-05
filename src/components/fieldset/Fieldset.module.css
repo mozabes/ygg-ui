@@ -1,0 +1,26 @@
+@layer ygg.base {
+  .fieldset {
+    border: 1px solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-medium);
+    padding: var(--ygg-spacing-medium);
+    margin: 0;
+    font-family: var(--ygg-font-sans);
+  }
+
+  .fieldset:disabled {
+    opacity: 0.5;
+  }
+
+  .legend {
+    padding-inline: var(--ygg-spacing-2x-small);
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-input-label-color);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-medium);
+  }
+}

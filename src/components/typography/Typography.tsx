@@ -1,0 +1,124 @@
+import type { CSSProperties, ElementType, ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './Typography.module.css';
+
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type TextSize = '2xSmall' | 'xSmall' | 'small' | 'medium' | 'large' | 'xLarge' | '2xLarge' | '3xLarge' | '4xLarge';
+export type TextTone = 'default' | 'strong' | 'muted' | 'faint' | 'accent' | 'success' | 'warning' | 'danger';
+export type TextWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export type HeadingProps = PropsOf<
+  'h2',
+  {
+    /** Semantic level (h1–h6). */
+    level?: HeadingLevel;
+    /** Visual size, if it should differ from the level's default. */
+    size?: TextSize;
+    tone?: TextTone;
+    /** Large, tight display style for heroes. */
+    display?: boolean;
+  }
+>;
+
+const LEVEL_SIZE: Record<HeadingLevel, TextSize> = { 1: '3xLarge', 2: '2xLarge', 3: 'xLarge', 4: 'large', 5: 'medium', 6: 'small' };
+
+export function Heading({ level = 2, size, tone = 'strong', display = false, className, ...rest }: HeadingProps) {
+  const Tag = `h${level}` as ElementType;
+  return (
+    <Tag
+      {...rest}
+      className={cx(styles.heading, styles[`size${cap(size ?? (display ? '4xLarge' : LEVEL_SIZE[level]))}`], styles[tone], display && styles.display, className)}
+    />
+  );
+}
+
+export type TextProps = PropsOf<
+  'p',
+  {
+    as?: ElementType;
+    size?: TextSize;
+    tone?: TextTone;
+    weight?: TextWeight;
+    mono?: boolean;
+    /** Truncate with an ellipsis after this many lines. */
+    lines?: number;
+    align?: 'start' | 'center' | 'end';
+  }
+>;
+
+export function Text({ as: Tag = 'p', size = 'medium', tone = 'default', weight, mono = false, lines, align, className, style, ...rest }: TextProps) {
+  return (
+    <Tag
+      {...rest}
+      className={cx(
+        styles.text,
+        styles[`size${cap(size)}`],
+        styles[tone],
+        weight && styles[`weight${cap(weight)}`],
+        mono && styles.mono,
+        lines === 1 && styles.truncate,
+        lines !== undefined && lines > 1 && styles.clamp,
+        align && styles[`align${cap(align)}`],
+        className,
+      )}
+      style={lines && lines > 1 ? ({ WebkitLineClamp: lines, ...style } as CSSProperties) : style}
+    />
+  );
+}
+
+/** A keyboard key or shortcut: `<Kbd>⌘</Kbd><Kbd>K</Kbd>`. */
+export function Kbd({ className, ...rest }: PropsOf<'kbd'>) {
+  return <kbd {...rest} className={cx(styles.kbd, className)} />;
+}
+
+export type BlockquoteProps = PropsOf<'blockquote', { cite?: string; attribution?: ReactNode }>;
+
+export function Blockquote({ attribution, children, className, ...rest }: BlockquoteProps) {
+  return (
+    <figure className={cx(styles.figure, className)}>
+      <blockquote {...rest} className={styles.blockquote}>
+        {children}
+      </blockquote>
+      {attribution && <figcaption className={styles.attribution}>— {attribution}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * Typographic styles for raw HTML (rendered Markdown, CMS content): headings, paragraphs,
+ * lists, links, code, quotes, tables, images and rules, with a readable measure.
+ */
+export function Prose({ className, ...rest }: PropsOf<'div'>) {
+  return <div {...rest} className={cx(styles.prose, className)} />;
+}
+
+export type HighlightProps = Omit<PropsOf<'span'>, 'children'> & {
+  children: string;
+  /** Text to highlight. Case-insensitive; several terms allowed. */
+  query: string | string[];
+};
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Marks every occurrence of `query` within `children`. */
+export function Highlight({ children, query, className, ...rest }: HighlightProps) {
+  const terms = (Array.isArray(query) ? query : [query]).map((q) => q.trim()).filter(Boolean);
+  if (!terms.length) return <span {...rest} className={className}>{children}</span>;
+  const re = new RegExp(`(${terms.map(escape).join('|')})`, 'gi');
+  return (
+    <span {...rest} className={className}>
+      {children.split(re).map((part, i) =>
+        i % 2 ? (
+          <mark key={i} className={styles.mark}>
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </span>
+  );
+}

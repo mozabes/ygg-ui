@@ -1,0 +1,258 @@
+@layer ygg.base {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border-radius: var(--ygg-button-border-radius, var(--ygg-input-border-radius-medium));
+    font-family: var(--ygg-font-sans);
+    font-weight: var(--ygg-button-font-weight, var(--ygg-font-weight-medium));
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    vertical-align: middle;
+    line-height: var(--ygg-line-height-denser);
+    position: relative;
+    border-width: var(--ygg-input-border-width);
+    border-style: solid;
+    border-color: transparent;
+    background-color: transparent;
+    transition:
+      background-color var(--ygg-transition-fast) ease,
+      color var(--ygg-transition-fast) ease,
+      border-color var(--ygg-transition-fast) ease,
+      box-shadow var(--ygg-transition-fast) ease;
+  }
+
+  .spinner {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spinnerIcon {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  .prefix,
+  .suffix,
+  .caret {
+    display: flex;
+    align-items: center;
+  }
+
+  .caret {
+    margin-inline-start: 0.25em;
+  }
+
+  .label {
+    display: inline-block;
+  }
+
+  .caretSvg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@layer ygg.size {
+  .block {
+    display: flex;
+    width: 100%;
+  }
+
+  .small {
+    height: var(--ygg-input-height-small);
+    font-size: var(--ygg-input-font-size-small);
+    padding: 0 var(--ygg-spacing-small);
+  }
+  .medium {
+    height: var(--ygg-input-height-medium);
+    font-size: var(--ygg-input-font-size-medium);
+    padding: 0 var(--ygg-spacing-medium);
+  }
+  .large {
+    height: var(--ygg-input-height-large);
+    font-size: var(--ygg-input-font-size-large);
+    padding: 0 var(--ygg-spacing-large);
+  }
+
+  .circleSmall {
+    width: var(--ygg-input-height-small);
+  }
+  .circleMedium {
+    width: var(--ygg-input-height-medium);
+  }
+  .circleLarge {
+    width: var(--ygg-input-height-large);
+  }
+}
+
+@layer ygg.variant {
+  /* Three tiers, so a row of buttons has a hierarchy instead of seven equal outlines:
+     - filled  (primary/success/warning/danger) — the intentional action
+     - outline (default)                        — the neutral companion action
+     - ghost   (neutral/text)                   — the recessive action
+
+     The old `linear-gradient(to right, C 50%, transparent 50%)` + `background-size: 200%`
+     wipe is gone: it left every variant hollow at rest, and on `.text` the band's hard 50%
+     edge landed on the button's own edges, showing slivers of colour down both sides. */
+
+  /* Each filled role reads public tokens, so a theme can restyle it without touching the
+     library: `--ygg-button-<role>-{background,background-hover,background-active,color,shadow}`.
+     Backgrounds are painted with `background`, not `background-color`, so a gradient works;
+     the border is transparent over a border-box background so it never shows a seam. */
+  .filled {
+    color: var(--ygg-filled-label);
+    background: var(--ygg-filled-bg);
+    background-origin: border-box;
+    border-color: transparent;
+    box-shadow: var(--ygg-filled-shadow);
+  }
+  .filled:not(.disabled):hover {
+    background: var(--ygg-filled-bg-hover);
+    background-origin: border-box;
+  }
+  .filled:not(.disabled):active {
+    background: var(--ygg-filled-bg-active);
+    background-origin: border-box;
+  }
+
+  .primary {
+    --ygg-filled-bg: var(--ygg-button-primary-background, var(--ygg-color-primary-600));
+    --ygg-filled-bg-hover: var(--ygg-button-primary-background-hover, var(--ygg-color-primary-500));
+    --ygg-filled-bg-active: var(--ygg-button-primary-background-active, var(--ygg-color-primary-700));
+    --ygg-filled-label: var(--ygg-button-primary-color, var(--ygg-color-primary-50));
+    --ygg-filled-shadow: var(--ygg-button-primary-shadow, 0 0 #0000);
+  }
+
+  .success {
+    --ygg-filled-bg: var(--ygg-button-success-background, var(--ygg-color-success-600));
+    --ygg-filled-bg-hover: var(--ygg-button-success-background-hover, var(--ygg-color-success-500));
+    --ygg-filled-bg-active: var(--ygg-button-success-background-active, var(--ygg-color-success-700));
+    --ygg-filled-label: var(--ygg-button-success-color, var(--ygg-color-success-50));
+    --ygg-filled-shadow: var(--ygg-button-success-shadow, 0 0 #0000);
+  }
+
+  .warning {
+    --ygg-filled-bg: var(--ygg-button-warning-background, var(--ygg-color-warning-600));
+    --ygg-filled-bg-hover: var(--ygg-button-warning-background-hover, var(--ygg-color-warning-500));
+    --ygg-filled-bg-active: var(--ygg-button-warning-background-active, var(--ygg-color-warning-700));
+    --ygg-filled-label: var(--ygg-button-warning-color, var(--ygg-color-warning-50));
+    --ygg-filled-shadow: var(--ygg-button-warning-shadow, 0 0 #0000);
+  }
+
+  .danger {
+    --ygg-filled-bg: var(--ygg-button-danger-background, var(--ygg-color-danger-600));
+    --ygg-filled-bg-hover: var(--ygg-button-danger-background-hover, var(--ygg-color-danger-500));
+    --ygg-filled-bg-active: var(--ygg-button-danger-background-active, var(--ygg-color-danger-700));
+    --ygg-filled-label: var(--ygg-button-danger-color, var(--ygg-color-danger-50));
+    --ygg-filled-shadow: var(--ygg-button-danger-shadow, 0 0 #0000);
+  }
+
+  /* Outline and ghost tiers are written entirely in theme-owned chrome tokens, never in ramp
+     steps. A ramp step bakes in a light/dark assumption — `neutral-100` is a readable label on
+     dark and near-invisible on light — whereas each theme picks its own body/surface values,
+     so these same rules work under dark, light and any Omarchy-derived theme. */
+
+  .default {
+    color: var(--ygg-body-color);
+    background-color: var(--ygg-surface-raised-color);
+    border-color: var(--ygg-panel-border-color);
+  }
+  .default:not(.disabled):hover {
+    background-color: var(--ygg-surface-raised-color-hover);
+    border-color: var(--ygg-input-border-color-hover);
+  }
+
+  /* Ghost tier: no chrome at rest, surface appears only on hover. */
+  .neutral,
+  .text {
+    border-color: transparent;
+    background-color: transparent;
+  }
+  .neutral {
+    color: var(--ygg-text-muted);
+  }
+  .neutral:not(.disabled):hover {
+    color: var(--ygg-body-color);
+  }
+  .text {
+    color: var(--ygg-text-accent);
+  }
+  .neutral:not(.disabled):hover,
+  .text:not(.disabled):hover {
+    background-color: var(--ygg-surface-raised-color);
+  }
+  .default:not(.disabled):active,
+  .neutral:not(.disabled):active,
+  .text:not(.disabled):active {
+    background-color: var(--ygg-surface-raised-color-hover);
+  }
+
+  .pill {
+    border-radius: var(--ygg-border-radius-pill);
+  }
+
+  /* "Add another" affordance: an outline you can see through. */
+  .dashed {
+    border-style: dashed;
+    border-color: var(--ygg-panel-border-color);
+    background: transparent;
+    color: var(--ygg-text-muted);
+  }
+  .dashed:not(.disabled):hover {
+    border-color: var(--ygg-input-border-color-hover);
+    color: var(--ygg-body-color);
+  }
+
+  .circle {
+    border-radius: var(--ygg-border-radius-circle);
+    padding: 0;
+  }
+}
+
+@layer ygg.state {
+  /* In the state layer so it wins over a variant's resting shadow, and composes with it. */
+  .button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color), var(--ygg-filled-shadow, 0 0 #0000);
+  }
+
+  /* 0.6, not 0.5: the outline tier now has a real background, and axe composites both the
+     label and that fill against the page before checking contrast. At 0.5 the pair lands at
+     4.11:1; 0.6 gives 5.36:1 and still reads clearly as disabled. (These stories set
+     `aria-disabled` rather than the `disabled` attribute, so axe does check them.) */
+  .disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .loading {
+    cursor: wait;
+  }
+
+  /* opacity: 0 (not visibility: hidden / display: none) keeps the element in the
+     accessibility tree so screen readers can still read the button's label while loading. */
+  .loadingHidden {
+    opacity: 0;
+  }
+}

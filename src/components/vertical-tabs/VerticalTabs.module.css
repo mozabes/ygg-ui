@@ -1,0 +1,55 @@
+@layer ygg.base {
+  .host {
+    display: flex;
+    gap: var(--ygg-spacing-large);
+    font-family: var(--ygg-font-sans);
+  }
+
+  .tabList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-3x-small);
+    border-right: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    padding-right: var(--ygg-spacing-medium);
+    flex-shrink: 0;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: var(--ygg-spacing-x-small) var(--ygg-spacing-medium);
+    border: none;
+    border-right: 2px solid transparent;
+    margin-right: calc(-1 * var(--ygg-spacing-medium) - 2px);
+    background: transparent;
+    color: var(--ygg-color-neutral-300);
+    font-family: inherit;
+    font-size: var(--ygg-input-font-size-medium);
+    font-weight: var(--ygg-font-weight-semibold);
+    cursor: pointer;
+    border-radius: var(--ygg-border-radius-small) 0 0 var(--ygg-border-radius-small);
+    transition: color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
+  }
+
+  .tab:not(:disabled):hover {
+    color: var(--ygg-text-strong);
+  }
+
+  .tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .panel {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@layer ygg.state {
+  .active {
+    color: var(--ygg-color-primary-400);
+    border-right-color: var(--ygg-color-primary-500);
+  }
+}

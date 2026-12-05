@@ -1,0 +1,30 @@
+@layer ygg.base {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-x-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    padding: 0.25em 0.625em;
+    border-radius: var(--ygg-border-radius-small);
+    user-select: none;
+  }
+  .pill {
+    border-radius: var(--ygg-border-radius-pill);
+  }
+}
+
+@layer ygg.variant {
+  .primary, .success, .warning, .danger, .neutral {
+    background-color: var(--ygg-badge-bg);
+    color: var(--ygg-badge-fg);
+  }
+  .primary { --ygg-badge-bg: var(--ygg-tint-primary-background); --ygg-badge-fg: var(--ygg-tint-primary-foreground); }
+  .success { --ygg-badge-bg: var(--ygg-tint-success-background); --ygg-badge-fg: var(--ygg-tint-success-foreground); }
+  .warning { --ygg-badge-bg: var(--ygg-tint-warning-background); --ygg-badge-fg: var(--ygg-tint-warning-foreground); }
+  .danger { --ygg-badge-bg: var(--ygg-tint-danger-background); --ygg-badge-fg: var(--ygg-tint-danger-foreground); }
+  .neutral { --ygg-badge-bg: var(--ygg-tint-neutral-background); --ygg-badge-fg: var(--ygg-tint-neutral-foreground); }
+}

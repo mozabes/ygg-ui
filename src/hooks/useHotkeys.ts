@@ -1,0 +1,62 @@
+import { useEffect, useRef } from 'react';
+
+export type HotkeyMap = Record<string, (event: KeyboardEvent) => void>;
+
+const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+
+/**
+ * Matches combos like "mod+k", "shift+?" or "escape". Multi-key sequences are not supported.
+ * `mod` is Cmd on Apple platforms and Ctrl elsewhere.
+ */
+function matches(combo: string, e: KeyboardEvent): boolean {
+  const parts = combo.toLowerCase().split('+').map((p) => p.trim());
+  const key = parts.pop() ?? '';
+  const want = { ctrl: false, meta: false, alt: false, shift: false };
+  for (const p of parts) {
+    if (p === 'mod') want[isMac() ? 'meta' : 'ctrl'] = true;
+    else if (p === 'ctrl' || p === 'control') want.ctrl = true;
+    else if (p === 'cmd' || p === 'meta') want.meta = true;
+    else if (p === 'alt' || p === 'option') want.alt = true;
+    else if (p === 'shift') want.shift = true;
+  }
+  const pressed = e.key.toLowerCase();
+  const keyMatches = pressed === key || (key === 'esc' && pressed === 'escape') || (key === 'space' && pressed === ' ');
+  // Shifted symbols ("?") already carry shift in e.key, so only enforce shift when asked for.
+  return (
+    keyMatches &&
+    e.ctrlKey === want.ctrl &&
+    e.metaKey === want.meta &&
+    e.altKey === want.alt &&
+    (!want.shift || e.shiftKey)
+  );
+}
+
+function isTyping(target: EventTarget | null) {
+  const el = target as HTMLElement | null;
+  return !!el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName));
+}
+
+/**
+ * Global keyboard shortcuts: `useHotkeys({ 'mod+k': openPalette, '?': showHelp })`.
+ * Ignored while typing in a field unless `allowInInputs` is set.
+ */
+export function useHotkeys(map: HotkeyMap, { enabled = true, allowInInputs = false } = {}) {
+  const saved = useRef(map);
+  saved.current = map;
+
+  useEffect(() => {
+    if (!enabled) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!allowInInputs && isTyping(e.target)) return;
+      for (const [combo, handler] of Object.entries(saved.current)) {
+        if (combo.split(',').some((c) => matches(c, e))) {
+          e.preventDefault();
+          handler(e);
+          return;
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [enabled, allowInInputs]);
+}

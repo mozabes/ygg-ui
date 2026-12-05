@@ -1,0 +1,18 @@
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './Label.module.css';
+
+export type LabelProps = PropsOf<'label', { required?: boolean; disabled?: boolean }>;
+
+export function Label({ required = false, disabled = false, children, className, ...rest }: LabelProps) {
+  return (
+    <label {...rest} className={cx(styles.label, disabled && styles.disabled, className)}>
+      {children}
+      {required && (
+        <span className={styles.required} aria-hidden="true">
+          {' '}*
+        </span>
+      )}
+    </label>
+  );
+}

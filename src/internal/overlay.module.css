@@ -1,0 +1,83 @@
+/* Shared floating-panel styling for everything built on usePopover (see overlay.ts). */
+
+@layer ygg.base {
+  .anchor {
+    anchor-name: var(--ygg-anchor);
+  }
+
+  /* Reset the UA popover styles (centred, bordered, inset: 0) and anchor to the trigger. */
+  .popover {
+    position: fixed;
+    position-anchor: var(--ygg-anchor);
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  .popover[data-placement='bottom'] { position-area: block-end; margin-block-start: var(--ygg-popover-distance); }
+  .popover[data-placement='bottom-start'] { position-area: block-end span-inline-end; margin-block-start: var(--ygg-popover-distance); }
+  .popover[data-placement='bottom-end'] { position-area: block-end span-inline-start; margin-block-start: var(--ygg-popover-distance); }
+  .popover[data-placement='top'] { position-area: block-start; margin-block-end: var(--ygg-popover-distance); }
+  .popover[data-placement='top-start'] { position-area: block-start span-inline-end; margin-block-end: var(--ygg-popover-distance); }
+  .popover[data-placement='top-end'] { position-area: block-start span-inline-start; margin-block-end: var(--ygg-popover-distance); }
+  .popover[data-placement='left'] { position-area: inline-start; margin-inline-end: var(--ygg-popover-distance); }
+  .popover[data-placement='left-start'] { position-area: inline-start span-block-end; margin-inline-end: var(--ygg-popover-distance); }
+  .popover[data-placement='left-end'] { position-area: inline-start span-block-start; margin-inline-end: var(--ygg-popover-distance); }
+  .popover[data-placement='right'] { position-area: inline-end; margin-inline-start: var(--ygg-popover-distance); }
+  .popover[data-placement='right-start'] { position-area: inline-end span-block-end; margin-inline-start: var(--ygg-popover-distance); }
+  .popover[data-placement='right-end'] { position-area: inline-end span-block-start; margin-inline-start: var(--ygg-popover-distance); }
+
+  /* The visible panel most popovers share. */
+  .panel {
+    background-color: var(--ygg-panel-background-color);
+    border: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-medium);
+    box-shadow: var(--ygg-shadow-large);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-body-color);
+  }
+
+  /* Fade + slide in/out, including on removal from the top layer. */
+  .popover,
+  .modal,
+  .modal::backdrop {
+    transition:
+      opacity var(--ygg-transition-fast) ease,
+      translate var(--ygg-transition-fast) ease,
+      overlay var(--ygg-transition-fast) allow-discrete,
+      display var(--ygg-transition-fast) allow-discrete;
+  }
+  .popover:not(:popover-open),
+  .modal:not([open]),
+  .modal:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .popover:popover-open,
+    .modal[open],
+    .modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Modal <dialog>: no UA chrome, so the child panel is the visible surface and a click on the
+     <dialog> itself is a click on the backdrop. */
+  .modal {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .modal::backdrop {
+    background-color: var(--ygg-surface-overlay-color);
+  }
+}

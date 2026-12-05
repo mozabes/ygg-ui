@@ -1,0 +1,27 @@
+@layer ygg.base {
+  .divider {
+    border: 0;
+    border-block-start: 1px solid var(--ygg-panel-border-color);
+    margin-inline: 0;
+    margin-block: var(--ygg-divider-spacing);
+  }
+  .vertical {
+    display: inline-block;
+    align-self: stretch;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--ygg-panel-border-color);
+    width: 0;
+    height: auto;
+    min-height: 1em;
+    margin-block: 0;
+    margin-inline: var(--ygg-divider-spacing);
+    vertical-align: middle;
+  }
+}
+
+@layer ygg.size {
+  .none { --ygg-divider-spacing: 0; }
+  .small { --ygg-divider-spacing: var(--ygg-spacing-x-small); }
+  .medium { --ygg-divider-spacing: var(--ygg-spacing-medium); }
+  .large { --ygg-divider-spacing: var(--ygg-spacing-x-large); }
+}

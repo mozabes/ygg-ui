@@ -1,0 +1,51 @@
+@layer ygg.base {
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--ygg-font-sans);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ygg-pagination-size);
+    height: var(--ygg-pagination-size);
+    padding: 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--ygg-border-radius-medium);
+    background: transparent;
+    color: var(--ygg-text-muted);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color var(--ygg-transition-fast) ease, color var(--ygg-transition-fast) ease;
+  }
+  .button:hover:not(:disabled) {
+    background-color: var(--ygg-surface-raised-color);
+    color: var(--ygg-body-color);
+  }
+  .button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+  .button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .active,
+  .active:hover:not(:disabled) {
+    background-color: var(--ygg-color-primary-600);
+    color: var(--ygg-color-primary-50);
+  }
+  .gap {
+    min-width: 1.5rem;
+    text-align: center;
+    color: var(--ygg-text-faint);
+  }
+}
+
+@layer ygg.size {
+  .small { --ygg-pagination-size: 1.75rem; font-size: var(--ygg-font-size-small); }
+  .medium { --ygg-pagination-size: 2.25rem; font-size: var(--ygg-font-size-small); }
+}

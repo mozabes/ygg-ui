@@ -1,0 +1,325 @@
+{
+  "color": {
+    "$type": "color",
+    "primary": {
+      "50": {
+        "$value": "#f0f9ff"
+      },
+      "100": {
+        "$value": "#e1f3fe"
+      },
+      "200": {
+        "$value": "#bae5fd"
+      },
+      "300": {
+        "$value": "#7ed4fc"
+      },
+      "400": {
+        "$value": "#3abff8"
+      },
+      "500": {
+        "$value": "#0da2e7"
+      },
+      "600": {
+        "$value": "#0284c5"
+      },
+      "700": {
+        "$value": "#0369a0"
+      },
+      "800": {
+        "$value": "#075783"
+      },
+      "900": {
+        "$value": "#0c4a6e"
+      },
+      "950": {
+        "$value": "#082f49"
+      }
+    },
+    "success": {
+      "50": {
+        "$value": "#f2fdf5"
+      },
+      "100": {
+        "$value": "#defce9"
+      },
+      "200": {
+        "$value": "#bbf7d0"
+      },
+      "300": {
+        "$value": "#85efac"
+      },
+      "400": {
+        "$value": "#4ade80"
+      },
+      "500": {
+        "$value": "#21c45d"
+      },
+      "600": {
+        "$value": "#16a249"
+      },
+      "700": {
+        "$value": "#157f3c"
+      },
+      "800": {
+        "$value": "#166434"
+      },
+      "900": {
+        "$value": "#14522d"
+      },
+      "950": {
+        "$value": "#052e16"
+      }
+    },
+    "warning": {
+      "50": {
+        "$value": "#fefce7"
+      },
+      "100": {
+        "$value": "#fef9c3"
+      },
+      "200": {
+        "$value": "#fef08b"
+      },
+      "300": {
+        "$value": "#fddf49"
+      },
+      "400": {
+        "$value": "#facc14"
+      },
+      "500": {
+        "$value": "#e7b008"
+      },
+      "600": {
+        "$value": "#c88a04"
+      },
+      "700": {
+        "$value": "#a26107"
+      },
+      "800": {
+        "$value": "#864e0e"
+      },
+      "900": {
+        "$value": "#733f12"
+      },
+      "950": {
+        "$value": "#412006"
+      }
+    },
+    "danger": {
+      "50": {
+        "$value": "#fef1f1"
+      },
+      "100": {
+        "$value": "#fee1e1"
+      },
+      "200": {
+        "$value": "#fec8c8"
+      },
+      "300": {
+        "$value": "#fca6a6"
+      },
+      "400": {
+        "$value": "#f87272"
+      },
+      "500": {
+        "$value": "#ef4343"
+      },
+      "600": {
+        "$value": "#dc2828"
+      },
+      "700": {
+        "$value": "#ba1c1c"
+      },
+      "800": {
+        "$value": "#981b1b"
+      },
+      "900": {
+        "$value": "#811d1d"
+      },
+      "950": {
+        "$value": "#430a0a"
+      }
+    },
+    "neutral": {
+      "50": {
+        "$value": "#f4f4f5"
+      },
+      "100": {
+        "$value": "#e4e4e7"
+      },
+      "200": {
+        "$value": "#d4d4d8"
+      },
+      "300": {
+        "$value": "#a1a1aa"
+      },
+      "400": {
+        "$value": "#71717a"
+      },
+      "500": {
+        "$value": "#58585f"
+      },
+      "600": {
+        "$value": "#3f3f46"
+      },
+      "700": {
+        "$value": "#303036"
+      },
+      "800": {
+        "$value": "#27272a"
+      },
+      "900": {
+        "$value": "#18181b"
+      },
+      "950": {
+        "$value": "#0e0e11"
+      }
+    },
+    "info": {
+      "50": {
+        "$value": "#f2fdfa"
+      },
+      "100": {
+        "$value": "#cbfbf0"
+      },
+      "200": {
+        "$value": "#98f6e3"
+      },
+      "300": {
+        "$value": "#5dead5"
+      },
+      "400": {
+        "$value": "#2bd4bd"
+      },
+      "500": {
+        "$value": "#14b8a5"
+      },
+      "600": {
+        "$value": "#0d968b"
+      },
+      "700": {
+        "$value": "#0f756d"
+      },
+      "800": {
+        "$value": "#115f5a"
+      },
+      "900": {
+        "$value": "#134e4a"
+      },
+      "950": {
+        "$value": "#042f2e"
+      }
+    },
+    "surface": {
+      "base": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#f4f4f5"
+      },
+      "raisedHover": {
+        "$value": "#e4e4e7"
+      },
+      "overlay": {
+        "$value": "#00000054"
+      },
+      "borderSoft": {
+        "$value": "#e4e4e7"
+      }
+    },
+    "body": {
+      "$extensions": {
+        "io.ygg.colorScheme": "light"
+      },
+      "background": {
+        "$value": "#ffffff"
+      },
+      "text": {
+        "$value": "#18181b"
+      }
+    },
+    "text": {
+      "strong": {
+        "$value": "#0e0e11"
+      },
+      "muted": {
+        "$value": "#71717a"
+      },
+      "faint": {
+        "$value": "#a1a1aa"
+      },
+      "accent": {
+        "$value": "#0369a0"
+      }
+    },
+    "tint": {
+      "primary": {
+        "background": {
+          "$value": "#dceffc"
+        },
+        "foreground": {
+          "$value": "#0369a0"
+        },
+        "border": {
+          "$value": "#0284c5"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "#dff5e2"
+        },
+        "foreground": {
+          "$value": "#166434"
+        },
+        "border": {
+          "$value": "#157f3c"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "#fbf1dd"
+        },
+        "foreground": {
+          "$value": "#864e0e"
+        },
+        "border": {
+          "$value": "#a26107"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "#ffe1de"
+        },
+        "foreground": {
+          "$value": "#ba1c1c"
+        },
+        "border": {
+          "$value": "#ef4343"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "#def2ee"
+        },
+        "foreground": {
+          "$value": "#0f756d"
+        },
+        "border": {
+          "$value": "#0d968b"
+        }
+      },
+      "neutral": {
+        "background": {
+          "$value": "#e7e7e9"
+        },
+        "foreground": {
+          "$value": "#18181b"
+        },
+        "border": {
+          "$value": "#71717a"
+        }
+      }
+    }
+  }
+}

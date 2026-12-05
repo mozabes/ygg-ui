@@ -1,0 +1,34 @@
+@layer ygg.base {
+  .area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ygg-color-neutral-600) transparent;
+  }
+
+  .area::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .area::-webkit-scrollbar-thumb {
+    background-color: var(--ygg-color-neutral-600);
+    border-radius: var(--ygg-border-radius-pill);
+  }
+}
+
+@layer ygg.variant {
+  .vertical {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .horizontal {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .both {
+    overflow: auto;
+  }
+}

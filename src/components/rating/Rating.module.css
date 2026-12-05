@@ -1,0 +1,69 @@
+@layer ygg.base {
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125em;
+    font-family: var(--ygg-font-sans);
+  }
+  .star {
+    position: relative;
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ygg-color-warning-400);
+    cursor: pointer;
+    transition: scale var(--ygg-transition-fast) ease;
+  }
+  .star:hover {
+    scale: 1.1;
+  }
+  .star:focus-visible {
+    outline: 2px solid var(--ygg-input-focus-ring-color);
+    border-radius: var(--ygg-border-radius-small);
+  }
+  .hovering {
+    color: var(--ygg-color-warning-300);
+  }
+  .svg {
+    width: 1em;
+    height: 1em;
+  }
+  .empty {
+    fill: none;
+    stroke: var(--ygg-input-border-color-hover);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .filled {
+    position: absolute;
+    inset: 0;
+    fill: currentColor;
+    clip-path: inset(0 calc(100% - var(--ygg-star-fill)) 0 0);
+  }
+  .label {
+    margin-inline-start: 0.4em;
+    font-size: 0.7em;
+    color: var(--ygg-text-muted);
+  }
+}
+
+@layer ygg.size {
+  .small { font-size: 1rem; }
+  .medium { font-size: 1.5rem; }
+  .large { font-size: 2rem; }
+}
+
+@layer ygg.state {
+  .readonly .star,
+  .disabled .star {
+    cursor: default;
+  }
+  .readonly .star:hover,
+  .disabled .star:hover {
+    scale: 1;
+  }
+  .disabled {
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,17 @@
+@layer ygg.base {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-3x-small);
+  }
+
+  .helpText {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-input-help-text-color);
+  }
+
+  .error {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-color-danger-400);
+  }
+}

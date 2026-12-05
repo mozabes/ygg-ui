@@ -1,0 +1,22 @@
+@layer ygg.base {
+  .label {
+    display: inline-block;
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-input-label-color);
+  }
+
+  .required {
+    color: var(--ygg-color-danger-400);
+  }
+}
+
+@layer ygg.state {
+  /* 0.65, not 0.5: a <label> is not a disabled control, so axe runs a contrast check on it
+     and composites the opacity against the page. 0.5 measured 3.98:1. */
+  .disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}

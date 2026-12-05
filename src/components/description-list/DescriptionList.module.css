@@ -1,0 +1,41 @@
+@layer ygg.base {
+  .list {
+    margin: 0;
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+  }
+  .row {
+    padding-block: 0.75rem;
+  }
+  .divided .row + .row {
+    border-block-start: 1px solid var(--ygg-surface-border-soft-color);
+  }
+  .term {
+    color: var(--ygg-text-muted);
+  }
+  .description {
+    margin: 0;
+    color: var(--ygg-text-strong);
+  }
+  .horizontal .row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 2fr;
+    gap: 1rem;
+  }
+  .vertical .description {
+    margin-block-start: 0.25rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .grid .row {
+    padding: 0;
+    border: 0;
+  }
+  .grid .description {
+    margin-block-start: 0.25rem;
+    font-size: var(--ygg-font-size-medium);
+  }
+}
