@@ -1,3 +1,4 @@
+import { expect, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Blockquote, Heading, Highlight, Kbd, Prose, Text } from './Typography';
 
@@ -70,4 +71,31 @@ export const LongForm: Story = {
       <blockquote>Quotes get a quiet rule.</blockquote>
     </Prose>
   ),
+};
+
+/**
+ * `lines={1}` truncates with an ellipsis, `lines={n}` clamps. Both include `min-width: 0`, so
+ * they shrink inside a flex row instead of pushing the row wider than its container.
+ */
+export const Truncation: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem', width: 280 }}>
+      {/* minWidth: 0 — a flex row is itself a grid item, and it must be able to shrink too. */}
+      <div data-testid="row" style={{ minWidth: 0, display: 'flex', gap: '0.5rem', alignItems: 'center', border: '1px dashed var(--ygg-surface-border-soft-color)' }}>
+        <Heading level={3} lines={1}>
+          A very long team name that will never fit on one line
+        </Heading>
+        <button type="button">Edit</button>
+      </div>
+      <Text lines={2}>
+        Two lines of this paragraph are shown and the rest is clamped with an ellipsis, however long the text keeps going on and on, so cards stay the same height.
+      </Text>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const row = within(canvasElement).getByTestId('row');
+    const heading = within(row).getByRole('heading');
+    await expect(heading.scrollWidth).toBeGreaterThan(heading.clientWidth);
+    await expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth);
+  },
 };

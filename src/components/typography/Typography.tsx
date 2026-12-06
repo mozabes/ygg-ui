@@ -20,17 +20,28 @@ export type HeadingProps = PropsOf<
     tone?: TextTone;
     /** Large, tight display style for heroes. */
     display?: boolean;
+    /** Truncate with an ellipsis after this many lines (`1` = one line). */
+    lines?: number;
   }
 >;
 
 const LEVEL_SIZE: Record<HeadingLevel, TextSize> = { 1: '3xLarge', 2: '2xLarge', 3: 'xLarge', 4: 'large', 5: 'medium', 6: 'small' };
 
-export function Heading({ level = 2, size, tone = 'strong', display = false, className, ...rest }: HeadingProps) {
+export function Heading({ level = 2, size, tone = 'strong', display = false, lines, className, style, ...rest }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
   return (
     <Tag
       {...rest}
-      className={cx(styles.heading, styles[`size${cap(size ?? (display ? '4xLarge' : LEVEL_SIZE[level]))}`], styles[tone], display && styles.display, className)}
+      className={cx(
+        styles.heading,
+        styles[`size${cap(size ?? (display ? '4xLarge' : LEVEL_SIZE[level]))}`],
+        styles[tone],
+        display && styles.display,
+        lines === 1 && styles.truncate,
+        lines !== undefined && lines > 1 && styles.clamp,
+        className,
+      )}
+      style={lines && lines > 1 ? ({ WebkitLineClamp: lines, ...style } as CSSProperties) : style}
     />
   );
 }
@@ -43,7 +54,10 @@ export type TextProps = PropsOf<
     tone?: TextTone;
     weight?: TextWeight;
     mono?: boolean;
-    /** Truncate with an ellipsis after this many lines. */
+    /**
+     * Truncate with an ellipsis after this many lines (`1` = one line). The text must be able to
+     * shrink: inside a flex/grid parent (Row, Stack) that already holds.
+     */
     lines?: number;
     align?: 'start' | 'center' | 'end';
   }

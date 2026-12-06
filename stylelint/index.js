@@ -12,8 +12,21 @@ const literalLength = '/(^|[\\s(,])-?\\d*\\.?\\d+(px|rem|em)\\b/';
 const scaleMessage = (what, tokens) =>
   `Use ygg-ui ${what} tokens (${tokens}) instead of a literal. See ygg-ui/COMPONENTS.md, "Styling".`;
 
+const layoutHint = (property) =>
+  ({
+    'grid-template-columns': 'Hand-written columns usually already have a primitive: Row (leading / body / trailing), StatGroup (equal cells), Grid (columns / minColumnWidth).',
+    'text-overflow': 'Use <Text lines={1}> (or <Heading lines={1}>) for ellipsis truncation; it also sets min-width: 0.',
+    '-webkit-line-clamp': 'Use <Text lines={n}> to clamp to n lines.',
+    'line-clamp': 'Use <Text lines={n}> to clamp to n lines.',
+  })[property] + ' See ygg-ui/COMPONENTS.md.';
+
 export default {
   rules: {
+    // Layout shapes ygg-ui has a primitive for. Warnings, not errors: sometimes custom CSS is right.
+    'property-disallowed-list': [
+      ['grid-template-columns', 'text-overflow', '-webkit-line-clamp', 'line-clamp'],
+      { severity: 'warning', message: layoutHint },
+    ],
     'color-no-hex': [true, { message: 'Use a --ygg-* colour token (text, surface, panel, tint, role ramp) instead of a hex colour.' }],
     'color-named': ['never', { message: 'Use a --ygg-* colour token instead of a named colour.' }],
     'function-disallowed-list': [

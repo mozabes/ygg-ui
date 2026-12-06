@@ -13,4 +13,130 @@
     pointer-events: none;
     color: var(--ygg-input-placeholder-color);
   }
+  .inline {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+/* The field's horizontal padding plus border, per size (see internal/field.module.css). */
+@layer ygg.size {
+  .small {
+    --_edge: calc(var(--ygg-input-spacing-small) + var(--ygg-input-border-width));
+  }
+  .medium {
+    --_edge: calc(var(--ygg-input-spacing-medium) + var(--ygg-input-border-width));
+  }
+  .large {
+    --_edge: calc(var(--ygg-input-spacing-large) + var(--ygg-input-border-width));
+  }
+}
+
+@layer ygg.variant {
+  /* Compact, Button-style trigger. */
+  .button {
+    background-color: var(--ygg-surface-raised-color);
+    border-color: var(--ygg-panel-border-color);
+    font-weight: var(--ygg-font-weight-semibold);
+  }
+  .button:hover {
+    background-color: var(--ygg-surface-raised-color-hover);
+    border-color: var(--ygg-panel-border-color);
+  }
+  .button .chevron {
+    color: var(--ygg-text-muted);
+  }
+}
+
+/* Themed open list. A native <select> opted in with `appearance: base-select` renders its list in
+   the top layer as `::picker(select)`, which we can style like any other ygg-ui panel. It keeps
+   everything native: typeahead, form value, labels, validation, and viewport-aware placement.
+   Touch devices stay on the OS picker. Browsers without support ignore this block. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    @layer ygg.variant {
+      .select,
+      .select::picker(select) {
+        appearance: base-select;
+      }
+      /* The wrapper draws the box and chevron; the select itself stays borderless. */
+      .select {
+        border: 0;
+        background: transparent;
+        padding-block: 0;
+      }
+      .select::picker-icon {
+        display: none;
+      }
+
+      .select::picker(select) {
+        box-sizing: border-box;
+        /* Below the field, flipping above only when there is no room. The UA default orders
+           placements by most available height, which is nearly always above: `normal` keeps
+           the base position unless it doesn't fit. */
+        position-area: block-end span-inline-end;
+        inset: auto;
+        position-try-order: normal;
+        position-try-fallbacks: flip-block;
+        /* The anchor is the inner <select>, inset from the bordered box by its padding: reach
+           back out so the list lines up with (and is at least as wide as) the field. */
+        margin-inline-start: calc(-1 * var(--_edge));
+        min-inline-size: calc(anchor-size(width) + 2 * var(--_edge));
+        max-inline-size: calc(100vw - 1rem);
+        max-block-size: min(20rem, 60dvh);
+        margin-block: var(--ygg-popover-distance, 0.25rem);
+        padding: var(--ygg-spacing-3x-small);
+        background-color: var(--ygg-panel-background-color);
+        border: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+        border-radius: var(--ygg-border-radius-medium);
+        box-shadow: var(--ygg-shadow-large);
+        color: var(--ygg-body-color);
+        font-family: var(--ygg-font-sans);
+        font-size: var(--ygg-font-size-small);
+        opacity: 0;
+        transition:
+          opacity var(--ygg-transition-fast) ease,
+          overlay var(--ygg-transition-fast) allow-discrete,
+          display var(--ygg-transition-fast) allow-discrete;
+      }
+      .select:open::picker(select) {
+        opacity: 1;
+      }
+      @starting-style {
+        .select:open::picker(select) {
+          opacity: 0;
+        }
+      }
+
+      .select option {
+        display: flex;
+        align-items: center;
+        gap: var(--ygg-spacing-x-small);
+        padding: var(--ygg-spacing-x-small) var(--ygg-spacing-small);
+        border-radius: var(--ygg-border-radius-small);
+        color: var(--ygg-body-color);
+        font-weight: var(--ygg-font-weight-normal, normal);
+        cursor: pointer;
+      }
+      .select option:is(:hover, :focus-visible) {
+        background-color: var(--ygg-surface-raised-color);
+        color: var(--ygg-text-strong);
+      }
+      .select option:checked {
+        font-weight: var(--ygg-font-weight-semibold);
+        color: var(--ygg-text-strong);
+      }
+      .select option:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      /* Selected check, at the end of the row. */
+      .select option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+        color: var(--ygg-text-accent);
+      }
+    }
+  }
 }

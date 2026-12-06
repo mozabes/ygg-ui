@@ -1,0 +1,94 @@
+import { Children, isValidElement, type ElementType, type ReactNode, type CSSProperties, type KeyboardEvent } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import { spacing, type Spacing } from '../../internal/spacing';
+import { RoutedLink } from '../link/LinkProvider';
+import styles from './Row.module.css';
+
+export type RowProps = PropsOf<
+  'div',
+  {
+    /** Leading slot: an avatar, a date block, an icon. */
+    start?: ReactNode;
+    /** Trailing slot: a status tag, a number, a chevron. Keep it non-interactive when the row is a link. */
+    end?: ReactNode;
+    /** Space between the slots and the body, from the spacing scale. Default `small`. */
+    gap?: Spacing;
+    /** Vertical alignment of the slots against the body. Default `center`. */
+    align?: 'start' | 'center' | 'end' | 'baseline';
+    /** A fixed width for the `start` slot, so a column of rows lines up (e.g. `3rem`). */
+    startWidth?: string;
+    /** Inner padding. Turn off inside a Card body that already pads. Default on. */
+    padded?: boolean;
+    /** Element to render when the row isn't a link or button, e.g. `li`. */
+    as?: ElementType;
+    /** Makes the whole row a link (through the LinkProvider's component). */
+    href?: string;
+    /** Makes the whole row a keyboard-reachable button. */
+    onClick?: PropsOf<'div'>['onClick'];
+  }
+>;
+
+/**
+ * A leading / body / trailing row: the body takes the free space and is allowed to shrink, so a
+ * long title truncates (give it `<Text lines={1}>`) instead of pushing the row wider. Children
+ * stack in the body. Pass `href` or `onClick` to make the whole row pressable.
+ */
+export function Row({ start, end, gap = 'small', align = 'center', startWidth, padded = true, as, href, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
+  const columns = [start !== undefined && (startWidth ?? 'auto'), 'minmax(0, 1fr)', end !== undefined && 'auto'].filter(Boolean).join(' ');
+  const cls = cx(styles.row, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, className);
+  const css = { gridTemplateColumns: columns, '--ygg-row-gap': spacing(gap), ...style } as CSSProperties;
+  const body = (
+    <>
+      {start !== undefined && <div className={styles.start}>{start}</div>}
+      <div className={styles.body}>{children}</div>
+      {end !== undefined && <div className={styles.end}>{end}</div>}
+    </>
+  );
+
+  if (href !== undefined) {
+    return (
+      <RoutedLink {...(rest as object)} href={href} className={cls} style={css} onClick={onClick as never}>
+        {body}
+      </RoutedLink>
+    );
+  }
+  const Tag: ElementType = as ?? 'div';
+  const pressProps = onClick
+    ? {
+        role: 'button',
+        tabIndex: 0,
+        onClick,
+        onKeyDown: (e: KeyboardEvent<HTMLElement>) => {
+          (onKeyDown as ((e: KeyboardEvent<HTMLElement>) => void) | undefined)?.(e);
+          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            e.currentTarget.click();
+          }
+        },
+      }
+    : { onKeyDown };
+  return (
+    <Tag {...rest} {...pressProps} className={cls} style={css}>
+      {body}
+    </Tag>
+  );
+}
+
+export type RowListProps = PropsOf<'ul', { divided?: boolean }>;
+
+/**
+ * A list of Rows with real `<ul>`/`<li>` semantics: no bullets, a hairline between rows. Each
+ * child is wrapped in an `<li>`.
+ */
+export function RowList({ divided = true, children, className, ...rest }: RowListProps) {
+  return (
+    <ul {...rest} className={cx(styles.list, divided && styles.divided, className)}>
+      {Children.toArray(children).map((child, i) => (
+        <li key={isValidElement(child) && child.key !== null ? child.key : i} className={styles.item}>
+          {child}
+        </li>
+      ))}
+    </ul>
+  );
+}

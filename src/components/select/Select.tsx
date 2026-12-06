@@ -12,16 +12,27 @@ export type SelectProps = PropsOf<
     size?: SelectSize;
     /** Disabled first option shown while nothing is chosen. */
     placeholder?: string;
+    /** `field` looks like an Input. `button` is a compact, Button-style trigger for toolbars and headers. */
+    variant?: 'field' | 'button';
+    /** Size to the content instead of filling the row. */
+    inline?: boolean;
   }
 >;
 
-/** A native `<select>`; children are `<option>` / `<optgroup>`. */
+/**
+ * A native `<select>`; children are `<option>` / `<optgroup>`. Where the browser supports
+ * `appearance: base-select` (Chrome 135+, Safari 27+) and the pointer is fine, the open list is
+ * drawn from the theme tokens too; elsewhere (touch, Firefox) it is the OS picker, which is the
+ * right thing on a phone. Option children must be plain text.
+ */
 export function Select({
   label,
   helpText,
   error,
   required,
   size = 'medium',
+  variant = 'field',
+  inline = false,
   placeholder,
   disabled,
   className,
@@ -36,8 +47,8 @@ export function Select({
 }: SelectProps) {
   const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   return (
-    <FieldShell {...ids} label={label} required={required} error={error} disabled={disabled} className={className} style={style}>
-      <div className={cx(f.control, f[size], styles.control)}>
+    <FieldShell {...ids} label={label} required={required} error={error} disabled={disabled} className={cx(inline && styles.inline, className)} style={style}>
+      <div className={cx(f.control, f[size], styles.control, styles[size], variant === 'button' && styles.button)}>
         <select
           {...rest}
           {...ids.controlAria}

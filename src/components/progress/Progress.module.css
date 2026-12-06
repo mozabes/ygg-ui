@@ -17,6 +17,26 @@
     font-variant-numeric: tabular-nums;
     color: var(--ygg-text-muted);
   }
+  /* label | bar | value on one row. */
+  .inline {
+    display: grid;
+    align-items: center;
+    column-gap: var(--ygg-spacing-small);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+  }
+  .inlineLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-input-label-color);
+  }
+  .inlineValue {
+    text-align: end;
+  }
+
   .track {
     position: relative;
     width: 100%;

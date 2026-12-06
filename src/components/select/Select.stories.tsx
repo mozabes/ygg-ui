@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select } from './Select';
 
@@ -104,4 +105,54 @@ export const Interactive: Story = {
       </Select>
     );
   },
+};
+
+const seasons = (
+  <>
+    <option value="2027-spring">Spring 2027</option>
+    <option value="2026-fall">Fall 2026</option>
+    <option value="2026-spring">Spring 2026</option>
+    <option value="2025-fall" disabled>
+      Fall 2025 (archived)
+    </option>
+  </>
+);
+
+/**
+ * In browsers with `appearance: base-select` (Chrome 135+, Safari 27+, with a fine pointer) the
+ * open list is themed from the tokens: switch the Storybook theme and open it. Elsewhere it is
+ * the native picker.
+ */
+export const ThemedList: Story = {
+  args: { label: 'Season', defaultValue: '2026-fall', children: seasons },
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Season' });
+    if (!CSS.supports('appearance', 'base-select')) return;
+    await expect(getComputedStyle(select).appearance).toBe('base-select');
+    // Keyboard still works natively.
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect((select as HTMLSelectElement).value).not.toBe(''));
+  },
+};
+
+/** Content-width, Button-style trigger for toolbars and page headers. */
+export const InlineButton: Story = {
+  args: { variant: 'button', inline: true, size: 'small', 'aria-label': 'Season', defaultValue: '2027-spring', children: seasons },
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Season' });
+    const field = select.closest('div')!.parentElement!;
+    await expect(field.getBoundingClientRect().width).toBeLessThan(canvasElement.getBoundingClientRect().width / 2);
+  },
+};
+
+export const InlineNextToTitle: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--ygg-spacing-small)', maxWidth: 360 }}>
+      <strong style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-text-strong)' }}>Season stats</strong>
+      <Select variant="button" inline size="small" aria-label="Season" defaultValue="2027-spring">
+        {seasons}
+      </Select>
+    </div>
+  ),
 };

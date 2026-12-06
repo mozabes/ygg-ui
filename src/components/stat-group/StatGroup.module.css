@@ -1,0 +1,33 @@
+/* Optional tokens: --ygg-stat-group-background (cell fill), --ygg-stat-group-divider-color,
+   --ygg-stat-group-radius, --ygg-stat-group-padding. */
+@layer ygg.base {
+  .group {
+    display: grid;
+    gap: var(--_gap);
+    font-family: var(--ygg-font-sans);
+  }
+  .group > * {
+    min-width: 0;
+  }
+  .center > * {
+    align-items: center;
+    text-align: center;
+  }
+  .center > * > * {
+    justify-content: center;
+  }
+}
+
+@layer ygg.variant {
+  /* The container's colour shows through the 1px gaps as dividers, so they hold when cells wrap. */
+  .divided {
+    overflow: hidden;
+    background-color: var(--ygg-stat-group-divider-color, var(--ygg-surface-border-soft-color));
+    border: 1px solid var(--ygg-stat-group-divider-color, var(--ygg-surface-border-soft-color));
+    border-radius: var(--ygg-stat-group-radius, var(--ygg-border-radius-medium));
+  }
+  .divided > * {
+    padding: var(--ygg-stat-group-padding, var(--ygg-spacing-small) var(--ygg-spacing-x-small));
+    background-color: var(--ygg-stat-group-background, var(--ygg-panel-background-color));
+  }
+}

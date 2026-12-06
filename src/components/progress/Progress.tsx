@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import type { StyleWithVars } from '../../internal/overlay';
@@ -19,6 +20,13 @@ export type ProgressProps = PropsOf<
     showValue?: boolean;
     /** A bar, or a ring. */
     shape?: 'bar' | 'circle';
+    /** Replaces the percentage, e.g. `"34 min"`. Setting it shows the value. */
+    valueLabel?: ReactNode;
+    /** `inline` puts label, bar and value on one row (`label | bar | value`), for lists of meters. Bar only. */
+    layout?: 'stacked' | 'inline';
+    /** Inline layout: fixed label and value column widths, so a stack of meters lines up (e.g. `4.5rem`). */
+    labelWidth?: string;
+    valueWidth?: string;
   }
 >;
 
@@ -29,8 +37,12 @@ export function Progress({
   size = 'medium',
   label,
   indeterminate = false,
-  showValue = !indeterminate,
+  valueLabel,
+  showValue = !indeterminate || valueLabel !== undefined,
   shape = 'bar',
+  layout = 'stacked',
+  labelWidth,
+  valueWidth,
   className,
   style,
   ...rest
@@ -41,8 +53,10 @@ export function Progress({
     'aria-valuenow': indeterminate ? undefined : value,
     'aria-valuemin': 0,
     'aria-valuemax': max,
+    'aria-valuetext': typeof valueLabel === 'string' ? valueLabel : undefined,
     'aria-label': label,
   } as const;
+  const valueText = valueLabel ?? `${Math.round(pct)}%`;
 
   if (shape === 'circle') {
     return (
@@ -56,7 +70,23 @@ export function Progress({
           <circle className={styles.ringTrack} cx="18" cy="18" r="15.9155" pathLength="100" />
           <circle className={styles.ringBar} cx="18" cy="18" r="15.9155" pathLength="100" />
         </svg>
-        {showValue && <span className={styles.ringValue}>{Math.round(pct)}%</span>}
+        {showValue && <span className={styles.ringValue}>{valueText}</span>}
+      </div>
+    );
+  }
+
+  if (layout === 'inline') {
+    const cols = [label && (labelWidth ?? 'auto'), 'minmax(0, 1fr)', showValue && (valueWidth ?? 'auto')].filter(Boolean).join(' ');
+    return (
+      <div {...rest} className={cx(styles.inline, className)} style={{ gridTemplateColumns: cols, ...style }}>
+        {label && <span className={styles.inlineLabel}>{label}</span>}
+        <div {...a11y} className={cx(styles.track, styles[size])}>
+          <div
+            className={cx(indeterminate ? styles.indeterminate : styles.bar, styles[variant])}
+            style={indeterminate ? undefined : { width: `${pct}%` }}
+          />
+        </div>
+        {showValue && <span className={cx(styles.value, styles.inlineValue)}>{valueText}</span>}
       </div>
     );
   }
@@ -66,7 +96,7 @@ export function Progress({
       {(label || showValue) && (
         <div className={styles.label}>
           {label && <span>{label}</span>}
-          {showValue && <span className={styles.value}>{Math.round(pct)}%</span>}
+          {showValue && <span className={styles.value}>{valueText}</span>}
         </div>
       )}
       <div {...a11y} className={cx(styles.track, styles[size])}>

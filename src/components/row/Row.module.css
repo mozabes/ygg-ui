@@ -1,0 +1,68 @@
+/* Optional token: --ygg-row-padding (default: small block, x-small inline). */
+@layer ygg.base {
+  .row {
+    display: grid;
+    align-items: center;
+    column-gap: var(--ygg-row-gap, var(--ygg-spacing-small));
+    box-sizing: border-box;
+    min-width: 0;
+    color: inherit;
+    font-family: var(--ygg-font-sans);
+    text-decoration: none;
+  }
+  .padded {
+    padding: var(--ygg-row-padding, var(--ygg-spacing-small) var(--ygg-spacing-x-small));
+  }
+
+  .start,
+  .end {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .end {
+    justify-self: end;
+  }
+
+  /* The body shrinks (min-width 0) and stacks its children tightly. */
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-3x-small);
+    min-width: 0;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .item {
+    min-width: 0;
+  }
+}
+
+@layer ygg.variant {
+  .alignStart { align-items: start; }
+  .alignCenter { align-items: center; }
+  .alignEnd { align-items: end; }
+  .alignBaseline { align-items: baseline; }
+
+  .pressable {
+    cursor: pointer;
+    border-radius: var(--ygg-border-radius-medium);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ygg-transition-fast) ease;
+  }
+  .pressable:hover {
+    background-color: var(--ygg-surface-raised-color);
+  }
+  .pressable:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
+
+  .divided > .item + .item {
+    border-block-start: 1px solid var(--ygg-surface-border-soft-color);
+  }
+}

@@ -32,9 +32,14 @@ Apps point at this file from their own CLAUDE.md, e.g.
 | Button-styled anything | `Button` (variants: primary/success/warning/danger, default, neutral/text; `dashed`) |
 | Clickable card | `Card interactive` |
 | Empty list / failed load | `EmptyState` / `ErrorState` |
+| List row: avatar / title + subtitle / status | `Row` (`start`, `end`, `startWidth`; `href`/`onClick` make it pressable), in a `RowList` |
+| One-line ellipsis, clamp to n lines | `Text`/`Heading` with `lines={1}` / `lines={n}` (never hand-write `text-overflow`) |
+| Row of equal numbers (W/D/L, totals) | `StatGroup` (`divided` for a bordered strip) of `Stat`s |
+| `label | bar | value` meters | `Progress layout="inline"` with `valueLabel`, `labelWidth`, `valueWidth` |
+| Styled single choice (season switcher) | `Select` (themed open list), `variant="button" inline` for a header control |
 | Flex row/column with gaps | `Stack` (`gap`, `padding`, `direction`, `grow`) |
 | Responsive grid | `Grid minColumnWidth="14rem"` |
-| Reading-width page column | `Container` |
+| Reading-width page column, centred form (sign-in) | `Container size="xSmall"` |
 
 ## Index
 
@@ -46,7 +51,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - **Toolbar**, ToolbarSeparator — roving-focus row of controls.
 
 ### Typography
-- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` has `tone`, `size`, `weight`, `lines` (clamp).
+- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`).
 - **Code** — inline or block, `copyable`, `lineNumbers`.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
@@ -58,6 +63,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`).
 - **Stack** — flexbox with token gaps/padding.
+- **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `RowList` adds `<ul>` semantics and hairlines.
 - **Grid** — fixed `columns` or responsive `minColumnWidth`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
 - **Card** — `header`, `footer`, `image`, `interactive`.
@@ -65,7 +71,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 ### Forms
 - Form, FormField, Fieldset, Label — structure; FormField wires label/help/error.
 - **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `help`, `error` built in.
-- **Select** (native), **Combobox** (type to filter).
+- **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options).
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
 - Range, RangeSlider, Rating, ColorPicker.
 - **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings.
@@ -74,11 +80,11 @@ Apps point at this file from their own CLAUDE.md, e.g.
 ### Data display
 - **Table** — columns/rows, sorting, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
-- **Stat** — headline number with label and change.
+- **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
 - Timeline, TreeView.
 - **Badge** (counts, dots), **Tag** (status labels, removable).
 - **Avatar**, AvatarGroup — image with initials fallback.
-- Progress (bar or ring), VirtualList, InfiniteScroll.
+- Progress (bar or ring; `layout="inline"` + `valueLabel` for labelled meters), VirtualList, InfiniteScroll.
 
 ### Media
 - Image (lazy, fade-in, fallback), Lightbox, Carousel (scroll-snap), MediaPlayer.
@@ -143,6 +149,7 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
   `--ygg-border-radius-{small,medium,large,x-large,pill,circle}`, colours from the chrome
   groups (`--ygg-text-muted`, `--ygg-surface-raised-color`, `--ygg-panel-border-color`, tints).
   No raw `px`/`rem` for spacing, font size or radius; no hex colours.
+- **Layout has primitives; don't hand-write it.** `Row`, `Stack`, `Grid`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
 - Lint it: `@mozabes/ygg-ui/stylelint` is a shareable stylelint config that enforces the above
   (install `stylelint` in the app, then `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` scoped to
-  `**/*.module.css`).
+  `**/*.module.css`). Token violations are errors; hand-written `grid-template-columns` / ellipsis / line-clamp are warnings pointing at the primitive.

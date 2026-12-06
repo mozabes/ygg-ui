@@ -69,6 +69,15 @@ COMPONENTS.md            the component index apps and agents read before buildin
   `RoutedLink` from `components/link/LinkProvider`, never a bare `<a>`, so the app's router
   handles them. Nav items take `href`, `end` and `active`; resolve "current" with
   `useIsLinkActive()(href, end, active)` and mark it `aria-current="page"`.
+- **Select is native on purpose.** Its open list is themed with `appearance: base-select` +
+  `::picker(select)` under `@supports` and `(pointer: fine)`; everything else (keyboard, form value,
+  validation, touch) stays the browser's. Keep option children plain text (React 19 warns on
+  elements inside `<option>`). The picker sets `position-try-order: normal`: the UA default picks
+  the side with the most room, which is nearly always above the field. A new "styled dropdown"
+  component is not the answer; extend this.
+- **Layout primitives** are `Stack`, `Grid`, `Row`/`RowList`, `StatGroup`, `Container`, and `Text`/
+  `Heading` `lines`. Spacing props take the `Spacing` scale (`internal/spacing.ts`); text that must
+  truncate needs `min-width: 0` (built into `lines`) and a parent that can shrink.
 - **Keep `COMPONENTS.md` current**: a new component, or a prop that changes what a component is
   for, gets its line there (and a row in "Before you build it" if apps would otherwise hand-roll
   it). It is how consuming agents find out what exists.

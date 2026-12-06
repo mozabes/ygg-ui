@@ -21,8 +21,9 @@
     text-wrap: pretty;
   }
   .mono { font-family: var(--ygg-font-mono); }
-  .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .clamp { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  /* min-width: 0 lets a flex/grid child shrink below its text width, so the ellipsis can happen. */
+  .truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .clamp { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
   .alignStart { text-align: start; }
   .alignCenter { text-align: center; }
   .alignEnd { text-align: end; }

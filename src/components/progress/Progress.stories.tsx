@@ -1,3 +1,4 @@
+import { expect, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Progress } from './Progress';
 
@@ -63,4 +64,38 @@ export const Complete: Story = {
     variant: 'success',
     label: 'Complete',
   },
+};
+
+const minutes = [
+  { position: 'Keeper', min: 12, max: 40 },
+  { position: 'Defender', min: 22, max: 40 },
+  { position: 'Midfield', min: 31, max: 40 },
+  { position: 'Forward', min: 9, max: 40 },
+];
+
+/**
+ * `layout="inline"` puts label, bar and value on one row; `valueLabel` replaces the percentage.
+ * `labelWidth`/`valueWidth` fix the outer columns so a stack of meters lines up.
+ */
+export const InlineMeters: Story = {
+  render: () => (
+    <div data-testid="meters" style={{ display: 'grid', gap: 'var(--ygg-spacing-x-small)', maxWidth: 360 }}>
+      {minutes.map((m) => (
+        <Progress key={m.position} layout="inline" label={m.position} value={m.min} max={m.max} valueLabel={`${m.min} min`} labelWidth="5rem" valueWidth="3.5rem" size="small" />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const bars = within(canvasElement).getAllByRole('progressbar');
+    await expect(bars).toHaveLength(4);
+    await expect(bars[0]).toHaveAttribute('aria-valuetext', '12 min');
+    const lefts = new Set(bars.map((b) => Math.round(b.getBoundingClientRect().left)));
+    await expect(lefts.size).toBe(1);
+    const widths = new Set(bars.map((b) => Math.round(b.getBoundingClientRect().width)));
+    await expect(widths.size).toBe(1);
+  },
+};
+
+export const ValueLabel: Story = {
+  args: { value: 3, max: 4, label: 'Quarters played', valueLabel: '3 of 4', variant: 'success' },
 };
