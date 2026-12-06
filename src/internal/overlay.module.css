@@ -16,6 +16,7 @@
     background: transparent;
     color: inherit;
     overflow: visible;
+    max-width: calc(100vw - 1rem);
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
 

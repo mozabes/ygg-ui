@@ -83,6 +83,51 @@ export function usePopover({
     if (!open && showing) el.hidePopover();
   }, [open]);
 
+  // Keep the panel on screen. Browsers with CSS anchor positioning place and flip it themselves;
+  // for those this only nudges it back inside the viewport when it is still too wide or low (a
+  // menu opened from a trigger at the right edge of a phone). Browsers without anchor
+  // positioning ignore the CSS placement, so place the panel by hand first, then nudge.
+  useEffect(() => {
+    if (!open) return;
+    const raf = requestAnimationFrame(() => {
+      const el = panelRef.current;
+      const tr = triggerRef.current;
+      if (!el || !tr) return;
+      const margin = 8;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      el.style.translate = '';
+      if (!CSS.supports('anchor-name', '--a')) {
+        const t = tr.getBoundingClientRect();
+        const p = el.getBoundingClientRect();
+        const [side, align] = placement.split('-');
+        let top: number;
+        let left: number;
+        if (side === 'bottom' || side === 'top') {
+          const below = t.bottom + distance;
+          const above = t.top - p.height - distance;
+          // Prefer the requested side; use the other if it does not fit.
+          top = side === 'bottom' ? (below + p.height > vh - margin && above > margin ? above : below) : above < margin && below + p.height <= vh - margin ? below : above;
+          left = align === 'end' ? t.right - p.width : align === 'start' ? t.left : t.left + (t.width - p.width) / 2;
+        } else {
+          left = side === 'right' ? t.right + distance : t.left - p.width - distance;
+          top = align === 'end' ? t.bottom - p.height : align === 'start' ? t.top : t.top + (t.height - p.height) / 2;
+        }
+        el.style.top = `${top}px`;
+        el.style.left = `${left}px`;
+      }
+      const r = el.getBoundingClientRect();
+      let dx = 0;
+      let dy = 0;
+      if (r.right > vw - margin) dx = vw - margin - r.right;
+      if (r.left + dx < margin) dx = margin - r.left;
+      if (r.bottom > vh - margin) dy = Math.min(0, vh - margin - r.bottom);
+      if (r.top + dy < margin) dy = margin - r.top;
+      if (dx || dy) el.style.translate = `${dx}px ${dy}px`;
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [open, placement, distance]);
+
   // And the element's state back onto React, for light dismiss and Escape.
   useEffect(() => {
     const el = panelRef.current;

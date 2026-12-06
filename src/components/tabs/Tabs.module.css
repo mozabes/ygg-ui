@@ -37,7 +37,7 @@
     color: var(--ygg-text-muted);
     font: inherit;
     font-size: var(--ygg-font-size-small);
-    font-weight: var(--ygg-font-weight-semibold);
+    font-weight: var(--ygg-tabs-font-weight, var(--ygg-font-weight-semibold));
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--ygg-transition-fast) ease, background-color var(--ygg-transition-fast) ease;
@@ -92,6 +92,7 @@
     padding: 0.25rem;
     border-radius: var(--ygg-border-radius-medium);
     background-color: var(--ygg-tabs-pill-background, var(--ygg-surface-raised-color));
+    border: var(--ygg-tabs-pill-border, 0);
     width: fit-content;
     max-width: 100%;
   }
@@ -101,6 +102,7 @@
   }
   .pill .tab:is([aria-selected='true'], [aria-current='page']) {
     background-color: var(--ygg-tabs-pill-active-background, var(--ygg-panel-background-color));
+    border: var(--ygg-tabs-pill-active-border, 0);
     box-shadow: var(--ygg-tabs-pill-active-shadow, var(--ygg-shadow-small));
   }
   /* A filled pill row stretches across its container. */

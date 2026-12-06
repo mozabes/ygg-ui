@@ -9,8 +9,8 @@
     width: var(--ygg-sidebar-width);
     height: 100dvh;
     padding: 0.75rem 0.5rem;
-    border-inline-end: 1px solid var(--ygg-panel-border-color);
-    background-color: var(--ygg-panel-background-color);
+    border-inline-end: var(--ygg-sidebar-border-width, 1px) solid var(--ygg-sidebar-border-color, var(--ygg-panel-border-color));
+    background-color: var(--ygg-sidebar-background, var(--ygg-panel-background-color));
     font-family: var(--ygg-font-sans);
     color: var(--ygg-body-color);
     overflow: hidden;
@@ -64,15 +64,17 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    box-sizing: border-box;
     width: 100%;
-    min-height: 2.25rem;
+    min-height: var(--ygg-sidebar-item-height, 2.25rem);
     padding: 0 0.75rem;
     border: 0;
-    border-radius: var(--ygg-border-radius-medium);
+    border-radius: var(--ygg-sidebar-item-radius, var(--ygg-border-radius-medium));
     background: transparent;
     color: var(--ygg-text-muted);
     font: inherit;
-    font-size: var(--ygg-font-size-small);
+    font-size: var(--ygg-sidebar-item-font-size, var(--ygg-font-size-small));
+    font-weight: var(--ygg-sidebar-item-font-weight, inherit);
     text-align: start;
     text-decoration: none;
     white-space: nowrap;
@@ -80,7 +82,7 @@
     transition: background-color var(--ygg-transition-fast) ease, color var(--ygg-transition-fast) ease;
   }
   .item:hover {
-    background-color: var(--ygg-surface-raised-color);
+    background-color: var(--ygg-sidebar-item-hover-background, var(--ygg-surface-raised-color));
     color: var(--ygg-body-color);
   }
   .item:focus-visible {
@@ -89,9 +91,10 @@
   }
   .active,
   .active:hover {
-    background-color: var(--ygg-tint-primary-background);
-    color: var(--ygg-tint-primary-foreground);
-    font-weight: var(--ygg-font-weight-semibold);
+    background-color: var(--ygg-sidebar-active-background, var(--ygg-tint-primary-background));
+    color: var(--ygg-sidebar-active-color, var(--ygg-tint-primary-foreground));
+    box-shadow: var(--ygg-sidebar-active-shadow, none);
+    font-weight: var(--ygg-sidebar-active-font-weight, var(--ygg-font-weight-semibold));
   }
   .icon {
     display: inline-flex;

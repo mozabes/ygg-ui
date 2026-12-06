@@ -1,7 +1,7 @@
 @layer ygg.base {
   .group {
     display: inline-flex;
-    gap: var(--ygg-spacing-3x-small);
+    gap: var(--ygg-toggle-group-gap, var(--ygg-spacing-3x-small));
   }
 }
 

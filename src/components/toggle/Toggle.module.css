@@ -4,12 +4,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5em;
-    border: 1px solid var(--ygg-panel-border-color);
+    border: var(--ygg-toggle-border-width, 1px) solid var(--ygg-toggle-border-color, var(--ygg-panel-border-color));
     border-radius: var(--ygg-input-border-radius-medium);
     background-color: transparent;
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-toggle-color, var(--ygg-text-muted));
     cursor: pointer;
     font-family: var(--ygg-font-sans);
+    font-weight: var(--ygg-toggle-font-weight, var(--ygg-font-weight-semibold));
+    white-space: nowrap;
     transition:
       background-color var(--ygg-transition-fast) ease,
       border-color var(--ygg-transition-fast) ease,
@@ -17,7 +19,7 @@
   }
 
   .toggle:not(.disabled):hover {
-    border-color: var(--ygg-input-border-color-hover);
+    border-color: var(--ygg-toggle-border-color-hover, var(--ygg-input-border-color-hover));
     color: var(--ygg-text-strong);
   }
 
@@ -53,11 +55,11 @@
   }
   .success {
     --_fill: var(--ygg-color-success-600);
-    --_label: var(--ygg-color-success-50);
+    --_label: var(--ygg-toggle-success-label, var(--ygg-color-success-50));
   }
   .warning {
     --_fill: var(--ygg-color-warning-600);
-    --_label: var(--ygg-color-warning-50);
+    --_label: var(--ygg-toggle-warning-label, var(--ygg-color-warning-50));
   }
   .danger {
     --_fill: var(--ygg-color-danger-600);
@@ -75,7 +77,8 @@
      pairing (a `500` fill under `text-strong`) measured 4.03:1, under the 4.5 threshold. */
   .pressed {
     background-color: var(--_fill);
-    border-color: var(--_fill);
+    border-color: var(--ygg-toggle-pressed-border-color, var(--_fill));
+    box-shadow: var(--ygg-toggle-pressed-shadow, none);
     color: var(--_label);
   }
 

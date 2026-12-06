@@ -81,6 +81,7 @@ export * from './components/media-player/MediaPlayer';
 // Feedback
 export * from './components/alert/Alert';
 export * from './components/alert-dialog/AlertDialog';
+export * from './components/alert-dialog/useConfirm';
 export * from './components/banner/Banner';
 export * from './components/callout/Callout';
 export * from './components/toast/Toast';
