@@ -1253,6 +1253,8 @@ __metadata:
   peerDependencies:
     react: ^19.0.0
     react-dom: ^19.0.0
+  bin:
+    ygg-ui: bin/ygg-ui.mjs
   languageName: unknown
   linkType: soft
 
