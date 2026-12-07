@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Dialog } from '../dialog/Dialog';
+import { ModalSurface } from '../../internal/ModalSurface';
 import { Button } from '../button/Button';
 
 export interface AlertDialogProps {
@@ -15,7 +15,13 @@ export interface AlertDialogProps {
   className?: string;
 }
 
-/** Confirm/cancel flow for destructive or hard-to-undo actions. Backdrop clicks don't dismiss it. */
+/**
+ * Confirm/cancel flow for destructive or hard-to-undo actions. Backdrop clicks don't dismiss it.
+ *
+ * Parts (`data-slot`): `alert-dialog-overlay` (the `<dialog>`), `alert-dialog` (the panel),
+ * `alert-dialog-header`, `alert-dialog-title`, `alert-dialog-description`, `alert-dialog-close`,
+ * `alert-dialog-body`, `alert-dialog-footer`.
+ */
 export function AlertDialog({
   open,
   label,
@@ -29,7 +35,9 @@ export function AlertDialog({
   className,
 }: AlertDialogProps) {
   return (
-    <Dialog
+    <ModalSurface
+      slotName="alert-dialog"
+      placement="center"
       role="alertdialog"
       open={open}
       label={label}

@@ -156,3 +156,23 @@ export const InlineNextToTitle: Story = {
     </div>
   ),
 };
+
+export const TestParts: Story = {
+  name: 'Test: Parts',
+  render: () => (
+    <>
+      <Select label="Season" helpText="Pick one">
+        {seasons}
+      </Select>
+      <Select label="Team" error="Required">
+        {seasons}
+      </Select>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const names = [...canvasElement.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
+    const field = ['select', 'select-label', 'select-control', 'select-input', 'select-icon'];
+    await expect(names).toEqual([...field, 'select-help', ...field, 'select-error']);
+    await expect(within(canvasElement).getByRole('combobox', { name: 'Season' })).toHaveAttribute('data-slot', 'select-input');
+  },
+};

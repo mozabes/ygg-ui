@@ -73,6 +73,18 @@ is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
   `StatGroup` and `Text lines={n}`. `Grid minColumnWidth` gives columns that stack on a phone.
 - To re-brand, override tokens in one stylesheet, or use `accentVars('#hex')`.
 
+## Part names
+
+Some components name their parts with `data-slot`: `Tabs`, `Dialog`, `AlertDialog`, `Drawer` and `Select` so far.
+To restyle or find a part, select on it, never on a class name (they are hashed) or on DOM nesting.
+State is the ARIA or native attribute:
+
+```css
+[data-slot='tabs-tab'][aria-selected='true'] { font-weight: var(--ygg-font-weight-bold); }
+```
+
+`ygg-ui docs <Name>` lists a component's parts.
+
 ## Common mistakes
 
 - Using `window.confirm`: use `AlertDialog` or `useConfirm`.

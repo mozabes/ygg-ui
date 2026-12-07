@@ -3,6 +3,7 @@ import { cx } from './cx';
 import type { PropsOf } from './props';
 import { CloseIcon } from './icons';
 import { useModal } from './overlay';
+import { slot } from './slot';
 import overlay from './overlay.module.css';
 import styles from './ModalSurface.module.css';
 
@@ -49,8 +50,9 @@ export function ModalSurface({
   flush = false,
   children,
   className,
+  slotName,
   ...rest
-}: ModalSurfaceProps) {
+}: ModalSurfaceProps & { slotName?: string }) {
   const { dialogProps } = useModal({ open, onClose, closeOnBackdrop, closeOnEscape });
   const titleId = useId();
   const descId = useId();
@@ -59,25 +61,26 @@ export function ModalSurface({
   return (
     <dialog
       {...dialogProps}
+      data-slot={slot(slotName, 'overlay')}
       className={cx(overlay.modal, styles.modal, styles[placement])}
       aria-label={noHeader ? plainLabel : undefined}
       aria-labelledby={noHeader ? undefined : titleId}
       aria-describedby={description ? descId : undefined}
     >
-      <div {...rest} className={cx(styles.panel, styles[size], className)}>
+      <div {...rest} data-slot={slot(slotName)} className={cx(styles.panel, styles[size], className)}>
         {!noHeader && (
-          <header className={styles.header}>
+          <header data-slot={slot(slotName, 'header')} className={styles.header}>
             <div className={styles.titles}>
-              <h2 id={titleId} className={styles.title}>
+              <h2 data-slot={slot(slotName, 'title')} id={titleId} className={styles.title}>
                 {label}
               </h2>
               {description && (
-                <p id={descId} className={styles.description}>
+                <p data-slot={slot(slotName, 'description')} id={descId} className={styles.description}>
                   {description}
                 </p>
               )}
             </div>
-            <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+            <button type="button" data-slot={slot(slotName, 'close')} className={styles.close} onClick={onClose} aria-label="Close">
               <CloseIcon />
             </button>
           </header>
@@ -87,8 +90,8 @@ export function ModalSurface({
             {description}
           </p>
         )}
-        <div className={cx(styles.body, flush && styles.flush)}>{children}</div>
-        {footer && <footer className={styles.footer}>{footer}</footer>}
+        <div data-slot={slot(slotName, 'body')} className={cx(styles.body, flush && styles.flush)}>{children}</div>
+        {footer && <footer data-slot={slot(slotName, 'footer')} className={styles.footer}>{footer}</footer>}
       </div>
     </dialog>
   );

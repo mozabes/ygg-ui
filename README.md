@@ -129,6 +129,8 @@ function Invite() {
 ## Conventions
 
 - `className` and `style` go on the component's outermost element.
+- `Tabs`, `Dialog`, `AlertDialog`, `Drawer` and `Select` name their parts with `data-slot` (`tabs-tab`,
+  `dialog-title`, `select-input`). The names are public API; the DOM nesting between them is not.
 - `ref` and the remaining native props go on its main element. For form controls that is the
   native control, so `ref.current.focus()`, `name`, `autoComplete`, `onBlur` and friends work as
   they would on a bare `<input>`.

@@ -60,6 +60,11 @@ site/                    the public showcase site (see "Showcase site")
   `ref` and remaining native props go on the main element (the native control for form fields).
 - Stateful props come in threes via `useControllableState`: `value`/`defaultValue`/`onChange`,
   `open`/`defaultOpen`/`onOpenChange`.
+- Part names are `data-slot` via `internal/slot.ts` (so far Tabs, Dialog, AlertDialog, Drawer, Select):
+  `<component>` on the element that takes `className`, `<component>-<part>` inside, only for parts an
+  app might style or find. State stays in ARIA / native attributes. Shared internals take a
+  `slotName` so each public component gets its own names. Renaming or removing one is breaking;
+  list them in the component's doc comment and cover them with a `Test: Parts` story.
 - Floating UI: `usePopover` + `overlay.module.css`. Trigger gets `overlay.anchor` and
   `triggerProps`; panel gets `overlay.popover overlay.panel` and `panelProps`. Placement is a
   `data-placement` attribute mapped to `position-area`, with `position-try-fallbacks` for flips.

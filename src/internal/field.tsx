@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { cx } from './cx';
+import { slot } from './slot';
 import styles from './field.module.css';
 
 export type ControlSize = 'small' | 'medium' | 'large';
@@ -50,6 +51,8 @@ interface FieldShellProps extends FieldProps {
   children: ReactNode;
   /** Render the label as a <span> (for controls that aren't labelable, e.g. a radio group). */
   labelAs?: 'label' | 'span';
+  /** Component name for `data-slot` on the wrapper, label and help or error text. */
+  slotName?: string;
 }
 
 /** Label above, control, description below. */
@@ -64,13 +67,14 @@ export function FieldShell({
   className,
   style,
   labelAs = 'label',
+  slotName,
   children,
 }: FieldShellProps) {
   const Label = labelAs;
   return (
-    <div className={cx(styles.field, disabled && styles.disabled, className)} style={style}>
+    <div data-slot={slot(slotName)} className={cx(styles.field, disabled && styles.disabled, className)} style={style}>
       {label && (
-        <Label className={styles.label} htmlFor={labelAs === 'label' ? controlId : undefined} id={`${controlId}-label`}>
+        <Label data-slot={slot(slotName, 'label')} className={styles.label} htmlFor={labelAs === 'label' ? controlId : undefined} id={`${controlId}-label`}>
           {label}
           {required && (
             <span className={styles.required} aria-hidden="true">
@@ -81,7 +85,7 @@ export function FieldShell({
       )}
       {children}
       {description && (
-        <div id={descId} className={error ? styles.error : styles.help}>
+        <div data-slot={slot(slotName, error ? 'error' : 'help')} id={descId} className={error ? styles.error : styles.help}>
           {description}
         </div>
       )}

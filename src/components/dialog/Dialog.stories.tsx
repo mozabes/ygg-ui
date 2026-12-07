@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Dialog } from './Dialog';
 import { Button } from '../button/Button';
@@ -82,5 +83,28 @@ export const Nested: Story = {
         </Dialog>
       </>
     );
+  },
+};
+
+export const TestParts: Story = {
+  name: 'Test: Parts',
+  render: () => (
+    <Dialog open label="Title" description="About it" footer="Footer">
+      Body
+    </Dialog>
+  ),
+  play: async () => {
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')!;
+    await expect(overlay.tagName).toBe('DIALOG');
+    const names = [...overlay.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
+    await expect(names).toEqual([
+      'dialog',
+      'dialog-header',
+      'dialog-title',
+      'dialog-description',
+      'dialog-close',
+      'dialog-body',
+      'dialog-footer',
+    ]);
   },
 };

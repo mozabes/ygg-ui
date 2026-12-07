@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { useRovingFocus } from '../../internal/roving';
+import { slot } from '../../internal/slot';
 import { useControllableState } from '../../hooks/useControllableState';
 import { RoutedLink, useIsLinkActive } from '../link/LinkProvider';
 import styles from './Tabs.module.css';
@@ -50,6 +51,8 @@ export type TabsProps = Omit<PropsOf<'div'>, 'children' | 'onChange' | 'defaultV
 /**
  * Arrow keys move between tabs and select them; Home/End jump to the ends. Give the tabs `href`s
  * and the row becomes route navigation instead (see `TabItem.href`).
+ *
+ * Parts (`data-slot`): `tabs`, `tabs-bar`, `tabs-list`, `tabs-tab`, `tabs-actions`, `tabs-panel`.
  */
 export function Tabs({
   tabs,
@@ -80,18 +83,19 @@ export function Tabs({
     const currentTab = tabs.find(isCurrent);
     const linkPanel = currentTab ? (children ? children(currentTab.value) : currentTab.content) : undefined;
     return (
-      <div {...rest} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
-        <div className={styles.bar}>
-          <nav aria-label={label} className={cx(styles.list, fill && styles.fill)}>
+      <div {...rest} data-slot={slot('tabs')} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
+        <div data-slot={slot('tabs', 'bar')} className={styles.bar}>
+          <nav data-slot={slot('tabs', 'list')} aria-label={label} className={cx(styles.list, fill && styles.fill)}>
             {tabs.map((t) =>
               t.disabled || t.href === undefined ? (
-                <span key={t.value} className={styles.tab} aria-disabled="true" data-disabled="">
+                <span key={t.value} data-slot={slot('tabs', 'tab')} className={styles.tab} aria-disabled="true" data-disabled="">
                   {t.label}
                 </span>
               ) : (
                 <RoutedLink
                   key={t.value}
                   href={t.href}
+                  data-slot={slot('tabs', 'tab')}
                   className={styles.tab}
                   aria-current={isCurrent(t) ? 'page' : undefined}
                   onClick={() => onChange?.(t.value)}
@@ -101,9 +105,9 @@ export function Tabs({
               ),
             )}
           </nav>
-          {actions !== undefined && <div className={styles.actions}>{actions}</div>}
+          {actions !== undefined && <div data-slot={slot('tabs', 'actions')} className={styles.actions}>{actions}</div>}
         </div>
-        {linkPanel !== undefined && <div className={styles.panel}>{linkPanel}</div>}
+        {linkPanel !== undefined && <div data-slot={slot('tabs', 'panel')} className={styles.panel}>{linkPanel}</div>}
       </div>
     );
   }
@@ -112,9 +116,10 @@ export function Tabs({
   const panel = children ? children(current) : active?.content;
 
   return (
-    <div {...rest} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
-      <div className={styles.bar}>
+    <div {...rest} data-slot={slot('tabs')} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
+      <div data-slot={slot('tabs', 'bar')} className={styles.bar}>
         <div
+          data-slot={slot('tabs', 'list')}
           role="tablist"
           aria-label={label}
           className={cx(styles.list, fill && styles.fill)}
@@ -132,6 +137,7 @@ export function Tabs({
               id={tabId(t.value)}
               type="button"
               role="tab"
+              data-slot={slot('tabs', 'tab')}
               data-value={t.value}
               className={styles.tab}
               aria-selected={current === t.value}
@@ -144,10 +150,10 @@ export function Tabs({
             </button>
           ))}
         </div>
-        {actions !== undefined && <div className={styles.actions}>{actions}</div>}
+        {actions !== undefined && <div data-slot={slot('tabs', 'actions')} className={styles.actions}>{actions}</div>}
       </div>
       {panel !== undefined && (
-        <div id={panelId(current)} role="tabpanel" aria-labelledby={tabId(current)} tabIndex={0} className={styles.panel}>
+        <div data-slot={slot('tabs', 'panel')} id={panelId(current)} role="tabpanel" aria-labelledby={tabId(current)} tabIndex={0} className={styles.panel}>
           {panel}
         </div>
       )}

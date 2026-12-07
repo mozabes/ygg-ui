@@ -168,3 +168,39 @@ export const LinksLine: Story = {
     </FakeRouter>
   ),
 };
+
+export const TestParts: Story = {
+  name: 'Test: Parts',
+  args: {
+    tabs: [
+      { value: 'one', label: 'One', content: 'First' },
+      { value: 'two', label: 'Two' },
+    ],
+    actions: <Button size="small">Act</Button>,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const part = (name: string) => canvasElement.querySelector(`[data-slot="${name}"]`);
+    await expect(part('tabs')).toContainElement(canvas.getByRole('tablist'));
+    await expect(part('tabs-bar')).toContainElement(canvas.getByRole('tablist'));
+    await expect(part('tabs-list')).toBe(canvas.getByRole('tablist'));
+    await expect(canvas.getByRole('tab', { name: 'One' })).toHaveAttribute('data-slot', 'tabs-tab');
+    await expect(part('tabs-actions')).toHaveTextContent('Act');
+    await expect(part('tabs-panel')).toBe(canvas.getByRole('tabpanel'));
+  },
+};
+
+export const TestLinkParts: Story = {
+  name: 'Test: Link parts',
+  args: {
+    tabs: [
+      { value: 'one', label: 'One', href: '#one', active: true, content: 'First' },
+      { value: 'two', label: 'Two', href: '#two', disabled: true },
+    ],
+    actions: 'Act',
+  },
+  play: async ({ canvasElement }) => {
+    const names = [...canvasElement.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
+    await expect(names).toEqual(['tabs', 'tabs-bar', 'tabs-list', 'tabs-tab', 'tabs-tab', 'tabs-actions', 'tabs-panel']);
+  },
+};

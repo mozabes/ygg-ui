@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AlertDialog } from './AlertDialog';
 import { Button } from '../button/Button';
@@ -36,3 +37,23 @@ function Demo(props: Partial<React.ComponentProps<typeof AlertDialog>>) {
 export const Danger: Story = { render: () => <Demo /> };
 export const Primary: Story = { render: () => <Demo variant="primary" confirmLabel="Publish" label="Publish this project?" /> };
 export const Loading: Story = { render: () => <Demo loading /> };
+
+export const TestParts: Story = {
+  name: 'Test: Parts',
+  render: () => <Demo />,
+  play: async () => {
+    const overlay = document.querySelector('[data-slot="alert-dialog-overlay"]')!;
+    await expect(overlay.tagName).toBe('DIALOG');
+    await expect(overlay.querySelector('[data-slot="alert-dialog"]')).toHaveAttribute('role', 'alertdialog');
+    const names = [...overlay.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
+    await expect(names).toEqual([
+      'alert-dialog',
+      'alert-dialog-header',
+      'alert-dialog-title',
+      'alert-dialog-description',
+      'alert-dialog-close',
+      'alert-dialog-body',
+      'alert-dialog-footer',
+    ]);
+  },
+};

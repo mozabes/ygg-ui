@@ -131,3 +131,26 @@ export const TestNoHeader: Story = {
 };
 
 export const NoHeader: Story = { ...TestNoHeader, name: undefined, play: undefined };
+
+export const TestParts: Story = {
+  name: 'Test: Parts',
+  render: () => (
+    <Drawer open label="Title" description="About it" footer="Footer">
+      Body
+    </Drawer>
+  ),
+  play: async () => {
+    const overlay = document.querySelector('[data-slot="drawer-overlay"]')!;
+    await expect(overlay.tagName).toBe('DIALOG');
+    const names = [...overlay.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
+    await expect(names).toEqual([
+      'drawer',
+      'drawer-header',
+      'drawer-title',
+      'drawer-description',
+      'drawer-close',
+      'drawer-body',
+      'drawer-footer',
+    ]);
+  },
+};

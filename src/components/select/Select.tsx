@@ -2,6 +2,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { ChevronDownIcon } from '../../internal/icons';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
+import { slot } from '../../internal/slot';
 import styles from './Select.module.css';
 
 export type SelectSize = ControlSize;
@@ -24,6 +25,9 @@ export type SelectProps = PropsOf<
  * `appearance: base-select` (Chrome 135+, Safari 27+) and the pointer is fine, the open list is
  * drawn from the theme tokens too; elsewhere (touch, Firefox) it is the OS picker, which is the
  * right thing on a phone. Option children must be plain text.
+ *
+ * Parts (`data-slot`): `select` (the wrapper), `select-label`, `select-control` (the box),
+ * `select-input` (the `<select>`), `select-icon`, `select-help`, `select-error`.
  */
 export function Select({
   label,
@@ -47,11 +51,12 @@ export function Select({
 }: SelectProps) {
   const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   return (
-    <FieldShell {...ids} label={label} required={required} error={error} disabled={disabled} className={cx(inline && styles.inline, className)} style={style}>
-      <div className={cx(f.control, f[size], styles.control, styles[size], variant === 'button' && styles.button)}>
+    <FieldShell {...ids} slotName="select" label={label} required={required} error={error} disabled={disabled} className={cx(inline && styles.inline, className)} style={style}>
+      <div data-slot={slot('select', 'control')} className={cx(f.control, f[size], styles.control, styles[size], variant === 'button' && styles.button)}>
         <select
           {...rest}
           {...ids.controlAria}
+          data-slot={slot('select', 'input')}
           className={cx(f.native, styles.select)}
           value={value}
           defaultValue={value === undefined && placeholder ? (defaultValue ?? '') : defaultValue}
@@ -65,7 +70,7 @@ export function Select({
           )}
           {children}
         </select>
-        <ChevronDownIcon className={styles.chevron} />
+        <ChevronDownIcon data-slot={slot('select', 'icon')} className={styles.chevron} />
       </div>
     </FieldShell>
   );
