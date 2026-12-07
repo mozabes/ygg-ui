@@ -130,6 +130,7 @@ export * from './components/theme-toggle/ThemeToggle';
 
 // Hooks
 export * from './hooks';
+export * from './theme/accent';
 
 // Shared types
 export type { Placement } from './internal/overlay';

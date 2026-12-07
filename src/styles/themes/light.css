@@ -260,3 +260,46 @@
     --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
   }
 }
+@media (prefers-color-scheme: light) {
+
+  /* subtree accent: ramp-derived tokens re-declared where `accentVars()` overrides the ramp */
+  :root:not([class*="ygg-theme-"]) .ygg-accent {
+    --ygg-tint-primary-background: color-mix(in oklch, var(--ygg-color-primary-500) 18%, var(--ygg-body-background-color));
+    --ygg-tint-primary-foreground: var(--ygg-color-primary-700);
+    --ygg-tint-primary-border: var(--ygg-color-primary-600);
+    --ygg-tint-success-background: color-mix(in oklch, var(--ygg-color-success-500) 18%, var(--ygg-body-background-color));
+    --ygg-tint-success-foreground: var(--ygg-color-success-800);
+    --ygg-tint-success-border: var(--ygg-color-success-700);
+    --ygg-tint-warning-background: color-mix(in oklch, var(--ygg-color-warning-500) 18%, var(--ygg-body-background-color));
+    --ygg-tint-warning-foreground: var(--ygg-color-warning-800);
+    --ygg-tint-warning-border: var(--ygg-color-warning-700);
+    --ygg-tint-danger-background: color-mix(in oklch, var(--ygg-color-danger-500) 18%, var(--ygg-body-background-color));
+    --ygg-tint-danger-foreground: var(--ygg-color-danger-700);
+    --ygg-tint-danger-border: var(--ygg-color-danger-500);
+    --ygg-tint-info-background: color-mix(in oklch, var(--ygg-color-info-500) 18%, var(--ygg-body-background-color));
+    --ygg-tint-info-foreground: var(--ygg-color-info-700);
+    --ygg-tint-info-border: var(--ygg-color-info-600);
+    --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
+  }
+}
+
+/* subtree accent: ramp-derived tokens re-declared where `accentVars()` overrides the ramp */
+.ygg-theme-light .ygg-accent,
+.ygg-theme-light.ygg-accent {
+  --ygg-tint-primary-background: color-mix(in oklch, var(--ygg-color-primary-500) 18%, var(--ygg-body-background-color));
+  --ygg-tint-primary-foreground: var(--ygg-color-primary-700);
+  --ygg-tint-primary-border: var(--ygg-color-primary-600);
+  --ygg-tint-success-background: color-mix(in oklch, var(--ygg-color-success-500) 18%, var(--ygg-body-background-color));
+  --ygg-tint-success-foreground: var(--ygg-color-success-800);
+  --ygg-tint-success-border: var(--ygg-color-success-700);
+  --ygg-tint-warning-background: color-mix(in oklch, var(--ygg-color-warning-500) 18%, var(--ygg-body-background-color));
+  --ygg-tint-warning-foreground: var(--ygg-color-warning-800);
+  --ygg-tint-warning-border: var(--ygg-color-warning-700);
+  --ygg-tint-danger-background: color-mix(in oklch, var(--ygg-color-danger-500) 18%, var(--ygg-body-background-color));
+  --ygg-tint-danger-foreground: var(--ygg-color-danger-700);
+  --ygg-tint-danger-border: var(--ygg-color-danger-500);
+  --ygg-tint-info-background: color-mix(in oklch, var(--ygg-color-info-500) 18%, var(--ygg-body-background-color));
+  --ygg-tint-info-foreground: var(--ygg-color-info-700);
+  --ygg-tint-info-border: var(--ygg-color-info-600);
+  --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
+}

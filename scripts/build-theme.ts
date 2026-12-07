@@ -112,19 +112,30 @@ function themeVars(theme: ThemeSource): Record<string, string> {
   };
 }
 
-function writeTheme(theme: ThemeSource, selector: string, suffix = '') {
+// Tokens that are *computed from* a colour ramp (tints, spinner). A custom property resolves its
+// var() where it is declared, so overriding a ramp on a subtree leaves these at the page's values.
+// `.ygg-accent` re-declares them in that subtree, per theme, so `accentVars()` re-colours everything.
+function accentScope(theme: ThemeSource, selectors: string[]): string {
+  const derived = Object.fromEntries(Object.entries(themeVars(theme)).filter(([k, v]) => /var\(--ygg-color-/.test(v) && !k.startsWith('color-')));
+  return `\n/* subtree accent: ramp-derived tokens re-declared where \`accentVars()\` overrides the ramp */\n${cssBlock(selectors.join(',\n'), derived)}`;
+}
+
+function writeTheme(theme: ThemeSource, selector: string, suffix = '', accentSelectors: string[] = [`.ygg-theme-${theme.name} .ygg-accent`, `.ygg-theme-${theme.name}.ygg-accent`]) {
   write(
     resolve(ROOT, `src/styles/themes/${theme.name}.css`),
-    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }) + suffix,
+    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }) + suffix + accentScope(theme, accentSelectors),
   );
 }
 
 // Dark is the default theme — its vars also apply at :root, matching the original library
 // (where dark values were the `defineVars` defaults, applied with no theme class needed).
-writeTheme(dark, `:root, .ygg-theme-${dark.name}`);
+writeTheme(dark, `:root, .ygg-theme-${dark.name}`, '', ['.ygg-accent', `.ygg-theme-${dark.name} .ygg-accent`, `.ygg-theme-${dark.name}.ygg-accent`]);
 // "Auto": with no `ygg-theme-*` class on <html>, a light system preference gets the light theme.
 // Any explicit class (on <html>, or on <body> for its own subtree) still wins.
 const autoLight = `\n/* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */\n@media (prefers-color-scheme: light) {\n${cssBlock(':root:not([class*="ygg-theme-"])', themeVars(light), { 'color-scheme': light.colorScheme })
+  .split('\n')
+  .map((l) => (l ? `  ${l}` : l))
+  .join('\n')}}\n@media (prefers-color-scheme: light) {\n${accentScope(light, [':root:not([class*="ygg-theme-"]) .ygg-accent'])
   .split('\n')
   .map((l) => (l ? `  ${l}` : l))
   .join('\n')}}\n`;
