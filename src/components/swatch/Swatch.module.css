@@ -1,0 +1,11 @@
+@layer ygg.base {
+  .swatch {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    flex-shrink: 0;
+    border-radius: 0.2em;
+    background: var(--ygg-hue-solid);
+    vertical-align: -0.1em;
+  }
+}

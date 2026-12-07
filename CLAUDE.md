@@ -83,6 +83,8 @@ site/                    the public showcase site (see "Showcase site")
 - **Layout primitives** are `Stack`, `Grid`, `Row`/`RowList`, `StatGroup`, `Container`, and `Text`/
   `Heading` `lines`. Spacing props take the `Spacing` scale (`internal/spacing.ts`); text that must
   truncate needs `min-width: 0` (built into `lines`) and a parent that can shrink.
+- **Category colour is a `hue` prop** (`internal/hue.ts`): it sets `--ygg-hue` (follows the theme)
+  and `--ygg-hue-solid` (always bright) for the component's CSS to read.
 - **The agent references are generated** (`scripts/build-docs.ts` → `dist/docs/`): prop
   descriptions come from `/** */` on the prop, the summary from the one on the component, examples
   from `examples/<Name>.tsx` or else the site gallery. Behaviour a caller can't see in the types
@@ -104,9 +106,12 @@ site/                    the public showcase site (see "Showcase site")
 
 `site/` is the GitHub Pages root; Storybook is built into `site/dist/storybook`. Rules:
 
-- Every control, card, table and layout is a ygg-ui component. If one lacks something, add it to
-  the library. `site/src/site.css` sets fonts, radii, spacing and where the spectrum goes; the
-  bridge arcs (`Bridge.tsx`) are the one drawn illustration.
+- Every control, card, table, layout and decoration is a ygg-ui component. If one lacks a look or a
+  behaviour, add it to the library. `site/src/site.css` is a font and radius theme plus placement of
+  components' root elements: no selectors that reach inside a component, no colours of its own.
+  The one exception is branding (the spectrum rule and rainbow arcs, `site/src/Brand.tsx`), which
+  was deliberately kept out of the library.
+  `yarn build-site` runs `ygg-ui check` on `site/src` (it does not read `site.css`).
 - The Components page shows every component live (`site/src/gallery/`). A new component folder needs
   a demo there or `yarn build-site` fails.
 - The Theming page restyles a sample window from controls (`site/src/theming/`); `settings.ts` maps

@@ -1,0 +1,35 @@
+@layer ygg.base {
+  .window {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-x-large);
+    background: var(--ygg-body-background-color);
+    color: var(--ygg-body-color);
+    font-family: var(--ygg-font-sans);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+    padding: 0.7rem 0.9rem;
+    border-block-end: 1px solid var(--ygg-panel-border-color);
+    background: var(--ygg-panel-background-color);
+  }
+  .dots {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dots i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--ygg-solid-coral);
+  }
+  .dots i:nth-child(2) { background: var(--ygg-solid-amber); }
+  .dots i:nth-child(3) { background: var(--ygg-solid-mint); }
+  .title {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-text-muted);
+  }
+}

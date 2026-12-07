@@ -29,6 +29,7 @@ const darkBase: Omit<ThemeSource, 'tints'> = {
   // Bright fills with near-black labels.
   fill: { rest: '400', hover: '300', active: '500', label: '950' },
   spectrum: spectrumDark,
+  solid: { ...spectrumDark, label: '#121216' },
   panel: {
     backgroundColor: '#1b1b21',
     borderColor: '#2e2e37',

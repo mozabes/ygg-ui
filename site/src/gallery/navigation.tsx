@@ -1,4 +1,5 @@
 import {
+Link,
   Accordion, BackToTop, Breadcrumb, BreadcrumbItem, CalendarIcon, Details, Dock, HomeIcon, Menubar, Navbar,
   NavigationMenu, NavRail, Pagination, PrevNext, Sidebar, SidebarItem, Stepper, TabBar, TableOfContents, Tabs, Text,
   UsersIcon, VerticalTabs,
@@ -13,7 +14,7 @@ const ITEMS = [
 ];
 
 export const NAVIGATION: Demo[] = [
-  { id: 'navbar', name: 'Navbar', wide: true, render: () => <Navbar brand="Falcons" linksAlign="end" plainLinks><a href="#games">Games</a><a href="#team">Team</a></Navbar> },
+  { id: 'navbar', name: 'Navbar', wide: true, render: () => <Navbar brand="Falcons" linksAlign="end" plainLinks><Link href="#games" variant="muted">Games</Link><Link href="#team" variant="muted">Team</Link></Navbar> },
   { id: 'tabs', name: 'Tabs', render: () => <Tabs label="Team" tabs={[{ value: 'a', label: 'Schedule', content: <Text>Saturday, 10:00</Text> }, { value: 'b', label: 'Roster', content: <Text>11 players</Text> }]} /> },
   { id: 'vertical-tabs', name: 'VerticalTabs', render: () => <VerticalTabs items={[{ value: 'a', label: 'Profile', panel: <Text>Name and photo</Text> }, { value: 'b', label: 'Alerts', panel: <Text>Email and push</Text> }]} /> },
   { id: 'tab-bar', name: 'TabBar', render: () => <TabBar items={ITEMS} position="static" /> },

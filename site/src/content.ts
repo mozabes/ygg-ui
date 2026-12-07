@@ -1,7 +1,9 @@
 // Everything the site says about components comes from the files agents read, so they can't drift.
 import componentsMd from '../../COMPONENTS.md?raw';
 
-export type Hue = 'coral' | 'amber' | 'mint' | 'sky' | 'violet';
+import type { Hue } from '@mozabes/ygg-ui';
+
+export type { Hue };
 
 /** The spectrum rule: one hue per family of components. Other groups stay neutral. */
 export const FAMILIES: { name: string; hue: Hue }[] = [

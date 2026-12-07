@@ -1,8 +1,11 @@
 // The hero: what a person sees beside what an agent reads. Pointing at (or focusing) either side
 // lights up its partner.
-import { useState, type ReactNode } from 'react';
-import { Button, Card, Code, Grid, Heading, Input, Progress, Stack, Switch, Text, useToast } from '@mozabes/ygg-ui';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { Button, Card, Code, Grid, Heading, Input, Progress, Stack, Swatch, Switch, Text, useToast } from '@mozabes/ygg-ui';
 import { entryFor } from './content';
+
+const PART = { '--ygg-card-body-padding': 'var(--ygg-spacing-x-small)' } as CSSProperties;
+const SOURCE = { '--ygg-card-body-padding': '0' } as CSSProperties;
 
 export function Pair() {
   const [on, setOn] = useState('Input');
@@ -37,29 +40,30 @@ export function Pair() {
     },
   ];
 
-  const point = (name: string) => ({ 'data-on': on === name || undefined, onPointerEnter: () => setOn(name), onFocus: () => setOn(name) });
+  const point = (name: string) =>
+    ({ variant: 'ghost', hue: 'sky', selected: on === name, style: PART, onPointerEnter: () => setOn(name), onFocus: () => setOn(name) }) as const;
 
   return (
     <Grid minColumnWidth="30rem" gap="large">
       <Card>
         <Stack gap="small">
-          <Heading level={2} size="medium" className="who" data-side="people">What you see</Heading>
+          <Heading level={2} size="large"><Swatch hue="amber" /> What you see</Heading>
           {parts.map((p) => (
-            <Stack key={p.name} padding="small" className="part" {...point(p.name)}>
-              {p.view}
-            </Stack>
+            <Card key={p.name} {...point(p.name)}>
+              <Stack>{p.view}</Stack>
+            </Card>
           ))}
         </Stack>
       </Card>
       <Card>
         <Stack gap="small">
-          <Heading level={2} size="medium" className="who" data-side="agents">What your agent reads</Heading>
+          <Heading level={2} size="large"><Swatch hue="sky" /> What your agent reads</Heading>
           {parts.map((p) => (
-            <Stack key={p.name} className="part" tabIndex={0} aria-label={`${p.name} source`} {...point(p.name)}>
+            <Card key={p.name} tabIndex={0} role="group" aria-label={`${p.name} source`} {...point(p.name)} style={SOURCE}>
               <Code block language="tsx">{p.code}</Code>
-            </Stack>
+            </Card>
           ))}
-          <Text size="small" tone="muted" className="indexLine">
+          <Text size="small" tone="muted" style={{ minHeight: '6em' }}>
             <Code>COMPONENTS.md</Code> {entryFor(on).replace(/`/g, '')}
           </Text>
         </Stack>

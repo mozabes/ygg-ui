@@ -21,6 +21,10 @@ export type CodeProps = PropsOf<
     copyable?: boolean;
     /** Show line numbers (block only). */
     lineNumbers?: boolean;
+    /** Scroll inside the block past this height, e.g. `20rem` (block only). */
+    maxHeight?: string;
+    /** Wrap long lines instead of scrolling sideways (block only). */
+    wrap?: boolean;
   }
 >;
 
@@ -32,7 +36,7 @@ const CopyIcon = () => (
 );
 
 /** Inline code, or a code block with highlighting, line numbers and a copy button. */
-export function Code({ children, block = false, language, plain = false, copyable = false, lineNumbers = false, className, ...rest }: CodeProps) {
+export function Code({ children, block = false, language, plain = false, copyable = false, lineNumbers = false, maxHeight, wrap = false, className, ...rest }: CodeProps) {
   const preRef = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -63,7 +67,8 @@ export function Code({ children, block = false, language, plain = false, copyabl
           )}
         </div>
       )}
-      <pre ref={preRef} className={styles.pre}>
+      {/* A scrolling region has to be reachable from the keyboard. */}
+      <pre ref={preRef} className={cx(styles.pre, wrap && styles.wrap)} style={maxHeight ? { maxHeight, overflow: 'auto' } : undefined} tabIndex={maxHeight ? 0 : undefined}>
         <code className={styles.code}>
           {lines
             ? lines.map((line, i) => (

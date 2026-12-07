@@ -34,16 +34,16 @@ export function App() {
           return (
             <>
               <Navbar
-                className="top"
+                wrapLinks
                 contained
                 plainLinks
                 linksAlign="end"
                 brand={<Link href="/" variant="muted" className="brand"><img className="mark" src={`${BASE}/favicon.svg`} alt="" />ygg-ui</Link>}
                 actions={<ThemeToggle target="html" />}
               >
-                <Link href="/components" variant="muted">Components</Link>
-                <Link href="/agents" variant="muted">For agents</Link>
-                <Link href="/theming" variant="muted">Theming</Link>
+                <Link href="/components" variant="muted" aria-current={path === '/components' ? 'page' : undefined}>Components</Link>
+                <Link href="/agents" variant="muted" aria-current={path === '/agents' ? 'page' : undefined}>For agents</Link>
+                <Link href="/theming" variant="muted" aria-current={path === '/theming' ? 'page' : undefined}>Theming</Link>
                 <Link href="/storybook/index.html" variant="muted">Storybook</Link>
                 <Link href={REPO} variant="muted">GitHub</Link>
               </Navbar>

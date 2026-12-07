@@ -1,5 +1,6 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
+import { hueClass, type Hue } from '../../internal/hue';
 import type { PropsOf } from '../../internal/props';
 import styles from './Typography.module.css';
 
@@ -51,7 +52,10 @@ export type TextProps = PropsOf<
   'p',
   {
     as?: ElementType;
-    size?: TextSize;
+    /** `inherit` takes the surrounding font entirely, for a coloured word inside a heading. */
+    size?: TextSize | 'inherit';
+    /** Colour from the spectrum, for naming a category. For status use `tone`. */
+    hue?: Hue;
     tone?: TextTone;
     weight?: TextWeight;
     mono?: boolean;
@@ -65,7 +69,7 @@ export type TextProps = PropsOf<
 >;
 
 /** Body text with size, tone, weight, alignment and truncation (`lines`). */
-export function Text({ as: Tag = 'p', size = 'medium', tone = 'default', weight, mono = false, lines, align, className, style, ...rest }: TextProps) {
+export function Text({ as: Tag = 'p', size = 'medium', hue, tone = 'default', weight, mono = false, lines, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
       {...rest}
@@ -73,6 +77,8 @@ export function Text({ as: Tag = 'p', size = 'medium', tone = 'default', weight,
         styles.text,
         styles[`size${cap(size)}`],
         styles[tone],
+        hue && styles.hued,
+        hueClass(hue),
         weight && styles[`weight${cap(weight)}`],
         mono && styles.mono,
         lines === 1 && styles.truncate,

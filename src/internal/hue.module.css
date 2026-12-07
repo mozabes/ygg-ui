@@ -1,0 +1,7 @@
+@layer ygg.base {
+  .coral { --ygg-hue: var(--ygg-spectrum-coral); --ygg-hue-solid: var(--ygg-solid-coral); }
+  .amber { --ygg-hue: var(--ygg-spectrum-amber); --ygg-hue-solid: var(--ygg-solid-amber); }
+  .mint { --ygg-hue: var(--ygg-spectrum-mint); --ygg-hue-solid: var(--ygg-solid-mint); }
+  .sky { --ygg-hue: var(--ygg-spectrum-sky); --ygg-hue-solid: var(--ygg-solid-sky); }
+  .violet { --ygg-hue: var(--ygg-spectrum-violet); --ygg-hue-solid: var(--ygg-solid-violet); }
+}

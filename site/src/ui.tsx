@@ -1,26 +1,11 @@
-// The few page-level pieces, each composed from ygg-ui.
+// The two page-level compositions the pages share, each a ygg-ui component with its props filled in.
 import type { ReactNode } from 'react';
-import { Code, Container, Heading, Stack, Text } from '@mozabes/ygg-ui';
-import { type Hue } from './content';
-
-export const hueVar = (hue: Hue) => `var(--ygg-spectrum-${hue})`;
-
-export function Section({ title, lede, children }: { title: ReactNode; lede?: ReactNode; children: ReactNode }) {
-  return (
-    <Stack as="section" gap="large" className="section">
-      <Stack gap="xSmall">
-        <Heading level={2}>{title}</Heading>
-        {lede && <Text tone="muted" size="large" className="measure">{lede}</Text>}
-      </Stack>
-      {children}
-    </Stack>
-  );
-}
+import { Code, Container } from '@mozabes/ygg-ui';
 
 export function Page({ children }: { children: ReactNode }) {
   return (
-    <Container size="large">
-      <main>{children}</main>
+    <Container as="main" size="large" className="page">
+      {children}
     </Container>
   );
 }

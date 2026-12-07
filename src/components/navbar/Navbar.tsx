@@ -19,11 +19,13 @@ export type NavbarProps = PropsOf<
     plainLinks?: boolean;
     /** Where the links sit: after the brand (`start`, default) or against the actions (`end`). */
     linksAlign?: 'start' | 'end';
+    /** On a phone, give the links their own row under the brand instead of squeezing them. */
+    wrapLinks?: boolean;
   }
 >;
 
 /** Top navigation bar: brand, links and end content, collapsing on a phone. */
-export function Navbar({ brand, actions, sticky = false, contained = false, plainLinks = false, linksAlign = 'start', children, className, ...rest }: NavbarProps) {
+export function Navbar({ brand, actions, sticky = false, contained = false, plainLinks = false, linksAlign = 'start', wrapLinks = false, children, className, ...rest }: NavbarProps) {
   const content = (
     <>
       {brand && <div className={styles.brand}>{brand}</div>}
@@ -32,7 +34,7 @@ export function Navbar({ brand, actions, sticky = false, contained = false, plai
     </>
   );
   return (
-    <header {...rest} className={cx(styles.navbar, contained && styles.contained, sticky && styles.sticky, plainLinks && styles.plain, className)}>
+    <header {...rest} className={cx(styles.navbar, contained && styles.contained, sticky && styles.sticky, plainLinks && styles.plain, wrapLinks && styles.wrap, className)}>
       {contained ? (
         <Container size={contained === true ? 'large' : contained} className={styles.inner}>
           {content}

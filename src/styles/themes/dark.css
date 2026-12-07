@@ -87,6 +87,12 @@
   --ygg-spectrum-mint: #7be0a0;
   --ygg-spectrum-sky: #4cc9f0;
   --ygg-spectrum-violet: #b18cff;
+  --ygg-solid-coral: #ff5d73;
+  --ygg-solid-amber: #ffc53d;
+  --ygg-solid-mint: #7be0a0;
+  --ygg-solid-sky: #4cc9f0;
+  --ygg-solid-violet: #b18cff;
+  --ygg-solid-label: #121216;
   --ygg-shadow-x-small: 0 1px 2px hsl(220 24% 2% / 0.4);
   --ygg-shadow-small: 0 1px 3px hsl(220 24% 2% / 0.5), 0 1px 2px -1px hsl(220 24% 2% / 0.4);
   --ygg-shadow-medium: 0 4px 8px -2px hsl(220 24% 2% / 0.5), 0 2px 4px -2px hsl(220 24% 2% / 0.4);

@@ -40,3 +40,41 @@
     font-size: var(--ygg-font-size-small);
   }
 }
+
+@layer ygg.variant {
+  /* Bright in every theme, so everything written on it takes the one dark label colour. */
+  .solid {
+    --ygg-body-color: var(--ygg-solid-label);
+    --ygg-text-strong: var(--ygg-solid-label);
+    --ygg-text-muted: var(--ygg-solid-label);
+    border-width: 0;
+    border-radius: var(--ygg-card-solid-radius, 1.5rem);
+    background: var(--ygg-hue-solid, var(--ygg-solid-sky));
+    color: var(--ygg-solid-label);
+    box-shadow: none;
+  }
+  /* A block is often one of a row: let its content fill the height. */
+  .solid > .body {
+    display: flex;
+    flex-direction: column;
+  }
+  .accent {
+    border-block-start: 6px solid var(--ygg-hue, var(--ygg-text-accent));
+  }
+  .dashed {
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+  }
+  .ghost {
+    border: 2px solid transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@layer ygg.state {
+  .card[data-selected] {
+    border-color: var(--ygg-hue, var(--ygg-text-accent));
+  }
+}

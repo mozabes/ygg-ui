@@ -108,3 +108,11 @@
     user-select: none;
   }
 }
+
+@layer ygg.variant {
+  .wrap,
+  .wrap .code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

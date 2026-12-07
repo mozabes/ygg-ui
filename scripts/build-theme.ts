@@ -122,6 +122,7 @@ function themeVars(theme: ThemeSource): Record<string, string> {
     ...flattenRamps('color', theme.semanticColors),
     ...fillVars(theme),
     ...flatten('spectrum', { ...theme.spectrum }),
+    ...flatten('solid', { ...theme.solid }),
     ...flatten('shadow', theme.shadow),
     ...flatten('panel', theme.panel),
     ...flatten('surface', theme.surface),

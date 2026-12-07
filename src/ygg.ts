@@ -35,6 +35,10 @@ export * from './components/splitter/Splitter';
 export * from './components/scroll-area/ScrollArea';
 export * from './components/collapsible/Collapsible';
 export * from './components/card/Card';
+export * from './components/section/Section';
+export * from './components/list/List';
+export * from './components/window-frame/WindowFrame';
+export * from './components/swatch/Swatch';
 export * from './components/affix/Affix';
 
 // Forms

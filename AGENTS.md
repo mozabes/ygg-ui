@@ -67,7 +67,8 @@ is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
   `--ygg-panel-border-color`) or tints (`--ygg-tint-<role>-{background,foreground,border}`), not
   ramp steps, so they survive a theme switch.
 - `--ygg-spectrum-{coral,amber,mint,sky,violet}` tell categories apart (families, chart series).
-  For status use the `success` / `warning` / `danger` variants instead.
+  For status use the `success` / `warning` / `danger` variants instead. For a bright fill under dark
+  text use `--ygg-solid-<hue>` with `--ygg-solid-label`, or a component's `hue` prop.
 - Don't write `grid-template-columns` or `text-overflow` for the common shapes: use `Grid`, `Row`,
   `StatGroup` and `Text lines={n}`. `Grid minColumnWidth` gives columns that stack on a phone.
 - To re-brand, override tokens in one stylesheet, or use `accentVars('#hex')`.

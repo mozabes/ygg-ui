@@ -1,6 +1,6 @@
 {
   "name": "@mozabes/ygg-ui",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "MIT",
   "type": "module",
   "main": "dist/ygg.js",
@@ -36,7 +36,7 @@
     "tokens:validate": "tsx scripts/validate-dtcg.ts",
     "tokens:interop": "node scripts/verify-dtcg-interop.mjs",
     "site": "tsx scripts/build-llms.ts && vite --config site/vite.config.ts",
-    "build-site": "yarn build && tsx scripts/build-llms.ts && vite build --config site/vite.config.ts",
+    "build-site": "yarn build && tsx scripts/build-llms.ts && node bin/ygg-ui.mjs check site/src && vite build --config site/vite.config.ts",
     "preview-site": "vite preview --config site/vite.config.ts"
   },
   "devDependencies": {

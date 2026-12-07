@@ -66,7 +66,6 @@ Treat it as a sign, not a benchmark:
 - `DatePicker` can't jump between years, which hurts for birth dates.
 - `FileUpload` drops files over `maxSize` without saying so, and checks `accept` only in the picker.
 - `NumberInput` can't be empty.
-- There's no ready-made uneven two-column layout.
 - Every component has a description, but many individual props don't.
 
 ## Principles
@@ -148,13 +147,14 @@ function Invite() {
 |---|---|
 | Actions | Button, CopyButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Heading, Text, Kbd, Blockquote, Prose, Highlight, Code, Link, FormatNumber, FormatDate, RelativeTime, FormatBytes |
-| Layout | AppShell, Container, Stack, Grid, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
+| Layout | AppShell, Container, Section, Stack, Grid, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
 | Forms | Form, FormField, Fieldset, Label, Input, Textarea, Select, Combobox, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, FileUpload |
 | Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), DescriptionList, Stat, Timeline, TreeView, Badge, Tag, Avatar, AvatarGroup, Progress (bar and ring), VirtualList, InfiniteScroll |
 | Media | Image, Lightbox, Carousel, MediaPlayer (audio + video) |
 | Feedback | Alert, AlertDialog, Banner, Callout, Toast, Spinner, Skeleton, EmptyState, ErrorState |
 | Overlays | Dialog, Drawer, Sheet, Popover, Tooltip, HoverCard, Dropdown, Menu (+ submenus, checkable items), ContextMenu, CommandPalette, Tour |
 | Navigation | Navbar, Sidebar, NavigationMenu, Menubar, Breadcrumb, Tabs, VerticalTabs, Pagination, Stepper, Accordion, Details, TableOfContents, Dock, BackToTop |
+| Marketing and docs | Hero, Eyebrow, FeatureCard, StatCard, SiteFooter, PrevNext, WindowFrame, Swatch |
 | Utility | VisuallyHidden, FocusTrap, ThemeToggle |
 
 Every component has Storybook stories; run `yarn storybook` to browse them.
@@ -180,7 +180,7 @@ Families: `color-<hue>-<50…950>` (primitive and semantic: primary, success, wa
 neutral, info), `tint-<role>-{background,foreground,border}`, `font-*`, `spacing-*`,
 `border-radius-*`, `shadow-*`, `transition-*`, `z-index-*`, `input-*`, `panel-*`,
 `surface-*`, `body-*`, `text-{strong,muted,faint,accent}`,
-`fill-<role>{,-hover,-active,-label}`, `spectrum-{coral,amber,mint,sky,violet}`.
+`fill-<role>{,-hover,-active,-label}`, `spectrum-{coral,amber,mint,sky,violet}`, `solid-{coral,amber,mint,sky,violet,label}`.
 
 ## Theming
 
@@ -189,6 +189,8 @@ and five spectrum hues that also supply danger, warning, success and info.
 
 - `--ygg-spectrum-*` tells categories apart (component families, chart series). Use the status
   variants for status.
+- `--ygg-solid-*` are the same hues kept bright in every theme, for surfaces under
+  `--ygg-solid-label`. `Card`, `FeatureCard`, `Section` and `Text` take a `hue` prop.
 - `--ygg-fill-<role>` and its `-hover`, `-active`, `-label` are what filled controls paint with.
   They point into the ramp: step 400 under a 950 label on dark, 600 under 50 on light and Omarchy
   (light's warning is the exception: bright 400 under 950).

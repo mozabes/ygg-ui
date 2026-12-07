@@ -18,6 +18,5 @@ export const GAPS = [
   'DatePicker can’t jump between years, which hurts for birth dates.',
   'FileUpload drops files over its size limit without saying so, and only the picker checks file types.',
   'NumberInput can’t be empty.',
-  'There’s no ready-made uneven two-column layout.',
   'Every component has a description, but many individual props don’t.',
 ];

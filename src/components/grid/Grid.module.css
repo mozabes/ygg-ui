@@ -17,3 +17,32 @@
   .gap3xLarge { gap: var(--ygg-spacing-3x-large); }
   .gap4xLarge { gap: var(--ygg-spacing-4x-large); }
 }
+
+@layer ygg.base {
+  .grid > [data-span='full'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@layer ygg.variant {
+  .asideStart,
+  .asideEnd {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 60.01rem) {
+    .asideStart {
+      grid-template-columns: var(--ygg-aside-width) minmax(0, 1fr);
+    }
+    .asideEnd {
+      grid-template-columns: minmax(0, 1fr) var(--ygg-aside-width);
+    }
+    .sticky.asideStart > :first-child,
+    .sticky.asideEnd > :last-child {
+      position: sticky;
+      top: 4.5rem;
+      max-height: calc(100vh - 6rem);
+      overflow: auto;
+    }
+  }
+}

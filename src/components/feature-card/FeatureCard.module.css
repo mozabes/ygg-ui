@@ -36,3 +36,21 @@
     line-height: 1.55;
   }
 }
+
+@layer ygg.variant {
+  .hued {
+    padding: var(--ygg-spacing-x-large);
+    border-radius: var(--ygg-border-radius-x-large);
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--ygg-border-radius-large);
+    background: var(--ygg-hue-solid);
+    color: var(--ygg-solid-label);
+    font-size: 1.6rem;
+    letter-spacing: 0;
+  }
+}

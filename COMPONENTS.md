@@ -40,6 +40,13 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Styled single choice (season switcher) | `Select` (themed open list), `variant="button" inline` for a header control |
 | Flex row/column with gaps | `Stack` (`gap`, `padding`, `direction`, `grow`) |
 | Responsive grid | `Grid minColumnWidth="14rem"` |
+| Side column beside a main one (filters, settings) | `Grid aside="start"` (`asideWidth`, `stickyAside`) |
+| Titled stretch of a page | `Section` (`title`, `lede`) |
+| Bulleted or numbered list | `List items={[...]}` |
+| Code block that scrolls or wraps | `Code block maxHeight="20rem" wrap` |
+| Solid colour block, accent edge, drop area | `Card variant="solid" / "accent" / "dashed"` (`hue`) |
+| A coloured word or legend key | `Text hue`, `Swatch` |
+| Mock app window around a demo | `WindowFrame` |
 | Reading-width page column, centred form (sign-in) | `Container size="xSmall"` |
 
 ## Index
@@ -53,7 +60,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 
 ### Typography
 - **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`).
-- **Code** — inline or block, `copyable`, `lineNumbers`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
+- **Code** — inline or block, `copyable`, `lineNumbers`, `maxHeight`, `wrap`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
 - FormatNumber, FormatDate, RelativeTime, FormatBytes — `Intl` formatting as components.
@@ -62,12 +69,14 @@ at these tools, run `npx --no-install ygg-ui init`.
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
-- **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
+- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline.
+- **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `RowList` adds `<ul>` semantics and hairlines.
-- **Grid** — fixed `columns` or responsive `minColumnWidth`.
+- **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
+- **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
-- **Card** — `header`, `footer`, `image`, `interactive`.
+- **Card** — `header`, `footer`, `image`, `interactive`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`.
 
 ### Forms
 - Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.
@@ -108,14 +117,15 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **NavRail** — desktop icon rail with header/footer slots.
 - **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
 - **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
-- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right.
+- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right; `wrapLinks` gives them their own row on a phone.
 - Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
 - Dock — floating row of icon buttons or links. BackToTop.
 - **PrevNext** — previous / next page links at the foot of a docs page (router links).
 
 ### Marketing and docs pages
-- **Hero** — `eyebrow`, `title` (the `<h1>`), `lede`, `actions`, `align`. **Eyebrow** — the small uppercase label above a heading.
-- **FeatureCard** (`label`, `title`, body) and **StatCard** (`label`, `value`, body) — cards for feature and number grids; lay them out with `Grid`.
+- **Hero** — `eyebrow`, `title` (the `<h1>`), `lede`, `actions`, `align`, `size` (`small`, `compact`, `display`), `marker`, `art`, `contained`. **Eyebrow** — the small uppercase label above a heading.
+- **FeatureCard** (`label`, `title`, `hue`, body) and **StatCard** (`label`, `value`, body) — cards for feature and number grids; lay them out with `Grid`.
+- **WindowFrame** — a mock app window around a demo or screenshot. **Swatch** — a small square of one hue, for a legend or a marker.
 - **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children; `contained` aligns it to a Container.
 
 ### Utility
@@ -149,6 +159,7 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 ### Styling
 
 - **Categories, not status**: `--ygg-spectrum-{coral,amber,mint,sky,violet}` for families, series and calendars.
+  For a bright fill under dark text use `--ygg-solid-<hue>` with `--ygg-solid-label`. Components take a `hue` prop.
 - **Filled surfaces** you draw yourself use `--ygg-fill-<role>` with `--ygg-fill-<role>-label`.
 - **One accent, whole palette**: `accentVars('#e8452c')` (from `@mozabes/ygg-ui`) returns the primary ramp
   as CSS variables; spread it into `style` (on a subtree also add `className="ygg-accent"` so the tinted

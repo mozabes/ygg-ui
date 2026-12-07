@@ -1,7 +1,7 @@
 // A small app made of ygg-ui, so a change to a token shows up everywhere it is used.
 import {
   Alert, Avatar, Button, Card, Checkbox, Code, Dialog, Dropdown, Heading, Input, Link, Menu, MenuItem, Progress, Range,
-  Select, SimpleTable, Stack, Stat, StatGroup, Switch, Tabs, Tag, Text,
+  Select, SimpleTable, Stack, Stat, StatGroup, Switch, Tabs, Tag, Text, WindowFrame,
 } from '@mozabes/ygg-ui';
 import { useState, type CSSProperties } from 'react';
 import { FONTS, LIBRARY_BASE, tokensFor, type Settings } from './settings';
@@ -9,8 +9,7 @@ import { FONTS, LIBRARY_BASE, tokensFor, type Settings } from './settings';
 export function SampleWindow({ settings }: { settings: Settings }) {
   const [dialog, setDialog] = useState(false);
   return (
-    <div className={`ygg-theme-${settings.mode} ygg-accent window`} style={{ ...LIBRARY_BASE, ...(settings.heading === settings.body && { '--ygg-font-display': FONTS[settings.heading] }), ...tokensFor(settings) } as CSSProperties}>
-      <div className="titleBar" aria-hidden="true"><i /><i /><i /></div>
+    <WindowFrame className={`ygg-theme-${settings.mode} ygg-accent`} style={{ ...LIBRARY_BASE, ...(settings.heading === settings.body && { '--ygg-font-display': FONTS[settings.heading] }), ...tokensFor(settings) } as CSSProperties}>
       <Stack gap="large" padding="large">
         <Stack direction="row" gap="medium" align="center" justify="between" wrap>
           <Stack direction="row" gap="small" align="center">
@@ -53,6 +52,6 @@ export function SampleWindow({ settings }: { settings: Settings }) {
       <Dialog open={dialog} onClose={() => setDialog(false)} label="Add player" footer={<Button variant="primary" onClick={() => setDialog(false)}>Add player</Button>}>
         <Input label="Name" placeholder="Sam Poe" />
       </Dialog>
-    </div>
+    </WindowFrame>
   );
 }

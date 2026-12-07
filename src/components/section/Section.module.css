@@ -1,0 +1,35 @@
+@layer ygg.base {
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-large);
+    min-width: 0;
+    scroll-margin-top: 5rem;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-x-small);
+  }
+  .lede {
+    max-width: 62ch;
+  }
+  .rule {
+    padding-block-end: var(--ygg-spacing-x-small);
+    border-block-end: 6px solid var(--ygg-hue, var(--ygg-panel-border-color));
+  }
+}
+
+@layer ygg.size {
+  .large {
+    margin-block-start: var(--ygg-section-space, 4.5rem);
+    gap: var(--ygg-spacing-x-large);
+  }
+  .large .title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: var(--ygg-font-weight-bold);
+  }
+  .medium {
+    margin-block-start: var(--ygg-section-space, var(--ygg-spacing-3x-large));
+  }
+}

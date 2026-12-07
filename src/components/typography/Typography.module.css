@@ -158,3 +158,17 @@
   .weightSemibold { font-weight: var(--ygg-font-weight-semibold); }
   .weightBold { font-weight: var(--ygg-font-weight-bold); }
 }
+
+@layer ygg.variant {
+  .sizeInherit {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+}
+
+@layer ygg.state {
+  .hued {
+    color: var(--ygg-hue);
+  }
+}

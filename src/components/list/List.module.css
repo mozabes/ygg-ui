@@ -1,0 +1,10 @@
+@layer ygg.base {
+  .list {
+    display: grid;
+    gap: var(--ygg-spacing-2x-small);
+    margin: 0;
+    padding-inline-start: 1.2em;
+    font-family: var(--ygg-font-sans);
+    line-height: var(--ygg-line-height-normal);
+  }
+}

@@ -1,4 +1,4 @@
-import { Button, Card, Code, ColorPicker, Heading, Range, Select, Stack, Text, ToggleGroup } from '@mozabes/ygg-ui';
+import { Button, Card, Code, ColorPicker, Grid, Heading, Range, ScrollArea, Select, Stack, Text, ToggleGroup } from '@mozabes/ygg-ui';
 import { useState } from 'react';
 import { SampleWindow } from './SampleWindow';
 import { cssFor, DEFAULTS, FONTS, PRESETS, type FontName, type Settings } from './settings';
@@ -41,13 +41,13 @@ export function Studio() {
     <Stack gap="large">
       <Stack direction="row" gap="medium" wrap align="center">
         <Text weight="semibold">Start from</Text>
-        <div className="scrollX">
+        <ScrollArea direction="horizontal" aria-label="Presets" className="presets">
           <ToggleGroup aria-label="Presets" value={preset} onChange={(v) => v && load(v)} options={Object.keys(PRESETS).map((p) => ({ value: p, label: p }))} />
-        </div>
+        </ScrollArea>
         <Button variant="neutral" onClick={() => load('Default')}>Reset</Button>
       </Stack>
 
-      <div className="studio">
+      <Grid aside="start" asideWidth="19rem" stickyAside gap="large">
         <Card className="controls">
           <Stack gap="large">
             <Stack gap="small">
@@ -84,7 +84,7 @@ export function Studio() {
           </Stack>
         </Card>
         <SampleWindow settings={settings} />
-      </div>
+      </Grid>
 
       <Stack gap="small">
         <Heading level={2} size="xLarge">Your stylesheet</Heading>
@@ -92,7 +92,7 @@ export function Studio() {
           Load it after the library’s styles. This is everything the window above is using.
           {settings.mode === 'light' && <> It applies when <Code>{'<html>'}</Code> has the class <Code>ygg-theme-light</Code>.</>}
         </Text>
-        <Code block copyable language="css" className="longDoc">{cssFor(settings)}</Code>
+        <Code block copyable language="css" maxHeight="32rem">{cssFor(settings)}</Code>
       </Stack>
     </Stack>
   );

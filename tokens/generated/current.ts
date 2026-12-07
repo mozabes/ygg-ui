@@ -97,6 +97,14 @@ export const omarchyCurrent: ThemeSource = {
     "sky": "#449dab",
     "violet": "#ad8ee6",
   },
+  "solid": {
+    "coral": "#f7768e",
+    "amber": "#e0af68",
+    "mint": "#9ece6a",
+    "sky": "#449dab",
+    "violet": "#ad8ee6",
+    "label": "#1a1b26",
+  },
   "shadow": {
     "xSmall": "0 1px 2px hsl(220 24% 2% / 0.4)",
     "small": "0 1px 3px hsl(220 24% 2% / 0.5), 0 1px 2px -1px hsl(220 24% 2% / 0.4)",

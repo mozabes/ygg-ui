@@ -1,4 +1,4 @@
-import { amberLight, charcoal, coral, ink, mint, sky, spectrumLight } from './bifrost';
+import { amberLight, charcoal, coral, ink, mint, sky, spectrumDark, spectrumLight } from './bifrost';
 import type { ThemeSource } from '../theme-types';
 import { tintsFromRamps } from '../tints';
 
@@ -11,6 +11,7 @@ const lightBase: Omit<ThemeSource, 'tints'> = {
   // Warning is the exception: bright yellow under a dark label.
   fillByRole: { warning: { rest: '400', hover: '300', active: '500', label: '950' } },
   spectrum: spectrumLight,
+  solid: { ...spectrumDark, label: '#121216' },
   shadow: {
     xSmall: '0 1px 2px hsl(0 0% 0% / 0.06)',
     small: '0 1px 2px hsl(0 0% 0% / 0.12)',

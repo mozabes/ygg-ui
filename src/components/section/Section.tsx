@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import { hueClass, type Hue } from '../../internal/hue';
+import type { PropsOf } from '../../internal/props';
+import { Heading, Text } from '../typography/Typography';
+import styles from './Section.module.css';
+
+export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
+  /** The section's `<h2>`. */
+  title: ReactNode;
+  /** A sentence under the title. */
+  lede?: ReactNode;
+  /** `large` for a marketing page, `medium` for a long reference page. */
+  size?: 'medium' | 'large';
+  /** Underline the title in a spectrum hue. */
+  hue?: Hue;
+  /** Underline the title (in `hue`, or the border colour). */
+  rule?: boolean;
+};
+
+/** A titled stretch of a page, with space above it. Give it an `id` to link to it. */
+export function Section({ title, lede, size = 'large', hue, rule = false, children, className, ...rest }: SectionProps) {
+  return (
+    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), className)}>
+      <div className={cx(styles.head, (rule || hue) && styles.rule)}>
+        <Heading level={2} className={styles.title}>{title}</Heading>
+        {lede && <Text size="large" tone="muted" className={styles.lede}>{lede}</Text>}
+      </div>
+      {children}
+    </section>
+  );
+}

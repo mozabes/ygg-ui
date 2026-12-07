@@ -1,4 +1,4 @@
-import { Code, Heading, SearchInput, Select, SimpleTable, Stack, Text } from '@mozabes/ygg-ui';
+import { Code, Heading, ScrollArea, SearchInput, Select, SimpleTable, Stack, Text } from '@mozabes/ygg-ui';
 import { useMemo, useState, type ReactNode } from 'react';
 import { tokenNames } from '../../../src/tokens';
 
@@ -16,6 +16,7 @@ const FAMILIES = [
   ['Filled controls', '--ygg-fill-<role>{,-hover,-active,-label}', 'Buttons, checks, pressed toggles'],
   ['Status tints', '--ygg-tint-<role>-{background,foreground,border}', 'Alerts, tags, toasts'],
   ['Categories', '--ygg-spectrum-{coral,amber,mint,sky,violet}', 'Chart series, calendars'],
+  ['Solid hues', '--ygg-solid-{coral,amber,mint,sky,violet,label}', 'Bright fills under dark text'],
   ['Surfaces', '--ygg-{body,panel,surface,input}-*', 'Page, cards, fields'],
   ['Text', '--ygg-text-{strong,muted,faint,accent}', 'Headings, help text, links'],
   ['Type', '--ygg-font-*, --ygg-font-size-*, --ygg-line-height-*', 'Families, scale, weights'],
@@ -39,12 +40,10 @@ const COMPONENT_TOKENS = [
 
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
-    <div className="scrollX">
-      <SimpleTable bordered>
-        <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r) => <tr key={r[0] + r[1]}>{r.map((c, i) => <td key={i}>{c.startsWith('--') ? <Code>{c}</Code> : c}</td>)}</tr>)}</tbody>
-      </SimpleTable>
-    </div>
+    <SimpleTable>
+      <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => <tr key={r[0] + r[1]}>{r.map((c, i) => <td key={i}>{c.startsWith('--') ? <Code>{c}</Code> : c}</td>)}</tr>)}</tbody>
+    </SimpleTable>
   );
 }
 
@@ -62,7 +61,7 @@ function TokenSearch() {
           {prefixes.map((p) => <option key={p}>{p}</option>)}
         </Select>
       </Stack>
-      <div className="tokenList">
+      <ScrollArea height="22rem" direction="both" aria-label="Tokens">
         <SimpleTable density="compact">
           <thead><tr><th>Token</th><th>Value on this page</th></tr></thead>
           <tbody>
@@ -71,7 +70,7 @@ function TokenSearch() {
             ))}
           </tbody>
         </SimpleTable>
-      </div>
+      </ScrollArea>
       {found.length === 0 && <Text tone="muted">No token has that in its name.</Text>}
     </Stack>
   );

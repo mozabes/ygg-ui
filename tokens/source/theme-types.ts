@@ -130,4 +130,6 @@ export interface ThemeSource extends ChromeTokens {
   /** Roles whose filled controls need different steps from `fill`. */
   fillByRole?: Partial<Record<'primary' | 'success' | 'warning' | 'danger', FillSteps>>;
   spectrum: Spectrum;
+  /** The spectrum bright enough to fill a surface under `label`, which reads on every one of them. */
+  solid: Spectrum & { label: string };
 }

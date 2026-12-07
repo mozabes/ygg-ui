@@ -31,6 +31,14 @@ export function fromOmarchy(source: OmarchySource): ThemeSource {
       sky: source.color6 || source.color4,
       violet: source.color5 || source.accent,
     },
+    solid: {
+      coral: source.color1,
+      amber: source.color3,
+      mint: source.color2,
+      sky: source.color6 || source.color4,
+      violet: source.color5 || source.accent,
+      label: source.background,
+    },
     shadow: dark.shadow,
     panel: {
       backgroundColor: source.color0,

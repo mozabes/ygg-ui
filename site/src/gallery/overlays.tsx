@@ -1,4 +1,5 @@
 import {
+Card,
   Alert, AlertDialog, Banner, Button, Callout, CommandPalette, ContextMenu, Dialog, Drawer, Dropdown, EmptyState,
   ErrorState, HoverCard, Menu, MenuDivider, MenuItem, Popover, Sheet, Skeleton, Spinner, Stack, Text, Tooltip, Tour,
   useToast,
@@ -34,7 +35,7 @@ export const OVERLAYS: Demo[] = [
   { id: 'hover-card', name: 'HoverCard', render: () => <HoverCard trigger={<Button variant="text">@falcons</Button>}><Text>Under 7s, spring season.</Text></HoverCard> },
   { id: 'dropdown', name: 'Dropdown', render: () => <Dropdown trigger={<Button caret>Actions</Button>}>{MENU}</Dropdown> },
   { id: 'menu', name: 'Menu', render: () => MENU },
-  { id: 'context-menu', name: 'ContextMenu', render: () => <ContextMenu menu={MENU}><Stack padding="large" className="dropZone"><Text align="center">Right-click here</Text></Stack></ContextMenu> },
+  { id: 'context-menu', name: 'ContextMenu', render: () => <ContextMenu menu={MENU}><Card variant="dashed"><Text align="center">Right-click here</Text></Card></ContextMenu> },
   { id: 'command-palette', name: 'CommandPalette', render: () => <Opens label="Open command palette">{(open, close) => <CommandPalette hotkey="" open={open} onOpenChange={(o) => !o && close()} commands={[{ id: 'new', label: 'New game', onSelect: close }, { id: 'invite', label: 'Invite a player', onSelect: close }]} />}</Opens> },
   { id: 'tour', name: 'Tour', render: () => <Opens label="Start the tour">{(open, close) => <Tour open={open} onClose={close} steps={[{ title: 'Welcome', content: 'A short walk around.' }, { title: 'That’s it', content: 'Two steps is plenty.' }]} />}</Opens> },
   { id: 'toast', name: 'Toast', render: () => <Toasts /> },
