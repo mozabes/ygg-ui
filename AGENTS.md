@@ -76,6 +76,7 @@ is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
 ## Part names
 
 Some components name their parts with `data-slot`: `Tabs`, `Dialog`, `AlertDialog`, `Drawer` and `Select` so far.
+The convention is similar to [UI SDK](https://ui-sdk.dev)'s, adopted so agents can look parts up.
 To restyle or find a part, select on it, never on a class name (they are hashed) or on DOM nesting.
 State is the ARIA or native attribute:
 
