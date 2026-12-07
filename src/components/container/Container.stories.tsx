@@ -37,3 +37,18 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+export const CustomWidth: StoryObj<typeof Container> = {
+  render: () => (
+    <div style={{ ['--ygg-container-max' as string]: '40rem', ['--ygg-container-gutter' as string]: '28px' }}>
+      <Container size="custom" data-testid="c">
+        Width and gutter come from --ygg-container-max and --ygg-container-gutter.
+      </Container>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector('[data-testid="c"]') as HTMLElement;
+    const cs = getComputedStyle(el);
+    if (cs.maxWidth !== '640px' || cs.paddingLeft !== '28px') throw new Error(`got ${cs.maxWidth} / ${cs.paddingLeft}`);
+  },
+};

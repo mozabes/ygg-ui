@@ -1,7 +1,7 @@
 @layer ygg.base {
   .container {
     width: 100%;
-    padding-inline: var(--ygg-spacing-medium);
+    padding-inline: var(--ygg-container-gutter, var(--ygg-spacing-medium));
     box-sizing: border-box;
   }
 
@@ -28,5 +28,9 @@
   }
   .full {
     max-width: none;
+  }
+  /* `size="custom"`: the app sets the width, usually once in its theme stylesheet. */
+  .custom {
+    max-width: var(--ygg-container-max, 72rem);
   }
 }

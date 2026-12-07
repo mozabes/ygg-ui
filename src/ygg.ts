@@ -67,6 +67,7 @@ export * from './components/file-upload/FileUpload';
 
 // Data display
 export * from './components/table/Table';
+export * from './components/simple-table/SimpleTable';
 export * from './components/description-list/DescriptionList';
 export * from './components/stat/Stat';
 export * from './components/stat-group/StatGroup';

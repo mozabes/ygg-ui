@@ -24,6 +24,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 | Photo with initials fallback | `Avatar` (`image`, `initials`, `label`) |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
 | Key/value facts | `DescriptionList` |
+| Docs-style table you write as markup (cells hold anything) | `SimpleTable` |
 | Data table, sortable | `Table` (+ `StatusCell`, `NumberCell`, `UserCell`, ...) |
 | Headline number | `Stat` |
 | "Are you sure?" | `AlertDialog`, never `window.confirm` |
@@ -61,7 +62,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
-- **Container** — max-width column (`xSmall`..`xLarge`, `full`).
+- **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `RowList` adds `<ul>` semantics and hairlines.
 - **Grid** — fixed `columns` or responsive `minColumnWidth`.
@@ -78,6 +79,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - FileUpload — drop zone + list.
 
 ### Data display
+- **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`; `data-align="end"` on a cell right-aligns a number. Use `Table` for sorting/selection.
 - **Table** — columns/rows, sorting, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
@@ -162,3 +164,15 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 - Lint it: `@mozabes/ygg-ui/stylelint` is a shareable stylelint config that enforces the above
   (install `stylelint` in the app, then `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` scoped to
   `**/*.module.css`). Token violations are errors; hand-written `grid-template-columns` / ellipsis / line-clamp are warnings pointing at the primitive.
+
+## Smaller CSS (per-component entry points)
+
+`@mozabes/ygg-ui/styles` is everything (~170 kB). To ship only what an app uses, import the base once, then one stylesheet per component you render (each already includes the CSS of what it builds on):
+
+```ts
+import '@mozabes/ygg-ui/css/base.css';   // layer order, tokens, themes, page defaults
+import '@mozabes/ygg-ui/css/button.css';
+import '@mozabes/ygg-ui/css/simple-table.css';
+```
+
+Names are the component folders in `src/components/`. Forgetting one leaves that component unstyled. Class names match the full build, so mixing both is harmless.

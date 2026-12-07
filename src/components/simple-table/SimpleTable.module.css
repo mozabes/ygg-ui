@@ -1,0 +1,63 @@
+@layer ygg.base {
+  .frame {
+    overflow-x: auto;
+    border-radius: var(--ygg-border-radius-medium, 0.5rem);
+  }
+  .bordered {
+    border: 1px solid var(--ygg-panel-border-color);
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--ygg-font-sans);
+    color: var(--ygg-text-strong-color, var(--ygg-body-color));
+    --cell-y: var(--ygg-spacing-small);
+    --cell-x: var(--ygg-spacing-medium);
+  }
+  .table :is(th, td) {
+    padding: var(--cell-y) var(--cell-x);
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid var(--ygg-surface-border-soft-color, var(--ygg-panel-border-color));
+  }
+  .table :is(th, td)[data-align='end'] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .table :is(th, td)[data-align='center'] {
+    text-align: center;
+  }
+  .table thead th {
+    font-size: var(--ygg-font-size-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-muted-color);
+    background: var(--ygg-surface-raised-color);
+    white-space: nowrap;
+  }
+  .table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .caption {
+    padding: var(--cell-y) var(--cell-x);
+    text-align: start;
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-text-muted-color);
+  }
+}
+
+@layer ygg.size {
+  .compact {
+    --cell-y: var(--ygg-spacing-x-small);
+    --cell-x: var(--ygg-spacing-small);
+  }
+  .relaxed {
+    --cell-y: var(--ygg-spacing-medium);
+    --cell-x: var(--ygg-spacing-large);
+  }
+}
+
+@layer ygg.variant {
+  .striped tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--ygg-surface-raised-color) 55%, transparent);
+  }
+}

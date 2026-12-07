@@ -1,6 +1,6 @@
 {
   "name": "@mozabes/ygg-ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "license": "MIT",
   "type": "module",
   "main": "dist/ygg.js",
@@ -11,6 +11,7 @@
       "import": "./dist/ygg.js"
     },
     "./styles": "./dist/ygg.css",
+    "./css/*": "./dist/css/*",
     "./stylelint": "./stylelint/index.js",
     "./COMPONENTS.md": "./COMPONENTS.md",
     "./tokens": {
@@ -20,7 +21,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "yarn tokens:build && vite build && tsc --emitDeclarationOnly",
+    "build": "yarn tokens:build && vite build && tsc --emitDeclarationOnly && yarn build:css-entries",
+    "build:css-entries": "vite build -c vite.modules.config.ts && tsx scripts/build-css-entries.ts && rm -rf dist-modules",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
