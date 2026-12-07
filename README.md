@@ -1,13 +1,73 @@
 # ygg-ui
 
-A React component library with no dependencies beyond React. About 100 components, a generated
-design-token system, and themes (dark, light, and your live Omarchy desktop theme).
+React components for people and their agents, with no dependencies beyond React. About 100
+components, a generated design-token system, and themes (dark, light, and your live Omarchy
+desktop theme).
 
 ```bash
 npm install @mozabes/ygg-ui
 ```
 
-**Storybook:** https://mozabes.github.io/ygg-ui/ · **Component index:** [COMPONENTS.md](COMPONENTS.md)
+**Site:** https://mozabes.github.io/ygg-ui/ · **Storybook:** https://mozabes.github.io/ygg-ui/storybook/
+
+## For agents
+
+Agents invent buttons when they can't tell one exists, and guess props when they can't read them.
+The package ships a `ygg-ui` command so they can look things up and check their work. It runs from
+`node_modules` and needs nothing else.
+
+```bash
+npx ygg-ui init                        # add these steps to the project's AGENTS.md / CLAUDE.md
+npx ygg-ui search delete confirmation  # find a component by what you're building
+npx ygg-ui docs Table Dialog           # props, defaults, types and a compiled example
+npx ygg-ui recipe list                 # a whole screen: sign-in, list, settings or dashboard
+npx ygg-ui tokens spacing              # design token names
+npx ygg-ui check                       # what the type checker can't catch
+```
+
+| `check` reports | Example message |
+|---|---|
+| A token that doesn't exist | `--ygg-spacing-mediun` … Did you mean `--ygg-spacing-medium`? |
+| A control built by hand | `<button>`: use Button (or Toggle, CopyButton) |
+| Browser dialogs | `window.confirm`: use AlertDialog or useConfirm |
+| Literal colours and sizes in CSS modules, colours in inline `style` | Use a `--ygg-*` token |
+| Another component library | ygg-ui covers this |
+
+It reads text, so a clean run doesn't prove the UI is right. `ygg-allow` on a line (or the line
+above) marks a deliberate exception.
+
+Also shipped: [`AGENTS.md`](AGENTS.md) (setup, conventions, common mistakes),
+[`COMPONENTS.md`](COMPONENTS.md) (one line per component), and on the site `llms.txt`,
+`llms-full.txt` and every reference at its own URL. The references are generated from the source by
+`yarn build`, which fails if an example stops compiling.
+
+### Does it help?
+
+A small before-and-after test: fresh agents built the same three screens (a roster, settings and a
+dashboard) with the package as it was and with the tooling above.
+
+| Totals for the three screens | Before | After |
+|---|---|---|
+| Tool calls | 49 | 23 |
+| Tokens | 286k | 178k |
+| Agent time, summed | 382 s | 192 s |
+| Agents that read type definitions or built code | 3 of 3 | 0 of 3 |
+
+Treat it as a sign, not a benchmark:
+
+- One run per screen.
+- The recipes were written knowing the three tasks, which flatters "after".
+- The command, the doc corrections and some bug fixes arrived together, so it can't say which helped.
+- `check` made no difference: the code was clean under it both times.
+- Every screen type-checked, but none was rendered and looked at.
+
+### Not there yet
+
+- `DatePicker` can't jump between years, which hurts for birth dates.
+- `FileUpload` drops files over `maxSize` without saying so, and checks `accept` only in the picker.
+- `NumberInput` can't be empty.
+- There's no ready-made uneven two-column layout.
+- Every component has a description, but many individual props don't.
 
 ## Principles
 
@@ -34,7 +94,8 @@ all themes and the component styles.
 import '@mozabes/ygg-ui/styles';
 ```
 
-Dark is the default. Switch theme with a class on `<html>` or `<body>`:
+With no theme class the page follows the system's light or dark setting (dark without a preference).
+Pin one with a class on `<html>` or `<body>`:
 
 ```ts
 document.documentElement.classList.add('ygg-theme-light');
@@ -72,9 +133,11 @@ function Invite() {
 - `ref` and the remaining native props go on its main element. For form controls that is the
   native control, so `ref.current.focus()`, `name`, `autoComplete`, `onBlur` and friends work as
   they would on a bare `<input>`.
-- Form controls share `label`, `helpText`, `error` and `required`, and `size` is
-  `small | medium | large` everywhere.
-- Floating things take `placement`: `top | bottom | left | right`, each with `-start` / `-end`.
+- Text fields, `Select`, `Combobox` and the date pickers take `label`, `helpText` and `error`;
+  `Switch`, `Checkbox` and `Radio` take `label` and `helpText`. Others differ.
+- `size` on controls is `small | medium | large`.
+- Floating panels (Popover, Dropdown, Tooltip) take `placement`: `top | bottom | left | right`, each
+  with `-start` / `-end`. `Drawer` takes `start | end | top | bottom`.
 - Open/close state is `open` / `defaultOpen` / `onOpenChange`; values are `value` /
   `defaultValue` / `onChange`.
 - Dates are plain `YYYY-MM-DD` strings, so they never carry a time zone.
@@ -116,9 +179,24 @@ ctx.fillStyle = readToken('color-primary-500'); // the live computed value, for 
 Families: `color-<hue>-<50…950>` (primitive and semantic: primary, success, warning, danger,
 neutral, info), `tint-<role>-{background,foreground,border}`, `font-*`, `spacing-*`,
 `border-radius-*`, `shadow-*`, `transition-*`, `z-index-*`, `input-*`, `panel-*`,
-`surface-*`, `body-*`, `text-{strong,muted,faint,accent}`.
+`surface-*`, `body-*`, `text-{strong,muted,faint,accent}`,
+`fill-<role>{,-hover,-active,-label}`, `spectrum-{coral,amber,mint,sky,violet}`.
 
 ## Theming
+
+The default palette is charcoal surfaces, a near-white primary on dark and near-black on light,
+and five spectrum hues that also supply danger, warning, success and info.
+
+- `--ygg-spectrum-*` tells categories apart (component families, chart series). Use the status
+  variants for status.
+- `--ygg-fill-<role>` and its `-hover`, `-active`, `-label` are what filled controls paint with.
+  They point into the ramp: step 400 under a 950 label on dark, 600 under 50 on light and Omarchy
+  (light's warning is the exception: bright 400 under 950).
+  If you override only some steps of a ramp, override the ones your theme's fills use.
+
+> **Upgrading from 1.2:** the colours changed, and dark-theme filled controls moved from ramp step
+> 600 to 400. `FormatDate` and `RelativeTime` now read a `YYYY-MM-DD` string as that local day (it
+> showed a day early west of UTC), and `ActionsCell` accepts icon components such as `<TrashIcon />`.
 
 Themes are generated from TypeScript sources by `yarn tokens:build`:
 `tokens/source/themes/{dark,light}.ts`, plus Omarchy themes derived from terminal palettes. On a
@@ -134,7 +212,7 @@ picked rather than baking in colours.
 Where a theme needs more than colour (a gradient, a glow, a weight), optional component tokens
 override single components and fall back to the normal tokens when unset:
 `--ygg-body-background`, `--ygg-button-{primary,success,warning,danger}-*`,
-`--ygg-button-font-weight`, `--ygg-button-border-radius`, `--ygg-card-{background,shadow,body-padding}`
+`--ygg-button-font-weight`, `--ygg-button-border-radius`, `--ygg-font-display` (headings), `--ygg-card-{background,shadow,body-padding}`
 and `--ygg-tabs-{active-color,pill-background,pill-active-background,pill-active-shadow}`.
 The Theming story (`src/stories/Theming.stories.tsx`) is the worked example; the full table
 is in `CLAUDE.md`.
@@ -146,13 +224,16 @@ Uses Yarn 4 with a regular `node_modules` (see `.yarnrc.yml`).
 ```bash
 yarn install
 yarn storybook        # http://localhost:6006
+yarn site             # the showcase site, http://localhost:5192/ygg-ui/
 yarn typecheck
 yarn vitest run       # every story as a test, in headless Chromium
-yarn build            # tokens:build, then dist/
+yarn build            # tokens:build, then dist/ and the agent references
+yarn build-site       # runs yarn build, then the site
 ```
 
 Component layout: `src/components/<name>/<Name>.tsx` + `<Name>.module.css` + `<Name>.stories.tsx`.
-Shared machinery lives in `src/internal/` (overlays, field shell, roving focus, icons) and
+The showcase site is `site/`; it is built from the library's own source. The `ygg-ui` command is
+`bin/`, and `examples/` holds the compiled examples and recipes. Shared machinery lives in `src/internal/` (overlays, field shell, roving focus, icons) and
 `src/hooks/`.
 
 ## License

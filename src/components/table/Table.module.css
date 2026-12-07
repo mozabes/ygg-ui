@@ -103,7 +103,7 @@
   .check {
     width: 1rem;
     height: 1rem;
-    accent-color: var(--ygg-color-primary-600);
+    accent-color: var(--ygg-fill-primary);
     cursor: pointer;
   }
   .empty {

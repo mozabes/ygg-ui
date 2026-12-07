@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
+import { fromISO } from '../calendar/dates';
 
 /**
  * Locale-aware formatting components on the browser's Intl APIs. Each renders plain text
  * (FormatDate / RelativeTime render a <time> with a machine-readable dateTime).
  */
+
+/** A `YYYY-MM-DD` string is that day where the reader is; `new Date()` would read it as UTC midnight. */
+const toDate = (value: Date | string | number) => (typeof value === 'string' && fromISO(value)) || new Date(value);
 
 export interface FormatNumberProps extends Intl.NumberFormatOptions {
   value: number;
@@ -22,10 +26,10 @@ export interface FormatDateProps extends Intl.DateTimeFormatOptions {
 
 /** Defaults to `dateStyle: 'medium'` when no other options are given. */
 export function FormatDate({ value, locale, ...options }: FormatDateProps) {
-  const d = new Date(value);
+  const d = toDate(value);
   if (Number.isNaN(d.getTime())) return null;
   const opts = Object.keys(options).length ? options : { dateStyle: 'medium' as const };
-  return <time dateTime={d.toISOString()}>{new Intl.DateTimeFormat(locale, opts).format(d)}</time>;
+  return <time dateTime={typeof value === 'string' && fromISO(value) ? value : d.toISOString()}>{new Intl.DateTimeFormat(locale, opts).format(d)}</time>;
 }
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -38,8 +42,9 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['second', 1],
 ];
 
+/** Text such as "3 hours ago" or "in 2 days". */
 export function relativeTime(value: Date | string | number, locale?: string, now = Date.now()) {
-  const seconds = (new Date(value).getTime() - now) / 1000;
+  const seconds = (toDate(value).getTime() - now) / 1000;
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   for (const [unit, size] of UNITS) {
     if (Math.abs(seconds) >= size || unit === 'second') return rtf.format(Math.round(seconds / size), unit);
@@ -62,7 +67,7 @@ export function RelativeTime({ value, locale, refresh = 60000 }: RelativeTimePro
     const id = setInterval(() => setNow(Date.now()), refresh);
     return () => clearInterval(id);
   }, [refresh]);
-  const d = new Date(value);
+  const d = toDate(value);
   if (Number.isNaN(d.getTime())) return null;
   return (
     <time dateTime={d.toISOString()} title={new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'short' }).format(d)}>
@@ -79,6 +84,7 @@ export interface FormatBytesProps {
   maximumFractionDigits?: number;
 }
 
+/** A byte count as text such as "1.5 MB". */
 export function formatBytes(value: number, { locale, base = 1024, maximumFractionDigits = 1 }: Omit<FormatBytesProps, 'value'> = {}) {
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'petabyte'];
   let i = 0;

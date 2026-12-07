@@ -12,6 +12,7 @@ export type DividerProps = PropsOf<
   }
 >;
 
+/** Horizontal or vertical separator line. */
 export function Divider({ vertical = false, spacing = 'medium', className, ...rest }: DividerProps) {
   return (
     <hr

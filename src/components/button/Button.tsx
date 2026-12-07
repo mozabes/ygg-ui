@@ -55,6 +55,7 @@ const circleSizeStyles: Record<ButtonSize, string> = {
   large: styles.circleLarge,
 };
 
+/** Button in filled, outline or ghost variants, with icons, loading state and `href` to act as a link. */
 export function Button({
   variant = 'default',
   size = 'medium',

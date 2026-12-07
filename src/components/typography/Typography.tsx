@@ -27,6 +27,7 @@ export type HeadingProps = PropsOf<
 
 const LEVEL_SIZE: Record<HeadingLevel, TextSize> = { 1: '3xLarge', 2: '2xLarge', 3: 'xLarge', 4: 'large', 5: 'medium', 6: 'small' };
 
+/** Heading, h1 to h6, with size and tone independent of the level. */
 export function Heading({ level = 2, size, tone = 'strong', display = false, lines, className, style, ...rest }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
   return (
@@ -63,6 +64,7 @@ export type TextProps = PropsOf<
   }
 >;
 
+/** Body text with size, tone, weight, alignment and truncation (`lines`). */
 export function Text({ as: Tag = 'p', size = 'medium', tone = 'default', weight, mono = false, lines, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
@@ -90,6 +92,7 @@ export function Kbd({ className, ...rest }: PropsOf<'kbd'>) {
 
 export type BlockquoteProps = PropsOf<'blockquote', { cite?: string; attribution?: ReactNode }>;
 
+/** A quotation, with an optional attribution line. */
 export function Blockquote({ attribution, children, className, ...rest }: BlockquoteProps) {
   return (
     <figure className={cx(styles.figure, className)}>

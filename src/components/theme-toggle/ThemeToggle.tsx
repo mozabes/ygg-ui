@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '../button/Button';
+import { MoonIcon, SunIcon } from '../icon/Icon';
 
 const STORAGE_KEY = 'ygg-theme';
 
@@ -12,7 +13,7 @@ export interface ThemeToggleProps {
   auto?: boolean;
   defaultTheme?: string;
   onChange?: (theme: string) => void;
-  /** Element that carries the `ygg-theme-<name>` class. Default: <body>. */
+  /** Element that carries the `ygg-theme-<name>` class. Default: <body>. Prefer `html`, so the page background follows too. */
   target?: 'body' | 'html';
   className?: string;
 }
@@ -52,7 +53,8 @@ export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = fals
       onClick={() => setTheme(themes[(themes.indexOf(theme) + 1) % themes.length])}
       aria-label={`Switch theme (current: ${theme})`}
     >
-      {theme.charAt(0).toUpperCase()}
+      {/* Icons for the built-in pair; other themes and "auto" show their initial. */}
+      {theme === 'dark' ? <MoonIcon /> : theme === 'light' ? <SunIcon /> : theme.charAt(0).toUpperCase()}
     </Button>
   );
 }

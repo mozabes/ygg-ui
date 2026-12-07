@@ -17,6 +17,7 @@
   }
   .title {
     margin: 0;
+    font-family: var(--ygg-font-display, var(--ygg-font-sans));
     font-size: var(--ygg-font-size-large);
     font-weight: var(--ygg-font-weight-semibold);
     color: var(--ygg-text-strong);

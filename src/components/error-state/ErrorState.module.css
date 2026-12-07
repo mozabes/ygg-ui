@@ -9,7 +9,7 @@
   }
 
   .icon {
-    color: var(--ygg-color-danger-400);
+    color: var(--ygg-tint-danger-foreground);
     margin-bottom: 1rem;
   }
 

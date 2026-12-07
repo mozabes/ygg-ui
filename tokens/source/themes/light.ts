@@ -1,13 +1,16 @@
-import { defaultSemanticColors } from './dark';
+import { amberLight, charcoal, coral, ink, mint, sky, spectrumLight } from './bifrost';
 import type { ThemeSource } from '../theme-types';
 import { tintsFromRamps } from '../tints';
 
-// Ported 1:1 from the former src/themes/light.stylex.ts overrides. Semantic color ramps are
-// unchanged from dark (matches original library behavior) — only chrome tokens differ.
 const lightBase: Omit<ThemeSource, 'tints'> = {
   name: 'light',
   colorScheme: 'light',
-  semanticColors: defaultSemanticColors,
+  semanticColors: { primary: ink, success: mint, warning: amberLight, danger: coral, neutral: charcoal, info: sky },
+  // Deep fills with light labels; hover goes deeper still.
+  fill: { rest: '600', hover: '700', active: '800', label: '50' },
+  // Warning is the exception: bright yellow under a dark label.
+  fillByRole: { warning: { rest: '400', hover: '300', active: '500', label: '950' } },
+  spectrum: spectrumLight,
   shadow: {
     xSmall: '0 1px 2px hsl(0 0% 0% / 0.06)',
     small: '0 1px 2px hsl(0 0% 0% / 0.12)',
@@ -16,44 +19,44 @@ const lightBase: Omit<ThemeSource, 'tints'> = {
     xLarge: '0 4px 16px hsl(0 0% 0% / 0.12)',
   },
   panel: {
-    backgroundColor: 'hsl(0 0% 100%)',
-    borderColor: 'hsl(240 5% 84%)',
+    backgroundColor: '#ffffff',
+    borderColor: '#d8d8e0',
     borderWidth: '1px',
   },
   surface: {
-    baseColor: 'hsl(0 0% 100%)',
-    raisedColor: 'hsl(240 5% 96%)',
-    raisedColorHover: 'hsl(240 5% 90%)',
-    overlayColor: 'hsl(0 0% 0% / 0.33)',
-    borderSoftColor: 'hsl(240 6% 90%)',
+    baseColor: '#fafafc',
+    raisedColor: '#f0f0f4',
+    raisedColorHover: '#e6e6ec',
+    overlayColor: 'rgb(18 18 22 / 0.35)',
+    borderSoftColor: '#e8e8ee',
   },
   inputColor: {
-    backgroundColor: 'hsl(0 0% 100%)',
-    backgroundColorHover: 'hsl(0 0% 100%)',
-    backgroundColorFocus: 'hsl(0 0% 100%)',
-    borderColor: 'hsl(240 5% 65%)',
-    borderColorHover: 'hsl(240 4% 46%)',
-    borderColorFocus: 'hsl(217 91% 60%)',
-    color: 'hsl(240 6% 10%)',
-    colorHover: 'hsl(240 6% 10%)',
-    colorFocus: 'hsl(240 6% 10%)',
-    placeholderColor: 'hsl(240 4% 46%)',
-    filledBackgroundColor: 'hsl(240 6% 90%)',
-    filledBackgroundColorHover: 'hsl(240 5% 84%)',
-    focusRingColor: 'hsl(198 93% 60% / 0.33)',
+    backgroundColor: '#ffffff',
+    backgroundColorHover: '#ffffff',
+    backgroundColorFocus: '#ffffff',
+    borderColor: '#b9b9c4',
+    borderColorHover: '#87878f',
+    borderColorFocus: '#007693',
+    color: '#1b1b21',
+    colorHover: '#1b1b21',
+    colorFocus: '#1b1b21',
+    placeholderColor: '#6e6e7a',
+    filledBackgroundColor: '#e8e8ee',
+    filledBackgroundColorHover: '#d8d8e0',
+    focusRingColor: 'rgb(0 152 188 / 0.35)',
     focusRingOffset: '0',
-    labelColor: 'hsl(240 5% 20%)',
-    helpTextColor: 'hsl(240 4% 36%)',
+    labelColor: '#2e2e37',
+    helpTextColor: '#55555f',
   },
   body: {
-    backgroundColor: 'hsl(0 0% 100%)',
-    color: 'hsl(240 6% 10%)',
+    backgroundColor: '#fafafc',
+    color: '#1b1b21',
   },
   text: {
-    strong: 'hsl(240 8% 6%)',
-    muted: 'hsl(240 4% 46%)',
-    faint: 'hsl(240 5% 65%)',
-    accent: 'hsl(201 96% 32%)',
+    strong: '#121216',
+    muted: '#55555f',
+    faint: '#6e6e7a',
+    accent: '#006078',
   },
 };
 

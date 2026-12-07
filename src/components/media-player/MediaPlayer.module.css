@@ -62,8 +62,8 @@
     cursor: pointer;
   }
   .play {
-    background-color: var(--ygg-color-primary-600);
-    color: var(--ygg-color-primary-50);
+    background-color: var(--ygg-fill-primary);
+    color: var(--ygg-fill-primary-label);
   }
   .rate {
     border-radius: var(--ygg-border-radius-small);

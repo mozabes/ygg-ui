@@ -8,7 +8,9 @@
  *
  * ```tsx
  * <div className="ygg-accent" style={accentVars('#e8452c')}> … </div>   // a subtree
- * Object.assign(document.documentElement.style, accentVars('#e8452c')); // the whole page (no class needed)
+ *
+ * // the whole page (no class needed). Custom properties need setProperty; Object.assign ignores them.
+ * for (const [name, value] of Object.entries(accentVars('#e8452c'))) document.documentElement.style.setProperty(name, value);
  * ```
  *
  * On a subtree, add the `ygg-accent` class: the tinted surfaces are computed from the ramp where the theme

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { FormatBytes, FormatDate, FormatNumber, RelativeTime } from './Format';
 
 const meta: Meta = { title: 'Components/Format' };
@@ -22,4 +23,14 @@ export const All: Story = {
       <span>Bytes (large)</span><FormatBytes value={7_340_032_000} />
     </div>
   ),
+};
+
+export const DateOnlyString: Story = {
+  render: () => <FormatDate value="2026-05-09" locale="en-US" />,
+  play: async ({ canvasElement }) => {
+    const time = canvasElement.querySelector('time')!;
+    // The same calendar day in every time zone, not the evening before.
+    await expect(time).toHaveTextContent('May 9, 2026');
+    await expect(time).toHaveAttribute('datetime', '2026-05-09');
+  },
 };

@@ -1,4 +1,4 @@
-name: Storybook (GitHub Pages)
+name: Site and Storybook (GitHub Pages)
 
 on:
   push:
@@ -25,11 +25,12 @@ jobs:
           node-version: '22'
           cache: 'yarn'
       - run: yarn install --immutable
-      - run: yarn build-storybook
+      - run: yarn build-site
+      - run: yarn build-storybook -o site/dist/storybook
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: storybook-static
+          path: site/dist
 
   deploy:
     needs: build

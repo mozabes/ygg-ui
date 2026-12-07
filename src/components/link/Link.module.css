@@ -3,14 +3,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-    color: var(--ygg-color-primary-400);
+    color: var(--ygg-text-accent);
     text-decoration: underline;
     text-underline-offset: 0.15em;
     transition: color var(--ygg-transition-fast) ease;
   }
 
   .link:hover {
-    color: var(--ygg-color-primary-300);
+    color: var(--ygg-text-strong);
   }
 
   .icon {
@@ -26,7 +26,7 @@
 
 @layer ygg.variant {
   .muted {
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-text-muted);
     text-decoration: none;
   }
   .muted:hover {

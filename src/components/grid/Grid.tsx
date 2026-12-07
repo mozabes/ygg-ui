@@ -17,6 +17,7 @@ export type GridProps = PropsOf<
 
 const gapClass = (g: GridGap) => `gap${g.charAt(0).toUpperCase()}${g.slice(1)}`;
 
+/** Grid with a fixed number of columns, or responsive ones that stack on a phone (`minColumnWidth`). */
 export function Grid({ columns = 12, minColumnWidth, gap = 'medium', className, style, ...rest }: GridProps) {
   const template = minColumnWidth
     ? `repeat(auto-fill, minmax(min(${minColumnWidth}, 100%), 1fr))`

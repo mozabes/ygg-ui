@@ -34,6 +34,7 @@ function range(page: number, pages: number, siblings: number): Item[] {
   return out;
 }
 
+/** Page-number controls for a long list. */
 export function Pagination({
   page,
   defaultPage = 1,

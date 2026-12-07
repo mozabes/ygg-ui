@@ -10,25 +10,26 @@ const primitiveScales = [
 ] as const;
 
 const semanticScales = [
-  { name: 'primary', source: 'blue' },
-  { name: 'success', source: 'green' },
+  { name: 'primary', source: 'chalk on dark, ink on light' },
+  { name: 'success', source: 'mint' },
   { name: 'warning', source: 'amber' },
-  { name: 'danger', source: 'red' },
-  { name: 'neutral', source: 'gray' },
+  { name: 'danger', source: 'coral' },
+  { name: 'info', source: 'sky' },
+  { name: 'neutral', source: 'charcoal' },
 ] as const;
 
 const swatchStyle: React.CSSProperties = {
   width: 64,
   height: 48,
   borderRadius: 6,
-  border: '1px solid hsl(240 5% 20%)',
+  border: '1px solid var(--ygg-panel-border-color)',
   flexShrink: 0,
 };
 
 const labelStyle: React.CSSProperties = {
   fontFamily: 'var(--ygg-font-mono, monospace)',
   fontSize: 11,
-  color: 'var(--ygg-color-neutral-400, #777)',
+  color: 'var(--ygg-text-muted)',
   textAlign: 'center',
   marginTop: 4,
 };
@@ -37,7 +38,7 @@ const scaleNameStyle: React.CSSProperties = {
   fontFamily: 'var(--ygg-font-sans)',
   fontSize: 14,
   fontWeight: 600,
-  color: 'var(--ygg-color-neutral-50, #f5f5f5)',
+  color: 'var(--ygg-text-strong)',
   textTransform: 'capitalize',
   width: 70,
   flexShrink: 0,
@@ -67,7 +68,7 @@ function ColorRow({ prefix, name }: { prefix: string; name: string }) {
 function PrimitiveColors() {
   return (
     <div>
-      <h2 style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-color-neutral-50)', marginBottom: 24 }}>
+      <h2 style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-text-strong)', marginBottom: 24 }}>
         Primitive Colors
       </h2>
       {primitiveScales.map((scale) => (
@@ -80,14 +81,14 @@ function PrimitiveColors() {
 function SemanticColors() {
   return (
     <div>
-      <h2 style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-color-neutral-50)', marginBottom: 24 }}>
+      <h2 style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-text-strong)', marginBottom: 24 }}>
         Semantic Colors
       </h2>
       {semanticScales.map(({ name, source }) => (
         <div key={name}>
           <ColorRow prefix={name} name={name} />
-          <div style={{ fontFamily: 'var(--ygg-font-mono, monospace)', fontSize: 11, color: 'var(--ygg-color-neutral-400)', marginLeft: 78, marginTop: -8, marginBottom: 16 }}>
-            maps to {source}
+          <div style={{ fontFamily: 'var(--ygg-font-mono, monospace)', fontSize: 11, color: 'var(--ygg-text-muted)', marginLeft: 78, marginTop: -8, marginBottom: 16 }}>
+            {source}
           </div>
         </div>
       ))}

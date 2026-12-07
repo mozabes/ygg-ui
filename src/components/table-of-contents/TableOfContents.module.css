@@ -31,7 +31,7 @@
 
 @layer ygg.state {
   .active {
-    color: var(--ygg-color-primary-400);
+    color: var(--ygg-text-accent);
     border-left-color: var(--ygg-color-primary-500);
   }
 }

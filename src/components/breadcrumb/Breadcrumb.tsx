@@ -12,6 +12,7 @@ export type BreadcrumbItemProps = PropsOf<
   }
 >;
 
+/** One step of a Breadcrumb. Without `href` it is the current page. */
 export function BreadcrumbItem({ href, className, children, ...rest }: BreadcrumbItemProps) {
   if (href) {
     return (
@@ -40,6 +41,7 @@ const chevron = (
   </svg>
 );
 
+/** Trail of links back up the hierarchy. Children are `BreadcrumbItem`s. */
 export function Breadcrumb({ separator = chevron, children, className, ...rest }: BreadcrumbProps) {
   const items = Children.toArray(children);
   return (

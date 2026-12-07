@@ -17,14 +17,17 @@ export type NavbarProps = PropsOf<
     contained?: boolean | ContainerSize;
     /** Nav links without the underline and without the external-link icon. */
     plainLinks?: boolean;
+    /** Where the links sit: after the brand (`start`, default) or against the actions (`end`). */
+    linksAlign?: 'start' | 'end';
   }
 >;
 
-export function Navbar({ brand, actions, sticky = false, contained = false, plainLinks = false, children, className, ...rest }: NavbarProps) {
+/** Top navigation bar: brand, links and end content, collapsing on a phone. */
+export function Navbar({ brand, actions, sticky = false, contained = false, plainLinks = false, linksAlign = 'start', children, className, ...rest }: NavbarProps) {
   const content = (
     <>
       {brand && <div className={styles.brand}>{brand}</div>}
-      <nav className={styles.nav}>{children}</nav>
+      <nav className={cx(styles.nav, linksAlign === 'end' && styles.navEnd)}>{children}</nav>
       {actions && <div className={styles.actions}>{actions}</div>}
     </>
   );

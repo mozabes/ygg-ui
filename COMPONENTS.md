@@ -5,8 +5,8 @@ before hand-rolling a component**: if something here is close, use it and theme 
 close but missing a prop, add the prop to ygg-ui rather than forking it in the app. Storybook
 (`yarn storybook` in ygg-ui) shows every one, with tests.
 
-Apps point at this file from their own CLAUDE.md, e.g.
-`ygg-ui components: see ../ygg-ui/COMPONENTS.md before writing UI.`
+For props and an example, run `npx --no-install ygg-ui docs <Name>`. To point an app's agent files
+at these tools, run `npx --no-install ygg-ui init`.
 
 ## Before you build it, check here
 
@@ -70,8 +70,8 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - **Card** — `header`, `footer`, `image`, `interactive`.
 
 ### Forms
-- Form, FormField, Fieldset, Label — structure; FormField wires label/help/error.
-- **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `help`, `error` built in.
+- Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.
+- **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `helpText`, `error` built in (PinInput takes only a boolean `error`).
 - **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options).
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
 - Range, RangeSlider, Rating, ColorPicker.
@@ -108,7 +108,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - **NavRail** — desktop icon rail with header/footer slots.
 - **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
 - **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
-- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon.
+- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right.
 - Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
 - Dock — floating row of icon buttons or links. BackToTop.
 - **PrevNext** — previous / next page links at the foot of a docs page (router links).
@@ -116,7 +116,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 ### Marketing and docs pages
 - **Hero** — `eyebrow`, `title` (the `<h1>`), `lede`, `actions`, `align`. **Eyebrow** — the small uppercase label above a heading.
 - **FeatureCard** (`label`, `title`, body) and **StatCard** (`label`, `value`, body) — cards for feature and number grids; lay them out with `Grid`.
-- **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children.
+- **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children; `contained` aligns it to a Container.
 
 ### Utility
 - VisuallyHidden, FocusTrap. **ThemeToggle** (`auto` adds a follow-the-system choice; with no `ygg-theme-*` class on `<html>` the page follows `prefers-color-scheme`, and an explicit class always wins).
@@ -148,9 +148,11 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 
 ### Styling
 
+- **Categories, not status**: `--ygg-spectrum-{coral,amber,mint,sky,violet}` for families, series and calendars.
+- **Filled surfaces** you draw yourself use `--ygg-fill-<role>` with `--ygg-fill-<role>-label`.
 - **One accent, whole palette**: `accentVars('#e8452c')` (from `@mozabes/ygg-ui`) returns the primary ramp
   as CSS variables; spread it into `style` (on a subtree also add `className="ygg-accent"` so the tinted
-  surfaces re-derive) or assign it to `document.documentElement.style`. See the `Theming` story.
+  surfaces re-derive) or set each entry on `document.documentElement` with `style.setProperty`. See the `Theming` story.
 - **Theme in one stylesheet** that overrides `--ygg-*` (see README / `Theming` story). Brand
   colours a component should use belong in a `--ygg-*` role or component token, not in app
   variables that screens reference directly.
@@ -161,9 +163,9 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
   groups (`--ygg-text-muted`, `--ygg-surface-raised-color`, `--ygg-panel-border-color`, tints).
   No raw `px`/`rem` for spacing, font size or radius; no hex colours.
 - **Layout has primitives; don't hand-write it.** `Row`, `Stack`, `Grid`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
-- Lint it: `@mozabes/ygg-ui/stylelint` is a shareable stylelint config that enforces the above
-  (install `stylelint` in the app, then `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` scoped to
-  `**/*.module.css`). Token violations are errors; hand-written `grid-template-columns` / ellipsis / line-clamp are warnings pointing at the primitive.
+- Check it: `ygg-ui check` needs nothing installed and also catches unknown token names and hand-built
+  controls. If the app uses stylelint, `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` enforces the same
+  CSS rules in the editor (add `--allow-empty-input` when there may be no `*.module.css` yet).
 
 ## Smaller CSS (per-component entry points)
 

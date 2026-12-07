@@ -10,6 +10,7 @@ export type CopyButtonProps = Omit<ButtonProps, 'onClick' | 'value'> & {
   onCopy?: () => void;
 };
 
+/** Button that copies `value` to the clipboard and shows a tick. */
 export function CopyButton({
   value,
   size = 'small',

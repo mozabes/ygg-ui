@@ -35,8 +35,8 @@
   }
   .active,
   .active:hover:not(:disabled) {
-    background-color: var(--ygg-color-primary-600);
-    color: var(--ygg-color-primary-50);
+    background-color: var(--ygg-fill-primary);
+    color: var(--ygg-fill-primary-label);
   }
   .gap {
     min-width: 1.5rem;

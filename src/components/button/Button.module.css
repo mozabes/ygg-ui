@@ -137,34 +137,34 @@
   }
 
   .primary {
-    --ygg-filled-bg: var(--ygg-button-primary-background, var(--ygg-color-primary-600));
-    --ygg-filled-bg-hover: var(--ygg-button-primary-background-hover, var(--ygg-color-primary-500));
-    --ygg-filled-bg-active: var(--ygg-button-primary-background-active, var(--ygg-color-primary-700));
-    --ygg-filled-label: var(--ygg-button-primary-color, var(--ygg-color-primary-50));
+    --ygg-filled-bg: var(--ygg-button-primary-background, var(--ygg-fill-primary));
+    --ygg-filled-bg-hover: var(--ygg-button-primary-background-hover, var(--ygg-fill-primary-hover));
+    --ygg-filled-bg-active: var(--ygg-button-primary-background-active, var(--ygg-fill-primary-active));
+    --ygg-filled-label: var(--ygg-button-primary-color, var(--ygg-fill-primary-label));
     --ygg-filled-shadow: var(--ygg-button-primary-shadow, 0 0 #0000);
   }
 
   .success {
-    --ygg-filled-bg: var(--ygg-button-success-background, var(--ygg-color-success-600));
-    --ygg-filled-bg-hover: var(--ygg-button-success-background-hover, var(--ygg-color-success-500));
-    --ygg-filled-bg-active: var(--ygg-button-success-background-active, var(--ygg-color-success-700));
-    --ygg-filled-label: var(--ygg-button-success-color, var(--ygg-color-success-50));
+    --ygg-filled-bg: var(--ygg-button-success-background, var(--ygg-fill-success));
+    --ygg-filled-bg-hover: var(--ygg-button-success-background-hover, var(--ygg-fill-success-hover));
+    --ygg-filled-bg-active: var(--ygg-button-success-background-active, var(--ygg-fill-success-active));
+    --ygg-filled-label: var(--ygg-button-success-color, var(--ygg-fill-success-label));
     --ygg-filled-shadow: var(--ygg-button-success-shadow, 0 0 #0000);
   }
 
   .warning {
-    --ygg-filled-bg: var(--ygg-button-warning-background, var(--ygg-color-warning-600));
-    --ygg-filled-bg-hover: var(--ygg-button-warning-background-hover, var(--ygg-color-warning-500));
-    --ygg-filled-bg-active: var(--ygg-button-warning-background-active, var(--ygg-color-warning-700));
-    --ygg-filled-label: var(--ygg-button-warning-color, var(--ygg-color-warning-50));
+    --ygg-filled-bg: var(--ygg-button-warning-background, var(--ygg-fill-warning));
+    --ygg-filled-bg-hover: var(--ygg-button-warning-background-hover, var(--ygg-fill-warning-hover));
+    --ygg-filled-bg-active: var(--ygg-button-warning-background-active, var(--ygg-fill-warning-active));
+    --ygg-filled-label: var(--ygg-button-warning-color, var(--ygg-fill-warning-label));
     --ygg-filled-shadow: var(--ygg-button-warning-shadow, 0 0 #0000);
   }
 
   .danger {
-    --ygg-filled-bg: var(--ygg-button-danger-background, var(--ygg-color-danger-600));
-    --ygg-filled-bg-hover: var(--ygg-button-danger-background-hover, var(--ygg-color-danger-500));
-    --ygg-filled-bg-active: var(--ygg-button-danger-background-active, var(--ygg-color-danger-700));
-    --ygg-filled-label: var(--ygg-button-danger-color, var(--ygg-color-danger-50));
+    --ygg-filled-bg: var(--ygg-button-danger-background, var(--ygg-fill-danger));
+    --ygg-filled-bg-hover: var(--ygg-button-danger-background-hover, var(--ygg-fill-danger-hover));
+    --ygg-filled-bg-active: var(--ygg-button-danger-background-active, var(--ygg-fill-danger-active));
+    --ygg-filled-label: var(--ygg-button-danger-color, var(--ygg-fill-danger-label));
     --ygg-filled-shadow: var(--ygg-button-danger-shadow, 0 0 #0000);
   }
 

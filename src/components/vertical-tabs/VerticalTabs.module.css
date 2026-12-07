@@ -49,7 +49,7 @@
 
 @layer ygg.state {
   .active {
-    color: var(--ygg-color-primary-400);
+    color: var(--ygg-text-accent);
     border-right-color: var(--ygg-color-primary-500);
   }
 }

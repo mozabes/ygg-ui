@@ -23,6 +23,14 @@ export function fromOmarchy(source: OmarchySource): ThemeSource {
       info: generateRamp(source.color6 || source.color4),
       neutral: generateNeutralRamp(source.background, source.foreground),
     },
+    fill: { rest: '600', hover: '500', active: '700', label: '50' },
+    spectrum: {
+      coral: source.color1,
+      amber: source.color3,
+      mint: source.color2,
+      sky: source.color6 || source.color4,
+      violet: source.color5 || source.accent,
+    },
     shadow: dark.shadow,
     panel: {
       backgroundColor: source.color0,

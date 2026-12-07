@@ -48,22 +48,22 @@
 }
 
 @layer ygg.variant {
-  /* Pressed colours per tone, the filled tier's 600 fill under the role's 50. */
+  /* Pressed colours per tone, the filled tier's fill and label. */
   .primary {
-    --_fill: var(--ygg-color-primary-600);
-    --_label: var(--ygg-color-primary-50);
+    --_fill: var(--ygg-fill-primary);
+    --_label: var(--ygg-fill-primary-label);
   }
   .success {
-    --_fill: var(--ygg-color-success-600);
-    --_label: var(--ygg-toggle-success-label, var(--ygg-color-success-50));
+    --_fill: var(--ygg-fill-success);
+    --_label: var(--ygg-toggle-success-label, var(--ygg-fill-success-label));
   }
   .warning {
-    --_fill: var(--ygg-color-warning-600);
-    --_label: var(--ygg-toggle-warning-label, var(--ygg-color-warning-50));
+    --_fill: var(--ygg-fill-warning);
+    --_label: var(--ygg-toggle-warning-label, var(--ygg-fill-warning-label));
   }
   .danger {
-    --_fill: var(--ygg-color-danger-600);
-    --_label: var(--ygg-color-danger-50);
+    --_fill: var(--ygg-fill-danger);
+    --_label: var(--ygg-fill-danger-label);
   }
   /* Neutral inverts the page: strong text colour as the fill, the page colour as the label. */
   .neutral {
@@ -73,7 +73,7 @@
 }
 
 @layer ygg.state {
-  /* Matches Button's filled tier: a `600` fill under the role's own `50` label. The old
+  /* Matches Button's filled tier (`--ygg-fill-<role>` under `-label`). The old
      pairing (a `500` fill under `text-strong`) measured 4.03:1, under the 4.5 threshold. */
   .pressed {
     background-color: var(--_fill);

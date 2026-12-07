@@ -5,6 +5,7 @@ import { useControllableState } from '../../hooks/useControllableState';
 import styles from './FileUpload.module.css';
 
 export type FileUploadProps = Omit<PropsOf<'div'>, 'onChange'> & {
+  /** Filters the file picker only. Dropped files are not checked against it. */
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
@@ -14,7 +15,7 @@ export type FileUploadProps = Omit<PropsOf<'div'>, 'onChange'> & {
   files?: File[];
   defaultFiles?: File[];
   onChange?: (files: File[]) => void;
-  /** Reject files over this size, in bytes. */
+  /** Bytes. Larger files are dropped silently, so say the limit in `helpText`. */
   maxSize?: number;
   /** Form field name for the native input. */
   name?: string;

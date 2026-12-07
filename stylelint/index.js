@@ -1,8 +1,10 @@
 // Shareable stylelint config for apps built on ygg-ui. Scope it to component CSS (the app's
 // theme stylesheet legitimately sets raw values):
 //
-//   // stylelint.config.js
-//   export default { overrides: [{ files: ['**/*.module.css'], extends: ['@mozabes/ygg-ui/stylelint'] }] };
+//   // .stylelintrc.json
+//   { "extends": ["@mozabes/ygg-ui/stylelint"] }
+//
+// then: stylelint "src/**/*.module.css" --allow-empty-input
 //
 // It keeps app CSS on the ygg-ui scale: spacing, font sizes and radii come from --ygg-* tokens,
 // colours from the chrome groups / tints. Layout sizes (width, height, grid tracks) are free.

@@ -66,6 +66,27 @@
   --ygg-color-neutral-800: #31354a;
   --ygg-color-neutral-900: #24273c;
   --ygg-color-neutral-950: #171a2e;
+  --ygg-fill-primary: var(--ygg-color-primary-600);
+  --ygg-fill-primary-hover: var(--ygg-color-primary-500);
+  --ygg-fill-primary-active: var(--ygg-color-primary-700);
+  --ygg-fill-primary-label: var(--ygg-color-primary-50);
+  --ygg-fill-success: var(--ygg-color-success-600);
+  --ygg-fill-success-hover: var(--ygg-color-success-500);
+  --ygg-fill-success-active: var(--ygg-color-success-700);
+  --ygg-fill-success-label: var(--ygg-color-success-50);
+  --ygg-fill-warning: var(--ygg-color-warning-600);
+  --ygg-fill-warning-hover: var(--ygg-color-warning-500);
+  --ygg-fill-warning-active: var(--ygg-color-warning-700);
+  --ygg-fill-warning-label: var(--ygg-color-warning-50);
+  --ygg-fill-danger: var(--ygg-color-danger-600);
+  --ygg-fill-danger-hover: var(--ygg-color-danger-500);
+  --ygg-fill-danger-active: var(--ygg-color-danger-700);
+  --ygg-fill-danger-label: var(--ygg-color-danger-50);
+  --ygg-spectrum-coral: #f7768e;
+  --ygg-spectrum-amber: #e0af68;
+  --ygg-spectrum-mint: #9ece6a;
+  --ygg-spectrum-sky: #449dab;
+  --ygg-spectrum-violet: #ad8ee6;
   --ygg-shadow-x-small: 0 1px 2px hsl(220 24% 2% / 0.4);
   --ygg-shadow-small: 0 1px 3px hsl(220 24% 2% / 0.5), 0 1px 2px -1px hsl(220 24% 2% / 0.4);
   --ygg-shadow-medium: 0 4px 8px -2px hsl(220 24% 2% / 0.5), 0 2px 4px -2px hsl(220 24% 2% / 0.4);
@@ -128,9 +149,26 @@
   --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
 }
 
+@scope (.ygg-theme-omarchy-current) {
 /* subtree accent: ramp-derived tokens re-declared where `accentVars()` overrides the ramp */
-.ygg-theme-omarchy-current .ygg-accent,
-.ygg-theme-omarchy-current.ygg-accent {
+:scope.ygg-accent,
+:scope .ygg-accent {
+  --ygg-fill-primary: var(--ygg-color-primary-600);
+  --ygg-fill-primary-hover: var(--ygg-color-primary-500);
+  --ygg-fill-primary-active: var(--ygg-color-primary-700);
+  --ygg-fill-primary-label: var(--ygg-color-primary-50);
+  --ygg-fill-success: var(--ygg-color-success-600);
+  --ygg-fill-success-hover: var(--ygg-color-success-500);
+  --ygg-fill-success-active: var(--ygg-color-success-700);
+  --ygg-fill-success-label: var(--ygg-color-success-50);
+  --ygg-fill-warning: var(--ygg-color-warning-600);
+  --ygg-fill-warning-hover: var(--ygg-color-warning-500);
+  --ygg-fill-warning-active: var(--ygg-color-warning-700);
+  --ygg-fill-warning-label: var(--ygg-color-warning-50);
+  --ygg-fill-danger: var(--ygg-color-danger-600);
+  --ygg-fill-danger-hover: var(--ygg-color-danger-500);
+  --ygg-fill-danger-active: var(--ygg-color-danger-700);
+  --ygg-fill-danger-label: var(--ygg-color-danger-50);
   --ygg-tint-primary-background: color-mix(in oklch, var(--ygg-color-primary-500) 18%, var(--ygg-body-background-color));
   --ygg-tint-primary-foreground: var(--ygg-color-primary-400);
   --ygg-tint-primary-border: var(--ygg-color-primary-700);
@@ -147,4 +185,5 @@
   --ygg-tint-info-foreground: var(--ygg-color-info-400);
   --ygg-tint-info-border: var(--ygg-color-info-600);
   --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
+}
 }

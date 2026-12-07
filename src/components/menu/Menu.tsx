@@ -65,6 +65,7 @@ export type MenuItemProps = PropsOf<
   }
 >;
 
+/** One action in a Menu. */
 export function MenuItem({
   label,
   href,
@@ -200,6 +201,7 @@ export function MenuDivider({ className, ...rest }: PropsOf<'hr'>) {
   return <hr role="separator" {...rest} className={cx(styles.divider, className)} />;
 }
 
+/** Heading for a group of MenuItems. */
 export function MenuLabel({ className, ...rest }: PropsOf<'div'>) {
   return <div role="presentation" {...rest} className={cx(styles.groupLabel, className)} />;
 }

@@ -98,9 +98,30 @@ function compatAliases(theme: ThemeSource): Record<string, string> {
   };
 }
 
+const FILLED_ROLES = ['primary', 'success', 'warning', 'danger'] as const;
+
+// `--ygg-fill-<role>{,-hover,-active,-label}`: what filled controls paint with, as references into
+// the ramp so a ramp override reaches them.
+function fillVars({ fill, fillByRole }: ThemeSource): Record<string, string> {
+  return Object.fromEntries(
+    FILLED_ROLES.flatMap((role) => {
+      const ref = (step: string) => `var(--ygg-color-${role}-${step})`;
+      const steps = fillByRole?.[role] ?? fill;
+      return [
+        [`fill-${role}`, ref(steps.rest)],
+        [`fill-${role}-hover`, ref(steps.hover)],
+        [`fill-${role}-active`, ref(steps.active)],
+        [`fill-${role}-label`, ref(steps.label)],
+      ];
+    }),
+  );
+}
+
 function themeVars(theme: ThemeSource): Record<string, string> {
   return {
     ...flattenRamps('color', theme.semanticColors),
+    ...fillVars(theme),
+    ...flatten('spectrum', { ...theme.spectrum }),
     ...flatten('shadow', theme.shadow),
     ...flatten('panel', theme.panel),
     ...flatten('surface', theme.surface),
@@ -120,22 +141,31 @@ function accentScope(theme: ThemeSource, selectors: string[]): string {
   return `\n/* subtree accent: ramp-derived tokens re-declared where \`accentVars()\` overrides the ramp */\n${cssBlock(selectors.join(',\n'), derived)}`;
 }
 
-function writeTheme(theme: ThemeSource, selector: string, suffix = '', accentSelectors: string[] = [`.ygg-theme-${theme.name} .ygg-accent`, `.ygg-theme-${theme.name}.ygg-accent`]) {
+// `@scope` makes the *nearest* theme class win when themed sections are nested (a dark panel inside
+// a light page); plain descendant selectors would let whichever theme file comes last win.
+function scopedAccent(theme: ThemeSource): string {
+  return `\n@scope (.ygg-theme-${theme.name}) {${accentScope(theme, [':scope.ygg-accent', ':scope .ygg-accent'])}}\n`;
+}
+
+function writeTheme(theme: ThemeSource, selector: string, suffix = '', accentSelectors: string[] = []) {
   write(
     resolve(ROOT, `src/styles/themes/${theme.name}.css`),
-    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }) + suffix + accentScope(theme, accentSelectors),
+    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }) +
+      suffix +
+      (accentSelectors.length ? accentScope(theme, accentSelectors) : '') +
+      scopedAccent(theme),
   );
 }
 
 // Dark is the default theme — its vars also apply at :root, matching the original library
 // (where dark values were the `defineVars` defaults, applied with no theme class needed).
-writeTheme(dark, `:root, .ygg-theme-${dark.name}`, '', ['.ygg-accent', `.ygg-theme-${dark.name} .ygg-accent`, `.ygg-theme-${dark.name}.ygg-accent`]);
+writeTheme(dark, `:root, .ygg-theme-${dark.name}`, '', [':where(.ygg-accent)']);
 // "Auto": with no `ygg-theme-*` class on <html>, a light system preference gets the light theme.
 // Any explicit class (on <html>, or on <body> for its own subtree) still wins.
 const autoLight = `\n/* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */\n@media (prefers-color-scheme: light) {\n${cssBlock(':root:where(:not([class*="ygg-theme-"]))', themeVars(light), { 'color-scheme': light.colorScheme })
   .split('\n')
   .map((l) => (l ? `  ${l}` : l))
-  .join('\n')}}\n@media (prefers-color-scheme: light) {\n${accentScope(light, [':root:not([class*="ygg-theme-"]) .ygg-accent'])
+  .join('\n')}}\n@media (prefers-color-scheme: light) {\n${accentScope(light, [':root:where(:not([class*="ygg-theme-"])) :where(.ygg-accent)'])
   .split('\n')
   .map((l) => (l ? `  ${l}` : l))
   .join('\n')}}\n`;

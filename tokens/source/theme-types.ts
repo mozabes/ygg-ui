@@ -12,6 +12,26 @@ export interface SemanticColors {
   neutral: ColorRamp;
 }
 
+/** Five hues for telling categories apart (component families, chart series). Not status colours. */
+export interface Spectrum {
+  coral: string;
+  amber: string;
+  mint: string;
+  sky: string;
+  violet: string;
+}
+
+/**
+ * Which ramp steps paint a filled control (primary button, checked switch, pressed toggle).
+ * Steps rather than colours, so overriding a ramp re-colours the fills with it.
+ */
+export interface FillSteps {
+  rest: keyof ColorRamp;
+  hover: keyof ColorRamp;
+  active: keyof ColorRamp;
+  label: keyof ColorRamp;
+}
+
 export interface ChromeTokens {
   shadow: {
     xSmall: string;
@@ -106,4 +126,8 @@ export interface ThemeSource extends ChromeTokens {
   colorScheme: 'dark' | 'light';
   semanticColors: SemanticColors;
   tints: RoleTints;
+  fill: FillSteps;
+  /** Roles whose filled controls need different steps from `fill`. */
+  fillByRole?: Partial<Record<'primary' | 'success' | 'warning' | 'danger', FillSteps>>;
+  spectrum: Spectrum;
 }

@@ -24,12 +24,14 @@ export type CheckboxGroupProps = PropsOf<
     size?: CheckboxGroupSize;
     disabled?: boolean;
     /** Accessible name of the group. */
+    /** Accessible name only, not shown. Wrap the group in a `Fieldset` for a visible one. */
     label?: string;
     orientation?: 'vertical' | 'horizontal';
     onChange?: (value: string[]) => void;
   }
 >;
 
+/** Several related checkboxes from a list of options (multiple choice). */
 export function CheckboxGroup({
   name,
   value,

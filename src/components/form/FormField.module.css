@@ -12,6 +12,6 @@
 
   .error {
     font-size: var(--ygg-font-size-small);
-    color: var(--ygg-color-danger-400);
+    color: var(--ygg-tint-danger-foreground);
   }
 }

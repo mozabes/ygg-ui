@@ -10,6 +10,7 @@ export type NumberInputSize = ControlSize;
 
 export type NumberInputProps = Omit<PropsOf<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'min' | 'max' | 'step'> &
   FieldProps & {
+    /** Always a number: there is no blank state. Use `Input inputMode="numeric"` for an optional one. */
     value?: number;
     defaultValue?: number;
     onChange?: (value: number) => void;

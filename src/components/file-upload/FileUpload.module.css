@@ -90,14 +90,14 @@
   }
 
   .removeButton:hover {
-    color: var(--ygg-color-danger-400);
+    color: var(--ygg-tint-danger-foreground);
   }
 }
 
 @layer ygg.state {
   .dragging {
     border-color: var(--ygg-color-primary-500);
-    background-color: var(--ygg-color-primary-950);
+    background-color: var(--ygg-tint-primary-background);
   }
 
   .disabled {

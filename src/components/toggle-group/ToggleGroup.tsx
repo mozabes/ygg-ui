@@ -27,7 +27,10 @@ export type ToggleGroupProps =
   | (Base & { type?: 'single'; value?: string; defaultValue?: string; onChange?: (value: string) => void })
   | (Base & { type: 'multiple'; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void });
 
-/** Segmented control: `single` acts like radios, `multiple` like checkboxes. Arrow keys move. */
+/**
+ * Segmented control: `single` acts like radios, `multiple` like checkboxes. Arrow keys move. In
+ * `single` mode `value=''` selects nothing, and a user can't deselect.
+ */
 export function ToggleGroup(props: ToggleGroupProps) {
   const { options, size = 'medium', fill = false, type, value, defaultValue, onChange, className, ...rest } = props;
   const multiple = type === 'multiple';

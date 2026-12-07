@@ -79,6 +79,7 @@ export type SidebarItemProps = PropsOf<
   }
 >;
 
+/** One destination in a Sidebar. */
 export function SidebarItem({ label, href, active: activeProp, end = false, disabled = false, prefix, suffix, onClick, className, ...rest }: SidebarItemProps) {
   const isOpen = useContext(SidebarContext);
   const active = useIsLinkActive()(href, end, activeProp);
@@ -105,6 +106,7 @@ export function SidebarItem({ label, href, active: activeProp, end = false, disa
   );
 }
 
+/** Heading for a group of items in a Sidebar. */
 export function SidebarLabel({ children, className, ...rest }: PropsOf<'div'>) {
   return (
     <div {...rest} className={cx(styles.groupLabel, className)}>
@@ -113,6 +115,7 @@ export function SidebarLabel({ children, className, ...rest }: PropsOf<'div'>) {
   );
 }
 
+/** Separator between groups in a Sidebar. */
 export function SidebarDivider() {
   return <Divider spacing="small" />;
 }

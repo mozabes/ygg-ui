@@ -24,6 +24,7 @@ export type StepperProps = PropsOf<
   }
 >;
 
+/** Progress through numbered steps of a flow or wizard. */
 export function Stepper({
   steps,
   current,

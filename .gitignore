@@ -16,3 +16,8 @@ tokens/.interop/
 !.yarn/releases
 .pnp.*
 storybook-static/
+
+# Showcase site build output (llms files are generated from the docs)
+site/dist/
+site/public/llms*.txt
+site/public/docs/

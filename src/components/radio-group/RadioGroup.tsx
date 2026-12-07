@@ -25,6 +25,7 @@ export type RadioGroupProps = PropsOf<
     size?: RadioGroupSize;
     disabled?: boolean;
     /** Accessible name of the group. */
+    /** Accessible name only, not shown. Wrap the group in a `Fieldset` for a visible one. */
     label?: string;
     orientation?: 'vertical' | 'horizontal';
     onChange?: (value: string) => void;

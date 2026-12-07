@@ -15,6 +15,7 @@ export type CardProps = PropsOf<
   }
 >;
 
+/** Bordered panel for grouping content, with optional header, footer and image. */
 export function Card({ header, footer, image, interactive = false, children, className, onClick, onKeyDown, ...rest }: CardProps) {
   const pressable = interactive && onClick !== undefined;
   return (

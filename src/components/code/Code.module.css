@@ -70,7 +70,7 @@
     font-style: italic;
   }
   .keyword {
-    color: var(--ygg-code-keyword, var(--ygg-tint-primary-foreground));
+    color: var(--ygg-code-keyword, var(--ygg-spectrum-violet));
   }
   .string {
     color: var(--ygg-code-string, var(--ygg-tint-success-foreground));

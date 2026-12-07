@@ -43,6 +43,10 @@
     flex: 1;
   }
 
+  .navEnd {
+    justify-content: flex-end;
+  }
+
   .actions {
     display: flex;
     align-items: center;

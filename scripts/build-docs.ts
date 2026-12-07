@@ -1,0 +1,307 @@
+#!/usr/bin/env tsx
+/**
+ * One reference file per export (`dist/docs/<Name>.md`): what it is, its props with types, defaults
+ * and descriptions, the types those props mention, and an example. Everything is read from the
+ * source, so it cannot drift: props through the TypeScript checker, examples from `examples/` and
+ * the showcase gallery, both of which `yarn typecheck` compiles.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join, relative, resolve } from 'node:path';
+import ts from 'typescript';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const SRC = join(ROOT, 'src');
+const OUT = join(ROOT, 'dist/docs');
+const EXAMPLES = join(ROOT, 'examples');
+const GALLERY = join(ROOT, 'site/src/gallery');
+
+const program = ts.createProgram([join(SRC, 'ygg.ts'), join(SRC, 'css-modules.d.ts')], {
+  jsx: ts.JsxEmit.ReactJSX,
+  module: ts.ModuleKind.ESNext,
+  moduleResolution: ts.ModuleResolutionKind.Bundler,
+  target: ts.ScriptTarget.ES2022,
+  strict: true,
+  skipLibCheck: true,
+});
+const checker = program.getTypeChecker();
+const entry = checker.getSymbolAtLocation(program.getSourceFile(join(SRC, 'ygg.ts'))!)!;
+
+const resolveAlias = (s: ts.Symbol) => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);
+const exported = checker.getExportsOfModule(entry).map(resolveAlias);
+const exportedByName = new Map(exported.map((s) => [s.name, s]));
+const ours = (node: ts.Node) => node.getSourceFile().fileName.startsWith(SRC);
+const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+const docOf = (s: ts.Symbol) => oneLine(ts.displayPartsToString(s.getDocumentationComment(checker)));
+const moduleOf = (s: ts.Symbol) => relative(join(SRC, 'components'), s.declarations![0].getSourceFile().fileName).split('/')[0];
+
+/** The index's one-liner for a name, for exports without a doc comment. */
+const indexLines = readFileSync(join(ROOT, 'COMPONENTS.md'), 'utf8').split('\n').filter((l) => l.startsWith('- '));
+const indexLine = (name: string) => {
+  const line = indexLines.find((l) => new RegExp(`(^|[ ,*])${name}\\b`).test(l.split(' — ')[0]));
+  return line ? line.slice(2).replace(/\*\*/g, '') : '';
+};
+
+/** Defaults written in the destructuring: `function X({ size = 'medium' }: XProps)`. */
+function defaultsOf(fn: ts.SignatureDeclaration): Map<string, string> {
+  const out = new Map<string, string>();
+  const first = fn.parameters[0]?.name;
+  if (first && ts.isObjectBindingPattern(first)) {
+    for (const el of first.elements) {
+      if (el.initializer) out.set((el.propertyName ?? el.name).getText(), oneLine(el.initializer.getText()));
+    }
+  }
+  return out;
+}
+
+/** The type as written, with a local string union spelled out so nobody has to chase its name. */
+function typeText(declaration: ts.Declaration | undefined, symbol: ts.Symbol, at: ts.Node): string {
+  const written = declaration && (ts.isPropertySignature(declaration) || ts.isPropertyDeclaration(declaration)) ? declaration.type : undefined;
+  const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, at));
+  if (type.isUnion() && type.types.length <= 20 && type.types.every((t) => t.isStringLiteral() || t.isNumberLiteral())) {
+    return type.types.map((t) => checker.typeToString(t)).join(' | ');
+  }
+  return oneLine(written ? written.getText() : checker.typeToString(type, at, ts.TypeFormatFlags.NoTruncation));
+}
+
+/** Exported types named in a signature, so their shape can be printed alongside. */
+function mentioned(text: string, seen = new Set<string>()): string[] {
+  for (const [name] of text.matchAll(/\b[A-Z]\w+\b/g)) {
+    const symbol = exportedByName.get(name);
+    const decl = symbol?.declarations?.[0];
+    if (!decl || seen.has(name) || !(ts.isInterfaceDeclaration(decl) || ts.isTypeAliasDeclaration(decl)) || /Props$/.test(name)) continue;
+    // Plain unions are already spelled out in the prop table.
+    if (ts.isTypeAliasDeclaration(decl) && ts.isUnionTypeNode(decl.type) && decl.type.types.every(ts.isLiteralTypeNode)) continue;
+    seen.add(name);
+    mentioned(decl.getText(), seen);
+  }
+  return [...seen];
+}
+
+interface Props {
+  table: string;
+  native?: string;
+  types: string;
+}
+
+function propsOf(symbol: ts.Symbol): Props | undefined {
+  const decl = symbol.valueDeclaration;
+  if (!decl) return;
+  const signature = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()[0];
+  const param = signature?.parameters[0];
+  if (!param) return;
+  const paramType = checker.getTypeOfSymbolAtLocation(param, decl);
+  const fn = ts.isFunctionDeclaration(decl) ? decl : undefined;
+  const defaults = fn ? defaultsOf(fn) : new Map<string, string>();
+
+  const members = (paramType.isUnion() ? paramType.types : [paramType]).flatMap((t) => checker.getPropertiesOfType(t));
+  const own = new Map<string, ts.Symbol>();
+  for (const p of members) if (p.declarations?.some(ours) && !own.has(p.name)) own.set(p.name, p);
+
+  const rows = [...own.values()].map((p) => {
+    const d = p.declarations!.find(ours)!;
+    const optional = !!(p.flags & ts.SymbolFlags.Optional);
+    return { name: p.name, optional, type: typeText(d, p, decl), def: defaults.get(p.name), doc: docOf(p) };
+  });
+  rows.sort((a, b) => Number(a.optional) - Number(b.optional));
+  const table = rows
+    .map((r) => `- \`${r.name}${r.optional ? '?' : ''}: ${r.type}\`${r.def ? ` (default \`${r.def}\`)` : ''}${r.doc ? ` — ${r.doc}` : ''}`)
+    .join('\n');
+
+  // `PropsOf<'button', …>` in the props type, directly or one alias away.
+  const written = fn?.parameters[0]?.type?.getText() ?? '';
+  const aliasName = written.match(/^(\w+)/)?.[1];
+  const aliasDecl = aliasName ? exportedByName.get(aliasName)?.declarations?.[0] : undefined;
+  const native = `${written} ${aliasDecl?.getText() ?? ''}`.match(/PropsOf<\s*'(\w+)'/)?.[1];
+
+  const types = mentioned(rows.map((r) => r.type).join(' '))
+    .map((n) => exportedByName.get(n)!.declarations![0].getText().replace(/^export /, ''))
+    .join('\n\n');
+  return { table, native, types };
+}
+
+// ---- examples ------------------------------------------------------------
+
+const handWritten = new Map(
+  readdirSync(EXAMPLES)
+    .filter((f) => f.endsWith('.tsx'))
+    .map((f) => [basename(f, '.tsx'), readFileSync(join(EXAMPLES, f), 'utf8').trim()]),
+);
+
+const LIBRARY = new Set(exported.map((s) => s.name));
+const REACT = ['useState', 'useEffect', 'useMemo', 'useRef', 'useCallback'];
+/** Classes that only mean something to the showcase site's stylesheet. */
+const SITE_CLASSES = / className="(box|dropZone|shell|icons|miniHero)"/g;
+
+interface Demo {
+  name: string;
+  code: string;
+}
+
+function galleryDemos(): Demo[] {
+  const parse = (file: string) => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
+  const locals = (source: ts.SourceFile) => {
+    const out = new Map<string, string>();
+    for (const statement of source.statements) {
+      if (ts.isFunctionDeclaration(statement) && statement.name) out.set(statement.name.text, statement.getText().replace(/^export /, ''));
+      if (ts.isVariableStatement(statement)) {
+        for (const d of statement.declarationList.declarations) {
+          if (ts.isIdentifier(d.name)) out.set(d.name.text, statement.getText().replace(/^export /, ''));
+        }
+      }
+    }
+    return out;
+  };
+  /** Names a piece of code refers to, ignoring strings, property names and attribute names. */
+  const references = (node: ts.Node, out = new Set<string>()) => {
+    if (ts.isIdentifier(node)) {
+      const p = node.parent;
+      const isName = (ts.isPropertyAccessExpression(p) && p.name === node) || ((ts.isPropertyAssignment(p) || ts.isJsxAttribute(p) || ts.isPropertySignature(p)) && p.name === node);
+      if (!isName) out.add(node.text);
+    }
+    ts.forEachChild(node, (child) => void references(child, out));
+    return out;
+  };
+  const shared = locals(parse(join(GALLERY, 'shared.ts')));
+  const demos: Demo[] = [];
+  for (const file of readdirSync(GALLERY).filter((f) => f.endsWith('.tsx'))) {
+    const source = parse(join(GALLERY, file));
+    const helpers = new Map([...shared, ...locals(source)]);
+    const collect = (word: string, needed: string[]) => {
+      const helper = helpers.get(word);
+      // The demo arrays themselves are not helpers.
+      if (!helper || needed.includes(helper) || /: Demo\[\]/.test(helper)) return;
+      needed.push(helper);
+      const parsed = ts.createSourceFile('helper.tsx', helper, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
+      for (const other of references(parsed)) if (other !== word) collect(other, needed);
+    };
+    const visit = (node: ts.Node) => {
+      if (ts.isObjectLiteralExpression(node)) {
+        const prop = (key: string) => node.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText() === key);
+        const id = prop('id');
+        const name = prop('name');
+        const render = prop('render');
+        // A tile that only describes a component is no example of it, or of the Text it is written in.
+        const note = render && /^\(\) => <Text tone="muted">/.test(render.initializer.getText());
+        if (id && name && render && !note && ts.isArrowFunction(render.initializer)) {
+          const body = render.initializer.body.getText().replace(SITE_CLASSES, '');
+          const needed: string[] = [];
+          for (const word of references(render.initializer.body)) collect(word, needed);
+          const all = [...needed, body].join('\n');
+          const jsx = new Set([...all.matchAll(/<([A-Z]\w*)/g), ...all.matchAll(/\b(use[A-Z]\w*)[(<]/g)].map((m) => m[1]));
+          const lib = [...jsx].filter((n) => LIBRARY.has(n) && !helpers.has(n)).sort();
+          const react: string[] = REACT.filter((n) => jsx.has(n));
+          if (/\bReactNode\b/.test(all)) react.push('type ReactNode');
+          const imports = [
+            react.length ? `import { ${react.join(', ')} } from 'react';` : '',
+            lib.length ? `import { ${lib.join(', ')} } from '@mozabes/ygg-ui';` : '',
+          ].filter(Boolean);
+          const example = `export function Example() {\n  return (\n    ${body.replace(/^\(\s*|\s*\)$/g, '')}\n  );\n}`;
+          demos.push({
+            name: (name.initializer as ts.StringLiteral).text,
+            code: [imports.join('\n'), ...needed.reverse(), example].filter(Boolean).join('\n\n'),
+          });
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
+  return demos;
+}
+
+const demos = galleryDemos();
+const uses = (code: string, name: string) => new RegExp(name.startsWith('use') ? `\\b${name}\\(` : `<${name}\\b`).test(code);
+const exampleFor = (name: string) =>
+  handWritten.get(name) ??
+  demos.find((d) => d.name === name && uses(d.code, name))?.code ??
+  [...handWritten.values()].find((c) => uses(c, name)) ??
+  demos.filter((d) => uses(d.code, name)).sort((a, b) => a.code.length - b.code.length)[0]?.code;
+
+/** An example an agent copies has to compile, so compile every one. */
+function compileExamples(examples: Map<string, string>) {
+  const dir = join(ROOT, 'node_modules/.cache/ygg-docs');
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const files = [...examples].map(([name, code]) => {
+    const file = join(dir, `${name}.tsx`);
+    writeFileSync(file, code);
+    return file;
+  });
+  const check = ts.createProgram([...files, join(SRC, 'css-modules.d.ts')], {
+    ...program.getCompilerOptions(),
+    noEmit: true,
+    baseUrl: ROOT,
+    paths: { '@mozabes/ygg-ui': ['src/ygg.ts'] },
+  });
+  const errors = ts.getPreEmitDiagnostics(check).filter((d) => d.file?.fileName.startsWith(dir));
+  if (errors.length) {
+    for (const d of errors) console.error(`${basename(d.file!.fileName)}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`);
+    throw new Error(`${errors.length} errors in the documentation examples`);
+  }
+  rmSync(dir, { recursive: true, force: true });
+}
+
+// ---- write ---------------------------------------------------------------
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(join(OUT, 'recipes'), { recursive: true });
+
+const isIcon = (s: ts.Symbol) => /Icon$/.test(s.name) && s.name !== 'Icon';
+const values = exported.filter((s) => s.flags & (ts.SymbolFlags.Function | ts.SymbolFlags.Variable) && /^([A-Z][a-z]|use[A-Z]|[a-z]+[A-Z])/.test(s.name));
+const icons = values.filter(isIcon).map((s) => s.name);
+const documented: string[] = [];
+const files: Record<string, string> = {};
+const summaries: Record<string, string> = {};
+const taken = new Set<string>();
+const printed = new Map<string, string>();
+
+for (const symbol of values.filter((s) => !isIcon(s)).sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()) || (a.name < b.name ? -1 : 1))) {
+  const component = /^[A-Z]/.test(symbol.name);
+  summaries[symbol.name] = docOf(symbol) || indexLine(symbol.name);
+  const parts = [`# ${symbol.name}`, summaries[symbol.name]];
+  parts.push(`\`import { ${symbol.name} } from '@mozabes/ygg-ui';\``);
+
+  if (component) {
+    const props = propsOf(symbol);
+    if (props?.table) parts.push(`## Props\n\n${props.table}`);
+    if (props?.native) parts.push(`Also takes every native \`<${props.native}>\` prop, including \`ref\`, \`className\` and \`style\`.`);
+    if (props?.types) parts.push(`## Types\n\n\`\`\`ts\n${props.types}\n\`\`\``);
+  } else {
+    const decl = symbol.valueDeclaration!;
+    const signature = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()[0];
+    if (signature) {
+      const text = checker.signatureToString(signature, decl, ts.TypeFormatFlags.NoTruncation);
+      parts.push(`## Signature\n\n\`\`\`ts\n${symbol.name}${text}\n\`\`\``);
+    }
+  }
+  if (symbol.name === 'Icon') parts.push(`## Named icons\n\n${icons.sort().join(', ')}`);
+
+  // `FormatDate` and `formatDate` are one file on a case-insensitive disk.
+  files[symbol.name] = taken.has(symbol.name.toLowerCase()) ? `${symbol.name}.fn.md` : `${symbol.name}.md`;
+  taken.add(symbol.name.toLowerCase());
+  const stem = files[symbol.name].replace(/\.md$/, '');
+  const example = handWritten.get(stem) ?? (stem.endsWith('.fn') ? undefined : exampleFor(symbol.name));
+  if (example) printed.set(stem, example);
+  if (example) parts.push(`## Example\n\n\`\`\`tsx\n${example}\n\`\`\``);
+
+  const module = moduleOf(symbol);
+  const siblings = values.filter((s) => s !== symbol && !isIcon(s) && moduleOf(s) === module).map((s) => s.name);
+  if (siblings.length) parts.push(`See also: ${siblings.join(', ')}`);
+
+  writeFileSync(join(OUT, files[symbol.name]), `${parts.filter(Boolean).join('\n\n')}\n`);
+  documented.push(symbol.name);
+}
+
+const recipes = join(EXAMPLES, 'recipes');
+if (existsSync(recipes)) {
+  for (const file of readdirSync(recipes).filter((f) => f.endsWith('.tsx'))) {
+    writeFileSync(join(OUT, 'recipes', file), readFileSync(join(recipes, file), 'utf8'));
+  }
+}
+
+if (existsSync(recipes)) {
+  for (const file of readdirSync(recipes).filter((f) => f.endsWith('.tsx'))) printed.set(`recipe-${basename(file, '.tsx')}`, readFileSync(join(recipes, file), 'utf8'));
+}
+compileExamples(printed);
+writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ exports: documented, files, summaries, icons })}\n`);
+console.log(`docs: ${documented.length} references, ${icons.length} icons, ${[...printed.keys()].filter((k) => !k.startsWith('recipe-')).length} with a compiled example`);

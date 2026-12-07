@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { Container, type ContainerSize } from '../container/Container';
 import { Link } from '../link/Link';
 import styles from './SiteFooter.module.css';
 
@@ -21,15 +22,17 @@ export type SiteFooterProps = PropsOf<
     /** Name or logo on the left, above the columns' row. */
     brand?: ReactNode;
     columns: SiteFooterColumn[];
+    /** Align the content to a `Container` of this size (`true` is `large`), like `Navbar contained`. */
+    contained?: boolean | ContainerSize;
     /** The fine print row: copyright, licence, version. */
     children?: ReactNode;
   }
 >;
 
 /** A site footer: a brand, columns of links, and a fine-print row. Internal links use the router. */
-export function SiteFooter({ brand, columns, children, className, ...rest }: SiteFooterProps) {
-  return (
-    <footer {...rest} className={cx(styles.footer, className)}>
+export function SiteFooter({ brand, columns, contained = false, children, className, ...rest }: SiteFooterProps) {
+  const content = (
+    <>
       <div className={styles.top}>
         {brand && <div className={styles.brand}>{brand}</div>}
         <div className={styles.columns}>
@@ -50,6 +53,17 @@ export function SiteFooter({ brand, columns, children, className, ...rest }: Sit
         </div>
       </div>
       {children && <div className={styles.fine}>{children}</div>}
+    </>
+  );
+  return (
+    <footer {...rest} className={cx(styles.footer, className)}>
+      {contained ? (
+        <Container size={contained === true ? 'large' : contained} className={styles.inner}>
+          {content}
+        </Container>
+      ) : (
+        content
+      )}
     </footer>
   );
 }

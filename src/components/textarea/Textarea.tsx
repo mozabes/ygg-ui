@@ -21,6 +21,7 @@ export type TextareaProps = PropsOf<
   }
 >;
 
+/** Multi-line text field with label, help, error and optional character count. */
 export function Textarea({
   label,
   helpText,

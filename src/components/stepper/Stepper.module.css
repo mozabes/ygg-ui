@@ -85,12 +85,12 @@
   }
 
   .complete .marker {
-    border-color: var(--ygg-color-primary-600);
-    background-color: var(--ygg-color-primary-600);
-    color: var(--ygg-color-primary-50);
+    border-color: var(--ygg-fill-primary);
+    background-color: var(--ygg-fill-primary);
+    color: var(--ygg-fill-primary-label);
   }
   .complete:not(:last-child)::after {
-    background-color: var(--ygg-color-primary-600);
+    background-color: var(--ygg-fill-primary);
   }
   .current .marker {
     border-color: var(--ygg-color-primary-500);

@@ -31,6 +31,7 @@ const CopyIcon = () => (
   </svg>
 );
 
+/** Inline code, or a code block with highlighting, line numbers and a copy button. */
 export function Code({ children, block = false, language, plain = false, copyable = false, lineNumbers = false, className, ...rest }: CodeProps) {
   const preRef = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);

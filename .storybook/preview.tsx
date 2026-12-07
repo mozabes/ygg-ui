@@ -5,6 +5,7 @@ import type { Preview, Decorator } from '@storybook/react-vite';
 // tokens that no consumer ever gets — including a Jost font override.
 import '../src/index.css';
 import './storybook.css';
+import { yggStorybookTheme } from './theme';
 
 const THEMES = ['dark', 'light', 'omarchy-tokyo-night', 'omarchy-current'] as const;
 const THEME_CLASSES = THEMES.map((t) => `ygg-theme-${t}`);
@@ -51,7 +52,7 @@ const preview: Preview = {
   parameters: {
     options: {
       storySort: {
-        order: ['Design Tokens', 'Components'],
+        order: ['Introduction', 'Foundations', 'Design Tokens', 'Components'],
         method: 'alphabetical',
       },
     },
@@ -62,6 +63,7 @@ const preview: Preview = {
       },
     },
     layout: 'centered',
+    docs: { theme: yggStorybookTheme },
     // Report a11y violations in the Storybook panel, but never fail a test run on them.
     a11y: {
       test: 'todo',

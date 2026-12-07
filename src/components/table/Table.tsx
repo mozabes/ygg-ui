@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, isValidElement, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { Avatar } from '../avatar/Avatar';
@@ -28,7 +28,7 @@ export type TableProps<T extends object = Record<string, unknown>> = Omit<PropsO
   selectedKeys?: Set<Key>;
   onSelectionChange?: (keys: Set<Key>) => void;
   /**
-   * Sorting. Pass `onSort` to sort yourself (server-side, say); leave it off and the table sorts
+   * Sorting. Pass `onSort` to sort yourself (server-side, say); leave it off and `sortKey`/`sortDir` are only the initial sort, and the table sorts
    * `rows` itself using each column's `sortValue`.
    */
   sortKey?: string;
@@ -51,6 +51,7 @@ function compare(a: unknown, b: unknown) {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
 }
 
+/** Data table from `columns` and `rows`, with sorting, row selection and an empty message. */
 export function Table<T extends object>({
   columns,
   rows,
@@ -229,6 +230,7 @@ function relativeTime(d: Date, locale?: string) {
   return '';
 }
 
+/** Table cell showing a date or time, optionally with "3h ago" beneath. */
 export function DateCell({ value, format = 'date', relative = false, locale }: DateCellProps) {
   if (value == null) return empty;
   const d = value instanceof Date ? value : new Date(value);
@@ -313,6 +315,7 @@ export interface StatusCellProps {
   dot?: boolean;
 }
 
+/** Table cell showing a coloured status badge. */
 export function StatusCell({ label, variant = 'neutral', dot = true }: StatusCellProps) {
   return (
     <span className={cx(styles.status, styles[`status-${variant}`])}>
@@ -330,6 +333,7 @@ export interface NumberCellProps {
   locale?: string;
 }
 
+/** Table cell showing a formatted number, with optional suffix and subtext. */
 export function NumberCell({ value, format, suffix, subtext, locale }: NumberCellProps) {
   if (value == null) return empty;
   return (
@@ -350,6 +354,7 @@ export interface UserCellProps {
   initials?: string;
 }
 
+/** Table cell showing an avatar with a name and email. */
 export function UserCell({ name, email, avatarUrl, initials }: UserCellProps) {
   return (
     <div className={styles.user}>
@@ -364,13 +369,17 @@ export function UserCell({ name, email, avatarUrl, initials }: UserCellProps) {
 
 export interface TableAction {
   label: string;
-  /** SVG children (paths) drawn in a 24×24 stroke icon. */
+  /** An icon element (`<TrashIcon />`), or SVG children (paths) for a 24×24 stroke icon. */
   icon: ReactNode;
   onClick: () => void;
   variant?: 'default' | 'danger';
   disabled?: boolean;
 }
 
+/** True for `<TrashIcon />` and friends, which draw their own `<svg>`. */
+const isComponent = (icon: ReactNode) => isValidElement(icon) && typeof icon.type !== 'string' && icon.type !== Fragment;
+
+/** Table cell holding a row of icon buttons (edit, delete). Clicks do not reach the row. */
 export function ActionsCell({ actions }: { actions: TableAction[] }) {
   return (
     <div className={styles.actions}>
@@ -387,9 +396,13 @@ export function ActionsCell({ actions }: { actions: TableAction[] }) {
           aria-label={a.label}
           title={a.label}
         >
-          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {a.icon}
-          </svg>
+          {isComponent(a.icon) ? (
+            a.icon
+          ) : (
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {a.icon}
+            </svg>
+          )}
         </button>
       ))}
     </div>

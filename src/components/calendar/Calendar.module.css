@@ -88,8 +88,8 @@
   }
   .selected,
   .selected:hover {
-    background-color: var(--ygg-color-primary-600);
-    color: var(--ygg-color-primary-50);
+    background-color: var(--ygg-fill-primary);
+    color: var(--ygg-fill-primary-label);
   }
   .day[aria-disabled='true'] {
     opacity: 0.35;

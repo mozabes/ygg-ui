@@ -42,7 +42,7 @@ export type AppShellProps = PropsOf<
 /**
  * Page frame: header, navigation, main content, optional aside and footer. Navigation is either
  * a `sidebar` (a drawer on narrow screens) or `nav` items (bottom tabs on narrow screens, a rail
- * on wide ones), or both.
+ * on wide ones), or both. `main` is already padded, so put a `Stack` straight inside it.
  */
 export function AppShell({
   header,

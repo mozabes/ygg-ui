@@ -16,6 +16,7 @@ export type SkeletonProps = PropsOf<
   }
 >;
 
+/** Grey placeholder shape shown while content is loading. */
 export function Skeleton({
   effect = 'pulse',
   width,
