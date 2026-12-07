@@ -15,7 +15,7 @@ export type HeroProps = PropsOf<
     eyebrow?: ReactNode;
     /** Buttons / links under the lede. */
     actions?: ReactNode;
-    /** Extra content under the actions (an install command, a demo). */
+    /** Extra content between the lede and the actions (an install command, a demo). */
     children?: ReactNode;
     align?: 'start' | 'center';
   }
@@ -28,8 +28,8 @@ export function Hero({ title, lede, eyebrow, actions, align = 'start', children,
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h1 className={styles.title}>{title}</h1>
       {lede && <p className={styles.lede}>{lede}</p>}
-      {actions && <div className={styles.actions}>{actions}</div>}
       {children}
+      {actions && <div className={styles.actions}>{actions}</div>}
     </section>
   );
 }

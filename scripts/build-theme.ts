@@ -132,7 +132,7 @@ function writeTheme(theme: ThemeSource, selector: string, suffix = '', accentSel
 writeTheme(dark, `:root, .ygg-theme-${dark.name}`, '', ['.ygg-accent', `.ygg-theme-${dark.name} .ygg-accent`, `.ygg-theme-${dark.name}.ygg-accent`]);
 // "Auto": with no `ygg-theme-*` class on <html>, a light system preference gets the light theme.
 // Any explicit class (on <html>, or on <body> for its own subtree) still wins.
-const autoLight = `\n/* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */\n@media (prefers-color-scheme: light) {\n${cssBlock(':root:not([class*="ygg-theme-"])', themeVars(light), { 'color-scheme': light.colorScheme })
+const autoLight = `\n/* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */\n@media (prefers-color-scheme: light) {\n${cssBlock(':root:where(:not([class*="ygg-theme-"]))', themeVars(light), { 'color-scheme': light.colorScheme })
   .split('\n')
   .map((l) => (l ? `  ${l}` : l))
   .join('\n')}}\n@media (prefers-color-scheme: light) {\n${accentScope(light, [':root:not([class*="ygg-theme-"]) .ygg-accent'])

@@ -130,7 +130,7 @@
 
 /* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */
 @media (prefers-color-scheme: light) {
-  :root:not([class*="ygg-theme-"]) {
+  :root:where(:not([class*="ygg-theme-"])) {
     color-scheme: light;
     --ygg-color-primary-50: hsl(204 100% 97%);
     --ygg-color-primary-100: hsl(204 94% 94%);
