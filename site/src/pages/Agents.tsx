@@ -1,5 +1,5 @@
 import {
-  Button, Callout, Card, Code, Details, Grid, Heading, Hero, List, Row, RowList, Section, SimpleTable, Stack,
+  Button, Callout, Card, Code, Details, Grid, Heading, Hero, Link, List, Row, RowList, Section, SimpleTable, Stack,
   Swatch, Text,
 } from '@mozabes/ygg-ui';
 import { check, docs, recipes, search } from 'virtual:agent-loop';
@@ -65,6 +65,16 @@ export function Agents() {
             <List items={CAVEATS} />
           </Callout>
         </Grid>
+      </Section>
+
+      <Section id="parts" title="Parts it can name" lede="Tabs, Dialog, AlertDialog, Drawer and Select label their parts with data-slot, so an agent can look one up instead of guessing at the DOM.">
+        <Stack gap="medium">
+          <Code block copyable>{`[data-slot='dialog-title'] {\n  font-size: var(--ygg-font-size-large);\n}`}</Code>
+          <Text tone="muted">
+            <Code>ygg-ui docs Dialog</Code> lists a component’s parts. The idea is borrowed from{' '}
+            <Link href="https://ui-sdk.dev">UI SDK</Link>; ygg-ui doesn’t depend on it.
+          </Text>
+        </Stack>
       </Section>
 
       <Section title="Set it up" lede="init adds these steps to your project’s AGENTS.md or CLAUDE.md, so you don’t have to explain them.">
