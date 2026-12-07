@@ -44,7 +44,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 ## Index
 
 ### Actions
-- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`.
+- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`. With `href` it is a link: routes go through the router (LinkProvider), absolute URLs and `target` stay plain anchors.
 - **CopyButton** — copies `value`, shows a tick.
 - **Toggle** — two-state button (`aria-pressed`), `tone` for the pressed colour.
 - **ToggleGroup** — segmented control; `single` like radios, `multiple` like checkboxes; per-option `tone`; `fill`.
@@ -52,7 +52,7 @@ Apps point at this file from their own CLAUDE.md, e.g.
 
 ### Typography
 - **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`).
-- **Code** — inline or block, `copyable`, `lineNumbers`.
+- **Code** — inline or block, `copyable`, `lineNumbers`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
 - FormatNumber, FormatDate, RelativeTime, FormatBytes — `Intl` formatting as components.
@@ -106,12 +106,18 @@ Apps point at this file from their own CLAUDE.md, e.g.
 - **NavRail** — desktop icon rail with header/footer slots.
 - **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
 - **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
-- Navbar, NavigationMenu, Menubar — desktop top navigation.
+- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon.
 - Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
 - Dock — floating row of icon buttons or links. BackToTop.
+- **PrevNext** — previous / next page links at the foot of a docs page (router links).
+
+### Marketing and docs pages
+- **Hero** — `eyebrow`, `title` (the `<h1>`), `lede`, `actions`, `align`. **Eyebrow** — the small uppercase label above a heading.
+- **FeatureCard** (`label`, `title`, body) and **StatCard** (`label`, `value`, body) — cards for feature and number grids; lay them out with `Grid`.
+- **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children.
 
 ### Utility
-- VisuallyHidden, FocusTrap, ThemeToggle.
+- VisuallyHidden, FocusTrap. **ThemeToggle** (`auto` adds a follow-the-system choice; with no `ygg-theme-*` class on `<html>` the page follows `prefers-color-scheme`, and an explicit class always wins).
 - Hooks: `useControllableState`, `useDisclosure`, `useMediaQuery`, `useHotkeys`, ...
 
 ## Rules for app code
@@ -140,6 +146,9 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 
 ### Styling
 
+- **One accent, whole palette**: `accentVars('#e8452c')` (from `@mozabes/ygg-ui`) returns the primary ramp
+  as CSS variables; spread it into `style` (on a subtree also add `className="ygg-accent"` so the tinted
+  surfaces re-derive) or assign it to `document.documentElement.style`. See the `Theming` story.
 - **Theme in one stylesheet** that overrides `--ygg-*` (see README / `Theming` story). Brand
   colours a component should use belong in a `--ygg-*` role or component token, not in app
   variables that screens reference directly.

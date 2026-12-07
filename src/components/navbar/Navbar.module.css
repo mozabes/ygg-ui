@@ -9,6 +9,24 @@
     font-family: var(--ygg-font-sans);
   }
 
+  /* Full-bleed bar, content in a Container. */
+  .contained {
+    padding-inline: 0;
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-large);
+  }
+
+  /* No underline, no external-link icon on nav links. */
+  .plain a {
+    text-decoration: none;
+  }
+  .plain a > svg {
+    display: none;
+  }
+
   .brand {
     display: flex;
     align-items: center;

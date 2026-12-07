@@ -1,0 +1,20 @@
+@layer ygg.base {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    font-family: var(--ygg-font-mono, var(--ygg-font-sans));
+    font-size: var(--ygg-font-size-x-small);
+    font-weight: var(--ygg-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ygg-text-muted);
+  }
+  .marker {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background-color: var(--ygg-color-primary-500);
+  }
+}

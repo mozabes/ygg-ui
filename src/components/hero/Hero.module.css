@@ -1,0 +1,45 @@
+@layer ygg.base {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ygg-spacing-medium);
+    padding-block: var(--ygg-spacing-3x-large, 4rem);
+    font-family: var(--ygg-font-sans);
+  }
+  .title {
+    margin: 0;
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: var(--ygg-font-weight-bold);
+    letter-spacing: var(--ygg-letter-spacing-dense);
+    line-height: 1.05;
+    color: var(--ygg-text-strong);
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 0;
+    max-width: 60ch;
+    font-size: var(--ygg-font-size-large);
+    line-height: 1.5;
+    color: var(--ygg-text-muted);
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ygg-spacing-small);
+    margin-block-start: var(--ygg-spacing-small);
+  }
+  .center {
+    align-items: center;
+    text-align: center;
+  }
+  .center .title,
+  .center .lede {
+    margin-inline: auto;
+  }
+  .center .actions {
+    justify-content: center;
+  }
+}

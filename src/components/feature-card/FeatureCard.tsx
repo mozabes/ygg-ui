@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import type { PropsOf } from '../../internal/props';
+import styles from './FeatureCard.module.css';
+
+export type FeatureCardProps = PropsOf<
+  'div',
+  {
+    /** A small label above the title: a number ("01"), a tag, an icon. */
+    label?: ReactNode;
+    title: ReactNode;
+    /** Heading level of the title. Default 3. */
+    headingLevel?: 2 | 3 | 4;
+  }
+>;
+
+/** A titled card for a feature grid: small label, title, a paragraph. */
+export function FeatureCard({ label, title, headingLevel = 3, children, className, ...rest }: FeatureCardProps) {
+  const H = `h${headingLevel}` as 'h3';
+  return (
+    <div {...rest} className={cx(styles.card, className)}>
+      {label && <span className={styles.label}>{label}</span>}
+      <H className={styles.title}>{title}</H>
+      {children && <div className={styles.body}>{children}</div>}
+    </div>
+  );
+}
+
+export type StatCardProps = PropsOf<'div', { label: ReactNode; value: ReactNode }>;
+
+/** A card whose point is one big number, with a label and a line of context. */
+export function StatCard({ label, value, children, className, ...rest }: StatCardProps) {
+  return (
+    <div {...rest} className={cx(styles.card, className)}>
+      <span className={styles.label}>{label}</span>
+      <div className={styles.value}>{value}</div>
+      {children && <div className={styles.body}>{children}</div>}
+    </div>
+  );
+}

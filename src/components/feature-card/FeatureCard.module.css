@@ -1,0 +1,37 @@
+@layer ygg.base {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: var(--ygg-spacing-large);
+    border: var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color);
+    border-radius: var(--ygg-border-radius-large);
+    background-color: var(--ygg-panel-background-color);
+    font-family: var(--ygg-font-sans);
+  }
+  .label {
+    font-family: var(--ygg-font-mono, var(--ygg-font-sans));
+    font-size: var(--ygg-font-size-x-small);
+    letter-spacing: 0.08em;
+    color: var(--ygg-text-muted);
+  }
+  .title {
+    margin: 0;
+    font-size: var(--ygg-font-size-large);
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-strong);
+  }
+  .value {
+    font-size: var(--ygg-font-size-3x-large, 2.5rem);
+    font-weight: var(--ygg-font-weight-bold);
+    letter-spacing: var(--ygg-letter-spacing-dense);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    color: var(--ygg-text-strong);
+  }
+  .body {
+    color: var(--ygg-text-muted);
+    font-size: var(--ygg-font-size-medium);
+    line-height: 1.55;
+  }
+}
