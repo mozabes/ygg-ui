@@ -112,17 +112,23 @@ function themeVars(theme: ThemeSource): Record<string, string> {
   };
 }
 
-function writeTheme(theme: ThemeSource, selector: string) {
+function writeTheme(theme: ThemeSource, selector: string, suffix = '') {
   write(
     resolve(ROOT, `src/styles/themes/${theme.name}.css`),
-    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }),
+    cssBlock(selector, themeVars(theme), { 'color-scheme': theme.colorScheme }) + suffix,
   );
 }
 
 // Dark is the default theme — its vars also apply at :root, matching the original library
 // (where dark values were the `defineVars` defaults, applied with no theme class needed).
 writeTheme(dark, `:root, .ygg-theme-${dark.name}`);
-writeTheme(light, `.ygg-theme-${light.name}`);
+// "Auto": with no `ygg-theme-*` class on <html>, a light system preference gets the light theme.
+// Any explicit class (on <html>, or on <body> for its own subtree) still wins.
+const autoLight = `\n/* theme "auto": follow prefers-color-scheme while <html> has no ygg-theme-* class */\n@media (prefers-color-scheme: light) {\n${cssBlock(':root:not([class*="ygg-theme-"])', themeVars(light), { 'color-scheme': light.colorScheme })
+  .split('\n')
+  .map((l) => (l ? `  ${l}` : l))
+  .join('\n')}}\n`;
+writeTheme(light, `.ygg-theme-${light.name}`, autoLight);
 
 // `current` starts out identical to tokyo-night (see themes/omarchy/current.ts) and gets
 // overwritten by `yarn theme:sync-omarchy` to mirror whatever Omarchy theme is active.

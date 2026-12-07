@@ -5,6 +5,11 @@ const STORAGE_KEY = 'ygg-theme';
 
 export interface ThemeToggleProps {
   themes?: string[];
+  /**
+   * Add an "auto" choice to the cycle: no theme class, so the page follows the system's
+   * `prefers-color-scheme` (light gets the light theme, otherwise dark). Default false.
+   */
+  auto?: boolean;
   defaultTheme?: string;
   onChange?: (theme: string) => void;
   /** Element that carries the `ygg-theme-<name>` class. Default: <body>. */
@@ -13,7 +18,8 @@ export interface ThemeToggleProps {
 }
 
 /** Cycles through theme classes (`ygg-theme-<name>`), persisted to localStorage. */
-export function ThemeToggle({ themes = ['dark', 'light'], defaultTheme, onChange, target = 'body', className }: ThemeToggleProps) {
+export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = false, defaultTheme, onChange, target = 'body', className }: ThemeToggleProps) {
+  const themes = auto ? [...themeList, 'auto'] : themeList;
   const [theme, setTheme] = useState(() => {
     let stored: string | null = null;
     try {
@@ -21,13 +27,13 @@ export function ThemeToggle({ themes = ['dark', 'light'], defaultTheme, onChange
     } catch {
       /* storage unavailable */
     }
-    return stored ?? defaultTheme ?? themes[0];
+    return stored && themes.includes(stored) ? stored : (defaultTheme ?? themes[0]);
   });
 
   useEffect(() => {
     const el = target === 'html' ? document.documentElement : document.body;
     el.classList.remove(...themes.map((t) => `ygg-theme-${t}`));
-    el.classList.add(`ygg-theme-${theme}`);
+    if (theme !== 'auto') el.classList.add(`ygg-theme-${theme}`);
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
