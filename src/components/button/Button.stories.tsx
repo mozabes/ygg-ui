@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within, fn } from 'storybook/test';
 import { Button } from './Button';
+import { CurrentPath, FakeRouter } from '../../stories/fakeRouter';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -166,6 +167,26 @@ export const AsLink: Story = {
     expect(link).toHaveAttribute('href', 'https://example.com');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).not.toHaveAttribute('disabled');
+  },
+};
+
+/** An internal `href` goes through the app's router (no page load); an absolute URL stays a plain anchor. */
+export const RoutedLinks: Story = {
+  render: () => (
+    <FakeRouter>
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        <Button href="/learn" variant="primary">Learn</Button>
+        <Button href="https://example.com">External</Button>
+        <CurrentPath />
+      </div>
+    </FakeRouter>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Learn' }));
+    expect(canvas.getByText('path: /learn')).toBeInTheDocument();
+    // The external one is not routed: clicking it would leave the page, so only check it is a plain anchor.
+    expect(canvas.getByRole('button', { name: 'External' })).toHaveAttribute('href', 'https://example.com');
   },
 };
 

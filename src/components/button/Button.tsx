@@ -1,6 +1,7 @@
 import type { ReactNode, MouseEvent } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Button.module.css';
 
 export type ButtonVariant = 'default' | 'primary' | 'success' | 'neutral' | 'warning' | 'danger' | 'text';
@@ -16,7 +17,7 @@ export type ButtonProps = PropsOf<
     /** Trailing dropdown chevron. */
     caret?: boolean;
     loading?: boolean;
-    /** Render as a link. */
+    /** Render as a link. Routes use the LinkProvider's router link; absolute URLs and `target` links are plain anchors. */
     href?: string;
     target?: string;
     rel?: string;
@@ -122,8 +123,10 @@ export function Button({
   );
 
   if (href) {
+    // Routes go through the app's router (LinkProvider); absolute URLs and new-tab links stay plain anchors.
+    const A = target || isExternalHref(href) ? 'a' : RoutedLink;
     return (
-      <a
+      <A
         className={cls}
         href={href}
         role="button"
@@ -136,7 +139,7 @@ export function Button({
         onClick={handleClick}
       >
         {interior}
-      </a>
+      </A>
     );
   }
 

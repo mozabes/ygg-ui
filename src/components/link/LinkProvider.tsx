@@ -88,3 +88,11 @@ export function RoutedLink(props: LinkComponentProps) {
   const C = useLinkComponent();
   return <C {...props} />;
 }
+
+/**
+ * True for hrefs a router can't handle: absolute URLs (`https:`, `mailto:`, `tel:`, any scheme),
+ * protocol-relative `//host`, and in-page `#hash` jumps. Everything else is a route.
+ */
+export function isExternalHref(href: string): boolean {
+  return /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href);
+}
