@@ -6,7 +6,7 @@ import { Badge } from '../components/badge/Badge';
 import { Button } from '../components/button/Button';
 import { Callout } from '../components/callout/Callout';
 
-const meta: Meta = { title: 'Design Tokens/Theming' };
+const meta: Meta = { title: 'Foundations/Theming: one accent' };
 export default meta;
 type Story = StoryObj;
 
