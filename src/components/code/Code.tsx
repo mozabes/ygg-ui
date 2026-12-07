@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { CheckIcon } from '../../internal/icons';
+import { highlight, languageOf, type TokenType } from './highlight';
 import styles from './Code.module.css';
 
 export type CodeProps = PropsOf<
@@ -10,8 +11,13 @@ export type CodeProps = PropsOf<
     children: ReactNode;
     /** A block (`<pre>`) rather than inline `<code>`. */
     block?: boolean;
-    /** Label shown in the block header. */
+    /**
+     * Label shown in the block header. When `children` is a string and the label is one of
+     * json, ts / tsx / js / jsx, sh / bash / shell, the code is syntax highlighted.
+     */
     language?: string;
+    /** Turn highlighting off for a language that has it. */
+    plain?: boolean;
     copyable?: boolean;
     /** Show line numbers (block only). */
     lineNumbers?: boolean;
@@ -25,7 +31,7 @@ const CopyIcon = () => (
   </svg>
 );
 
-export function Code({ children, block = false, language, copyable = false, lineNumbers = false, className, ...rest }: CodeProps) {
+export function Code({ children, block = false, language, plain = false, copyable = false, lineNumbers = false, className, ...rest }: CodeProps) {
   const preRef = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -36,7 +42,12 @@ export function Code({ children, block = false, language, copyable = false, line
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-  const lines = lineNumbers && typeof children === 'string' ? children.replace(/\n$/, '').split('\n') : null;
+  const source = typeof children === 'string' ? children.replace(/\n$/, '') : null;
+  const lang = plain || source === null ? undefined : languageOf(language);
+  const tokenLines = source !== null && lang ? highlight(source, lang) : null;
+  const lines = lineNumbers && source !== null ? source.split('\n') : null;
+  const renderTokens = (line: { type: TokenType; text: string }[]) =>
+    line.map((t, k) => (t.type === 'plain' ? t.text : <span key={k} className={styles[t.type]}>{t.text}</span>));
 
   return (
     <div {...rest} className={cx(styles.block, className)}>
@@ -56,11 +67,18 @@ export function Code({ children, block = false, language, copyable = false, line
           {lines
             ? lines.map((line, i) => (
                 <span key={i} className={styles.line}>
-                  {line}
+                  {tokenLines ? renderTokens(tokenLines[i] ?? []) : line}
                   {'\n'}
                 </span>
               ))
-            : children}
+            : tokenLines
+              ? tokenLines.map((line, i) => (
+                  <span key={i}>
+                    {renderTokens(line)}
+                    {i < tokenLines.length - 1 ? '\n' : ''}
+                  </span>
+                ))
+              : children}
         </code>
       </pre>
     </div>

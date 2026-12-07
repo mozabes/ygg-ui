@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { Code } from './Code';
 
 const meta: Meta<typeof Code> = {
@@ -112,4 +113,79 @@ export const Variants: Story = {
       </Code>
     </div>
   ),
+};
+
+const jsonExample = `{
+  "name": "loader",
+  "frameRate": 60,
+  "loop": true,
+  "layers": [{ "color": "#e8452c", "opacity": null }]
+}`;
+
+const shExample = `# build and check
+npm install ygg-animation && npx ygga check anim.ygga --verbose
+for f in samples/*.json; do echo "$f"; done`;
+
+/** json, ts / js and sh get syntax colours; the text stays exactly as written (copy still works). */
+export const Highlighted: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '36rem' }}>
+      <Code block language="json" copyable data-testid="json">{jsonExample}</Code>
+      <Code block language="ts" lineNumbers data-testid="ts">{tsExample}</Code>
+      <Code block language="sh" data-testid="sh">{shExample}</Code>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByTestId('json').querySelector('pre')?.textContent).toBe(jsonExample);
+    expect(canvas.getByTestId('sh').querySelector('pre')?.textContent).toBe(shExample);
+    // Line numbers keep one trailing newline per line.
+    expect(canvas.getByTestId('ts').querySelector('pre')?.textContent?.replace(/\n$/, '')).toBe(tsExample);
+    const colored = (id: string, text: string) => Array.from(canvas.getByTestId(id).querySelectorAll('pre span')).find((el) => el.textContent === text);
+    expect(colored('json', '"name"')?.className).toMatch(/property/);
+    expect(colored('json', '"loader"')?.className).toMatch(/string/);
+    expect(colored('json', '60')?.className).toMatch(/number/);
+    expect(colored('json', 'true')?.className).toMatch(/keyword/);
+    expect(colored('sh', 'npm')?.className).toMatch(/function/);
+    expect(colored('sh', '--verbose')?.className).toMatch(/property/);
+    expect(colored('sh', '# build and check')?.className).toMatch(/comment/);
+  },
+};
+
+/** The code surface tokens: a dark block in a light theme, set on the block itself. */
+export const DarkSurface: Story = {
+  render: () => (
+    <Code
+      block
+      language="ts"
+      copyable
+      data-testid="dark"
+      style={{
+        '--ygg-code-background': '#16181d',
+        '--ygg-code-color': '#e6e8ee',
+        '--ygg-code-border': '#2a2e38',
+        '--ygg-code-header-background': '#1d2027',
+        '--ygg-code-muted': '#8a90a0',
+        '--ygg-code-keyword': '#ff7a90',
+        '--ygg-code-string': '#9ece6a',
+        '--ygg-code-number': '#ffb86c',
+        '--ygg-code-comment': '#6b7280',
+        '--ygg-code-function': '#7aa2f7',
+        '--ygg-code-punctuation': '#a0a6b8',
+      } as React.CSSProperties}
+    >
+      {tsExample}
+    </Code>
+  ),
+  play: async ({ canvasElement }) => {
+    const block = within(canvasElement).getByTestId('dark');
+    expect(getComputedStyle(block).backgroundColor).toBe('rgb(22, 24, 29)');
+  },
+};
+
+export const NotHighlightedWhenPlain: Story = {
+  render: () => <Code block language="ts" plain data-testid="p">{'const a = 1;'}</Code>,
+  play: async ({ canvasElement }) => {
+    expect(within(canvasElement).getByTestId('p').querySelectorAll('pre span').length).toBe(0);
+  },
 };
