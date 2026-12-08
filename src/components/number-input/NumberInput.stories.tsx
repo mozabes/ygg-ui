@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NumberInput } from './NumberInput';
@@ -30,4 +31,22 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+export const Nullable: StoryObj = {
+  name: 'Test: Blank when nullable',
+  render: () => <NumberInput nullable label="Weight" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('spinbutton');
+    await expect(input).toHaveValue('');
+    await userEvent.type(input, '12');
+    await userEvent.tab();
+    await expect(input).toHaveValue('12');
+    await userEvent.clear(input);
+    await userEvent.tab();
+    await expect(input).toHaveValue('');
+    await userEvent.click(canvas.getByRole('button', { name: 'Increase' }));
+    await expect(input).toHaveValue('1');
+  },
 };

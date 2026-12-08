@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { ChevronLeftIcon, ChevronRightIcon } from '../../internal/icons';
@@ -21,6 +21,12 @@ interface CommonProps {
   locale?: string;
   /** Focus the selected (or today's) day on mount. */
   autoFocus?: boolean;
+  /** Content under a day's number, e.g. a status dot. Treat it as decoration and say what it means in `dayLabel`. */
+  renderDay?: (date: ISODate) => ReactNode;
+  /** Words added to a day's accessible name after its full date, e.g. "2 matches". */
+  dayLabel?: (date: ISODate) => string | undefined;
+  /** Stretch to the container's width with square days: a month view rather than a picker. */
+  fill?: boolean;
 }
 
 type SingleProps = CommonProps & {
@@ -55,6 +61,9 @@ export function Calendar(props: CalendarProps) {
     weekStartsOn = 0,
     locale,
     autoFocus = false,
+    renderDay,
+    dayLabel,
+    fill = false,
     className,
     ...rest
   } = props;
@@ -84,6 +93,7 @@ export function Calendar(props: CalendarProps) {
     (!!minD && d < minD) || (!!maxD && d > maxD) || (!!isDateDisabled && isDateDisabled(toISO(d)));
 
   const monthLabel = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(focus);
+  const fullDate = new Intl.DateTimeFormat(locale, { dateStyle: 'full' });
   const weekdays = useMemo(() => {
     const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
     const long = new Intl.DateTimeFormat(locale, { weekday: 'long' });
@@ -149,7 +159,7 @@ export function Calendar(props: CalendarProps) {
   const [lo, hi] = rangeStart && rangeEnd && rangeEnd < rangeStart ? [rangeEnd, rangeStart] : [rangeStart, rangeEnd];
 
   return (
-    <div {...rest} className={cx(styles.calendar, className)}>
+    <div {...rest} className={cx(styles.calendar, fill && styles.fill, className)}>
       <div className={styles.header}>
         <button type="button" className={styles.nav} aria-label="Previous month" onClick={() => setFocus(addMonths(focus, -1))}>
           <ChevronLeftIcon />
@@ -176,18 +186,21 @@ export function Calendar(props: CalendarProps) {
               const outside = d.getMonth() !== focus.getMonth();
               const isSel = mode === 'single' ? sameDay(d, selected) : sameDay(d, lo) || sameDay(d, hi);
               const inRange = mode === 'range' && !!lo && !!hi && d > lo && d < hi;
+              const extra = dayLabel?.(iso);
               return (
                 <button
                   key={iso}
                   type="button"
                   role="gridcell"
                   data-date={iso}
+                  aria-label={extra ? `${fullDate.format(d)}, ${extra}` : undefined}
                   tabIndex={sameDay(d, focus) ? 0 : -1}
                   aria-selected={isSel || inRange}
                   aria-current={sameDay(d, today) ? 'date' : undefined}
                   aria-disabled={disabled(d) || undefined}
                   className={cx(
                     styles.day,
+                    renderDay && styles.rich,
                     outside && styles.outside,
                     isSel && styles.selected,
                     inRange && styles.inRange,
@@ -198,10 +211,13 @@ export function Calendar(props: CalendarProps) {
                   onClick={() => choose(d)}
                   onPointerEnter={() => mode === 'range' && pendingStart && setHovered(d)}
                   onFocus={() => {
-                    if (!sameDay(d, focus)) setFocus(d);
+                    // Not for a neighbouring month's day: turning the page on mousedown would
+                    // move the button before its click arrives. The click selects and turns it.
+                    if (!outside && !sameDay(d, focus)) setFocus(d);
                   }}
                 >
                   {d.getDate()}
+                  {renderDay?.(iso)}
                 </button>
               );
             })}

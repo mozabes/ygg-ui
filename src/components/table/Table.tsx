@@ -1,7 +1,9 @@
-import { Fragment, isValidElement, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, isValidElement, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { Avatar } from '../avatar/Avatar';
+import { ChevronDownIcon, ChevronRightIcon } from '../icon/Icon';
+import { useControllableState } from '../../hooks/useControllableState';
 import styles from './Table.module.css';
 
 type Key = string | number;
@@ -35,6 +37,18 @@ export type TableProps<T extends object = Record<string, unknown>> = Omit<PropsO
   sortDir?: SortDir;
   onSort?: (key: string, dir: SortDir) => void;
   onRowClick?: (row: T, index: number) => void;
+  /**
+   * Makes rows open: what this returns goes in a full-width row beneath. Clicking the row toggles it,
+   * unless `onRowClick` is set (then only the chevron does). Give `rowKey`, so the same row stays
+   * open when `rows` changes.
+   */
+  renderExpanded?: (row: T, index: number) => ReactNode;
+  /** Which rows are open, by key. */
+  expandedKeys?: Set<Key>;
+  defaultExpandedKeys?: Set<Key>;
+  onExpandedChange?: (keys: Set<Key>) => void;
+  /** The frame and panel background. Turn off to set the table straight on the page. */
+  bordered?: boolean;
   emptyMessage?: ReactNode;
   density?: 'compact' | 'normal' | 'relaxed';
   striped?: boolean;
@@ -63,6 +77,11 @@ export function Table<T extends object>({
   sortDir,
   onSort,
   onRowClick,
+  renderExpanded,
+  expandedKeys,
+  defaultExpandedKeys,
+  onExpandedChange,
+  bordered = true,
   emptyMessage = 'No data to display',
   density = 'normal',
   striped = false,
@@ -79,6 +98,20 @@ export function Table<T extends object>({
   };
   const [ownSort, setOwnSort] = useState<{ key?: string; dir: SortDir }>({ key: sortKey, dir: sortDir ?? 'asc' });
   const sort = onSort ? { key: sortKey, dir: sortDir ?? 'asc' } : ownSort;
+
+  const [expanded, setExpanded] = useControllableState<Set<Key>>({
+    value: expandedKeys,
+    defaultValue: defaultExpandedKeys ?? new Set(),
+    onChange: onExpandedChange,
+  });
+  const toggleExpanded = (k: Key) => {
+    const next = new Set(expanded);
+    if (next.has(k)) next.delete(k);
+    else next.add(k);
+    setExpanded(next);
+  };
+  const detailId = useId();
+  const span = columns.length + (selectable ? 1 : 0) + (renderExpanded ? 1 : 0);
 
   const keyOf = (row: T, i: number): Key => (rowKey ? (row[rowKey] as Key) : i);
 
@@ -114,11 +147,14 @@ export function Table<T extends object>({
   };
 
   return (
-    <div {...rest} className={cx(styles.wrap, stickyHeader && styles.sticky, className)}>
+    <div {...rest} className={cx(styles.wrap, !bordered && styles.plain, stickyHeader && styles.sticky, className)}>
       <table className={cx(styles.table, styles[density], striped && styles.striped)}>
         {caption && <caption className={styles.caption}>{caption}</caption>}
         <thead>
           <tr>
+            {renderExpanded && (
+              <th scope="col" className={cx(styles.th, styles.expandCell)} aria-label="Details" />
+            )}
             {selectable && (
               <th scope="col" className={styles.checkCell}>
                 <input
@@ -160,7 +196,7 @@ export function Table<T extends object>({
         <tbody>
           {shown.length === 0 ? (
             <tr>
-              <td colSpan={columns.length + (selectable ? 1 : 0)} className={styles.empty}>
+              <td colSpan={span} className={styles.empty}>
                 {emptyMessage}
               </td>
             </tr>
@@ -168,13 +204,32 @@ export function Table<T extends object>({
             shown.map((row, i) => {
               const k = keyOf(row, i);
               const isSel = selected.has(k);
+              const isOpen = !!renderExpanded && expanded.has(k);
+              const press = onRowClick ? () => onRowClick(row, i) : renderExpanded ? () => toggleExpanded(k) : undefined;
               return (
+                <Fragment key={k}>
                 <tr
-                  key={k}
-                  className={cx(styles.tr, isSel && styles.selected, onRowClick && styles.clickable)}
+                  className={cx(styles.tr, i % 2 === 1 && styles.even, isSel && styles.selected, press && styles.clickable)}
                   aria-selected={selectable ? isSel : undefined}
-                  onClick={onRowClick ? () => onRowClick(row, i) : undefined}
+                  onClick={press}
                 >
+                  {renderExpanded && (
+                    <td className={cx(styles.td, styles.expandCell)}>
+                      <button
+                        type="button"
+                        className={styles.action}
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? `${detailId}-${k}` : undefined}
+                        aria-label={`Details for row ${i + 1}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleExpanded(k);
+                        }}
+                      >
+                        {isOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
+                      </button>
+                    </td>
+                  )}
                   {selectable && (
                     <td className={styles.checkCell} onClick={(e) => e.stopPropagation()}>
                       <input
@@ -192,6 +247,14 @@ export function Table<T extends object>({
                     </td>
                   ))}
                 </tr>
+                {isOpen && (
+                  <tr>
+                    <td colSpan={span} id={`${detailId}-${k}`} className={styles.detail}>
+                      {renderExpanded(row, i)}
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })
           )}

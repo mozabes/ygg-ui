@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ElementType, KeyboardEvent, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { hueClass, type Hue } from '../../internal/hue';
 import type { PropsOf } from '../../internal/props';
+import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Card.module.css';
 
 export type CardProps = PropsOf<
@@ -13,6 +14,8 @@ export type CardProps = PropsOf<
     image?: ReactNode;
     /** Lift on hover; use for clickable cards. With an `onClick` it also becomes a keyboard-reachable button. */
     interactive?: boolean;
+    /** Makes the whole card a link (through the LinkProvider's component). Put no other controls inside it. */
+    href?: string;
     /**
      * `solid` fills the card with `hue` under dark text; `accent` adds a thick top edge in `hue`;
      * `dashed` is a placeholder or drop area; `ghost` has no chrome until `selected`.
@@ -25,27 +28,29 @@ export type CardProps = PropsOf<
 >;
 
 /** Bordered panel for grouping content, with optional header, footer and image. */
-export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, children, className, onClick, onKeyDown, ...rest }: CardProps) {
-  const pressable = interactive && onClick !== undefined;
+export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, href, children, className, onClick, onKeyDown, ...rest }: CardProps) {
+  const pressable = href === undefined && interactive && onClick !== undefined;
+  const Tag: ElementType = href === undefined ? 'div' : isExternalHref(href) ? 'a' : RoutedLink;
   return (
-    <div
+    <Tag
       {...rest}
+      href={href}
       {...(pressable ? { role: 'button', tabIndex: 0 } : {})}
       onClick={onClick}
-      onKeyDown={(e) => {
+      onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
         onKeyDown?.(e);
         // Enter and Space activate it, like a button (ignored when a control inside has the focus).
         if (pressable && e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault();
-          e.currentTarget.click();
+          (e.currentTarget as HTMLDivElement).click();
         }
       }}
       data-selected={selected || undefined}
-      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), interactive && styles.interactive, className)}>
+      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), interactive && styles.interactive, href !== undefined && styles.link, className)}>
       {image && <div className={styles.image}>{image}</div>}
       {header && <div className={styles.header}>{header}</div>}
       <div className={styles.body}>{children}</div>
       {footer && <div className={styles.footer}>{footer}</div>}
-    </div>
+    </Tag>
   );
 }

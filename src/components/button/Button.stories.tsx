@@ -326,3 +326,13 @@ export const DisabledLinkPreventsClick: Story = {
     expect(args.onClick).not.toHaveBeenCalled();
   },
 };
+
+export const Download: StoryObj = {
+  name: 'Test: Download link',
+  render: () => <Button href="/files/report.pdf" download="report.pdf">Download</Button>,
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('button', { name: 'Download' });
+    await expect(link).toHaveAttribute('download', 'report.pdf');
+    await expect(link).toHaveAttribute('href', '/files/report.pdf');
+  },
+};

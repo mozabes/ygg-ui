@@ -78,8 +78,22 @@
   .tr:hover > td {
     background-color: var(--ygg-surface-raised-color);
   }
-  .striped .tr:nth-child(even) > td {
+  .striped .even > td {
     background-color: color-mix(in srgb, var(--ygg-surface-raised-color) 50%, transparent);
+  }
+  .plain {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .expandCell {
+    width: 1.875rem;
+    padding-inline: 0.5rem 0;
+  }
+  .detail {
+    padding: 0.75rem 1rem;
+    border-block-end: 1px solid var(--ygg-surface-border-soft-color);
+    background-color: var(--ygg-surface-raised-color);
   }
   .selected > td,
   .selected:hover > td {

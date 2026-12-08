@@ -26,12 +26,16 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Key/value facts | `DescriptionList` |
 | Docs-style table you write as markup (cells hold anything) | `SimpleTable` |
 | Data table, sortable | `Table` (+ `StatusCell`, `NumberCell`, `UserCell`, ...) |
+| Rows that open to show details | `Table renderExpanded` (`bordered={false}` to drop the frame) |
+| Month view with a mark on certain days | `Calendar fill` with `renderDay` + `dayLabel` |
+| Download link / button | `Button href download`, or `Row href download` |
+| Optional number field | `NumberInput nullable` |
 | Headline number | `Stat` |
 | "Are you sure?" | `AlertDialog`, never `window.confirm` |
 | Bottom/side sheet that blocks the page | `Drawer` (`placement="bottom"` on phones) |
 | Non-blocking side panel | `Sheet` |
 | Button-styled anything | `Button` (variants: primary/success/warning/danger, default, neutral/text; `dashed`) |
-| Clickable card | `Card interactive` |
+| Clickable card | `Card interactive`; `Card href` when it goes somewhere |
 | Empty list / failed load | `EmptyState` / `ErrorState` |
 | List row: avatar / title + subtitle / status | `Row` (`start`, `end`, `startWidth`; `href`/`onClick` make it pressable), in a `RowList` |
 | One-line ellipsis, clamp to n lines | `Text`/`Heading` with `lines={1}` / `lines={n}` (never hand-write `text-overflow`) |
@@ -64,7 +68,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
 - FormatNumber, FormatDate, RelativeTime, FormatBytes — `Intl` formatting as components.
-- **Icon** + ~60 named icons (`HomeIcon`, `CalendarIcon`, `UsersIcon`, `ChatIcon`, `PlusIcon`, `EditIcon`, `TrashIcon`, `ChevronLeftIcon`, ...) — 1em, `currentColor`, `label` makes them meaningful.
+- **Icon** + ~70 named icons (`HomeIcon`, `CalendarIcon`, `UsersIcon`, `ChatIcon`, `PlusIcon`, `EditIcon`, `TrashIcon`, `ChevronLeftIcon`, ...) — 1em, `currentColor`, `label` makes them meaningful.
 
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
@@ -76,7 +80,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
-- **Card** — `header`, `footer`, `image`, `interactive`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`.
+- **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`.
 
 ### Forms
 - Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.
@@ -84,12 +88,12 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options).
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
 - Range, RangeSlider, Rating, ColorPicker.
-- **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings.
+- **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
 - FileUpload — drop zone + list.
 
 ### Data display
 - **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`; `data-align="end"` on a cell right-aligns a number. Use `Table` for sorting/selection.
-- **Table** — columns/rows, sorting, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
+- **Table** — columns/rows, sorting, expandable rows, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
 - Timeline, TreeView.

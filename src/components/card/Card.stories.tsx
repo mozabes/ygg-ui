@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card } from './Card';
 import { Button } from '../button/Button';
@@ -71,5 +72,13 @@ export const FullExample: Story = {
         <Button variant="primary">Learn More</Button>
       </div>
     ),
+  },
+};
+
+export const AsLink: StoryObj = {
+  name: 'Test: Card as a link',
+  render: () => <Card href="/films/alien">Alien</Card>,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('link', { name: 'Alien' })).toHaveAttribute('href', '/films/alien');
   },
 };

@@ -21,6 +21,8 @@ export type ButtonProps = PropsOf<
     href?: string;
     target?: string;
     rel?: string;
+    /** With `href`: save the file (optionally under this name) instead of opening it. Always a plain anchor. */
+    download?: boolean | string;
     prefix?: ReactNode;
     suffix?: ReactNode;
     /** Stretch to the container's width. */
@@ -69,6 +71,7 @@ export function Button({
   href,
   target,
   rel,
+  download,
   type = 'button',
   prefix,
   suffix,
@@ -125,13 +128,15 @@ export function Button({
 
   if (href) {
     // Routes go through the app's router (LinkProvider); absolute URLs and new-tab links stay plain anchors.
-    const A = target || isExternalHref(href) ? 'a' : RoutedLink;
+    const saves = download !== undefined && download !== false;
+    const A = target || saves || isExternalHref(href) ? 'a' : RoutedLink;
     return (
       <A
         className={cls}
         href={href}
         role="button"
         target={target}
+        download={saves ? (download === true ? '' : download) : undefined}
         rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
         aria-label={rest['aria-label']}
         aria-disabled={isDisabled}

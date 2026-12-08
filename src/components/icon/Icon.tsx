@@ -111,7 +111,21 @@ export const WarningIcon = make('WarningIcon', <><path d="M10.3 3.9L1.8 18a2 2 0
 export const ErrorIcon = make('ErrorIcon', <><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></>);
 export const SuccessIcon = make('SuccessIcon', <><circle cx="12" cy="12" r="10" /><polyline points="16 9 10.5 15 8 12.5" /></>);
 
+// ── Things & activities
+export const DumbbellIcon = make('DumbbellIcon', <path d="M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12" />);
+export const UtensilsIcon = make('UtensilsIcon', <path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 1-3 4-3 7v3h3m0-10v18" />);
+export const BookIcon = make('BookIcon', <path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14" />);
+export const ComicIcon = make('ComicIcon', <path d="M4 4h16v12h-8l-5 4v-4H4zM8 9h8M8 12h5" />);
+export const MonitorIcon = make('MonitorIcon', <path d="M3 4h18v12H3zM8 20h8M12 16v4M6 13l4-4 3 3 2-2 3 3" />);
+export const TrophyIcon = make('TrophyIcon', <path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v4M8 20h8" />);
+export const GamepadIcon = make('GamepadIcon', <path d="M7 8h10a5 5 0 0 1 4 8c-1 2-3 2-5-1H8c-2 3-4 3-5 1a5 5 0 0 1 4-8zM8 10v4M6 12h4M15.5 11h.01M17.5 13h.01" />);
+
 // ── Media
+export const FilmIcon = make('FilmIcon', <path d="M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4M8 12h8" />);
+export const TvIcon = make('TvIcon', <path d="M3 7h18v13H3zM8 3l4 4 4-4" />);
+export const VideoIcon = make('VideoIcon', <path d="M3 6h12v12H3zM15 10l6-3v10l-6-3" />);
+export const MusicIcon = make('MusicIcon', <><path d="M9 18V5l11-2v13M9 9l11-2" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></>);
+export const HeadphonesIcon = make('HeadphonesIcon', <path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0zM16 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0z" />);
 export const PlayIcon = make('PlayIcon', <polygon points="6 3 20 12 6 21 6 3" />);
 export const PauseIcon = make('PauseIcon', <><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></>);
 export const SunIcon = make('SunIcon', <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>);

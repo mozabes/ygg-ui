@@ -18,6 +18,14 @@
     box-shadow: var(--ygg-shadow-medium);
     translate: 0 -1px;
   }
+  .link {
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+  }
   .image {
     overflow: hidden;
   }

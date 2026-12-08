@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from 'storybook/test';
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
@@ -552,5 +553,28 @@ export const EmptyState: Story = {
         emptyMessage="No projects found. Create one to get started."
       />
     );
+  },
+};
+
+export const Expandable: StoryObj = {
+  name: 'Test: Expandable rows',
+  render: () => (
+    <Table
+      bordered={false}
+      rowKey="id"
+      rows={[{ id: 1, day: 'Monday' }, { id: 2, day: 'Tuesday' }]}
+      columns={[{ key: 'day', label: 'Day' }]}
+      renderExpanded={(row) => `Details of ${row.day}`}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole('button', { name: 'Details for row 1' });
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvas.getByText('Details of Monday')).toBeInTheDocument();
+    // The row itself toggles too.
+    await userEvent.click(canvas.getByText('Monday'));
+    await expect(canvas.queryByText('Details of Monday')).not.toBeInTheDocument();
   },
 };

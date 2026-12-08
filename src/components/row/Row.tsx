@@ -2,7 +2,7 @@ import { Children, isValidElement, type ElementType, type ReactNode, type CSSPro
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { spacing, type Spacing } from '../../internal/spacing';
-import { RoutedLink } from '../link/LinkProvider';
+import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Row.module.css';
 
 export type RowProps = PropsOf<
@@ -24,6 +24,8 @@ export type RowProps = PropsOf<
     as?: ElementType;
     /** Makes the whole row a link (through the LinkProvider's component). */
     href?: string;
+    /** With `href`: save the file (optionally under this name) instead of opening it. Always a plain anchor. */
+    download?: boolean | string;
     /** Makes the whole row a keyboard-reachable button. */
     onClick?: PropsOf<'div'>['onClick'];
   }
@@ -34,7 +36,7 @@ export type RowProps = PropsOf<
  * long title truncates (give it `<Text lines={1}>`) instead of pushing the row wider. Children
  * stack in the body. Pass `href` or `onClick` to make the whole row pressable.
  */
-export function Row({ start, end, gap = 'small', align = 'center', startWidth, padded = true, as, href, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
+export function Row({ start, end, gap = 'small', align = 'center', startWidth, padded = true, as, href, download, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
   const columns = [start !== undefined && (startWidth ?? 'auto'), 'minmax(0, 1fr)', end !== undefined && 'auto'].filter(Boolean).join(' ');
   const cls = cx(styles.row, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, className);
   const css = { gridTemplateColumns: columns, '--ygg-row-gap': spacing(gap), ...style } as CSSProperties;
@@ -47,10 +49,19 @@ export function Row({ start, end, gap = 'small', align = 'center', startWidth, p
   );
 
   if (href !== undefined) {
+    const saves = download !== undefined && download !== false;
+    const A = saves || isExternalHref(href) ? 'a' : RoutedLink;
     return (
-      <RoutedLink {...(rest as object)} href={href} className={cls} style={css} onClick={onClick as never}>
+      <A
+        {...(rest as object)}
+        href={href}
+        download={saves ? (download === true ? '' : download) : undefined}
+        className={cls}
+        style={css}
+        onClick={onClick as never}
+      >
         {body}
-      </RoutedLink>
+      </A>
     );
   }
   const Tag: ElementType = as ?? 'div';
