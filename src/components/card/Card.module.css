@@ -62,7 +62,8 @@
     box-shadow: none;
   }
   /* A block is often one of a row: let its content fill the height. */
-  .solid > .body {
+  .solid > .body,
+  .fill > .body {
     display: flex;
     flex-direction: column;
   }

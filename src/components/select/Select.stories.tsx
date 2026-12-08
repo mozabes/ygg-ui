@@ -176,3 +176,27 @@ export const TestParts: Story = {
     await expect(within(canvasElement).getByRole('combobox', { name: 'Season' })).toHaveAttribute('data-slot', 'select-input');
   },
 };
+
+/** A grid can stretch the field taller than its text, and a column can be narrower than the option. */
+export const TestStretchedAndNarrow: Story = {
+  name: 'Test: Stretched and narrow',
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, width: 180 }}>
+      <div style={{ display: 'grid', height: 64 }}>
+        <Select aria-label="Stretched">{seasons}</Select>
+      </div>
+      <div style={{ width: 110 }}>
+        <Select aria-label="Narrow">
+          <option>A rather long option name</option>
+        </Select>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [stretched, narrow] = [...canvasElement.querySelectorAll('select')];
+    // Only the themed (base-select) form lays its text out as a flex row.
+    if (getComputedStyle(stretched).appearance !== 'base-select') return;
+    await expect(getComputedStyle(stretched).alignItems).toBe('center');
+    await expect(narrow.getBoundingClientRect().height).toBeLessThan(40);
+  },
+};

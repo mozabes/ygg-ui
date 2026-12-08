@@ -31,6 +31,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Download link / button | `Button href download`, or `Row href download` |
 | Optional number field | `NumberInput nullable` |
 | Headline number | `Stat` |
+| Charts (line, bar, heatmap, donut, ...) | Not in ygg-ui: `@mozabes/ygg-charts` (sibling repo, its `CHARTS.md`), which reads ygg-ui's tokens |
 | "Are you sure?" | `AlertDialog`, never `window.confirm` |
 | Bottom/side sheet that blocks the page | `Drawer` (`placement="bottom"` on phones) |
 | Non-blocking side panel | `Sheet` |
@@ -80,7 +81,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
-- **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`.
+- **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`; `fill` lets content grow or centre in a card that shares a row's height.
 
 ### Forms
 - Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.

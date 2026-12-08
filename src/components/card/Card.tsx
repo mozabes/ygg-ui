@@ -22,13 +22,18 @@ export type CardProps = PropsOf<
      */
     variant?: 'default' | 'solid' | 'accent' | 'dashed' | 'ghost';
     hue?: Hue;
+    /**
+     * Lay the body out as a column filling the card, so a child can grow or sit in the middle of the
+     * spare height. For cards that share a row's height.
+     */
+    fill?: boolean;
     /** Outline the card, to show it is the current one. */
     selected?: boolean;
   }
 >;
 
 /** Bordered panel for grouping content, with optional header, footer and image. */
-export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, href, children, className, onClick, onKeyDown, ...rest }: CardProps) {
+export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, fill = false, href, children, className, onClick, onKeyDown, ...rest }: CardProps) {
   const pressable = href === undefined && interactive && onClick !== undefined;
   const Tag: ElementType = href === undefined ? 'div' : isExternalHref(href) ? 'a' : RoutedLink;
   return (
@@ -46,7 +51,7 @@ export function Card({ header, footer, image, interactive = false, variant = 'de
         }
       }}
       data-selected={selected || undefined}
-      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), interactive && styles.interactive, href !== undefined && styles.link, className)}>
+      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), fill && styles.fill, interactive && styles.interactive, href !== undefined && styles.link, className)}>
       {image && <div className={styles.image}>{image}</div>}
       {header && <div className={styles.header}>{header}</div>}
       <div className={styles.body}>{children}</div>

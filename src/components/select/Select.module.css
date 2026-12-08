@@ -65,6 +65,11 @@
         border: 0;
         background: transparent;
         padding-block: 0;
+        /* A base-select is a flex row: centre its text when the field is stretched taller, and
+           keep a long option on one line, as the classic control does. */
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
       }
       .select::picker-icon {
         display: none;

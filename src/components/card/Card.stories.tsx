@@ -82,3 +82,23 @@ export const AsLink: StoryObj = {
     await expect(within(canvasElement).getByRole('link', { name: 'Alien' })).toHaveAttribute('href', '/films/alien');
   },
 };
+
+export const TestFill: Story = {
+  name: 'Test: Fill',
+  render: () => (
+    <Card fill style={{ height: 240 }}>
+      <span>Title</span>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <span>Middle</span>
+      </div>
+    </Card>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const middle = canvas.getByText('Middle').getBoundingClientRect();
+    const title = canvas.getByText('Title').getBoundingClientRect();
+    const card = canvas.getByText('Title').closest('div')!.parentElement!.getBoundingClientRect();
+    // Centred in what the title leaves, not stacked under it.
+    await expect(Math.abs((middle.top + middle.bottom) / 2 - (title.bottom + card.bottom) / 2)).toBeLessThan(16);
+  },
+};
