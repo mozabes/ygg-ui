@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Rating } from './Rating';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta: Meta<typeof Rating> = {
   title: 'Components/Rating',
@@ -87,5 +88,29 @@ export const HalfStarValue: Story = {
     allowHalf: true,
     value: 3.5,
     readonly: true,
+  },
+};
+
+/** One slider for assistive tech, stepped by the keyboard; read-only is a named image with no tab stop. */
+export const TestSemantics: Story = {
+  name: 'Test: Semantics',
+  render: () => (
+    <div>
+      <Rating defaultValue={3} allowHalf />
+      <Rating value={4.5} allowHalf readonly />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const slider = canvas.getByRole('slider', { name: 'Rating' });
+    await expect(slider).toHaveAttribute('aria-valuetext', '3 of 5 stars');
+    slider.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(slider).toHaveAttribute('aria-valuetext', '3.5 of 5 stars');
+    await userEvent.keyboard('{End}');
+    await expect(slider).toHaveAttribute('aria-valuenow', '5');
+    const shown = canvas.getByRole('img', { name: 'Rating: 4.5 of 5 stars' });
+    await expect(shown).not.toHaveAttribute('tabindex');
+    await expect(canvas.queryAllByRole('button')).toHaveLength(0);
   },
 };

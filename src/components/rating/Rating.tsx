@@ -27,7 +27,10 @@ export type RatingProps = PropsOf<
 
 const STAR = '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2';
 
-/** Stars. Arrow keys step by one (or a half), Home/End clear or max it. */
+/**
+ * Stars. Arrow keys step by one (or a half), Home/End clear or max it. Assistive tech sees one slider
+ * ("Rating, 3.5 of 5 stars"); with `readonly`, one named image and no tab stop.
+ */
 export function Rating({
   value,
   defaultValue = 0,
@@ -47,7 +50,7 @@ export function Rating({
   const step = allowHalf ? 0.5 : 1;
   const shown = hover ?? current;
 
-  const at = (e: MouseEvent<HTMLButtonElement>, star: number) => {
+  const at = (e: MouseEvent<HTMLElement>, star: number) => {
     if (!allowHalf) return star;
     const r = e.currentTarget.getBoundingClientRect();
     return e.clientX - r.left < r.width / 2 ? star - 0.5 : star;
@@ -65,10 +68,23 @@ export function Rating({
     setCurrent(next);
   };
 
+  // One slider, not a button per star: a screen reader hears "Rating, 3.5 of 5 stars" once, half
+  // stars included, instead of a row of toggles. The stars take pointer input only.
   return (
     <div
-      role="group"
-      aria-label={label ? undefined : `Rating: ${current} of ${max}`}
+      {...(readonly
+        ? // Display only: one picture with a name, and no tab stop.
+          { role: 'img', 'aria-label': `Rating: ${current} of ${max} star${max === 1 ? '' : 's'}` }
+        : {
+            role: 'slider',
+            'aria-label': 'Rating',
+            'aria-valuemin': 0,
+            'aria-valuemax': max,
+            'aria-valuenow': current,
+            'aria-valuetext': `${current} of ${max} star${max === 1 ? '' : 's'}`,
+            'aria-disabled': disabled || undefined,
+            tabIndex: disabled ? undefined : 0,
+          })}
       {...rest}
       className={cx(styles.rating, styles[size], disabled && styles.disabled, readonly && styles.readonly, className)}
       onKeyDown={onKeyDown}
@@ -77,15 +93,12 @@ export function Rating({
       {Array.from({ length: max }, (_, i) => i + 1).map((star) => {
         const fill = Math.max(0, Math.min(1, shown - (star - 1)));
         return (
-          <button
+          <span
             key={star}
-            type="button"
+            aria-hidden="true"
+            data-star={star}
             className={cx(styles.star, hover !== null && styles.hovering)}
             style={{ '--ygg-star-fill': `${fill * 100}%` } as StyleWithVars}
-            tabIndex={interactive && (star === Math.ceil(current) || (current === 0 && star === 1)) ? 0 : -1}
-            aria-label={`${star} star${star === 1 ? '' : 's'}`}
-            aria-pressed={current >= star}
-            disabled={disabled}
             onClick={interactive ? (e) => {
               const v = at(e, star);
               setCurrent(v === current ? 0 : v);
@@ -98,7 +111,7 @@ export function Rating({
             <svg viewBox="0 0 24 24" className={cx(styles.svg, styles.filled)} aria-hidden="true">
               <polygon points={STAR} />
             </svg>
-          </button>
+          </span>
         );
       })}
       {label && <span className={styles.label}>{label}</span>}

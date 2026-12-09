@@ -123,7 +123,7 @@ export function TreeView({
             <span className={cx(styles.caret, isOpen && styles.caretOpen, !hasKids && styles.leaf)} aria-hidden="true">
               <ChevronRightIcon />
             </span>
-            {n.icon && <span className={styles.icon}>{n.icon}</span>}
+            {n.icon && <span className={styles.icon} aria-hidden="true">{n.icon}</span>}
             <span className={styles.label}>{n.label}</span>
           </div>
           {hasKids && isOpen && (

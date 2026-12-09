@@ -303,11 +303,21 @@ const CONTROL = 'button, a[href], input, select, textarea, [tabindex]:not([tabin
 export function useWrappedTriggerAria(
   wrapper: { current: HTMLElement | null },
   attributes: Record<string, string | undefined>,
+  /** Name this element's unnamed `role` child after the control (a menu after the button that opens it). */
+  labels?: { panel: { current: HTMLElement | null }; role: string },
 ) {
   const signature = JSON.stringify(attributes);
+  const fallbackId = `ygg-trigger-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   useLayoutEffect(() => {
     const control = wrapper.current?.matches(CONTROL) ? wrapper.current : wrapper.current?.querySelector<HTMLElement>(CONTROL);
     if (!control) return;
+    const named = labels?.panel.current?.querySelector<HTMLElement>(`[role="${labels.role}"]`);
+    let labelled: HTMLElement | null = null;
+    if (named && !named.hasAttribute('aria-label') && !named.hasAttribute('aria-labelledby')) {
+      if (!control.id) control.id = fallbackId;
+      named.setAttribute('aria-labelledby', control.id);
+      labelled = named;
+    }
     const set = JSON.parse(signature) as Record<string, string | undefined>;
     const before: Record<string, string | null> = {};
     for (const [name, value] of Object.entries(set)) {
@@ -321,6 +331,8 @@ export function useWrappedTriggerAria(
         if (value === null) control.removeAttribute(name);
         else control.setAttribute(name, value);
       }
+      labelled?.removeAttribute('aria-labelledby');
+      if (control.id === fallbackId) control.removeAttribute('id');
     };
   });
 }

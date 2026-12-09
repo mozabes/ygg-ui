@@ -36,7 +36,7 @@ export function Alert({
   if (!open) return null;
   return (
     <div role="alert" {...rest} className={cx(styles.alert, styles[variant], className)}>
-      {icon && <span className={styles.icon}>{icon}</span>}
+      {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
       <div className={styles.content}>
         {title && <div className={styles.title}>{title}</div>}
         {children}

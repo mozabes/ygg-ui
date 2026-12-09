@@ -172,7 +172,7 @@ export function Combobox({
         <ChevronDownIcon className={cx(styles.chevron, open && styles.chevronOpen)} />
       </div>
       <div {...pop.panelProps} className={cx(overlay.popover, overlay.panel, styles.panel)}>
-        <div id={listId} role="listbox" aria-label={typeof label === 'string' ? label : undefined} className={styles.list}>
+        <div id={listId} role="listbox" aria-label={typeof label === 'string' ? label : (placeholder ?? 'Options')} className={styles.list}>
           {shown.length === 0 && <div className={styles.empty}>{emptyText}</div>}
           {shown.map((o, i) => (
             <div

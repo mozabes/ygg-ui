@@ -138,7 +138,7 @@ export function CommandPalette({
                   onPointerMove={() => setActive(i)}
                   onClick={() => run(cmd)}
                 >
-                  {cmd.icon && <span className={styles.icon}>{cmd.icon}</span>}
+                  {cmd.icon && <span className={styles.icon} aria-hidden="true">{cmd.icon}</span>}
                   <span className={styles.text}>
                     <span className={styles.label}>{cmd.label}</span>
                     {cmd.description && <span className={styles.description}>{cmd.description}</span>}

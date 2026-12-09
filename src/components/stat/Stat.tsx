@@ -25,7 +25,7 @@ export function Stat({ label, value, delta, trend = 'neutral', upIsGood = true, 
     <div {...rest} className={cx(styles.stat, className)}>
       <div className={styles.top}>
         <span className={styles.label}>{label}</span>
-        {icon && <span className={styles.icon}>{icon}</span>}
+        {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
       </div>
       <div className={styles.value}>{value}</div>
       {(delta || helpText) && (

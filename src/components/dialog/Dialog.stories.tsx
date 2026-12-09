@@ -59,7 +59,7 @@ export const NoHeader: Story = {
     return (
       <>
         <Button onClick={() => setOpen(true)}>Open Headerless Dialog</Button>
-        <Dialog open={open} noHeader onClose={() => setOpen(false)}>
+        <Dialog open={open} noHeader label="Notice" onClose={() => setOpen(false)}>
           <p>This dialog has no header. Click the overlay or press Escape to close.</p>
         </Dialog>
       </>

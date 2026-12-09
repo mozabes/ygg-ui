@@ -51,6 +51,8 @@ export const TestDefault: Story = {
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(trigger);
     await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
+    // The menu is named after the button that opened it.
+    await expect(canvas.getByRole('menu', { name: 'Edit' })).toBeInTheDocument();
     const cut = canvas.getByRole('menuitem', { name: /Cut/ });
     await waitFor(() => expect(cut).toHaveFocus());
     await userEvent.keyboard('{ArrowDown}');

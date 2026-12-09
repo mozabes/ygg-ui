@@ -62,7 +62,7 @@ function ToastItem({ data, onClose }: { data: ToastData; onClose: (id: string) =
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
     >
-      {data.icon && <span className={styles.icon}>{data.icon}</span>}
+      {data.icon && <span className={styles.icon} aria-hidden="true">{data.icon}</span>}
       <div className={styles.content}>
         {data.title && <div className={styles.title}>{data.title}</div>}
         {data.message}

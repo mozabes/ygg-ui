@@ -99,7 +99,7 @@ export function Button({
       {suffix && <span className={cx(styles.suffix, loading && styles.loadingHidden)}>{suffix}</span>}
       {caret && (
         <span className={cx(styles.caret, loading && styles.loadingHidden)}>
-          <svg viewBox="0 0 24 24" className={styles.caretSvg}>
+          <svg viewBox="0 0 24 24" className={styles.caretSvg} aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
           </svg>
         </span>

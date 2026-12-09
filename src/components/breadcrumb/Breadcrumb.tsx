@@ -36,7 +36,7 @@ export type BreadcrumbProps = PropsOf<
 >;
 
 const chevron = (
-  <svg viewBox="0 0 24 24" className={styles.separatorSvg}>
+  <svg viewBox="0 0 24 24" className={styles.separatorSvg} aria-hidden="true">
     <polyline points="9 18 15 12 9 6" />
   </svg>
 );

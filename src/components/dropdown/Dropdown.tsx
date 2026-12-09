@@ -44,7 +44,7 @@ export function Dropdown({
   useWrappedTriggerAria(pop.triggerRef, {
     'aria-expanded': disabled ? undefined : String(pop.open),
     'aria-haspopup': 'menu',
-  });
+  }, { panel: pop.panelRef, role: 'menu' });
   const { setOpen, triggerRef, panelRef } = pop;
   const wasOpen = useRef(pop.open);
 

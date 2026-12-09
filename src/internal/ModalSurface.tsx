@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, type ReactNode } from 'react';
 import { cx } from './cx';
 import type { PropsOf } from './props';
 import { CloseIcon } from './icons';
@@ -58,6 +58,12 @@ export function ModalSurface({
   const titleId = useId();
   const descId = useId();
   const plainLabel = typeof label === 'string' ? label : undefined;
+  // Without a header the only name a screen reader gets is a string `label`.
+  useEffect(() => {
+    if (open && noHeader && !plainLabel) {
+      console.warn('ygg-ui: a modal with noHeader needs a string `label`, or it has no accessible name.');
+    }
+  }, [open, noHeader, plainLabel]);
 
   return (
     <dialog
