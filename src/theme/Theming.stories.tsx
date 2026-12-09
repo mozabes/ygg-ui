@@ -66,7 +66,7 @@ export const Ramps: Story = {
       {['#e8452c', '#2f9e63', '#3b6ff5', '#c98a00'].map((accent) => (
         <div key={accent} className="ygg-accent" style={{ ...accentVars(accent), display: 'flex' }}>
           {['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((s) => (
-            <div key={s} style={{ width: 46, height: 40, background: `var(--ygg-color-primary-${s})`, fontSize: 10, color: Number(s) < 500 ? '#000' : '#fff', display: 'grid', placeItems: 'end start', padding: 3 }}>{s}</div>
+            <div key={s} style={{ width: 46, height: 40, background: `var(--ygg-color-primary-${s})`, fontSize: 10, color: Number(s) <= 500 ? '#000' : '#fff', display: 'grid', placeItems: 'end start', padding: 3 }}>{s}</div>
           ))}
         </div>
       ))}

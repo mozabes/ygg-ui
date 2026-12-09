@@ -35,7 +35,7 @@
     font-size: var(--ygg-font-size-x-small);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--ygg-code-muted, var(--ygg-text-faint));
+    color: var(--ygg-code-muted, var(--ygg-text-muted));
   }
   .copy {
     display: inline-flex;
@@ -104,7 +104,7 @@
     width: 2.5ch;
     margin-inline-end: 1.5ch;
     text-align: end;
-    color: var(--ygg-code-muted, var(--ygg-text-faint));
+    color: var(--ygg-code-muted, var(--ygg-text-muted));
     user-select: none;
   }
 }

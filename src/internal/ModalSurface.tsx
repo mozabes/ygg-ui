@@ -51,6 +51,7 @@ export function ModalSurface({
   children,
   className,
   slotName,
+  role,
   ...rest
 }: ModalSurfaceProps & { slotName?: string }) {
   const { dialogProps } = useModal({ open, onClose, closeOnBackdrop, closeOnEscape });
@@ -63,6 +64,8 @@ export function ModalSurface({
       {...dialogProps}
       data-slot={slot(slotName, 'overlay')}
       className={cx(overlay.modal, styles.modal, styles[placement])}
+      // A role such as alertdialog goes on the <dialog>, which carries the name, not on the panel.
+      role={role}
       aria-label={noHeader ? plainLabel : undefined}
       aria-labelledby={noHeader ? undefined : titleId}
       aria-describedby={description ? descId : undefined}

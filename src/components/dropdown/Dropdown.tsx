@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
-import { usePopover, type Placement } from '../../internal/overlay';
+import { usePopover, useWrappedTriggerAria, type Placement } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
 import { MenuContext, focusMenuItem } from '../menu/Menu';
 import styles from './Dropdown.module.css';
@@ -40,6 +40,11 @@ export function Dropdown({
   ...rest
 }: DropdownProps) {
   const pop = usePopover({ open, defaultOpen, onOpenChange, placement, distance });
+  const { 'aria-expanded': _expanded, ...wrapperProps } = pop.triggerProps;
+  useWrappedTriggerAria(pop.triggerRef, {
+    'aria-expanded': disabled ? undefined : String(pop.open),
+    'aria-haspopup': 'menu',
+  });
   const { setOpen, triggerRef, panelRef } = pop;
   const wasOpen = useRef(pop.open);
 
@@ -59,10 +64,10 @@ export function Dropdown({
   );
 
   return (
-    <span className={styles.host}>
+    <span role="none" className={styles.host}>
       <span
-        {...pop.triggerProps}
-        aria-haspopup="menu"
+        {...wrapperProps}
+        role="none"
         className={cx(overlay.anchor, styles.trigger, disabled && styles.disabled)}
         onPointerDown={disabled ? undefined : pop.triggerProps.onPointerDown}
         onClick={disabled ? undefined : pop.triggerProps.onClick}

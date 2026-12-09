@@ -20,7 +20,8 @@ yarn build              # tokens:build -> vite build -> tsc declarations -> css 
 yarn tokens:build       # regenerate token CSS + src/tokens/index.ts
 ```
 
-a11y violations are reported in the Storybook panel but never fail tests (`a11y.test: 'todo'`).
+axe violations fail tests (`a11y.test: 'error'`). A story that must break a rule disables just that rule
+in its own `parameters.a11y.config.rules`, with a comment saying why (see the Disabled stories).
 
 ## Architecture
 

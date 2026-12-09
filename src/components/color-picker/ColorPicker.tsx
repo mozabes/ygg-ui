@@ -77,6 +77,8 @@ export function ColorPicker({
           <div className={cx(f.control, f.small, styles.hex)}>
             <input
               {...ids.controlAria}
+              // Without a visible label the field still needs a name.
+              aria-label={label ? undefined : 'Hex colour'}
               className={f.native}
               value={draft ?? color}
               disabled={disabled}

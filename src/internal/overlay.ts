@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useId,
   useRef,
   type CSSProperties,
@@ -272,4 +273,36 @@ export function useModal({
   };
 
   return { ref, dialogProps };
+}
+
+const CONTROL = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [role="menuitem"], [role="button"]';
+
+/**
+ * Popover and Dropdown take any node as their trigger and wrap it in a span for anchoring. ARIA
+ * state on that span is never announced: it belongs on the control inside. This puts it there,
+ * on the wrapper's first focusable descendant, and takes it off again on unmount.
+ */
+export function useWrappedTriggerAria(
+  wrapper: { current: HTMLElement | null },
+  attributes: Record<string, string | undefined>,
+) {
+  const signature = JSON.stringify(attributes);
+  useLayoutEffect(() => {
+    const control = wrapper.current?.matches(CONTROL) ? wrapper.current : wrapper.current?.querySelector<HTMLElement>(CONTROL);
+    if (!control) return;
+    const set = JSON.parse(signature) as Record<string, string | undefined>;
+    const before: Record<string, string | null> = {};
+    for (const [name, value] of Object.entries(set)) {
+      before[name] = control.getAttribute(name);
+      // The trigger's own value wins (a Menubar item already says aria-haspopup="menu").
+      if (value === undefined || (before[name] !== null && name !== 'aria-expanded')) continue;
+      control.setAttribute(name, value);
+    }
+    return () => {
+      for (const [name, value] of Object.entries(before)) {
+        if (value === null) control.removeAttribute(name);
+        else control.setAttribute(name, value);
+      }
+    };
+  });
 }

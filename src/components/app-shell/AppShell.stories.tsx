@@ -69,7 +69,7 @@ function TeamScreen() {
       />
       <Tabs
         variant="pill"
-        label="Team sections"
+        label="Team views"
         tabs={[
           { value: 'roster', label: 'Roster', href: '/team', end: true },
           { value: 'people', label: 'People', href: '/team/people' },
@@ -118,7 +118,7 @@ export const AppNav: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const nav = canvas.getAllByRole('navigation', { name: 'Team sections' })[0]!;
+    const nav = canvas.getByRole('navigation', { name: 'Team sections' });
     await expect(within(nav).getByRole('link', { name: 'Team' })).toHaveAttribute('aria-current', 'page');
     await userEvent.click(canvas.getByRole('link', { name: 'People' }));
     await expect(canvas.getByRole('link', { name: 'People' })).toHaveAttribute('aria-current', 'page');

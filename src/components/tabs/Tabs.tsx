@@ -141,7 +141,8 @@ export function Tabs({
               data-value={t.value}
               className={styles.tab}
               aria-selected={current === t.value}
-              aria-controls={panelId(t.value)}
+              // Only the current panel is rendered; pointing at one that isn't there is invalid.
+              aria-controls={panel !== undefined && current === t.value ? panelId(t.value) : undefined}
               tabIndex={current === t.value ? 0 : -1}
               disabled={t.disabled}
               onClick={() => setCurrent(t.value)}

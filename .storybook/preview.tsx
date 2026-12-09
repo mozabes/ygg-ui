@@ -64,9 +64,10 @@ const preview: Preview = {
     },
     layout: 'centered',
     docs: { theme: yggStorybookTheme },
-    // Report a11y violations in the Storybook panel, but never fail a test run on them.
+    // axe violations fail the story's test. A story that must break a rule says which and why
+    // in its own parameters (e.g. contrast on disabled controls, which WCAG exempts).
     a11y: {
-      test: 'todo',
+      test: 'error',
     },
   },
 };

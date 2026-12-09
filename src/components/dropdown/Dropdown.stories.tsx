@@ -45,13 +45,19 @@ export const TestDefault: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Edit' }));
+    const trigger = canvas.getByRole('button', { name: 'Edit' });
+    // Menu state is announced from the button itself, not from a wrapper around it.
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(trigger);
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
     const cut = canvas.getByRole('menuitem', { name: /Cut/ });
     await waitFor(() => expect(cut).toHaveFocus());
     await userEvent.keyboard('{ArrowDown}');
     await expect(canvas.getByRole('menuitem', { name: /Copy/ })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(cut).not.toBeVisible());
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   },
 };
 

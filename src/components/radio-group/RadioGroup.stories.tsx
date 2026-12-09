@@ -34,7 +34,11 @@ function Demo(props: Partial<React.ComponentProps<typeof RadioGroup>>) {
 }
 
 export const Default: Story = { render: () => <Demo /> };
-export const Disabled: Story = { render: () => <Demo disabled /> };
+export const Disabled: Story = {
+  render: () => <Demo disabled />,
+  // WCAG 1.4.3 exempts text that is part of an inactive control; axe can't tell, so skip contrast here.
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
+};
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '1.5rem' }}>

@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { Avatar } from '../avatar/Avatar';
 import { ChevronDownIcon, ChevronRightIcon } from '../icon/Icon';
+import { VisuallyHidden } from '../visually-hidden/VisuallyHidden';
 import { useControllableState } from '../../hooks/useControllableState';
 import styles from './Table.module.css';
 
@@ -153,7 +154,9 @@ export function Table<T extends object>({
         <thead>
           <tr>
             {renderExpanded && (
-              <th scope="col" className={cx(styles.th, styles.expandCell)} aria-label="Details" />
+              <th scope="col" className={cx(styles.th, styles.expandCell)}>
+                <VisuallyHidden>Details</VisuallyHidden>
+              </th>
             )}
             {selectable && (
               <th scope="col" className={styles.checkCell}>

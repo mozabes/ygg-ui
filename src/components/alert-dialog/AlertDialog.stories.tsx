@@ -44,7 +44,8 @@ export const TestParts: Story = {
   play: async () => {
     const overlay = document.querySelector('[data-slot="alert-dialog-overlay"]')!;
     await expect(overlay.tagName).toBe('DIALOG');
-    await expect(overlay.querySelector('[data-slot="alert-dialog"]')).toHaveAttribute('role', 'alertdialog');
+    await expect(overlay).toHaveAttribute('role', 'alertdialog');
+    await expect(overlay).toHaveAccessibleName();
     const names = [...overlay.querySelectorAll('[data-slot]')].map((el) => el.getAttribute('data-slot'));
     await expect(names).toEqual([
       'alert-dialog',
