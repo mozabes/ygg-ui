@@ -87,10 +87,13 @@ export function usePopover({
   // Keep the panel on screen. Browsers with CSS anchor positioning place and flip it themselves;
   // for those this only nudges it back inside the viewport when it is still too wide or low (a
   // menu opened from a trigger at the right edge of a phone). Browsers without anchor
-  // positioning ignore the CSS placement, so place the panel by hand first, then nudge.
+  // positioning ignore the CSS placement, so place the panel by hand first, then nudge. The panel
+  // is position: fixed, so without anchor positioning it must be placed again whenever the page
+  // scrolls or resizes, or it stays where the trigger used to be.
   useEffect(() => {
     if (!open) return;
-    const raf = requestAnimationFrame(() => {
+    const anchored = CSS.supports('anchor-name', '--a');
+    const place = () => {
       const el = panelRef.current;
       const tr = triggerRef.current;
       if (!el || !tr) return;
@@ -98,7 +101,7 @@ export function usePopover({
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
       el.style.translate = '';
-      if (!CSS.supports('anchor-name', '--a')) {
+      if (!anchored) {
         const t = tr.getBoundingClientRect();
         const p = el.getBoundingClientRect();
         const [side, align] = placement.split('-');
@@ -125,8 +128,20 @@ export function usePopover({
       if (r.bottom > vh - margin) dy = Math.min(0, vh - margin - r.bottom);
       if (r.top + dy < margin) dy = margin - r.top;
       if (dx || dy) el.style.translate = `${dx}px ${dy}px`;
-    });
-    return () => cancelAnimationFrame(raf);
+    };
+    let raf = requestAnimationFrame(place);
+    const again = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(place);
+    };
+    window.addEventListener('resize', again);
+    // Capture: a scroll inside any scrolling ancestor moves the trigger too.
+    if (!anchored) window.addEventListener('scroll', again, { capture: true, passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', again);
+      window.removeEventListener('scroll', again, { capture: true });
+    };
   }, [open, placement, distance]);
 
   // And the element's state back onto React, for light dismiss and Escape.

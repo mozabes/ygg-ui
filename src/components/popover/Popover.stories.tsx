@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Popover } from './Popover';
 import { Button } from '../button/Button';
 
@@ -65,5 +66,43 @@ export const Disabled: Story = {
     trigger: <Button>Disabled</Button>,
     disabled: true,
     children: <div>You should not see this.</div>,
+  },
+};
+
+/** Without CSS anchor positioning the panel is placed by script and must follow a scroll. */
+export const TestFallbackFollowsScroll: Story = {
+  name: 'Test: Fallback follows scroll',
+  beforeEach: () => {
+    const real = CSS.supports;
+    CSS.supports = ((...args: [string, string?]) => (args[0] === 'anchor-name' ? false : real.apply(CSS, args as [string, string]))) as typeof CSS.supports;
+    // Chromium would still honour the anchor CSS; switch it off as an older browser would.
+    const style = document.createElement('style');
+    style.textContent = '[popover] { position-anchor: none !important; position-area: none !important; position-try-fallbacks: none !important; margin: 0 !important; }';
+    document.head.append(style);
+    return () => {
+      CSS.supports = real;
+      style.remove();
+    };
+  },
+  render: () => (
+    <div data-testid="scroller" style={{ height: 200, width: 320, overflow: 'auto', border: '1px dashed' }}>
+      <div style={{ height: 600, paddingTop: 40 }}>
+        <Popover trigger={<Button>Open</Button>}>Panel</Popover>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Open' });
+    await userEvent.click(trigger);
+    const panel = await waitFor(() => {
+      const el = canvasElement.ownerDocument.querySelector<HTMLElement>(':popover-open');
+      if (!el) throw new Error('not open');
+      return el;
+    });
+    const gap = () => panel.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom;
+    await waitFor(() => expect(Math.abs(gap() - 4)).toBeLessThan(1.5));
+    canvas.getByTestId('scroller').scrollTop = 30;
+    await waitFor(() => expect(Math.abs(gap() - 4)).toBeLessThan(1.5));
   },
 };
