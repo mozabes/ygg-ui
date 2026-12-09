@@ -1,7 +1,7 @@
 @layer ygg.base {
   .button {
     position: fixed;
-    right: var(--ygg-spacing-large);
+    inset-inline-end: var(--ygg-spacing-large);
     bottom: var(--ygg-spacing-large);
     width: var(--ygg-input-height-medium);
     height: var(--ygg-input-height-medium);

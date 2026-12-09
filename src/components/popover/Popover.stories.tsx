@@ -74,7 +74,9 @@ export const TestFallbackFollowsScroll: Story = {
   name: 'Test: Fallback follows scroll',
   beforeEach: () => {
     const real = CSS.supports;
-    CSS.supports = ((...args: [string, string?]) => (args[0] === 'anchor-name' ? false : real.apply(CSS, args as [string, string]))) as typeof CSS.supports;
+    const supports = real.bind(CSS) as (property: string, value?: string) => boolean;
+    CSS.supports = ((property: string, value?: string) =>
+      property === 'anchor-name' ? false : value === undefined ? supports(property) : supports(property, value)) as typeof CSS.supports;
     // Chromium would still honour the anchor CSS; switch it off as an older browser would.
     const style = document.createElement('style');
     style.textContent = '[popover] { position-anchor: none !important; position-area: none !important; position-try-fallbacks: none !important; margin: 0 !important; }';

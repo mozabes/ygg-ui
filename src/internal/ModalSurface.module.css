@@ -40,6 +40,8 @@
   @starting-style {
     .start[open] .panel { translate: -100% 0; }
     .end[open] .panel { translate: 100% 0; }
+    .start[open]:dir(rtl) .panel { translate: 100% 0; }
+    .end[open]:dir(rtl) .panel { translate: -100% 0; }
     .top[open] .panel { translate: 0 -100%; }
     .bottom[open] .panel { translate: 0 100%; }
     .center[open] .panel { translate: 0 0.5rem; }

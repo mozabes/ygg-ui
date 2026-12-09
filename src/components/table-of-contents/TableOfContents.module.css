@@ -10,7 +10,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border-left: 2px solid var(--ygg-panel-border-color);
+    border-inline-start: 2px solid var(--ygg-panel-border-color);
   }
 
   .link {
@@ -19,8 +19,8 @@
     font-size: var(--ygg-font-size-small);
     color: var(--ygg-color-neutral-400);
     text-decoration: none;
-    border-left: 2px solid transparent;
-    margin-left: -2px;
+    border-inline-start: 2px solid transparent;
+    margin-inline-start: -2px;
     transition: color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
   }
 
@@ -32,6 +32,6 @@
 @layer ygg.state {
   .active {
     color: var(--ygg-text-accent);
-    border-left-color: var(--ygg-color-primary-500);
+    border-inline-start-color: var(--ygg-color-primary-500);
   }
 }

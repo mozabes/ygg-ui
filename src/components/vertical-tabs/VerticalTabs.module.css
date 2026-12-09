@@ -9,19 +9,19 @@
     display: flex;
     flex-direction: column;
     gap: var(--ygg-spacing-3x-small);
-    border-right: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
-    padding-right: var(--ygg-spacing-medium);
+    border-inline-end: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    padding-inline-end: var(--ygg-spacing-medium);
     flex-shrink: 0;
   }
 
   .tab {
     display: flex;
     align-items: center;
-    text-align: left;
+    text-align: start;
     padding: var(--ygg-spacing-x-small) var(--ygg-spacing-medium);
     border: none;
-    border-right: 2px solid transparent;
-    margin-right: calc(-1 * var(--ygg-spacing-medium) - 2px);
+    border-inline-end: 2px solid transparent;
+    margin-inline-end: calc(-1 * var(--ygg-spacing-medium) - 2px);
     background: transparent;
     color: var(--ygg-color-neutral-300);
     font-family: inherit;
@@ -50,6 +50,6 @@
 @layer ygg.state {
   .active {
     color: var(--ygg-text-accent);
-    border-right-color: var(--ygg-color-primary-500);
+    border-inline-end-color: var(--ygg-color-primary-500);
   }
 }

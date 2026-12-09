@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { Sheet } from './Sheet';
 import { Button } from '../button/Button';
 
@@ -30,3 +31,29 @@ function Demo(props: Partial<React.ComponentProps<typeof Sheet>>) {
 export const End: Story = { render: () => <Demo side="end" /> };
 export const Start: Story = { render: () => <Demo side="start" /> };
 export const Bottom: Story = { render: () => <Demo side="bottom" /> };
+
+/** In right-to-left text, `start` is the right edge, and the sheet hides off that edge. */
+export const TestRightToLeft: Story = {
+  name: 'Test: Right to left',
+  render: () => (
+    <div dir="rtl">
+      <Demo side="start" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const sheet = within(canvasElement).getByRole('region', { name: 'Filters' });
+    const right = () => sheet.getBoundingClientRect().right;
+    await waitFor(() => expect(Math.abs(right() - document.documentElement.clientWidth)).toBeLessThan(1));
+  },
+};
+
+/** The sheet sits against its edge, not centred as the browser's popover default would have it. */
+export const TestEdges: Story = {
+  name: 'Test: Edges',
+  render: () => <Demo side="start" />,
+  play: async ({ canvasElement }) => {
+    const sheet = within(canvasElement).getByRole('region', { name: 'Filters' });
+    await waitFor(() => expect(Math.abs(sheet.getBoundingClientRect().left)).toBeLessThan(1));
+    await expect(sheet.getBoundingClientRect().top).toBeCloseTo(0, 0);
+  },
+};

@@ -104,7 +104,10 @@ export function usePopover({
       if (!anchored) {
         const t = tr.getBoundingClientRect();
         const p = el.getBoundingClientRect();
-        const [side, align] = placement.split('-');
+        const [side, physical] = placement.split('-');
+        // Start and end follow the text direction, as they do under anchor positioning.
+        const rtl = getComputedStyle(tr).direction === 'rtl';
+        const align = rtl && (side === 'top' || side === 'bottom') ? (physical === 'start' ? 'end' : physical === 'end' ? 'start' : physical) : physical;
         let top: number;
         let left: number;
         if (side === 'bottom' || side === 'top') {

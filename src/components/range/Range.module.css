@@ -53,7 +53,7 @@
   .bubble {
     position: absolute;
     /* Track the thumb centre: offset by half a thumb at each end. */
-    left: calc(var(--ygg-range-pct) + (0.5 - var(--ygg-range-pct) / 100%) * 1.125rem);
+    inset-inline-start: calc(var(--ygg-range-pct) + (0.5 - var(--ygg-range-pct) / 100%) * 1.125rem);
     translate: -50% 0;
     padding: 0.2rem 0.5rem;
     border-radius: var(--ygg-border-radius-small);
@@ -66,6 +66,10 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--ygg-transition-fast) ease;
+  }
+  /* In right-to-left text the start edge is on the right, so centre on it the other way. */
+  .bubble:dir(rtl) {
+    translate: 50% 0;
   }
   .top { bottom: calc(100% + 0.25rem); }
   .bottom { top: calc(100% + 0.25rem); }
