@@ -151,13 +151,14 @@ export const DisplaySizes: Story = {
 /** `tone="inherit"` keeps the colour of what it sits in, such as a link. */
 export const InheritTone: Story = {
   render: () => (
-    <a href="#x" style={{ color: 'rgb(200, 0, 0)' }}>
+    <a href="#x" style={{ color: 'var(--ygg-text-accent)' }}>
       <Text as="span" weight="semibold" tone="inherit">
         Inside a link
       </Text>
     </a>
   ),
   play: async ({ canvasElement }) => {
-    await expect(getComputedStyle(within(canvasElement).getByText('Inside a link')).color).toBe('rgb(200, 0, 0)');
+    const link = canvasElement.querySelector('a')!;
+    await expect(getComputedStyle(within(canvasElement).getByText('Inside a link')).color).toBe(getComputedStyle(link).color);
   },
 };
