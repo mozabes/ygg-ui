@@ -63,9 +63,16 @@
   }
   /* A block is often one of a row: let its content fill the height. */
   .solid > .body,
-  .fill > .body {
+  .fill > .body,
+  .gap > .body {
     display: flex;
     flex-direction: column;
+  }
+  .gap > .body {
+    gap: var(--ygg-card-gap);
+  }
+  .unpadded > :is(.header, .body, .footer) {
+    padding: 0;
   }
   .accent {
     border-block-start: 6px solid var(--ygg-hue, var(--ygg-text-accent));

@@ -99,3 +99,30 @@ export const Truncation: Story = {
     await expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth);
   },
 };
+
+/** Heading tokens for a display face with one weight, set in capitals; `Text display` for big figures. */
+export const DisplayFace: Story = {
+  render: () => (
+    <div
+      style={
+        {
+          '--ygg-heading-font-weight': '400',
+          '--ygg-heading-text-transform': 'uppercase',
+          '--ygg-heading-letter-spacing': '0.01em',
+        } as React.CSSProperties
+      }
+    >
+      <Heading level={2}>Around the league</Heading>
+      <Text size="4xLarge" display>
+        112
+      </Text>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const h = within(canvasElement).getByRole('heading');
+    await expect(getComputedStyle(h).textTransform).toBe('uppercase');
+    await expect(getComputedStyle(h).fontWeight).toBe('400');
+    const n = within(canvasElement).getByText('112');
+    await expect(getComputedStyle(n).fontFamily).toBe(getComputedStyle(h).fontFamily);
+  },
+};

@@ -8,7 +8,9 @@ export type LinkProps = PropsOf<'a', { variant?: LinkVariant; external?: boolean
 
 /**
  * An `<a>`. External links (or target=_blank) get rel=noopener and an icon. Internal links render
- * through the LinkProvider's component, so they use the app's router.
+ * through the LinkProvider's component, so they use the app's router. Optional tokens:
+ * `--ygg-link-color` (default the accent text; `currentColor` takes the surrounding text's) and
+ * `--ygg-link-hover-color` (default the strong text).
  */
 export function Link({ variant = 'default', external = false, target, rel, children, className, ...rest }: LinkProps) {
   const isExternal = external || target === '_blank';

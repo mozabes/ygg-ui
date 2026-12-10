@@ -27,9 +27,16 @@
   }
   .large .title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: var(--ygg-font-weight-bold);
+    font-weight: var(--ygg-heading-font-weight, var(--ygg-font-weight-bold));
   }
   .medium {
     margin-block-start: var(--ygg-section-space, var(--ygg-spacing-3x-large));
+  }
+}
+
+@layer ygg.variant {
+  .divider {
+    padding-block-start: var(--ygg-section-divider-space, var(--ygg-spacing-large));
+    border-block-start: var(--ygg-section-divider, var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color));
   }
 }

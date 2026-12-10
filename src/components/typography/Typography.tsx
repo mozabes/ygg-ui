@@ -59,6 +59,8 @@ export type TextProps = PropsOf<
     tone?: TextTone;
     weight?: TextWeight;
     mono?: boolean;
+    /** Set in the display face (`--ygg-font-display`), like headings: for big figures that aren't headings. */
+    display?: boolean;
     /**
      * Truncate with an ellipsis after this many lines (`1` = one line). The text must be able to
      * shrink: inside a flex/grid parent (Row, Stack) that already holds.
@@ -69,7 +71,7 @@ export type TextProps = PropsOf<
 >;
 
 /** Body text with size, tone, weight, alignment and truncation (`lines`). */
-export function Text({ as: Tag = 'p', size = 'medium', hue, tone = 'default', weight, mono = false, lines, align, className, style, ...rest }: TextProps) {
+export function Text({ as: Tag = 'p', size = 'medium', hue, tone = 'default', weight, mono = false, display = false, lines, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
       {...rest}
@@ -81,6 +83,7 @@ export function Text({ as: Tag = 'p', size = 'medium', hue, tone = 'default', we
         hueClass(hue),
         weight && styles[`weight${cap(weight)}`],
         mono && styles.mono,
+        display && styles.textDisplay,
         lines === 1 && styles.truncate,
         lines !== undefined && lines > 1 && styles.clamp,
         align && styles[`align${cap(align)}`],

@@ -30,6 +30,8 @@
   .table thead th {
     font-size: var(--ygg-font-size-small);
     font-weight: var(--ygg-font-weight-semibold);
+    text-transform: var(--ygg-table-header-text-transform, none);
+    letter-spacing: var(--ygg-table-header-letter-spacing, normal);
     color: var(--ygg-text-muted-color);
     background: var(--ygg-surface-raised-color);
     white-space: nowrap;
@@ -57,6 +59,19 @@
 }
 
 @layer ygg.variant {
+  /* Printed: plain header labels over a heavy rule in the text colour. */
+  .headerRule thead th {
+    background: none;
+    color: var(--ygg-text-strong-color, var(--ygg-body-color));
+    border-bottom: 2px solid var(--ygg-text-strong-color, var(--ygg-body-color));
+  }
+  .middle :is(th, td) {
+    vertical-align: middle;
+  }
+  .mono {
+    font-family: var(--ygg-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
   .striped tbody tr:nth-child(even) {
     background: color-mix(in srgb, var(--ygg-surface-raised-color) 55%, transparent);
   }

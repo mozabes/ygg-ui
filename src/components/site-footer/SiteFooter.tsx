@@ -21,18 +21,29 @@ export type SiteFooterProps = PropsOf<
   {
     /** Name or logo on the left, above the columns' row. */
     brand?: ReactNode;
-    columns: SiteFooterColumn[];
+    /** Columns of links. Leave out (with `brand`) for a one-line footer: just the fine print and `end`. */
+    columns?: SiteFooterColumn[];
     /** Align the content to a `Container` of this size (`true` is `large`), like `Navbar contained`. */
     contained?: boolean | ContainerSize;
     /** The fine print row: copyright, licence, version. */
     children?: ReactNode;
+    /** Fine print at the far end of the same row: credits, data sources, a version. */
+    end?: ReactNode;
   }
 >;
 
-/** A site footer: a brand, columns of links, and a fine-print row. Internal links use the router. */
-export function SiteFooter({ brand, columns, contained = false, children, className, ...rest }: SiteFooterProps) {
+/**
+ * A site footer: a brand, columns of links, and a fine-print row with an optional `end`. With no
+ * `columns` and no `brand` it is one line under the rule: `children` at the start, `end` at the end.
+ * Internal links use the router. Optional tokens: `--ygg-site-footer-border` (the rule, default the
+ * panel border), `--ygg-site-footer-padding-block`, and `--ygg-site-footer-fine-color` /
+ * `--ygg-site-footer-fine-size` for the fine print (default faint, x-small).
+ */
+export function SiteFooter({ brand, columns = [], contained = false, children, end, className, ...rest }: SiteFooterProps) {
+  const simple = columns.length === 0 && !brand;
   const content = (
     <>
+      {!simple && (
       <div className={styles.top}>
         {brand && <div className={styles.brand}>{brand}</div>}
         <div className={styles.columns}>
@@ -52,11 +63,17 @@ export function SiteFooter({ brand, columns, contained = false, children, classN
           ))}
         </div>
       </div>
-      {children && <div className={styles.fine}>{children}</div>}
+      )}
+      {(children || end) && (
+        <div className={styles.fine}>
+          {children && <div>{children}</div>}
+          {end && <div className={styles.end}>{end}</div>}
+        </div>
+      )}
     </>
   );
   return (
-    <footer {...rest} className={cx(styles.footer, className)}>
+    <footer {...rest} className={cx(styles.footer, simple && styles.simple, className)}>
       {contained ? (
         <Container size={contained === true ? 'large' : contained} className={styles.inner}>
           {content}

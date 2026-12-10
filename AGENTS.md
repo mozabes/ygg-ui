@@ -44,6 +44,12 @@ Providers, at the app root, only for what you use:
 - `ToastProvider` — before calling `useToast()`.
 - `ConfirmProvider` — before calling `useConfirm()`.
 
+Linked as a folder (`file:../ygg-ui`) rather than installed from a tarball, ygg-ui's types find
+React in ygg-ui's own `node_modules`, and two copies of `@types/react` make router links and
+ygg-ui's props disagree. Point the app's `tsconfig.json` at one copy:
+`"paths": { "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"] }`
+(paths relative to that tsconfig), and keep one React at runtime (Vite `resolve.dedupe`).
+
 Theme: with no class on `<html>` the page follows the system's light or dark setting (dark if there
 is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
 

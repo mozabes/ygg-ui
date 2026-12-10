@@ -16,12 +16,18 @@ export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
   hue?: Hue;
   /** Underline the title (in `hue`, or the border colour). */
   rule?: boolean;
+  /** A rule across the top of the section, setting it off from what comes before (`--ygg-section-divider`). */
+  divider?: boolean;
 };
 
-/** A titled stretch of a page, with space above it. Give it an `id` to link to it. */
-export function Section({ title, lede, size = 'large', hue, rule = false, children, className, ...rest }: SectionProps) {
+/**
+ * A titled stretch of a page, with space above it. Give it an `id` to link to it. Optional tokens:
+ * `--ygg-section-space` (the space above), `--ygg-section-divider` (the `divider` rule, a border
+ * shorthand) and `--ygg-section-divider-space` (between that rule and the title).
+ */
+export function Section({ title, lede, size = 'large', hue, rule = false, divider = false, children, className, ...rest }: SectionProps) {
   return (
-    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), className)}>
+    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, className)}>
       <div className={cx(styles.head, (rule || hue) && styles.rule)}>
         <Heading level={2} className={styles.title}>{title}</Heading>
         {lede && <Text size="large" tone="muted" className={styles.lede}>{lede}</Text>}

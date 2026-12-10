@@ -1,4 +1,4 @@
-import type { ReactNode, MouseEvent } from 'react';
+import type { AnchorHTMLAttributes, ReactNode, MouseEvent } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { RoutedLink, isExternalHref } from '../link/LinkProvider';
@@ -17,7 +17,10 @@ export type ButtonProps = PropsOf<
     /** Trailing dropdown chevron. */
     caret?: boolean;
     loading?: boolean;
-    /** Render as a link. Routes use the LinkProvider's router link; absolute URLs and `target` links are plain anchors. */
+    /**
+     * Render as a link. Routes use the LinkProvider's router link; absolute URLs and `target` links
+     * are plain anchors. Other native props (`aria-current`, `id`, `data-*`) carry over to the link.
+     */
     href?: string;
     target?: string;
     rel?: string;
@@ -130,15 +133,18 @@ export function Button({
     // Routes go through the app's router (LinkProvider); absolute URLs and new-tab links stay plain anchors.
     const saves = download !== undefined && download !== false;
     const A = target || saves || isExternalHref(href) ? 'a' : RoutedLink;
+    // Native props (aria-current, id, data-*, title, ...) reach the anchor too; the ones that only
+    // mean something on a <button> are dropped.
+    const { form: _f, formAction: _fa, formEncType: _fe, formMethod: _fm, formNoValidate: _fn, formTarget: _ft, name: _n, value: _v, popoverTarget: _pt, popoverTargetAction: _pa, ...anchorProps } = rest;
     return (
       <A
+        {...(anchorProps as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)}
         className={cls}
         href={href}
         role="button"
         target={target}
         download={saves ? (download === true ? '' : download) : undefined}
         rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
-        aria-label={rest['aria-label']}
         aria-disabled={isDisabled}
         aria-busy={loading || undefined}
         tabIndex={disabled ? -1 : 0}

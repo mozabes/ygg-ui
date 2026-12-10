@@ -3,9 +3,9 @@
     display: flex;
     align-items: center;
     gap: var(--ygg-spacing-large);
-    padding: var(--ygg-spacing-small) var(--ygg-spacing-large);
-    background-color: var(--ygg-panel-background-color);
-    border-bottom: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
+    padding: var(--ygg-navbar-padding, var(--ygg-spacing-small) var(--ygg-spacing-large));
+    background: var(--ygg-navbar-background, var(--ygg-panel-background-color));
+    border-bottom: var(--ygg-navbar-border, var(--ygg-panel-border-width) solid var(--ygg-panel-border-color));
     font-family: var(--ygg-font-sans);
   }
 
@@ -21,7 +21,11 @@
 
   /* No underline, no external-link icon on nav links. */
   .plain a {
+    color: var(--ygg-navbar-link-color, var(--ygg-text-accent));
     text-decoration: none;
+  }
+  .plain a:hover {
+    color: var(--ygg-navbar-link-hover-color, var(--ygg-link-hover-color, var(--ygg-text-strong)));
   }
   .plain a > svg {
     display: none;
@@ -39,7 +43,7 @@
   .nav {
     display: flex;
     align-items: center;
-    gap: var(--ygg-spacing-medium);
+    gap: var(--ygg-navbar-gap, var(--ygg-spacing-medium));
     flex: 1;
   }
 
@@ -82,10 +86,33 @@
   }
 }
 
+@layer ygg.variant {
+  /* Masthead: brand and actions, a rule, then the links on their own row. */
+  .stacked,
+  .stacked .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ygg-spacing-small) var(--ygg-spacing-large);
+    padding-block-end: var(--ygg-navbar-stack-space, var(--ygg-spacing-medium));
+    border-bottom: var(--ygg-navbar-divider, var(--ygg-panel-border-width) solid var(--ygg-panel-border-color));
+  }
+  .stacked .nav {
+    flex-wrap: wrap;
+    padding-block-start: var(--ygg-navbar-stack-space, var(--ygg-spacing-medium));
+  }
+}
+
 @layer ygg.state {
   .plain a[aria-current='page'] {
-    color: var(--ygg-text-strong);
-    text-decoration: underline;
+    color: var(--ygg-navbar-active-color, var(--ygg-text-strong));
+    text-decoration-line: var(--ygg-navbar-active-decoration, underline);
     text-underline-offset: 0.5em;
   }
 }

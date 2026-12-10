@@ -1,7 +1,8 @@
-import type { ElementType, KeyboardEvent, ReactNode } from 'react';
+import type { CSSProperties, ElementType, KeyboardEvent, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { hueClass, type Hue } from '../../internal/hue';
 import type { PropsOf } from '../../internal/props';
+import { spacing, type Spacing } from '../../internal/spacing';
 import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Card.module.css';
 
@@ -27,13 +28,17 @@ export type CardProps = PropsOf<
      * spare height. For cards that share a row's height.
      */
     fill?: boolean;
+    /** Space between the body's children (laid out as a column), from the spacing scale. */
+    gap?: Spacing;
+    /** Inner padding on the header, body and footer. Turn off for a card that is only a frame or a link. */
+    padded?: boolean;
     /** Outline the card, to show it is the current one. */
     selected?: boolean;
   }
 >;
 
 /** Bordered panel for grouping content, with optional header, footer and image. */
-export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, fill = false, href, children, className, onClick, onKeyDown, ...rest }: CardProps) {
+export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, fill = false, gap, padded = true, href, children, className, style, onClick, onKeyDown, ...rest }: CardProps) {
   const pressable = href === undefined && interactive && onClick !== undefined;
   const Tag: ElementType = href === undefined ? 'div' : isExternalHref(href) ? 'a' : RoutedLink;
   return (
@@ -51,7 +56,8 @@ export function Card({ header, footer, image, interactive = false, variant = 'de
         }
       }}
       data-selected={selected || undefined}
-      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), fill && styles.fill, interactive && styles.interactive, href !== undefined && styles.link, className)}>
+      style={gap ? { ...style, '--ygg-card-gap': spacing(gap) } as CSSProperties : style}
+      className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), fill && styles.fill, gap && styles.gap, !padded && styles.unpadded, interactive && styles.interactive, href !== undefined && styles.link, className)}>
       {image && <div className={styles.image}>{image}</div>}
       {header && <div className={styles.header}>{header}</div>}
       <div className={styles.body}>{children}</div>

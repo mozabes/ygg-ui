@@ -20,6 +20,8 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Segmented control by state | `ToggleGroup`, or `Tabs variant="pill"` when it switches panels |
 | Coloured choice buttons (RSVP yes/maybe/no) | `ToggleGroup` with per-option `tone`, `fill`, `size="large"` |
 | Page title row with back link + actions | `PageHeader` |
+| One-line footer: a rule, fine print at each end | `SiteFooter` with no `columns` (`children` + `end`) |
+| Masthead: title row, rule, links on their own row | `Navbar stacked` |
 | Icons | `HomeIcon`, `CalendarIcon`, ... (see Icon story); `<Icon>` for custom paths |
 | Photo with initials fallback | `Avatar` (`image`, `initials`, `label`) |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
@@ -57,14 +59,14 @@ at these tools, run `npx --no-install ygg-ui init`.
 ## Index
 
 ### Actions
-- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`. With `href` it is a link: routes go through the router (LinkProvider), absolute URLs and `target` stay plain anchors.
+- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`. With `href` it is a link: routes go through the router (LinkProvider), absolute URLs and `target` stay plain anchors; native props such as `aria-current` carry over.
 - **CopyButton** — copies `value`, shows a tick.
 - **Toggle** — two-state button (`aria-pressed`), `tone` for the pressed colour.
 - **ToggleGroup** — segmented control; `single` like radios, `multiple` like checkboxes; per-option `tone`; `fill`.
 - **Toolbar**, ToolbarSeparator — roving-focus row of controls.
 
 ### Typography
-- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`).
+- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`). `Text display` sets big figures in the display face. Tokens `--ygg-heading-{font-weight,text-transform,letter-spacing}` suit a display face with one weight or set in capitals.
 - **Code** — inline or block, `copyable`, `lineNumbers`, `maxHeight`, `wrap`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
@@ -74,14 +76,14 @@ at these tools, run `npx --no-install ygg-ui init`.
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
-- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline.
+- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`).
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `RowList` adds `<ul>` semantics and hairlines.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
-- **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`; `fill` lets content grow or centre in a card that shares a row's height.
+- **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`; `fill` lets content grow or centre in a card that shares a row's height; `gap` spaces the body's children; `padded={false}` leaves only the frame.
 
 ### Forms
 - Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.
@@ -93,7 +95,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - FileUpload — drop zone + list.
 
 ### Data display
-- **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`; `data-align="end"` on a cell right-aligns a number. Use `Table` for sorting/selection.
+- **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number. Use `Table` for sorting/selection.
 - **Table** — columns/rows, sorting, expandable rows, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
@@ -122,7 +124,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **NavRail** — desktop icon rail with header/footer slots.
 - **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
 - **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
-- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right; `wrapLinks` gives them their own row on a phone.
+- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right; `wrapLinks` gives them their own row on a phone; `stacked` always does, under a rule (a masthead). Current link from `aria-current` (`useIsLinkActive`).
 - Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
 - Dock — floating row of icon buttons or links. BackToTop.
 - **PrevNext** — previous / next page links at the foot of a docs page (router links).
@@ -131,7 +133,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Hero** — `eyebrow`, `title` (the `<h1>`), `lede`, `actions`, `align`, `size` (`small`, `compact`, `display`), `marker`, `art`, `contained`. **Eyebrow** — the small uppercase label above a heading.
 - **FeatureCard** (`label`, `title`, `hue`, body) and **StatCard** (`label`, `value`, body) — cards for feature and number grids; lay them out with `Grid`.
 - **WindowFrame** — a mock app window around a demo or screenshot. **Swatch** — a small square of one hue, for a legend or a marker.
-- **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children; `contained` aligns it to a Container.
+- **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children and `end`; `contained` aligns it to a Container. With no `columns` or `brand` it is one line under the rule (`--ygg-site-footer-border`).
 
 ### Utility
 - VisuallyHidden, FocusTrap. **ThemeToggle** (`auto` adds a follow-the-system choice; with no `ygg-theme-*` class on `<html>` the page follows `prefers-color-scheme`, and an explicit class always wins).

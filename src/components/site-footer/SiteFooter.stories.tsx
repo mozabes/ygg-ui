@@ -31,3 +31,21 @@ export const Default: Story = {
     expect(canvas.getByText(/MIT licence/)).toBeInTheDocument();
   },
 };
+
+/** No columns, no brand: one line under the rule, fine print at each end. */
+export const Simple: Story = {
+  render: () => (
+    <FakeRouter>
+      <SiteFooter end="Data from ESPN · Highlights from the NBA on YouTube">
+        Made by <a href="https://example.com">Mike O’Brien</a>.
+      </SiteFooter>
+    </FakeRouter>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByText(/Made by/)).toBeInTheDocument();
+    expect(canvas.getByText(/Data from ESPN/)).toBeInTheDocument();
+    expect(canvasElement.querySelector('nav')).toBeNull();
+    expect(canvasElement.querySelector('h2')).toBeNull();
+  },
+};

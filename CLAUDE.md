@@ -200,6 +200,12 @@ exist where a theme legitimately needs more than colour (a gradient fill, a glow
 | `--ygg-card-background`, `--ygg-card-shadow`, `--ygg-card-body-padding` | panel bg, shadow-small, small/medium |
 | `--ygg-tabs-active-color`, `--ygg-tabs-pill-background`, `--ygg-tabs-pill-active-background`, `--ygg-tabs-pill-active-shadow` | text-strong, raised, panel, shadow-small |
 | `--ygg-nav-background`, `--ygg-nav-active-color`, `--ygg-nav-indicator` (TabBar, NavRail) | panel bg, tabs active colour else text-accent, tint-primary bg |
+| `--ygg-link-color`, `--ygg-link-hover-color` (Link; `currentColor` for links in the text's colour) | text-accent, text-strong |
+| `--ygg-heading-font-weight`, `--ygg-heading-text-transform`, `--ygg-heading-letter-spacing` (Heading, Section titles, `Text display`) | semibold (bold for display), none, dense |
+| `--ygg-navbar-background`, `--ygg-navbar-padding`, `--ygg-navbar-gap`, `--ygg-navbar-border`, `--ygg-navbar-divider` + `--ygg-navbar-stack-space` (stacked), `--ygg-navbar-link-color`, `--ygg-navbar-link-hover-color`, `--ygg-navbar-active-color`, `--ygg-navbar-active-decoration` (with `plainLinks`) | panel bg, small/large, medium, panel border, panel border + medium, text-accent, link hover colour, text-strong, underline |
+| `--ygg-site-footer-border`, `--ygg-site-footer-padding-block`, `--ygg-site-footer-fine-color`, `--ygg-site-footer-fine-size` | panel border, 2x-large/large (large when one line), text-faint, x-small |
+| `--ygg-section-divider`, `--ygg-section-divider-space` | panel border, large |
+| `--ygg-table-header-text-transform`, `--ygg-table-header-letter-spacing` (SimpleTable) | none, normal |
 
 `src/stories/Theming.stories.tsx` is the worked example. Add a component token when a real app
 needs it, not speculatively.

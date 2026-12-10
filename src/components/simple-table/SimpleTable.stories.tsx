@@ -54,3 +54,20 @@ export const StripedCompactWithCaption: Story = {
 export const Unframed: Story = {
   render: () => <SimpleTable bordered={false}>{body}</SimpleTable>,
 };
+
+/** A printed table: plain header over a heavy rule, middle-aligned rows, mono tabular figures. */
+export const Printed: Story = {
+  render: () => (
+    <SimpleTable bordered={false} header="rule" verticalAlign="middle" mono>
+      {body}
+    </SimpleTable>
+  ),
+  play: async ({ canvasElement }) => {
+    const table = canvasElement.querySelector('table')!;
+    const th = table.querySelector('thead th')!;
+    await expect(getComputedStyle(th).backgroundColor).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+    await expect(getComputedStyle(th).borderBottomWidth).toBe('2px');
+    await expect(getComputedStyle(table.querySelector('td')!).verticalAlign).toBe('middle');
+    await expect(getComputedStyle(table).fontVariantNumeric).toContain('tabular-nums');
+  },
+};

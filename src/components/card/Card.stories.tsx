@@ -102,3 +102,21 @@ export const TestFill: Story = {
     await expect(Math.abs((middle.top + middle.bottom) / 2 - (title.bottom + card.bottom) / 2)).toBeLessThan(16);
   },
 };
+
+/** `gap` spaces the body's children as a column; `padded={false}` leaves only the frame. */
+export const TestGapUnpadded: Story = {
+  render: () => (
+    <Card gap="large" padded={false} variant="ghost">
+      <p style={{ margin: 0 }}>First</p>
+      <p style={{ margin: 0 }}>Second</p>
+    </Card>
+  ),
+  play: async ({ canvasElement }) => {
+    const first = within(canvasElement).getByText('First');
+    const second = within(canvasElement).getByText('Second');
+    const body = first.parentElement!;
+    await expect(getComputedStyle(body).paddingTop).toBe('0px');
+    // A real gap between the two, not stacked flush.
+    await expect(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom).toBeGreaterThan(8);
+  },
+};

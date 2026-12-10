@@ -3,8 +3,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--ygg-spacing-large);
-    padding-block: var(--ygg-spacing-2x-large, 3rem) var(--ygg-spacing-large);
-    border-block-start: var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color);
+    padding-block: var(--ygg-site-footer-padding-block, var(--ygg-spacing-2x-large, 3rem) var(--ygg-spacing-large));
+    border-block-start: var(--ygg-site-footer-border, var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color));
     font-family: var(--ygg-font-sans);
     font-size: var(--ygg-font-size-small);
     color: var(--ygg-text-muted);
@@ -55,7 +55,21 @@
     text-decoration: underline;
   }
   .fine {
-    color: var(--ygg-text-faint);
-    font-size: var(--ygg-font-size-x-small);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ygg-spacing-x-small) var(--ygg-spacing-x-large);
+    color: var(--ygg-site-footer-fine-color, var(--ygg-text-faint));
+    font-size: var(--ygg-site-footer-fine-size, var(--ygg-font-size-x-small));
+  }
+  .end {
+    text-align: end;
+  }
+}
+
+@layer ygg.variant {
+  /* One line under the rule: less space above, since there are no columns to set off. */
+  .simple {
+    padding-block: var(--ygg-site-footer-padding-block, var(--ygg-spacing-large));
   }
 }

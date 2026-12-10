@@ -5,17 +5,27 @@
     font-family: var(--ygg-font-sans);
     color: var(--ygg-type-color, var(--ygg-body-color));
   }
+  /* Optional tokens for a display face with its own rules (one weight, set in capitals):
+     --ygg-heading-font-weight, --ygg-heading-text-transform, --ygg-heading-letter-spacing. */
   .heading {
     font-family: var(--ygg-font-display, var(--ygg-font-sans));
-    font-weight: var(--ygg-font-weight-semibold);
+    font-weight: var(--ygg-heading-font-weight, var(--ygg-font-weight-semibold));
     line-height: var(--ygg-line-height-dense);
-    letter-spacing: var(--ygg-letter-spacing-dense);
+    letter-spacing: var(--ygg-heading-letter-spacing, var(--ygg-letter-spacing-dense));
+    text-transform: var(--ygg-heading-text-transform, none);
     text-wrap: balance;
   }
   .display {
-    font-weight: var(--ygg-font-weight-bold);
+    font-weight: var(--ygg-heading-font-weight, var(--ygg-font-weight-bold));
     line-height: 1.05;
-    letter-spacing: var(--ygg-letter-spacing-denser);
+    letter-spacing: var(--ygg-heading-letter-spacing, var(--ygg-letter-spacing-denser));
+  }
+  /* Text in the display face, for big figures that aren't headings (a score, a count). */
+  .textDisplay {
+    font-family: var(--ygg-font-display, var(--ygg-font-sans));
+    font-weight: var(--ygg-heading-font-weight, var(--ygg-font-weight-bold));
+    text-transform: var(--ygg-heading-text-transform, none);
+    line-height: 1;
   }
   .text {
     line-height: var(--ygg-line-height-normal);

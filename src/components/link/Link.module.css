@@ -3,14 +3,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-    color: var(--ygg-text-accent);
+    color: var(--ygg-link-color, var(--ygg-text-accent));
     text-decoration: underline;
     text-underline-offset: 0.15em;
     transition: color var(--ygg-transition-fast) ease;
   }
 
   .link:hover {
-    color: var(--ygg-text-strong);
+    color: var(--ygg-link-hover-color, var(--ygg-text-strong));
   }
 
   .icon {

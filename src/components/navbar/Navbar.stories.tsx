@@ -50,3 +50,27 @@ export const ContainedPlain: Story = {
     expect(getComputedStyle(external.querySelector('svg')!).display).toBe('none');
   },
 };
+
+/** `stacked`: brand and actions on top, a rule, then the links on their own row (a masthead). */
+export const Stacked: Story = {
+  render: () => (
+    <Navbar
+      stacked
+      plainLinks
+      brand="The Daily Ygg"
+      actions={<Button size="small">Subscribe</Button>}
+    >
+      <Link href="#" aria-current="page">Front page</Link>
+      <Link href="#">Sports</Link>
+      <Link href="#">Weather</Link>
+    </Navbar>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole('navigation');
+    const brand = canvas.getByText('The Daily Ygg');
+    // The links sit on a row below the brand, not beside it.
+    expect(nav.getBoundingClientRect().top).toBeGreaterThan(brand.getBoundingClientRect().bottom);
+    expect(canvas.getByRole('link', { name: 'Front page' })).toHaveAttribute('aria-current', 'page');
+  },
+};
