@@ -20,6 +20,10 @@
   .frame[data-state='loaded'] .img {
     opacity: 1;
   }
+  /* The placeholder tint is only for the wait: a loaded logo with transparency sits on the page. */
+  .frame[data-state='loaded'] {
+    background-color: transparent;
+  }
   .cover { object-fit: cover; }
   .contain { object-fit: contain; }
   .fallback {
