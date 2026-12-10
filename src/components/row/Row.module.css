@@ -2,6 +2,7 @@
 @layer ygg.base {
   .row {
     display: grid;
+    grid-template-columns: var(--ygg-row-columns);
     align-items: center;
     column-gap: var(--ygg-row-gap, var(--ygg-spacing-small));
     box-sizing: border-box;
@@ -22,6 +23,9 @@
   }
   .end {
     justify-self: end;
+  }
+  .detail {
+    min-width: 0;
   }
 
   /* The body shrinks (min-width 0) and stacks its children tightly. */
@@ -64,5 +68,20 @@
 
   .divided > .item + .item {
     border-block-start: 1px solid var(--ygg-surface-border-soft-color);
+  }
+}
+
+/* On a phone the detail column moves under the body (areas computed by Row from its slots). */
+@layer ygg.variant {
+  @media (width < 40rem) {
+    .withDetail {
+      grid-template-columns: var(--ygg-row-columns-narrow);
+      grid-template-areas: var(--ygg-row-areas-narrow);
+      row-gap: var(--ygg-spacing-3x-small);
+    }
+    .withDetail > .start { grid-area: start; }
+    .withDetail > .body { grid-area: body; }
+    .withDetail > .detail { grid-area: detail; }
+    .withDetail > .end { grid-area: end; }
   }
 }

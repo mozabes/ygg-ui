@@ -146,3 +146,39 @@ export const PressableList: Story = {
     </FakeRouter>
   ),
 };
+
+const GAMES = [
+  ['7:00 PM', 'Bruins at Rangers', 'ESPN+ · NESN / MSG', 'Final 3–2'],
+  ['7:30 PM', 'Lightning at Panthers', 'TNT', 'Q2 · 1–1'],
+  ['10:00 PM', 'Kings at Kraken', 'Not posted yet', ''],
+] as const;
+
+/** A schedule: time | matchup | where to watch | result. On a phone the detail drops under the matchup. */
+export const WithDetail: Story = {
+  render: () => (
+    <FakeRouter initial="/">
+      <Frame width={720}>
+        <RowList>
+          {GAMES.map(([time, match, watch, result]) => (
+            <Row key={match} href={`/games/${match}`} start={<Text as="span" size="small" mono>{time}</Text>} startWidth="5.5rem" detail={<Text as="span" size="small" tone="muted">{watch}</Text>} end={result && <Text as="span" size="small">{result}</Text>}>
+              <Text as="span" weight="semibold">{match}</Text>
+            </Row>
+          ))}
+        </RowList>
+        <CurrentPath />
+      </Frame>
+    </FakeRouter>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const row = c.getByRole('link', { name: /Bruins at Rangers/ });
+    const body = within(row).getByText('Bruins at Rangers');
+    const detail = within(row).getByText(/ESPN\+/);
+    // Wide: the detail sits beside the matchup, after it.
+    await expect(detail.getBoundingClientRect().left).toBeGreaterThan(body.getBoundingClientRect().right);
+    // The phone layout is computed from the slots present.
+    await expect(row.style.getPropertyValue('--ygg-row-areas-narrow')).toBe('"start body end" "start detail end"');
+    await userEvent.click(detail);
+    await expect(c.getByText('path: /games/Bruins at Rangers')).toBeVisible();
+  },
+};

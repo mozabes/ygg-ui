@@ -5,7 +5,8 @@ import type { PropsOf } from '../../internal/props';
 import styles from './Typography.module.css';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type TextSize = '2xSmall' | 'xSmall' | 'small' | 'medium' | 'large' | 'xLarge' | '2xLarge' | '3xLarge' | '4xLarge';
+/** `5xLarge` and `6xLarge` are fluid display sizes (page headlines, scoreboard figures); they scale with the screen. */
+export type TextSize = '2xSmall' | 'xSmall' | 'small' | 'medium' | 'large' | 'xLarge' | '2xLarge' | '3xLarge' | '4xLarge' | '5xLarge' | '6xLarge';
 export type TextTone = 'default' | 'strong' | 'muted' | 'faint' | 'accent' | 'success' | 'warning' | 'danger';
 export type TextWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
 

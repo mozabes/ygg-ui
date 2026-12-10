@@ -16,8 +16,12 @@ export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
   hue?: Hue;
   /** Underline the title (in `hue`, or the border colour). */
   rule?: boolean;
-  /** A rule across the top of the section, setting it off from what comes before (`--ygg-section-divider`). */
-  divider?: boolean;
+  /**
+   * A rule across the top of the section, setting it off from what comes before: `true` for the theme's
+   * rule (`--ygg-section-divider`), `heavy` for a thick one in the text colour, like a newspaper section
+   * (`--ygg-section-divider-heavy`).
+   */
+  divider?: boolean | 'heavy';
 };
 
 /**
@@ -27,7 +31,7 @@ export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
  */
 export function Section({ title, lede, size = 'large', hue, rule = false, divider = false, children, className, ...rest }: SectionProps) {
   return (
-    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, className)}>
+    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, divider === 'heavy' && styles.dividerHeavy, className)}>
       <div className={cx(styles.head, (rule || hue) && styles.rule)}>
         <Heading level={2} className={styles.title}>{title}</Heading>
         {lede && <Text size="large" tone="muted" className={styles.lede}>{lede}</Text>}

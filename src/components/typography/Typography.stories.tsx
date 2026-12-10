@@ -126,3 +126,24 @@ export const DisplayFace: Story = {
     await expect(getComputedStyle(n).fontFamily).toBe(getComputedStyle(h).fontFamily);
   },
 };
+
+/** Fluid display sizes for headlines and scoreboard figures: they grow with the screen. */
+export const DisplaySizes: Story = {
+  render: () => (
+    <div>
+      <Heading level={1} size="5xLarge" display>
+        Tonight
+      </Heading>
+      <Text size="6xLarge" display mono>
+        4–1
+      </Text>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const h = parseFloat(getComputedStyle(c.getByRole('heading')).fontSize);
+    const score = parseFloat(getComputedStyle(c.getByText('4–1')).fontSize);
+    await expect(score).toBeGreaterThan(h * 0.99);
+    await expect(h).toBeGreaterThan(40);
+  },
+};

@@ -39,4 +39,7 @@
     padding-block-start: var(--ygg-section-divider-space, var(--ygg-spacing-large));
     border-block-start: var(--ygg-section-divider, var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color));
   }
+  .dividerHeavy {
+    border-block-start: var(--ygg-section-divider-heavy, 6px solid var(--ygg-text-strong, var(--ygg-body-color)));
+  }
 }

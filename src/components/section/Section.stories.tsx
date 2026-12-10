@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Section } from './Section';
 import { Text } from '../typography/Typography';
 
@@ -10,3 +11,11 @@ export const Large: Story = { args: { title: 'What you can count on', lede: 'A s
 export const Ruled: Story = { args: { title: 'Actions', size: 'medium', hue: 'coral', children: <Text>Content.</Text> } };
 /** `divider`: a rule across the top, like a section of a newspaper. */
 export const Divided: Story = { args: { title: 'Box score', size: 'medium', divider: true, children: <Text>Content.</Text> } };
+
+/** A newspaper section: a thick rule in the text colour across the top. */
+export const HeavyDivider: Story = {
+  args: { title: 'Standings', size: 'medium', divider: 'heavy', children: <Text>Content.</Text> },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.querySelector('section')!).borderTopWidth).toBe('6px');
+  },
+};

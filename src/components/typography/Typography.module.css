@@ -151,6 +151,9 @@
   .size2xLarge { font-size: var(--ygg-font-size-2x-large); }
   .size3xLarge { font-size: var(--ygg-font-size-3x-large); }
   .size4xLarge { font-size: clamp(var(--ygg-font-size-3x-large), 6vw, var(--ygg-font-size-4x-large)); }
+  /* Fluid display sizes; tokens are optional overrides. */
+  .size5xLarge { font-size: clamp(var(--ygg-font-size-4x-large), 8vw, var(--ygg-font-size-5x-large, 5.5rem)); }
+  .size6xLarge { font-size: clamp(var(--ygg-font-size-4x-large), 12vw, var(--ygg-font-size-6x-large, 8rem)); }
 }
 
 @layer ygg.variant {

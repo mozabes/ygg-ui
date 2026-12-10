@@ -66,7 +66,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Toolbar**, ToolbarSeparator — roving-focus row of controls.
 
 ### Typography
-- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`). `Text display` sets big figures in the display face. Tokens `--ygg-heading-{font-weight,text-transform,letter-spacing}` suit a display face with one weight or set in capitals.
+- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`). `Text display` sets big figures in the display face; sizes `5xLarge` and `6xLarge` are fluid, for page headlines and scoreboard figures. Tokens `--ygg-heading-{font-weight,text-transform,letter-spacing}` suit a display face with one weight or set in capitals.
 - **Code** — inline or block, `copyable`, `lineNumbers`, `maxHeight`, `wrap`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
@@ -76,10 +76,10 @@ at these tools, run `npx --no-install ygg-ui init`.
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
-- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`).
+- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`; `divider="heavy"` for a thick newspaper rule).
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
 - **Stack** — flexbox with token gaps/padding.
-- **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `RowList` adds `<ul>` semantics and hairlines.
+- **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `detail` adds a column after the body that drops under it on a phone (a schedule row: time | matchup | where to watch | result); `RowList` adds `<ul>` semantics and hairlines.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
@@ -95,7 +95,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - FileUpload — drop zone + list.
 
 ### Data display
-- **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number. Use `Table` for sorting/selection.
+- **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number; row markers on `<tr>`: `data-highlight` (your row), `data-muted`, `data-break="strong"|"dashed"` (a group or cut line); `<tfoot>` rows are totals; a `Link data-row-link` in a cell makes the whole row a link; `stickyColumn` pins the first column. Use `Table` for sorting/selection.
 - **Table** — columns/rows, sorting, expandable rows, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
@@ -105,7 +105,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - Progress (bar or ring; `layout="inline"` + `valueLabel` for labelled meters), VirtualList, InfiniteScroll.
 
 ### Media
-- Image (lazy, fade-in, fallback), Lightbox, Carousel (scroll-snap), MediaPlayer.
+- Image (lazy, fade-in, fallback; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer.
 
 ### Feedback
 - **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).

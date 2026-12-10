@@ -12,6 +12,13 @@ export type RowProps = PropsOf<
     start?: ReactNode;
     /** Trailing slot: a status tag, a number, a chevron. Keep it non-interactive when the row is a link. */
     end?: ReactNode;
+    /**
+     * A second column after the body, for supporting detail (where to watch, a location, a snippet).
+     * Below about 40rem of screen width it moves under the body instead.
+     */
+    detail?: ReactNode;
+    /** With `detail`: the detail column's share of the free space against the body's 1. Default `1`. */
+    detailWidth?: number;
     /** Space between the slots and the body, from the spacing scale. Default `small`. */
     gap?: Spacing;
     /** Vertical alignment of the slots against the body. Default `center`. */
@@ -34,16 +41,29 @@ export type RowProps = PropsOf<
 /**
  * A leading / body / trailing row: the body takes the free space and is allowed to shrink, so a
  * long title truncates (give it `<Text lines={1}>`) instead of pushing the row wider. Children
- * stack in the body. Pass `href` or `onClick` to make the whole row pressable.
+ * stack in the body. Pass `href` or `onClick` to make the whole row pressable. A `detail` adds a
+ * column after the body (a schedule row: time | matchup | where to watch | result) that drops under
+ * the body on a phone.
  */
-export function Row({ start, end, gap = 'small', align = 'center', startWidth, padded = true, as, href, download, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
-  const columns = [start !== undefined && (startWidth ?? 'auto'), 'minmax(0, 1fr)', end !== undefined && 'auto'].filter(Boolean).join(' ');
-  const cls = cx(styles.row, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, className);
-  const css = { gridTemplateColumns: columns, '--ygg-row-gap': spacing(gap), ...style } as CSSProperties;
+export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align = 'center', startWidth, padded = true, as, href, download, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
+  const columns = [start !== undefined && (startWidth ?? 'auto'), 'minmax(0, 1fr)', detail !== undefined && `minmax(0, ${detailWidth}fr)`, end !== undefined && 'auto'].filter(Boolean).join(' ');
+  const cls = cx(styles.row, detail !== undefined && styles.withDetail, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, className);
+  // On a phone a detail column moves under the body: two rows of named areas.
+  const hasStart = start !== undefined;
+  const hasEnd = end !== undefined;
+  const narrow =
+    detail === undefined
+      ? {}
+      : {
+          '--ygg-row-columns-narrow': [hasStart && (startWidth ?? 'auto'), 'minmax(0, 1fr)', hasEnd && 'auto'].filter(Boolean).join(' '),
+          '--ygg-row-areas-narrow': ['body', 'detail'].map((mid) => `"${[hasStart && 'start', mid, hasEnd && 'end'].filter(Boolean).join(' ')}"`).join(' '),
+        };
+  const css = { '--ygg-row-columns': columns, '--ygg-row-gap': spacing(gap), ...narrow, ...style } as unknown as CSSProperties;
   const body = (
     <>
       {start !== undefined && <div className={styles.start}>{start}</div>}
       <div className={styles.body}>{children}</div>
+      {detail !== undefined && <div className={styles.detail}>{detail}</div>}
       {end !== undefined && <div className={styles.end}>{end}</div>}
     </>
   );

@@ -10,7 +10,7 @@
     width: 100%;
     border-collapse: collapse;
     font-family: var(--ygg-font-sans);
-    color: var(--ygg-text-strong-color, var(--ygg-body-color));
+    color: var(--ygg-text-strong, var(--ygg-body-color));
     --cell-y: var(--ygg-spacing-small);
     --cell-x: var(--ygg-spacing-medium);
   }
@@ -32,7 +32,7 @@
     font-weight: var(--ygg-font-weight-semibold);
     text-transform: var(--ygg-table-header-text-transform, none);
     letter-spacing: var(--ygg-table-header-letter-spacing, normal);
-    color: var(--ygg-text-muted-color);
+    color: var(--ygg-text-muted);
     background: var(--ygg-surface-raised-color);
     white-space: nowrap;
   }
@@ -43,7 +43,7 @@
     padding: var(--cell-y) var(--cell-x);
     text-align: start;
     font-size: var(--ygg-font-size-small);
-    color: var(--ygg-text-muted-color);
+    color: var(--ygg-text-muted);
   }
 }
 
@@ -62,8 +62,8 @@
   /* Printed: plain header labels over a heavy rule in the text colour. */
   .headerRule thead th {
     background: none;
-    color: var(--ygg-text-strong-color, var(--ygg-body-color));
-    border-bottom: 2px solid var(--ygg-text-strong-color, var(--ygg-body-color));
+    color: var(--ygg-text-strong, var(--ygg-body-color));
+    border-bottom: 2px solid var(--ygg-text-strong, var(--ygg-body-color));
   }
   .middle :is(th, td) {
     vertical-align: middle;
@@ -77,9 +77,64 @@
   }
 }
 
+@layer ygg.variant {
+  /* Totals: bold, over a heavy rule. */
+  .table tfoot :is(th, td) {
+    font-weight: var(--ygg-font-weight-semibold);
+    border-block-start: 2px solid var(--ygg-text-strong, var(--ygg-body-color));
+    border-block-end: 0;
+  }
+
+  /* The first column stays put while the rest scrolls sideways. */
+  .sticky :is(th, td):first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--ygg-table-sticky-background, var(--ygg-body-background-color));
+  }
+  .sticky thead th:first-child {
+    background: var(--ygg-surface-raised-color);
+  }
+  .sticky.headerRule thead th:first-child {
+    background: var(--ygg-table-sticky-background, var(--ygg-body-background-color));
+  }
+}
+
 @layer ygg.state {
   /* Figures stay on one line. */
   .table td[data-align='end'] {
     white-space: nowrap;
+  }
+
+  /* Row markers. Cells carry the tint, so a sticky first cell tints with its row. */
+  .table tr[data-highlight] > :is(th, td) {
+    background: var(--ygg-table-highlight-background, var(--ygg-surface-raised-color));
+  }
+  .table tr[data-muted] > :is(th, td) {
+    color: var(--ygg-text-faint, var(--ygg-text-muted));
+  }
+  .table tr[data-break='strong'] > :is(th, td) {
+    border-block-end: 2px solid var(--ygg-text-strong, var(--ygg-body-color));
+  }
+  .table tr[data-break='dashed'] > :is(th, td) {
+    border-block-end: 1px dashed var(--ygg-text-strong, var(--ygg-body-color));
+  }
+  .table tbody tr:last-child[data-break] > :is(th, td) {
+    border-block-end: 0;
+  }
+
+  /* A row with a row link: the whole row is the target (SimpleTable forwards the click). */
+  .table tr:has([data-row-link]) {
+    cursor: pointer;
+  }
+  .table tr:has([data-row-link]):hover > :is(th, td) {
+    background: var(--ygg-surface-raised-color-hover, var(--ygg-surface-raised-color));
+  }
+  .table [data-row-link]:focus-visible {
+    outline: none;
+  }
+  .table tr:has([data-row-link]:focus-visible) {
+    outline: 2px solid var(--ygg-input-focus-ring-color);
+    outline-offset: -2px;
   }
 }
