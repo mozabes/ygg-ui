@@ -16,7 +16,7 @@
     letter-spacing: var(--ygg-letter-spacing-dense);
     line-height: 1.05;
     color: var(--ygg-text-strong);
-    text-wrap: balance;
+    text-wrap-style: balance;
   }
   .lede {
     margin: 0;
@@ -24,7 +24,7 @@
     font-size: var(--ygg-font-size-large);
     line-height: 1.5;
     color: var(--ygg-text-muted);
-    text-wrap: pretty;
+    text-wrap-style: pretty;
   }
   .actions {
     display: flex;

@@ -13,7 +13,7 @@
     line-height: var(--ygg-line-height-dense);
     letter-spacing: var(--ygg-heading-letter-spacing, var(--ygg-letter-spacing-dense));
     text-transform: var(--ygg-heading-text-transform, none);
-    text-wrap: balance;
+    text-wrap-style: balance;
   }
   .display {
     font-weight: var(--ygg-heading-font-weight, var(--ygg-font-weight-bold));
@@ -29,7 +29,8 @@
   }
   .text {
     line-height: var(--ygg-line-height-normal);
-    text-wrap: pretty;
+    /* The style longhand only, so a nowrap parent (a pinned table column) still holds the line. */
+    text-wrap-style: pretty;
   }
   .mono { font-family: var(--ygg-font-mono); }
   /* min-width: 0 lets a flex/grid child shrink below its text width, so the ellipsis can happen. */
