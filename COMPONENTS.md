@@ -76,8 +76,8 @@ at these tools, run `npx --no-install ygg-ui init`.
 ### Layout
 - **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
-- **Section** — a titled stretch of a page: `title` (`<h2>`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`; `divider="heavy"` for a thick newspaper rule).
-- **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size.
+- **Section** — a titled stretch of a page: `title` (`<h2>`; optional, for an untitled ruled band with `aria-label`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`; `divider="heavy"` for a thick newspaper rule).
+- **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size. `gutter={false}` (with `centered={false}`) caps a reading width inside an already padded page.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `detail` adds a column after the body that drops under it on a phone (a schedule row: time | matchup | where to watch | result); `RowList` adds `<ul>` semantics and hairlines.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.

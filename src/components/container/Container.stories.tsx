@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Container } from './Container';
 
 const meta: Meta<typeof Container> = {
@@ -50,5 +51,13 @@ export const CustomWidth: StoryObj<typeof Container> = {
     const el = canvasElement.querySelector('[data-testid="c"]') as HTMLElement;
     const cs = getComputedStyle(el);
     if (cs.maxWidth !== '640px' || cs.paddingLeft !== '28px') throw new Error(`got ${cs.maxWidth} / ${cs.paddingLeft}`);
+  },
+};
+
+/** A reading width inside a padded page: no gutters, so text lines up with the page edge. */
+export const NoGutter: Story = {
+  args: { size: 'small', centered: false, gutter: false, children: 'A capped reading width that lines up with the page.' },
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(canvasElement.firstElementChild as HTMLElement).paddingLeft).toBe('0px');
   },
 };

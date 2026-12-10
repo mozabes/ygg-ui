@@ -9,12 +9,14 @@ export type ContainerProps = PropsOf<
   {
     size?: ContainerSize;
     centered?: boolean;
+    /** Side gutters (default on). Turn off to cap a reading width inside an already padded page. */
+    gutter?: boolean;
     /** Element to render, e.g. `main`. */
     as?: ElementType;
   }
 >;
 
 /** Centred page column with a maximum width and side gutters. */
-export function Container({ size = 'large', centered = true, as: Tag = 'div', className, ...rest }: ContainerProps) {
-  return <Tag {...rest} className={cx(styles.container, styles[size], centered && styles.centered, className)} />;
+export function Container({ size = 'large', centered = true, gutter = true, as: Tag = 'div', className, ...rest }: ContainerProps) {
+  return <Tag {...rest} className={cx(styles.container, styles[size], centered && styles.centered, !gutter && styles.flush, className)} />;
 }

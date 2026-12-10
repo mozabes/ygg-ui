@@ -8,6 +8,10 @@
   .centered {
     margin-inline: auto;
   }
+
+  .flush {
+    padding-inline: 0;
+  }
 }
 
 @layer ygg.size {
