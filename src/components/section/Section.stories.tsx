@@ -19,3 +19,11 @@ export const HeavyDivider: Story = {
     await expect(getComputedStyle(canvasElement.querySelector('section')!).borderTopWidth).toBe('6px');
   },
 };
+
+/** No title: a ruled band, such as two lists side by side. */
+export const Untitled: Story = {
+  args: { divider: true, 'aria-label': 'Around the league', children: <Text>Content.</Text> },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('h2')).toBeNull();
+  },
+};

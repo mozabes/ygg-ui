@@ -7,7 +7,8 @@ import styles from './Section.module.css';
 
 export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
   /** The section's `<h2>`. */
-  title: ReactNode;
+  /** Leave it out for an untitled band (with `aria-label`), such as a divided strip of side-by-side lists. */
+  title?: ReactNode;
   /** A sentence under the title. */
   lede?: ReactNode;
   /** `large` for a marketing page, `medium` for a long reference page. */
@@ -32,10 +33,12 @@ export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
 export function Section({ title, lede, size = 'large', hue, rule = false, divider = false, children, className, ...rest }: SectionProps) {
   return (
     <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, divider === 'heavy' && styles.dividerHeavy, className)}>
-      <div className={cx(styles.head, (rule || hue) && styles.rule)}>
-        <Heading level={2} className={styles.title}>{title}</Heading>
-        {lede && <Text size="large" tone="muted" className={styles.lede}>{lede}</Text>}
-      </div>
+      {(title || lede) && (
+        <div className={cx(styles.head, (rule || hue) && styles.rule)}>
+          {title && <Heading level={2} className={styles.title}>{title}</Heading>}
+          {lede && <Text size="large" tone="muted" className={styles.lede}>{lede}</Text>}
+        </div>
+      )}
       {children}
     </section>
   );
