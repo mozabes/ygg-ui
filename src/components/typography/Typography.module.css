@@ -165,6 +165,7 @@
   .success { --ygg-type-color: var(--ygg-tint-success-foreground); }
   .warning { --ygg-type-color: var(--ygg-tint-warning-foreground); }
   .danger { --ygg-type-color: var(--ygg-tint-danger-foreground); }
+  .inherit { --ygg-type-color: currentColor; color: inherit; }
   .weightLight { font-weight: var(--ygg-font-weight-light); }
   .weightNormal { font-weight: var(--ygg-font-weight-normal); }
   .weightMedium { font-weight: var(--ygg-font-weight-medium); }

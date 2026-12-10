@@ -66,7 +66,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Toolbar**, ToolbarSeparator — roving-focus row of controls.
 
 ### Typography
-- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone`, `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`). `Text display` sets big figures in the display face; sizes `5xLarge` and `6xLarge` are fluid, for page headlines and scoreboard figures. Tokens `--ygg-heading-{font-weight,text-transform,letter-spacing}` suit a display face with one weight or set in capitals.
+- **Heading**, **Text**, Kbd, Blockquote, Prose, Highlight — type scale; `Text` and `Heading` take `tone` (`inherit` for text inside a link or button), `size`, `lines` (`1` = ellipsis, `n` = clamp; includes `min-width: 0`). `Text display` sets big figures in the display face; sizes `5xLarge` and `6xLarge` are fluid, for page headlines and scoreboard figures. Tokens `--ygg-heading-{font-weight,text-transform,letter-spacing}` suit a display face with one weight or set in capitals.
 - **Code** — inline or block, `copyable`, `lineNumbers`, `maxHeight`, `wrap`. `language="json|ts|tsx|js|sh|bash"` highlights (dependency-free; `plain` turns it off). Style it with `--ygg-code-{background,color,border,header-background,muted}` and token colours `--ygg-code-{comment,keyword,string,number,property,function,type,variable,punctuation}`, e.g. a dark block inside a light theme.
 - **Link** — anchor; internal links route through LinkProvider, external get an icon.
 - **LinkProvider**, `matchHref`, `useLinkComponent`, `useIsLinkActive`, RoutedLink — router integration.
