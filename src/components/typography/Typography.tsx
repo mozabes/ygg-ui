@@ -54,7 +54,7 @@ export type TextProps = PropsOf<
   'p',
   {
     as?: ElementType;
-    /** `inherit` takes the surrounding font entirely, for a coloured word inside a heading. */
+    /** `inherit` takes the surrounding font entirely, for a coloured word inside a heading. It keeps the surrounding colour too, unless `tone` is set. */
     size?: TextSize | 'inherit';
     /** Colour from the spectrum, for naming a category. For status use `tone`. */
     hue?: Hue;
@@ -73,14 +73,14 @@ export type TextProps = PropsOf<
 >;
 
 /** Body text with size, tone, weight, alignment and truncation (`lines`). */
-export function Text({ as: Tag = 'p', size = 'medium', hue, tone = 'default', weight, mono = false, display = false, lines, align, className, style, ...rest }: TextProps) {
+export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono = false, display = false, lines, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
       {...rest}
       className={cx(
         styles.text,
         styles[`size${cap(size)}`],
-        styles[tone],
+        styles[tone ?? (size === 'inherit' && !hue ? 'inherit' : 'default')],
         hue && styles.hued,
         hueClass(hue),
         weight && styles[`weight${cap(weight)}`],

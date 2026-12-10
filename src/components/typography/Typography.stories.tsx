@@ -162,3 +162,17 @@ export const InheritTone: Story = {
     await expect(getComputedStyle(within(canvasElement).getByText('Inside a link')).color).toBe(getComputedStyle(link).color);
   },
 };
+
+/** `size="inherit"` with a `tone`: a coloured word inside bigger text keeps its tone. */
+export const InheritSizeWithTone: Story = {
+  render: () => (
+    <Text size="2xLarge" display>
+      YGG <Text as="span" size="inherit" tone="accent">NBA</Text>
+    </Text>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const word = c.getByText('NBA');
+    await expect(getComputedStyle(word).color).not.toBe(getComputedStyle(word.parentElement!).color);
+  },
+};

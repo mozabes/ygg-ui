@@ -175,10 +175,10 @@
 }
 
 @layer ygg.variant {
+  /* Colour is the tone's: with no tone, Text picks tone="inherit". */
   .sizeInherit {
     font: inherit;
     letter-spacing: inherit;
-    color: inherit;
   }
 }
 
