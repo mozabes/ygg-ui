@@ -15,7 +15,7 @@ export type SimpleTableProps = PropsOf<
     header?: 'band' | 'rule';
     /** Where cell content sits in a tall row. Default `top`; `middle` suits rows with logos or avatars. */
     verticalAlign?: 'top' | 'middle';
-    /** Set the body in the mono font with tabular figures, for tables of numbers (box scores, standings). */
+    /** Set the body in the mono font with tabular figures, for tables of numbers (box scores, standings). Cells don't wrap; the table scrolls sideways when it's too wide. */
     mono?: boolean;
     /** Keep the first column in place while the rest scrolls sideways: the name column of a wide table on a phone. */
     stickyColumn?: boolean;

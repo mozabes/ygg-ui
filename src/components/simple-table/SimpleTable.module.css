@@ -72,6 +72,10 @@
     font-family: var(--ygg-font-mono);
     font-variant-numeric: tabular-nums;
   }
+  /* A table of numbers keeps each row on one line; the frame scrolls sideways instead. */
+  .mono :is(th, td) {
+    white-space: nowrap;
+  }
   .striped tbody tr:nth-child(even) {
     background: color-mix(in srgb, var(--ygg-surface-raised-color) 55%, transparent);
   }
