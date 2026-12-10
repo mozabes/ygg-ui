@@ -21,6 +21,10 @@
     line-height: var(--ygg-line-height-normal);
     -webkit-font-smoothing: antialiased;
   }
+  /* No UA margin: a sticky or full-bleed header should meet the top and sides of the window. */
+  body {
+    margin: 0;
+  }
 }
 
 /* Roadmap item: honour prefers-reduced-motion library-wide rather than asking
