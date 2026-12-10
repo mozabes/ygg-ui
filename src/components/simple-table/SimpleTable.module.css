@@ -91,6 +91,8 @@
     inset-inline-start: 0;
     z-index: 1;
     background: var(--ygg-table-sticky-background, var(--ygg-body-background-color));
+    /* The table scrolls under it, so the pinned column keeps its names on one line. */
+    white-space: nowrap;
   }
   .sticky thead th:first-child {
     background: var(--ygg-surface-raised-color);
