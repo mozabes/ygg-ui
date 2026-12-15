@@ -187,7 +187,9 @@ export function Combobox({
               onClick={() => commit(o)}
             >
               <span className={styles.text}>
-                <span>{o.label}</span>
+                <span className={styles.label} title={o.label}>
+                  {o.label}
+                </span>
                 {o.description && <span className={styles.description}>{o.description}</span>}
               </span>
               {o.value === selected && <span className={styles.check} aria-hidden="true">✓</span>}

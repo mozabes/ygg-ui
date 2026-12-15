@@ -22,6 +22,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Page title row with back link + actions | `PageHeader` |
 | One-line footer: a rule, fine print at each end | `SiteFooter` with no `columns` (`children` + `end`) |
 | Masthead: title row, rule, links on their own row | `Navbar stacked` |
+| Phone nav: links behind a menu button at the top right | `Navbar collapseLinks` |
 | Icons | `HomeIcon`, `CalendarIcon`, ... (see Icon story); `<Icon>` for custom paths |
 | Photo with initials fallback | `Avatar` (`image`, `initials`, `label`) |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
@@ -124,7 +125,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **NavRail** — desktop icon rail with header/footer slots.
 - **Tabs** — tabpanels, or route links when tabs have `href`. `line`/`pill`, `fill`, `actions`.
 - **Sidebar**, SidebarItem, SidebarLabel, SidebarDivider — collapsible labelled nav column.
-- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right; `wrapLinks` gives them their own row on a phone; `stacked` always does, under a rule (a masthead). Current link from `aria-current` (`useIsLinkActive`).
+- Navbar, NavigationMenu, Menubar — desktop top navigation. `Navbar contained plainLinks`: full-bleed bar with content aligned to a Container, links without underline or external icon; `linksAlign="end"` puts them on the right; `wrapLinks` gives them their own row on a phone; `collapseLinks` puts them behind a menu button at the end of the bar on a phone; `stacked` always does, under a rule (a masthead). Current link from `aria-current` (`useIsLinkActive`).
 - Breadcrumb, Pagination, Stepper, VerticalTabs, Accordion, Details, TableOfContents.
 - Dock — floating row of icon buttons or links. BackToTop.
 - **PrevNext** — previous / next page links at the foot of a docs page (router links).

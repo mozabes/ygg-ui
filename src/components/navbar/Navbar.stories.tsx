@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Navbar } from './Navbar';
 import { Link } from '../link/Link';
 import { Button } from '../button/Button';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 
 const meta: Meta<typeof Navbar> = {
   title: 'Components/Navbar',
@@ -72,5 +72,59 @@ export const Stacked: Story = {
     // The links sit on a row below the brand, not beside it.
     expect(nav.getBoundingClientRect().top).toBeGreaterThan(brand.getBoundingClientRect().bottom);
     expect(canvas.getByRole('link', { name: 'Front page' })).toHaveAttribute('aria-current', 'page');
+  },
+};
+
+/**
+ * `collapseLinks`: on a phone the links sit behind a menu button at the end of the bar. Following a
+ * link, Escape or a click outside closes the list. Pick a phone viewport to see it.
+ */
+export const CollapsedLinks: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ minHeight: 320 }}>
+      <Navbar collapseLinks plainLinks linksAlign="end" brand="ygg-ui" actions={<Button size="small">Theme</Button>}>
+        <Link href="#components">Components</Link>
+        <Link href="#theming">Theming</Link>
+        <Link href="#agents">For agents</Link>
+      </Navbar>
+      <p style={{ padding: 16 }}>Page content</p>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Tests run at a desktop width; switch Storybook to a phone viewport to run the menu checks.
+    if (!matchMedia('(max-width: 40rem)').matches) {
+      expect(canvas.queryByRole('button', { name: 'Menu' })).toBeNull();
+      expect(canvas.getByRole('link', { name: 'Theming' })).toBeVisible();
+      return;
+    }
+    const button = canvas.getByRole('button', { name: 'Menu' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(canvas.queryByRole('link', { name: 'Theming' })).toBeNull();
+
+    // The menu button is the last thing in the bar, after the actions.
+    const theme = canvas.getByRole('button', { name: 'Theme' });
+    expect(button.getBoundingClientRect().left).toBeGreaterThan(theme.getBoundingClientRect().right);
+
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    const theming = canvas.getByRole('link', { name: 'Theming' });
+    // The list opens under the bar, one link per row.
+    expect(theming.getBoundingClientRect().top).toBeGreaterThan(button.getBoundingClientRect().bottom);
+    const components = canvas.getByRole('link', { name: 'Components' });
+    expect(theming.getBoundingClientRect().top).toBeGreaterThan(components.getBoundingClientRect().bottom - 1);
+
+    await userEvent.click(theming);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(button);
+    await userEvent.keyboard('{Escape}');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
+
+    await userEvent.click(button);
+    await userEvent.click(canvas.getByText('Page content'));
+    expect(button).toHaveAttribute('aria-expanded', 'false');
   },
 };

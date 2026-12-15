@@ -11,8 +11,11 @@
   .chevronOpen {
     rotate: 180deg;
   }
+  /* At least as wide as the input, wider for long options, never past the viewport. */
   .panel {
-    width: anchor-size(width);
+    min-width: anchor-size(width);
+    width: max-content;
+    max-width: min(28rem, calc(100vw - 2rem));
     max-height: 18rem;
     overflow-y: auto;
   }
@@ -32,14 +35,23 @@
   }
   .text {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
+  }
+  /* One line per option: a long one is cut with an ellipsis (its title shows it whole). */
+  .label,
+  .description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .description {
     font-size: var(--ygg-font-size-x-small);
     color: var(--ygg-text-faint);
   }
   .check {
+    flex-shrink: 0;
     color: var(--ygg-text-accent);
   }
   .empty {

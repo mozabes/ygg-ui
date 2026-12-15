@@ -34,7 +34,7 @@ export function App() {
           return (
             <>
               <Navbar
-                wrapLinks
+                collapseLinks
                 contained
                 plainLinks
                 linksAlign="end"

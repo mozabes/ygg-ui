@@ -116,3 +116,51 @@
     text-underline-offset: 0.5em;
   }
 }
+
+/* collapseLinks: on a phone the links hide behind a menu button at the end of the bar. */
+@layer ygg.base {
+  .menuButton {
+    display: none;
+  }
+}
+
+@layer ygg.variant {
+  @media (max-width: 40rem) {
+    .collapse {
+      position: relative;
+    }
+    .collapse .menuButton {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .collapse .brand {
+      margin-inline-end: auto;
+    }
+    .collapse .nav {
+      display: none;
+    }
+  }
+}
+
+@layer ygg.state {
+  @media (max-width: 40rem) {
+    .open .nav {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      z-index: var(--ygg-z-index-dropdown, 900);
+      padding: var(--ygg-spacing-x-small) var(--ygg-spacing-large) var(--ygg-spacing-medium);
+      background: var(--ygg-navbar-background, var(--ygg-panel-background-color));
+      border-bottom: var(--ygg-navbar-border, var(--ygg-panel-border-width) solid var(--ygg-panel-border-color));
+      box-shadow: var(--ygg-shadow-medium);
+    }
+    .open .nav > * {
+      padding-block: var(--ygg-spacing-small);
+      font-size: var(--ygg-font-size-medium);
+    }
+  }
+}
