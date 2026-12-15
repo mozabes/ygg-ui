@@ -56,7 +56,7 @@ function blank(source, { css = false, templates = false } = {}) {
   return out;
 }
 
-function distance(a, b) {
+export function distance(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];
@@ -85,15 +85,100 @@ const INPUTS = {
   password: 'PasswordInput',
   number: 'NumberInput',
   date: 'DatePicker',
+  time: 'TimePicker',
   color: 'ColorPicker',
 };
+/** ARIA roles that mean "I am building this widget by hand". */
+const ROLES = {
+  button: 'Button',
+  link: 'Link',
+  dialog: 'Dialog, Drawer or Popover',
+  alertdialog: 'AlertDialog or useConfirm',
+  tab: 'Tabs',
+  tablist: 'Tabs',
+  menu: 'Dropdown with Menu and MenuItem',
+  menuitem: 'Menu and MenuItem',
+  switch: 'Switch',
+  checkbox: 'Checkbox',
+  radio: 'RadioGroup',
+  radiogroup: 'RadioGroup',
+  slider: 'Range or RangeSlider',
+  combobox: 'Combobox or MultiSelect',
+  listbox: 'Select, Combobox or MultiSelect',
+  tooltip: 'Tooltip',
+  progressbar: 'Progress',
+  spinbutton: 'NumberInput',
+  tree: 'TreeView',
+};
+/** Tokens that used to exist and did nothing, or have a better name. */
+const GONE = {
+  '--ygg-secondary-text-color': '--ygg-text-muted',
+  '--ygg-card-padding': '--ygg-card-body-padding',
+  '--ygg-input-filled-background-color': '--ygg-surface-raised-color',
+  '--ygg-input-filled-background-color-hover': '--ygg-surface-raised-color-hover',
+  '--ygg-input-focus-ring-offset': '--ygg-focus-wash',
+  '--ygg-input-focus-ring-color': '--ygg-focus-wash',
+  '--ygg-focus-ring-width': '--ygg-focus-wash',
+};
+const NAMED = 'aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|dark(?:blue|cyan|goldenrod|gray|green|grey|khaki|magenta|olivegreen|orange|orchid|red|salmon|seagreen|slateblue|slategray|slategrey|turquoise|violet)|deeppink|deepskyblue|dimgray|dimgrey|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|light(?:blue|coral|cyan|gray|green|grey|pink|salmon|seagreen|skyblue|slategray|slategrey|steelblue|yellow)|lime|limegreen|linen|magenta|maroon|medium(?:aquamarine|blue|orchid|purple|seagreen|slateblue|springgreen|turquoise|violetred)|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|slategrey|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen';
+const COLOR = new RegExp(`(?<![\\w-])(#[0-9a-fA-F]{3,8}\\b|(?:rgba?|hsla?|oklch|oklab)\\(|(?:${NAMED})(?![\\w-]))`, 'i');
+const COLOR_PROP = /^(color|background|backgroundColor|background-color|border\w*|border-[\w-]+|outline|outlineColor|outline-color|fill|stroke|boxShadow|box-shadow|textShadow|text-shadow|caretColor|caret-color|accentColor|accent-color|textDecorationColor|text-decoration-color)$/;
+const SIZE_PROP = /^(margin|padding|gap|rowGap|columnGap|fontSize|borderRadius)/;
+const RAMP = /var\(\s*--ygg-color-(primary|success|warning|danger|info|neutral)-\d+/;
+const UTILITY = /^(?:(?:sm|md|lg|xl|hover|focus|dark):)*(?:-?(?:p|m)[trblxy]?-(?:\d|px|auto)\S*|(?:gap|space-[xy]|w|h|min-[wh]|max-[wh]|size|z|top|left|right|bottom|inset)-(?:\d|full|screen|auto|px)\S*|(?:text|bg|border|ring|fill|stroke|from|to)-(?:white|black|[a-z]+-\d{2,3})\S*|text-(?:xs|sm|base|lg|[2-9]?xl|center)|font-(?:medium|semibold|bold|normal)|rounded(?:-(?:sm|md|lg|xl|2xl|3xl|full))?|items-(?:start|center|end)|justify-(?:start|center|end|between)|flex(?:-(?:col|row|1|wrap))?|grid(?:-cols-\d+)?|shadow(?:-(?:sm|md|lg|xl))?)$/;
+
+/** From an opening bracket to just past the one that closes it, skipping strings. */
+function balanced(text, open) {
+  const pairs = { '{': '}', '(': ')', '[': ']' };
+  const close = pairs[text[open]];
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"' || c === "'" || c === '`') {
+      const end = text.indexOf(c, i + 1);
+      if (end !== -1 && (c === '`' || !text.slice(i, end).includes('\n'))) i = end;
+    } else if (c === text[open]) depth++;
+    else if (c === close && --depth === 0) return i + 1;
+  }
+  return text.length;
+}
+
+/** The opening tags of the given elements, with everything up to their `>` (arrow functions included). */
+function* tags(markup, names) {
+  for (const m of markup.matchAll(new RegExp(`<(${names})(?=[\\s/>])`, 'g'))) {
+    let i = m.index + m[0].length;
+    while (i < markup.length && markup[i] !== '>') i = markup[i] === '{' ? balanced(markup, i) : i + 1;
+    yield { name: m[1], index: m.index, attrs: markup.slice(m.index + m[0].length, i) };
+  }
+}
+
+/** Style objects: `style={{…}}`, `const x: CSSProperties = {…}`, and `const x = {…}` used as `style={x}`. */
+function* styleObjects(code) {
+  for (const m of code.matchAll(/style=\{(?=\{)/g)) yield [m.index + m[0].length, balanced(code, m.index + m[0].length)];
+  const used = new Set([...code.matchAll(/style=\{\s*(?:\{\s*\.\.\.)?([A-Za-z_$][\w$]*)/g)].map((m) => m[1]));
+  for (const m of code.matchAll(/(?:const|let)\s+([A-Za-z_$][\w$]*)\s*(:[^=]*)?=\s*(?=\{)/g)) {
+    if (/CSSProperties|StyleWithVars/.test(m[2] ?? '') || used.has(m[1])) yield [m.index + m[0].length, balanced(code, m.index + m[0].length)];
+  }
+}
+
 const OTHER_LIBRARIES = /from\s+['"](@mui\/|antd['"/]|@chakra-ui\/|@radix-ui\/|@headlessui\/|@mantine\/|react-bootstrap)/g;
 const LENGTH = /(^|[\s(,])-?(?!0(px|rem|em)\b)\d*\.?\d+(px|rem|em)\b/;
 
-export function check(paths, tokens) {
-  const known = new Set(tokens);
+/** `tokens`: `{ known, internal }`, names with their `--ygg-` prefix. */
+export function check(paths, { known: names, internal: own }) {
+  const known = new Set(names);
+  const internal = new Set(own);
   const found = [];
   const scanned = paths.flatMap(files);
+
+  // A name the app both sets and reads works, it just looks like ours. One only set is a typo.
+  const set = new Set();
+  const read = new Set();
+  for (const file of scanned) {
+    const text = blank(readFileSync(file, 'utf8'), { css: file.endsWith('.css') });
+    for (const m of text.matchAll(/(--ygg-[a-z0-9-]+)['"]?\s*:/g)) set.add(m[1]);
+    for (const m of text.matchAll(/var\(\s*(--ygg-[a-z0-9-]+)/g)) read.add(m[1]);
+  }
 
   for (const file of scanned) {
     const source = readFileSync(file, 'utf8');
@@ -114,15 +199,30 @@ export function check(paths, tokens) {
     each(/--ygg-[a-z0-9-]+(?![a-z0-9-]|\$\{|\{)/g, text, (m) => {
       const name = m[0];
       if (known.has(name) || name.endsWith('-')) return;
+      if (internal.has(name)) {
+        report(m.index, 'warning', 'internal-token', `${name} is set by a component for its own CSS and can change. Use a prop or a public token (\`ygg-ui tokens\`).`);
+        return;
+      }
+      if (GONE[name]) return report(m.index, 'error', 'unknown-token', `${name} does nothing. Use ${GONE[name]}.`);
+      if (set.has(name) && read.has(name)) {
+        report(m.index, 'warning', 'own-token', `${name} is this app's own property. Name it without \`ygg-\`, so it isn't taken for a design token.`);
+        return;
+      }
       const near = [...known].map((k) => [distance(name, k), k]).sort((a, b) => a[0] - b[0])[0];
       const hint = near && near[0] <= 4 ? ` Did you mean ${near[1]}?` : ' List them with `ygg-ui tokens`.';
       report(m.index, 'error', 'unknown-token', `${name} is not a ygg-ui token, so it has no value.${hint}`);
     });
 
     if (file.endsWith('.module.css')) {
-      each(/(?<![\w-])(#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab)\()/g, text, (m) =>
-        report(m.index, 'error', 'raw-color', 'Use a --ygg-* colour token (text, surface, panel, tint) so it survives a theme change.'),
-      );
+      each(/(?<![\w-])(--[\w-]+|[a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g, text, (m) => {
+        const value = m[2].replace(/var\([^()]*\)/g, (v) => (RAMP.test(v) ? v : ' '));
+        const at = m.index + m[0].length - m[2].length;
+        if ((m[1].startsWith('--') || COLOR_PROP.test(m[1])) && COLOR.test(value)) {
+          report(at, 'error', 'raw-color', 'Use a --ygg-* colour token (text, surface, panel, tint) so it survives a theme change.');
+        }
+        if (RAMP.test(m[2])) report(at, 'warning', 'ramp-step', 'A ramp step is the same in light and dark, so it can vanish on one of them. Use a text, surface, tint or fill token.');
+        if (m[1] === 'font-weight' && /^\d+$/.test(m[2].trim())) report(at, 'error', 'raw-size', 'Use a --ygg-font-weight-* token instead of a number.');
+      });
       each(/(?<![\w-])(margin|padding|gap|row-gap|column-gap|font-size|border-radius)[\w-]*\s*:\s*([^;}]+)/g, text, (m) => {
         if (!LENGTH.test(m[2].replace(/var\([^)]*\)/g, ''))) return;
         const family = m[1] === 'font-size' ? 'font-size' : m[1] === 'border-radius' ? 'border-radius' : 'spacing';
@@ -132,6 +232,7 @@ export function check(paths, tokens) {
     }
     if (css) continue;
 
+    const code = text;
     const markup = blank(source, { templates: true });
     if (/\.[jt]sx$/.test(file)) {
       for (const [element, use] of Object.entries(ELEMENTS)) {
@@ -144,6 +245,26 @@ export function check(paths, tokens) {
       each(/<a\s[^<]*?href=["']\.?\//g, markup, (m) => {
         if (!/target=/.test(m[0])) report(m.index, 'error', 'hand-built', '<a> to an app route: use Link or Button href, so the router handles it.');
       });
+      for (const { index, attrs } of tags(code, 'a')) {
+        const href = attrs.match(/href=\{\s*(['"`]?)([^}]*)/);
+        // `{...rest}` is an adapter: the component LinkProvider renders.
+        if (!href || /\b(target|download)\b|\{\s*\.\.\./.test(attrs)) continue;
+        if (href[1] && href[2].startsWith('/')) report(index, 'error', 'hand-built', '<a> to an app route: use Link or Button href, so the router handles it.');
+        else if (!href[1]) report(index, 'warning', 'hand-built', '<a href={…}>: use Link. It goes through the router for a route and stays a plain link for the rest.');
+      }
+      for (const { name, index, attrs } of tags(markup, 'div|span|li|p|section|article|td|img|svg|label')) {
+        const role = attrs.match(/\brole=["'](\w+)["']/)?.[1];
+        // A panel driven by `usePopover` already has that handling.
+        if (ROLES[role] && !/\{\s*\.\.\.\w*panelProps/i.test(attrs)) report(index, 'error', 'hand-built', `role="${role}": use ${ROLES[role]}, which has the keyboard and focus handling.`);
+        // Stopping a click from bubbling isn't handling one.
+        else if (/\bonClick=/.test(attrs) && !/\bonClick=\{\s*\(?\w+\)?\s*=>\s*\w+\.stopPropagation\(\)\s*\}/.test(attrs) && !/aria-hidden|role=["'](presentation|none)/.test(attrs)) {
+          report(index, 'error', 'hand-built', `<${name} onClick> can't be reached from the keyboard: use Button, Row onClick or Card interactive.`);
+        }
+      }
+      each(/className=(?:\{\s*)?["'`]([^"'`]*)["'`]/g, code, (m) => {
+        const utilities = m[1].split(/\s+/).filter((c) => UTILITY.test(c));
+        if (utilities.length > 1) report(m.index, 'warning', 'utility-classes', `"${utilities.slice(0, 3).join(' ')}" look like Tailwind classes, which ygg-ui doesn't include. Use Stack, Grid, Card or Text props.`);
+      });
       each(/<h[1-6](?=[\s/>])/g, markup, (m) => report(m.index, 'warning', 'hand-built', 'Use <Heading level={n}>.'));
       each(/style=\{\{[^}]*display:\s*['"](flex|grid)['"]/g, markup, (m) => report(m.index, 'warning', 'hand-built', 'Inline layout: use Stack, Row or Grid.'));
     }
@@ -152,11 +273,22 @@ export function check(paths, tokens) {
       const use = kind === 'confirm' ? 'AlertDialog or useConfirm' : kind === 'alert' ? 'useToast or AlertDialog' : 'Dialog with an Input';
       report(m.index, 'error', 'browser-dialog', `window.${kind}: use ${use}.`);
     });
-    // Only inline styles: colours held as data (a swatch list, a theme preset) are legitimate.
-    each(/style=\{\{[^}]*\}\}/g, markup, (style) => {
-      const literal = style[0].match(/\b(color|background|backgroundColor|borderColor)\s*:\s*['"](#[0-9a-fA-F]{3,8}|rgba?\()/);
-      if (literal) report(style.index + literal.index, 'error', 'raw-color', 'Use cssVar() or a var(--ygg-*) token instead of a literal colour.');
-    });
+    // Only styles: colours held as data (a swatch list, a theme preset) are legitimate.
+    const seen = new Set();
+    for (const [from, to] of styleObjects(code)) {
+      if (seen.has(from)) continue;
+      seen.add(from);
+      each(/(?<![\w$.-])['"]?([A-Za-z-]+)['"]?\s*:\s*('[^']*'|"[^"]*"|-?\d*\.?\d+)/g, code.slice(from, to), (m) => {
+        const value = m[2].replace(/var\([^()]*\)/g, ' ');
+        const at = from + m.index;
+        if (COLOR_PROP.test(m[1]) && COLOR.test(value)) report(at, 'error', 'raw-color', 'Use cssVar() or a var(--ygg-*) token instead of a literal colour.');
+        else if (RAMP.test(m[2])) report(at, 'warning', 'ramp-step', 'A ramp step is the same in light and dark, so it can vanish on one of them. Use a text, surface, tint or fill token.');
+        else if (SIZE_PROP.test(m[1]) && (/^-?\d*\.?\d+$/.test(value) ? Number(value) !== 0 : LENGTH.test(value.slice(1)))) {
+          const family = m[1] === 'fontSize' ? 'font-size' : m[1] === 'borderRadius' ? 'border-radius' : 'spacing';
+          report(at, 'warning', 'raw-size', `${m[1]}: use a component prop (gap, padding, size) or var(--ygg-${family}-*) instead of a literal length.`);
+        }
+      });
+    }
     each(OTHER_LIBRARIES, markup, (m) => report(m.index, 'error', 'other-library', 'Another component library: ygg-ui covers this. See `ygg-ui search`.'));
   }
 

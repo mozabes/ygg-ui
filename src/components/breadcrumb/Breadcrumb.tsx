@@ -31,6 +31,7 @@ export function BreadcrumbItem({ href, className, children, ...rest }: Breadcrum
 export type BreadcrumbProps = PropsOf<
   'nav',
   {
+    /** Between the links. Default: a chevron. */
     separator?: ReactNode;
   }
 >;

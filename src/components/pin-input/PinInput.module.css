@@ -5,8 +5,8 @@
   }
 
   .box {
-    width: var(--ygg-input-height-medium);
-    height: var(--ygg-input-height-medium);
+    width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
+    height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     text-align: center;
     font-family: var(--ygg-font-sans);
     font-size: var(--ygg-input-font-size-large);
@@ -14,13 +14,12 @@
     border: var(--ygg-input-border-width) solid var(--ygg-input-border-color);
     border-radius: var(--ygg-input-border-radius-medium);
     color: var(--ygg-input-color);
-    transition: border-color var(--ygg-transition-fast) ease, box-shadow var(--ygg-transition-fast) ease;
+    transition: border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .box:focus {
     outline: none;
     border-color: var(--ygg-input-border-color-focus);
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
 
   .box:disabled {

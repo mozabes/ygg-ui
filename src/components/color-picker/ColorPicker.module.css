@@ -17,14 +17,13 @@
     border: 1px solid color-mix(in srgb, var(--ygg-body-color) 15%, transparent);
     border-radius: var(--ygg-border-radius-small);
     cursor: pointer;
-    transition: scale var(--ygg-transition-fast) ease, box-shadow var(--ygg-transition-fast) ease;
+    transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard), box-shadow var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .swatch:hover:not(:disabled) {
     scale: 1.1;
   }
   .swatch:focus-visible {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
-    outline-offset: 2px;
+    scale: 1.2;
   }
   .selected {
     box-shadow:
@@ -46,6 +45,10 @@
     overflow: hidden;
     cursor: pointer;
   }
+  .native:focus-within {
+    border-color: var(--ygg-input-border-color-focus);
+    scale: 1.1;
+  }
   .native input {
     position: absolute;
     inset: 0;
@@ -55,5 +58,17 @@
   .hex {
     width: 7rem;
     font-family: var(--ygg-font-mono);
+  }
+}
+
+@layer ygg.state {
+  /* Its colour must stay true, so it grows instead, and the chosen one keeps its mark. */
+  .swatch:focus-visible:not(.selected) {
+    box-shadow: none;
+  }
+  .selected:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--ygg-panel-background-color),
+      0 0 0 4px currentColor;
   }
 }

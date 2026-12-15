@@ -27,6 +27,29 @@
   }
 }
 
+/* Keyboard focus shades the control itself with its own text colour. No ring is ever drawn around
+   anything. Text fields have their caret and border colour, so they are left alone, and so is
+   whatever a script focuses rather than the Tab key (`tabindex="-1"`: a dialog, a panel).
+   A component whose surface can't be shaded shows focus another way in its own `ygg.state`. */
+@layer ygg.state {
+  :focus-visible {
+    /* Invisible, except in Windows high contrast, where shadows don't exist and this is drawn. */
+    outline: 2px solid transparent;
+  }
+  :where(a, button, summary, select, [tabindex], input:is([type='button'], [type='submit'], [type='reset'], [type='file'], [type='color'])):where(
+      :not([tabindex='-1'], [role='spinbutton'])
+    ):focus-visible {
+    box-shadow: inset 0 0 0 100vmax var(--ygg-focus-wash);
+  }
+  :where(input:is([type='checkbox'], [type='radio'])):focus-visible {
+    scale: 1.15;
+  }
+  /* An app's own plain slider; Range grows its thumb as well. */
+  :where(input[type='range']):focus-visible {
+    filter: brightness(1.25);
+  }
+}
+
 /* Roadmap item: honour prefers-reduced-motion library-wide rather than asking
    every component to remember. Near-zero rather than zero so transitionend and
    animationend still fire - components that wait on them to unmount an overlay

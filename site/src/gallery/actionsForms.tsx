@@ -1,7 +1,7 @@
 import {
   Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileUpload, Form,
-  FormField, Input, Label, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
-  SearchInput, Select, Stack, Switch, TagsInput, Textarea, Toggle, ToggleGroup, Toolbar, ToolbarSeparator,
+  FormField, Input, Label, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
+  SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator,
 } from '@mozabes/ygg-ui';
 import { options, type Demo } from './shared';
 
@@ -31,6 +31,7 @@ export const FORMS: Demo[] = [
   { id: 'tags-input', name: 'TagsInput', render: () => <TagsInput label="Positions" defaultValue={['Keeper', 'Wing']} /> },
   { id: 'select', name: 'Select', render: () => <Select label="Season"><option>Spring</option><option>Fall</option></Select> },
   { id: 'combobox', name: 'Combobox', render: () => <Combobox label="City" options={options('Lisbon', 'Oslo', 'Kyoto', 'Quito')} /> },
+  { id: 'multi-select', name: 'MultiSelect', render: () => <MultiSelect label="Positions" defaultValue={['wing']} options={options('Keeper', 'Wing', 'Striker', 'Defender')} /> },
   { id: 'checkbox', name: 'Checkbox', render: () => <Checkbox label="Send a reminder" defaultChecked /> },
   { id: 'checkbox-group', name: 'CheckboxGroup', render: () => <CheckboxGroup label="Days" defaultValue={['sat']} options={options('Sat', 'Sun')} /> },
   { id: 'radio', name: 'Radio', render: () => <Stack gap="small"><Radio name="side" label="Home" defaultChecked /><Radio name="side" label="Away" /></Stack> },
@@ -40,9 +41,10 @@ export const FORMS: Demo[] = [
   { id: 'range-slider', name: 'RangeSlider', render: () => <RangeSlider label="Age" defaultValue={[20, 70]} /> },
   { id: 'rating', name: 'Rating', render: () => <Rating defaultValue={4} /> },
   { id: 'color-picker', name: 'ColorPicker', render: () => <ColorPicker label="Kit color" defaultValue="#ff5d73" swatches={['#ff5d73', '#ffc53d', '#7be0a0', '#4cc9f0', '#b18cff']} /> },
-  { id: 'date-picker', name: 'DatePicker', render: () => <DatePicker label="Match day" /> },
+  { id: 'date-picker', name: 'DatePicker', render: () => <DatePicker label="Match day" editable clearable /> },
+  { id: 'time-picker', name: 'TimePicker', render: () => <TimePicker label="Kick-off" defaultValue="10:30" /> },
   { id: 'file-upload', name: 'FileUpload', render: () => <FileUpload label="Team photo" accept="image/*" /> },
-  { id: 'form', name: 'Form', render: () => <Form onSubmit={(e) => e.preventDefault()}><Input label="Name" name="name" /><Button type="submit" variant="primary">Save</Button></Form> },
+  { id: 'form', name: 'Form', render: () => <Form onSubmit={(e) => e.preventDefault()}><Input label="Name" name="name" required /><Button type="submit" variant="primary">Save</Button></Form> },
   { id: 'form', name: 'FormField', render: () => <FormField label="Nickname" error="Already taken"><Input defaultValue="Ace" /></FormField> },
   { id: 'fieldset', name: 'Fieldset', render: () => <Fieldset legend="Contact"><Input label="Phone" /></Fieldset> },
   { id: 'label', name: 'Label', render: () => <Label required>Required field</Label> },

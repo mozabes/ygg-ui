@@ -48,3 +48,12 @@ export const Collapsible: Story = {
     expect(canvas.getByLabelText('first pane field')).toHaveValue('state survives');
   },
 };
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <Splitter ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel"><p>One</p><p>Two</p></Splitter>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
+  },
+};

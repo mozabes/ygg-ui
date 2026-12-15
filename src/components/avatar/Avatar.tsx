@@ -9,12 +9,14 @@ export type AvatarShape = 'circle' | 'square';
 export type AvatarProps = PropsOf<
   'span',
   {
+    /** Photo address. */
     image?: string;
     /** Shown when there's no image, or the image fails to load. Derived from `label` if omitted. */
     initials?: string;
     /** Accessible name, usually the person's name. */
     label?: string;
     size?: AvatarSize;
+    /** Round, or a rounded square. */
     shape?: AvatarShape;
     /** Colour of the status dot, any CSS colour. */
     status?: string;

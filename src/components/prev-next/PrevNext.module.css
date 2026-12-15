@@ -20,10 +20,6 @@
     border-color: var(--ygg-color-primary-500);
     background-color: var(--ygg-surface-raised-color);
   }
-  .link:focus-visible {
-    outline: 2px solid var(--ygg-color-primary-500);
-    outline-offset: 2px;
-  }
   .next {
     text-align: end;
   }

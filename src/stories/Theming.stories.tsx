@@ -42,7 +42,7 @@ export default meta;
 
 export const OneStylesheet: StoryObj = {
   render: () => (
-    <div style={party} data-testid="themed">
+    <div className="ygg-theme-dark" style={party} data-testid="themed">
       <Card style={{ maxWidth: '22rem' }}>
         <Stack gap="medium">
           <Tabs variant="pill" fill tabs={[{ value: 'new', label: 'New Game' }, { value: 'join', label: 'Join Game' }]} />

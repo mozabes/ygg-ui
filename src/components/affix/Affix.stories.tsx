@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import { Affix } from './Affix';
 
 const meta: Meta<typeof Affix> = {
@@ -28,4 +29,20 @@ export const Default: Story = {
       <p style={{ marginTop: '1rem', color: 'var(--ygg-text-muted)' }}>Scroll the canvas.</p>
     </div>
   ),
+};
+
+export const TestKeepsItsRoom: Story = {
+  name: 'Test: Keeps its room',
+  ...Default,
+  play: async ({ canvas }) => {
+    const pinned = canvas.getByText('I stick to the top on scroll').parentElement!;
+    const below = canvas.getByText('Scroll the canvas.');
+    const before = below.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, 60);
+    await waitFor(() => expect(pinned).toHaveAttribute('data-affixed'));
+    expect(pinned.getBoundingClientRect().top).toBe(0);
+    expect(below.getBoundingClientRect().top + window.scrollY).toBeCloseTo(before, 0);
+    window.scrollTo(0, 0);
+    await waitFor(() => expect(pinned).not.toHaveAttribute('data-affixed'));
+  },
 };

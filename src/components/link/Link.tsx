@@ -4,7 +4,12 @@ import { useLinkComponent } from './LinkProvider';
 import styles from './Link.module.css';
 
 export type LinkVariant = 'default' | 'muted';
-export type LinkProps = PropsOf<'a', { variant?: LinkVariant; external?: boolean }>;
+export type LinkProps = PropsOf<'a', {
+  /** `muted` has the quieter text colour. */
+  variant?: LinkVariant;
+  /** Open in a new tab, with an icon that says so. */
+  external?: boolean;
+}>;
 
 /**
  * An `<a>`. External links (or target=_blank) get rel=noopener and an icon. Internal links render

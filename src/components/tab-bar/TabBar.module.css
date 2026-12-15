@@ -33,16 +33,10 @@
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: color var(--ygg-transition-fast) ease;
+    transition: color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .item:hover {
     color: var(--ygg-body-color);
-  }
-  .item:focus-visible {
-    outline: none;
-  }
-  .item:focus-visible .icon {
-    box-shadow: 0 0 0 2px var(--ygg-input-focus-ring-color);
   }
 
   .icon {
@@ -53,7 +47,7 @@
     height: 2rem;
     border-radius: var(--ygg-border-radius-pill);
     font-size: var(--ygg-font-size-x-large);
-    transition: background-color var(--ygg-transition-fast) ease;
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .icon > svg {
     width: 1em;
@@ -101,5 +95,15 @@
   }
   .item[aria-current='page'] .icon {
     background-color: var(--ygg-nav-indicator, var(--ygg-tint-primary-background));
+  }
+}
+
+@layer ygg.state {
+  /* The pill behind the icon, like the current item's. */
+  .item:focus-visible {
+    box-shadow: none;
+  }
+  .item:focus-visible .icon {
+    box-shadow: inset 0 0 0 100vmax var(--ygg-focus-wash);
   }
 }

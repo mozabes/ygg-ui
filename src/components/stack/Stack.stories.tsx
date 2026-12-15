@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Stack } from './Stack';
 
 const meta: Meta<typeof Stack> = {
@@ -53,4 +54,20 @@ export const Justify: Story = {
       ))}
     </Stack>
   ),
+};
+
+export const TestLayout: Story = {
+  name: 'Test: Layout',
+  render: () => (
+    <Stack direction="row" gap="medium" align="center" data-testid="stack">
+      <Box>One</Box>
+      <Box>Two</Box>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    const css = getComputedStyle(canvas.getByTestId('stack'));
+    expect(css.flexDirection).toBe('row');
+    expect(css.columnGap).toBe('16px');
+    expect(css.alignItems).toBe('center');
+  },
 };

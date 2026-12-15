@@ -1,0 +1,9 @@
+@layer ygg.base {
+  .input {
+    font-variant-numeric: tabular-nums;
+  }
+  /* The chevron opens our list in place of the browser's own picker. */
+  .input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}

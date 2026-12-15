@@ -63,18 +63,11 @@ export interface ChromeTokens {
   inputColor: {
     backgroundColor: string;
     backgroundColorHover: string;
-    backgroundColorFocus: string;
     borderColor: string;
     borderColorHover: string;
     borderColorFocus: string;
     color: string;
-    colorHover: string;
-    colorFocus: string;
     placeholderColor: string;
-    filledBackgroundColor: string;
-    filledBackgroundColorHover: string;
-    focusRingColor: string;
-    focusRingOffset: string;
     labelColor: string;
     helpTextColor: string;
   };

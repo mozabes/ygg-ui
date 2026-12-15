@@ -49,6 +49,13 @@ function walk(node: unknown, path: string, inherited: string | undefined): void 
       errors.push(`${path}: color must be hex, got ${JSON.stringify(v)}`);
     } else if ((type === 'dimension' || type === 'duration') && !isDimensionValue(v)) {
       errors.push(`${path}: ${type} must be {value,unit}, got ${JSON.stringify(v)}`);
+    } else if (type === 'cubicBezier' && !(Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'number'))) {
+      errors.push(`${path}: cubicBezier must be four numbers, got ${JSON.stringify(v)}`);
+    } else if (type === 'shadow') {
+      for (const layer of (Array.isArray(v) ? v : [v]) as Record<string, unknown>[]) {
+        if (!HEX.test(String(layer.color))) errors.push(`${path}: shadow color must be hex, got ${JSON.stringify(layer.color)}`);
+        for (const k of ['offsetX', 'offsetY', 'blur', 'spread']) if (!isDimensionValue(layer[k])) errors.push(`${path}: shadow ${k} must be {value,unit}`);
+      }
     } else if (type === 'number' && typeof v !== 'number') {
       errors.push(`${path}: number must be numeric, got ${JSON.stringify(v)}`);
     } else if (type === 'fontFamily' && !(typeof v === 'string' || Array.isArray(v))) {

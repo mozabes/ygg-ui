@@ -3,6 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.125em;
+    border-radius: var(--ygg-border-radius-small);
     font-family: var(--ygg-font-sans);
   }
   .star {
@@ -13,15 +14,10 @@
     background: transparent;
     color: var(--ygg-color-warning-400);
     cursor: pointer;
-    transition: scale var(--ygg-transition-fast) ease;
+    transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .star:hover {
     scale: 1.1;
-  }
-  .rating:focus-visible {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
-    outline-offset: 2px;
-    border-radius: var(--ygg-border-radius-small);
   }
   .hovering {
     color: var(--ygg-color-warning-300);

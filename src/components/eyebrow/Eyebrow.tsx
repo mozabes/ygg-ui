@@ -2,7 +2,10 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import styles from './Eyebrow.module.css';
 
-export type EyebrowProps = PropsOf<'p', { /** A small dot before the text. Default true. */ marker?: boolean }>;
+export type EyebrowProps = PropsOf<'p', {
+  /** A small dot before the text. */
+  marker?: boolean;
+}>;
 
 /** The small uppercase label above a heading ("Roadmap", "Why"). */
 export function Eyebrow({ marker = true, children, className, ...rest }: EyebrowProps) {

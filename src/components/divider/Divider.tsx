@@ -7,7 +7,9 @@ export type DividerSpacing = 'none' | 'small' | 'medium' | 'large';
 export type DividerProps = PropsOf<
   'hr',
   {
+    /** Stand it up between items in a row. */
     vertical?: boolean;
+    /** Space on each side of the line. */
     spacing?: DividerSpacing;
   }
 >;

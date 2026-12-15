@@ -81,6 +81,18 @@ export const transition = {
   xFast: '50ms',
 };
 
+export const easing = {
+  /** Every hover and fade. */
+  standard: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+};
+
+export const focus = {
+  /** Laid over a control that has keyboard focus. There are no focus rings. */
+  wash: 'color-mix(in srgb, currentColor 14%, transparent)',
+};
+
+// Dialogs, menus, toasts and tooltips use the browser's top layer, above any z-index. This scale is
+// for what sits in the page: sticky bars, and an app's own layers.
 export const zIndex = {
   drawer: '700',
   dialog: '800',
@@ -101,8 +113,9 @@ export const inputSizing = {
   fontSizeSmall: '0.875rem',
   fontSizeMedium: '1rem',
   fontSizeLarge: '1.25rem',
-  borderRadiusSmall: '0.25rem',
-  borderRadiusMedium: '0.25rem',
-  borderRadiusLarge: '0.25rem',
+  // Inputs and buttons follow the corner scale, so setting one radius rounds them too.
+  borderRadiusSmall: 'var(--ygg-border-radius-medium)',
+  borderRadiusMedium: 'var(--ygg-border-radius-medium)',
+  borderRadiusLarge: 'var(--ygg-border-radius-medium)',
   borderWidth: '1px',
 };

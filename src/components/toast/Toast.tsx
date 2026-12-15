@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { cx } from '../../internal/cx';
 import { CloseIcon } from '../../internal/icons';
+import { ToastHostContext } from '../../internal/toastHost';
 import styles from './Toast.module.css';
 
 export type ToastVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -22,7 +23,7 @@ export interface ToastOptions {
   title?: ReactNode;
   message?: ReactNode;
   icon?: ReactNode;
-  /** ms before it closes itself; 0 keeps it until dismissed. Paused while hovered. */
+  /** ms before it closes itself; 0 keeps it until dismissed. Paused while hovered or focused. */
   duration?: number;
   /** An inline action, e.g. Undo. */
   action?: { label: ReactNode; onClick: () => void };
@@ -43,7 +44,7 @@ const ToastContext = createContext<ToastApi | null>(null);
 /** Returns `toast({ title, message, variant })` for brief notifications. Needs a ToastProvider above. */
 export function useToast(): ToastApi {
   const ctx = useContext(ToastContext);
-  if (!ctx) throw new Error('useToast must be used within a ToastProvider');
+  if (!ctx) throw new Error('ygg-ui useToast: no <ToastProvider> above this component. Wrap the app in <ToastProvider>…</ToastProvider> once, at the root. (npx ygg-ui docs ToastProvider)');
   return ctx;
 }
 
@@ -58,18 +59,22 @@ function ToastItem({ data, onClose }: { data: ToastData; onClose: (id: string) =
   return (
     <div
       role={data.variant === 'danger' ? 'alert' : 'status'}
+      data-slot="toast"
       className={cx(styles.toast, styles[data.variant])}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       {data.icon && <span className={styles.icon} aria-hidden="true">{data.icon}</span>}
       <div className={styles.content}>
-        {data.title && <div className={styles.title}>{data.title}</div>}
+        {data.title && <div data-slot="toast-title" className={styles.title}>{data.title}</div>}
         {data.message}
       </div>
       {data.action && (
         <button
           type="button"
+          data-slot="toast-action"
           className={styles.action}
           onClick={() => {
             data.action?.onClick();
@@ -79,7 +84,7 @@ function ToastItem({ data, onClose }: { data: ToastData; onClose: (id: string) =
           {data.action.label}
         </button>
       )}
-      <button type="button" className={styles.close} onClick={() => onClose(data.id)} aria-label="Close">
+      <button type="button" data-slot="toast-close" className={styles.close} onClick={() => onClose(data.id)} aria-label="Close">
         <CloseIcon />
       </button>
     </div>
@@ -87,18 +92,44 @@ function ToastItem({ data, onClose }: { data: ToastData; onClose: (id: string) =
 }
 
 export interface ToastProviderProps {
+  /** The app. `useToast()` works anywhere inside. */
   children: ReactNode;
+  /** Corner or edge the toasts stack in. */
   position?: ToastPosition;
   /** Oldest toasts beyond this count are dropped. */
   limit?: number;
 }
 
-/** Renders toasts in a manual popover, so they sit in the top layer above any dialog. */
+/** The toasts themselves, in a manual popover so they sit in the top layer. */
+function ToastRegion({ toasts, position, onClose }: { toasts: ToastData[]; position: ToastPosition; onClose: (id: string) => void }) {
+  const region = useRef<HTMLDivElement>(null);
+  // Re-show on every change so the region is re-promoted above popovers opened since.
+  useEffect(() => {
+    const el = region.current;
+    if (!el) return;
+    if (el.matches(':popover-open')) el.hidePopover();
+    if (toasts.length) el.showPopover();
+  }, [toasts]);
+  return (
+    <div ref={region} popover="manual" aria-live="polite" data-slot="toast-region" className={cx(styles.region, styles[position])}>
+      {toasts.map((t) => (
+        <ToastItem key={t.id} data={t} onClose={onClose} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Put once near the root, above everything that calls `useToast()`. Toasts show over an open dialog
+ * and stay clickable there: while one is open they render inside it.
+ *
+ * Parts (`data-slot`): `toast-region`, `toast`, `toast-title`, `toast-action`, `toast-close`.
+ */
 export function ToastProvider({ children, position = 'bottom-end', limit = 5 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastData[]>([]);
   const prefix = useId();
   const counter = useRef(0);
-  const region = useRef<HTMLDivElement>(null);
+  const [hosts, setHosts] = useState<string[]>([]);
 
   const dismiss = useCallback((id?: string) => {
     setToasts((prev) => (id ? prev.filter((t) => t.id !== id) : []));
@@ -114,24 +145,20 @@ export function ToastProvider({ children, position = 'bottom-end', limit = 5 }: 
     [prefix, limit],
   );
 
-  // Re-show on every change so the region is re-promoted above dialogs opened since.
-  useEffect(() => {
-    const el = region.current;
-    if (!el) return;
-    if (el.matches(':popover-open')) el.hidePopover();
-    if (toasts.length) el.showPopover();
-  }, [toasts]);
-
   const api = useMemo(() => ({ toast, dismiss }), [toast, dismiss]);
+  const add = useCallback((id: string) => setHosts((prev) => [...prev, id]), []);
+  const remove = useCallback((id: string) => setHosts((prev) => prev.filter((h) => h !== id)), []);
+  const host = useMemo(
+    () => ({ hosts, add, remove, render: () => <ToastRegion toasts={toasts} position={position} onClose={dismiss} /> }),
+    [hosts, add, remove, toasts, position, dismiss],
+  );
 
   return (
     <ToastContext.Provider value={api}>
-      {children}
-      <div ref={region} popover="manual" aria-live="polite" className={cx(styles.region, styles[position])}>
-        {toasts.map((t) => (
-          <ToastItem key={t.id} data={t} onClose={dismiss} />
-        ))}
-      </div>
+      <ToastHostContext.Provider value={host}>
+        {children}
+        {hosts.length === 0 && host.render()}
+      </ToastHostContext.Provider>
     </ToastContext.Provider>
   );
 }

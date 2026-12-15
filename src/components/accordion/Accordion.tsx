@@ -16,12 +16,15 @@ export interface AccordionItemConfig {
 export type AccordionProps = PropsOf<
   'div',
   {
+    /** The sections, each with a title and content. */
     items: AccordionItemConfig[];
     /** Open items (controlled). */
     value?: string[];
+    /** Items open at the start, uncontrolled. */
     defaultValue?: string[];
     /** Allow more than one item open at once. */
     multiple?: boolean;
+    /** Fires with the `value` of every open item. */
     onChange?: (value: string[]) => void;
   }
 >;

@@ -31,7 +31,8 @@ const COMPONENT_TOKENS = [
   ['--ygg-font-display', 'Heading, Hero and FeatureCard titles'],
   ['--ygg-button-<role>-{background,background-hover,background-active,color,shadow}', 'One button role on its own'],
   ['--ygg-button-font-weight, --ygg-button-border-radius', 'All buttons'],
-  ['--ygg-card-{background,shadow,body-padding}', 'Cards'],
+  ['--ygg-card-{background,shadow,body-padding,border-color,border-width,border-radius}', 'Cards'],
+  ['--ygg-density', 'Height of controls and table rows: 0.85 is dense, 1.15 roomy'],
   ['--ygg-tabs-{active-color,pill-background,pill-active-background,pill-active-shadow}', 'Tabs'],
   ['--ygg-nav-{background,active-color,indicator}', 'TabBar and NavRail'],
   ['--ygg-code-{background,color,border,keyword,string,…}', 'Code blocks and syntax colors'],
@@ -87,13 +88,24 @@ document.documentElement.classList.add('ygg-theme-light');
 // also: ygg-theme-dark, ygg-theme-omarchy-tokyo-night, ygg-theme-omarchy-current`}</Code>
       </Step>
 
-      <Step title="2. Override tokens in one stylesheet">
-        <Text>Components only read <Code>--ygg-*</Code> variables, so redefining them restyles everything that uses them.</Text>
+      <Step title="2. Describe your theme, or override tokens">
+        <Text><Code>defineTheme()</Code> takes a few choices and writes the light and dark theme from them. Button labels, hovers, tints, links and focused borders stay readable on the accent you pick.</Text>
+        <Code block copyable language="tsx">{`import { defineTheme, ThemeStyle } from '@mozabes/ygg-ui';
+
+const theme = defineTheme({
+  accent: '#0f9d76',
+  radius: '0.75rem',
+  font: '"Inter", sans-serif',
+  density: 0.9,
+  light: { background: '#f6f5f1' },
+});
+
+<ThemeStyle theme={theme} /> // once, at the root`}</Code>
+        <Text>For full control, use a stylesheet. Components only read <Code>--ygg-*</Code> variables, so redefining them restyles everything that uses them.</Text>
         <Code block copyable language="css">{`/* theme.css, imported after the library's styles */
 :root {
   --ygg-font-sans: 'Nunito', system-ui, sans-serif;
   --ygg-border-radius-medium: 14px;
-  --ygg-input-border-radius-medium: 14px;
   --ygg-spacing-medium: 1.25rem;
   --ygg-body-background-color: #fff0f7;
   --ygg-text-accent: #7a1fd0;
@@ -102,7 +114,7 @@ document.documentElement.classList.add('ygg-theme-light');
       </Step>
 
       <Step title="3. Recolor a whole role">
-        <Text><Code>accentVars()</Code> builds the eleven steps of a ramp from a color you give it, for primary or a status role. Add the <Code>ygg-accent</Code> class when you apply it to part of a page, so the tints follow.</Text>
+        <Text><Code>accentVars()</Code> builds a ramp from a color you give it, for primary or a status role, with readable labels, tints and links. Add the <Code>ygg-accent</Code> class when you apply it to part of a page, so the tints follow.</Text>
         <Code block copyable language="tsx">{`import { accentVars } from '@mozabes/ygg-ui';
 
 const page = document.documentElement.style;

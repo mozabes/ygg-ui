@@ -62,7 +62,7 @@ export const Removable: Story = {
           </Tag>
         ))}
         {tags.length === 0 && (
-          <span style={{ color: 'var(--ygg-color-neutral-400)' }}>All removed</span>
+          <span style={{ color: 'var(--ygg-text-muted)' }}>All removed</span>
         )}
       </div>
     );

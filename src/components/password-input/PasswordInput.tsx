@@ -15,10 +15,11 @@ export function PasswordInput({ autoComplete = 'current-password', ...rest }: Pa
       suffix={
         <button
           type="button"
+          data-slot="password-input-reveal"
           className={styles.reveal}
+          disabled={rest.disabled}
           onClick={() => setRevealed((r) => !r)}
           aria-label={revealed ? 'Hide password' : 'Show password'}
-          aria-pressed={revealed}
         >
           <svg viewBox="0 0 24 24" className={styles.icon} aria-hidden="true">
             {revealed ? (

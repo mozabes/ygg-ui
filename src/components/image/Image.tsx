@@ -9,9 +9,11 @@ export type ImageProps = PropsOf<
   {
     /** Width:height, e.g. 16 / 9. Reserves space before load so the page doesn't jump. */
     ratio?: number;
+    /** Fill the frame and crop (`cover`), or show all of it (`contain`). */
     fit?: 'cover' | 'contain';
     /** Shown if the image fails to load. */
     fallback?: ReactNode;
+    /** Rounded corners. */
     rounded?: boolean;
     /** A version for dark themes (a logo drawn for a dark background). Used whenever the image sits in a dark colour scheme. */
     darkSrc?: string;

@@ -19,9 +19,9 @@
     border: none;
     border-radius: var(--ygg-border-radius-large);
     background: transparent;
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-text-muted);
     cursor: pointer;
-    transition: transform var(--ygg-transition-fast) ease, background-color var(--ygg-transition-fast) ease, color var(--ygg-transition-fast) ease;
+    transition: transform var(--ygg-transition-fast) var(--ygg-easing-standard), background-color var(--ygg-transition-fast) var(--ygg-easing-standard), color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .item:hover {

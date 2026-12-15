@@ -10,10 +10,15 @@ export type StackJustify = 'start' | 'center' | 'end' | 'between' | 'around' | '
 export type StackProps = PropsOf<
   'div',
   {
+    /** Stacked, or side by side. */
     direction?: 'row' | 'column';
+    /** Space between the children, from the spacing scale. */
     gap?: StackGap;
+    /** Placement across the direction. */
     align?: StackAlign;
+    /** Placement along the direction. */
     justify?: StackJustify;
+    /** Let a row break onto more lines. */
     wrap?: boolean;
     /** Grow to fill the free space of a flex parent. */
     grow?: boolean;

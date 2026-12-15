@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { HoverCard } from './HoverCard';
 import { Link } from '../link/Link';
 
@@ -29,3 +30,12 @@ export const TestDefault: Story = {
 };
 
 export const Default: Story = { ...TestDefault, name: undefined, play: undefined };
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <HoverCard trigger={<Link href="#">Ada</Link>} ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel">Hello</HoverCard>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
+  },
+};

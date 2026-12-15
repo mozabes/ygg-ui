@@ -47,9 +47,6 @@
   .close:focus-visible {
     opacity: 1;
   }
-  .close:focus-visible {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
-  }
 }
 
 @layer ygg.variant {

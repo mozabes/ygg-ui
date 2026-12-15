@@ -13,9 +13,9 @@
     font-weight: var(--ygg-toggle-font-weight, var(--ygg-font-weight-semibold));
     white-space: nowrap;
     transition:
-      background-color var(--ygg-transition-fast) ease,
-      border-color var(--ygg-transition-fast) ease,
-      color var(--ygg-transition-fast) ease;
+      background-color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      border-color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .toggle:not(.disabled):hover {
@@ -23,25 +23,21 @@
     color: var(--ygg-text-strong);
   }
 
-  .toggle:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
-  }
 }
 
 @layer ygg.size {
   .small {
-    height: var(--ygg-input-height-small);
+    height: calc(var(--ygg-input-height-small) * var(--ygg-density, 1));
     padding-inline: var(--ygg-spacing-small);
     font-size: var(--ygg-input-font-size-small);
   }
   .medium {
-    height: var(--ygg-input-height-medium);
+    height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     padding-inline: var(--ygg-spacing-medium);
     font-size: var(--ygg-input-font-size-medium);
   }
   .large {
-    height: var(--ygg-input-height-large);
+    height: calc(var(--ygg-input-height-large) * var(--ygg-density, 1));
     padding-inline: var(--ygg-spacing-large);
     font-size: var(--ygg-input-font-size-large);
   }
@@ -85,5 +81,12 @@
   .disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+@layer ygg.state {
+  /* Also while pressed, when it may have a shadow of its own. */
+  .toggle:focus-visible {
+    box-shadow: inset 0 0 0 100vmax var(--ygg-focus-wash);
   }
 }

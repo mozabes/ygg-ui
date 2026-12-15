@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { VirtualList } from './VirtualList';
 
 const meta: Meta<typeof VirtualList> = {
@@ -36,4 +37,13 @@ export const Default: Story = {
       />
     </div>
   ),
+};
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <VirtualList items={['a', 'b']} itemHeight={24} height={80} renderItem={(x) => x} aria-label="Letters" ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
+  },
 };

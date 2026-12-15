@@ -133,14 +133,8 @@
   .table tr:has([data-row-link]) {
     cursor: pointer;
   }
-  .table tr:has([data-row-link]):hover > :is(th, td) {
+  .table tr:has([data-row-link]):hover > :is(th, td),
+  .table tr:has([data-row-link]:focus-visible) > :is(th, td) {
     background: var(--ygg-surface-raised-color-hover, var(--ygg-surface-raised-color));
-  }
-  .table [data-row-link]:focus-visible {
-    outline: none;
-  }
-  .table tr:has([data-row-link]:focus-visible) {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
-    outline-offset: -2px;
   }
 }

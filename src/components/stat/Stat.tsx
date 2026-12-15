@@ -6,14 +6,19 @@ import styles from './Stat.module.css';
 export type StatProps = PropsOf<
   'div',
   {
+    /** What the figure is. */
     label: ReactNode;
+    /** The figure. */
     value: ReactNode;
     /** Change vs a previous period, e.g. "+12%". Coloured by `trend`. */
     delta?: ReactNode;
+    /** Arrow and colour of `delta`. */
     trend?: 'up' | 'down' | 'neutral';
     /** Whether "up" is good (default) or bad, e.g. for error rates. */
     upIsGood?: boolean;
+    /** Small text beside `delta`, e.g. "vs last month". */
     helpText?: ReactNode;
+    /** Beside the label. Decorative. */
     icon?: ReactNode;
   }
 >;

@@ -5,7 +5,14 @@ import { mergeRefs } from '../../internal/refs';
 import styles from './Sheet.module.css';
 
 export type SheetSide = 'start' | 'end' | 'top' | 'bottom';
-export type SheetProps = PropsOf<'div', { open: boolean; side?: SheetSide; label?: string }>;
+export type SheetProps = PropsOf<'div', {
+  /** Whether it is showing. The page behind stays usable. */
+  open: boolean;
+  /** Edge it sits against. */
+  side?: SheetSide;
+  /** Accessible name. */
+  label?: string;
+}>;
 
 /**
  * Non-modal, edge-anchored panel: unlike Drawer it doesn't block the page. For persistent side

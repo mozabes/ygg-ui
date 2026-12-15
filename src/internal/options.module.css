@@ -1,3 +1,5 @@
+/* The list of options under Combobox, MultiSelect and TimePicker (see OptionList.tsx). */
+
 @layer ygg.base {
   .control {
     padding-inline-end: 0.5em;
@@ -5,8 +7,7 @@
   .chevron {
     flex-shrink: 0;
     color: var(--ygg-input-placeholder-color);
-    transition: rotate var(--ygg-transition-fast) ease;
-    pointer-events: none;
+    transition: rotate var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .chevronOpen {
     rotate: 180deg;
@@ -21,6 +22,7 @@
   }
   .list {
     padding: 0.25rem;
+    outline: none;
   }
   .option {
     display: flex;
@@ -53,6 +55,12 @@
   .check {
     flex-shrink: 0;
     color: var(--ygg-text-accent);
+  }
+  .empty:empty {
+    display: none;
+  }
+  .list:empty {
+    display: none;
   }
   .empty {
     padding: 0.75rem;

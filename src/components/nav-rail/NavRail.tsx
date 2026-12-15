@@ -7,6 +7,7 @@ import styles from './NavRail.module.css';
 export type NavRailProps = PropsOf<
   'nav',
   {
+    /** The destinations, in order. */
     items: NavItem[];
     /** Above the items, e.g. a logo or wordmark. */
     header?: ReactNode;

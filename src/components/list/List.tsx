@@ -6,6 +6,7 @@ import styles from './List.module.css';
 export type ListProps = PropsOf<
   'ul',
   {
+    /** The items, in order. */
     items: ReactNode[];
     /** Number the items. */
     ordered?: boolean;

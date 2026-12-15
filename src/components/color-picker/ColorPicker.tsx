@@ -16,9 +16,12 @@ export type ColorPickerProps = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'>
   Omit<FieldProps, 'required'> & {
     /** Hex colour. */
     value?: string;
+    /** Starting colour, uncontrolled. */
     defaultValue?: string;
+    /** Hex colours offered as buttons. */
     swatches?: string[];
     disabled?: boolean;
+    /** Fires with the hex colour. */
     onChange?: (value: string) => void;
   };
 
@@ -42,7 +45,7 @@ export function ColorPicker({
   const ids = useFieldIds({ id, helpText, error });
 
   return (
-    <FieldShell {...ids} label={label} error={error} disabled={disabled} className={className} style={style}>
+    <FieldShell {...ids} slotName="color-picker" label={label} disabled={disabled} className={className} style={style}>
       <div {...rest} className={styles.picker}>
         <div className={styles.swatches} role="group" aria-label="Swatches">
           {swatches.map((c) => (

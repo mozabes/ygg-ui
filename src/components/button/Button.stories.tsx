@@ -161,8 +161,8 @@ export const AsLink: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // Anchors with role="button" are found by getByRole('button')
-    const link = canvas.getByRole('button', { name: 'Link Button' });
+    // It goes somewhere, so assistive tech hears a link, however it looks.
+    const link = canvas.getByRole('link', { name: 'Link Button' });
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', 'https://example.com');
     expect(link).toHaveAttribute('target', '_blank');
@@ -183,10 +183,10 @@ export const RoutedLinks: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Learn' }));
+    await userEvent.click(canvas.getByRole('link', { name: 'Learn' }));
     expect(canvas.getByText('path: /learn')).toBeInTheDocument();
     // The external one is not routed: clicking it would leave the page, so only check it is a plain anchor.
-    expect(canvas.getByRole('button', { name: 'External' })).toHaveAttribute('href', 'https://example.com');
+    expect(canvas.getByRole('link', { name: 'External' })).toHaveAttribute('href', 'https://example.com');
   },
 };
 
@@ -319,7 +319,7 @@ export const DisabledLinkPreventsClick: Story = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const link = canvas.getByRole('button', { name: 'Disabled Link' });
+    const link = canvas.getByRole('link', { name: 'Disabled Link' });
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(link);
@@ -331,8 +331,16 @@ export const Download: StoryObj = {
   name: 'Test: Download link',
   render: () => <Button href="/files/report.pdf" download="report.pdf">Download</Button>,
   play: async ({ canvasElement }) => {
-    const link = within(canvasElement).getByRole('button', { name: 'Download' });
+    const link = within(canvasElement).getByRole('link', { name: 'Download' });
     await expect(link).toHaveAttribute('download', 'report.pdf');
     await expect(link).toHaveAttribute('href', '/files/report.pdf');
+  },
+};
+
+export const LinkRef: StoryObj = {
+  name: 'Test: ref and data-* reach the link',
+  render: () => <Button href="https://example.com" ref={(el) => { el?.setAttribute('data-ref', el.tagName); }} data-testid="link">Docs</Button>,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByTestId('link')).toHaveAttribute('data-ref', 'A');
   },
 };

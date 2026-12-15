@@ -7,9 +7,13 @@ export type TagVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral
 export type TagProps = PropsOf<
   'span',
   {
+    /** Colour, by meaning. */
     variant?: TagVariant;
+    /** Fully rounded ends. */
     pill?: boolean;
+    /** Show a remove button. */
     removable?: boolean;
+    /** Fires when it is pressed. Take the tag out of your list here. */
     onRemove?: () => void;
     /** Accessible name of the remove button. */
     removeLabel?: string;

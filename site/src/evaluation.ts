@@ -15,8 +15,7 @@ export const CAVEATS = [
 ];
 
 export const GAPS = [
-  'DatePicker can’t jump between years, which hurts for birth dates.',
-  'FileUpload drops files over its size limit without saying so, and only the picker checks file types.',
-  'NumberInput can’t be empty.',
-  'Every component has a description, but many individual props don’t.',
+  'No drag-and-drop lists, rich text editor or scheduler. The search command says so when asked for one.',
+  'The date and time pickers are separate: there is no single date-and-time field.',
+  'This test was run before the latest round of fixes and has not been repeated.',
 ];

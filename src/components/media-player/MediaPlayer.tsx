@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { mergeRefs } from '../../internal/refs';
 import styles from './MediaPlayer.module.css';
 
 export type MediaPlayerProps = Omit<PropsOf<'div'>, 'children'> & {
+  /** File address. */
   src: string;
   /** Default: inferred from the extension (audio for mp3/wav/ogg/flac/m4a/aac/opus). */
   type?: 'audio' | 'video';
+  /** Picture shown before a video starts. */
   poster?: string;
+  /** Shown beside the controls for audio, and names the player. */
   title?: string;
+  /** Browsers usually only allow this together with `muted`. */
   autoPlay?: boolean;
   loop?: boolean;
   /** Start muted (needed for autoplaying video in most browsers). */
@@ -39,11 +44,15 @@ const FULL = 'M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2
 /**
  * One player for audio and video with consistent custom controls: play/pause, scrub, time,
  * volume, speed and (video) fullscreen. Space/K toggles, ←/→ seek 5 s, M mutes, F fullscreen.
+ *
+ * Parts, for styling: `media-player-media`, `media-player-controls`, `media-player-seek`,
+ * `media-player-volume`.
  */
-export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop = false, muted: startMuted = false, className, ...rest }: MediaPlayerProps) {
+export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop = false, muted: startMuted = false, className, onKeyDown, ref, ...rest }: MediaPlayerProps) {
   const kind = type ?? (AUDIO.test(src) ? 'audio' : 'video');
   const media = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const volumeSlider = useRef<HTMLInputElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -61,6 +70,7 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
       setVolume(m.volume);
       setMuted(m.muted);
     };
+    sync();
     const events = ['play', 'pause', 'timeupdate', 'durationchange', 'loadedmetadata', 'volumechange', 'ended'];
     events.forEach((ev) => m.addEventListener(ev, sync));
     return () => events.forEach((ev) => m.removeEventListener(ev, sync));
@@ -68,7 +78,10 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
 
   const toggle = () => {
     const m = media.current;
-    if (m) void (m.paused ? m.play() : m.pause());
+    if (!m) return;
+    // Refused (not allowed yet, or the file won't load): it stays paused, which the button shows.
+    if (m.paused) m.play().catch(() => {});
+    else m.pause();
   };
   const seek = (t: number) => {
     if (media.current) media.current.currentTime = Math.max(0, Math.min(duration || 0, t));
@@ -81,12 +94,21 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
 
   return (
     <div
+      role="group"
+      aria-label={title}
+      data-slot="media-player"
       {...rest}
-      ref={root}
+      ref={mergeRefs(ref, root)}
       className={cx(styles.player, styles[kind], playing && styles.playing, className)}
       tabIndex={-1}
       onKeyDown={(e) => {
-        if ((e.target as HTMLElement).tagName === 'INPUT' && e.key !== ' ') return;
+        onKeyDown?.(e);
+        // Ctrl+F is the browser's find, not fullscreen.
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const on = e.target as HTMLElement;
+        // Space presses the button it is on, and the volume slider keeps its own arrows.
+        if (on.tagName === 'BUTTON' && e.key === ' ') return;
+        if (on === volumeSlider.current && e.key.startsWith('Arrow')) return;
         const k = e.key.toLowerCase();
         if (k === ' ' || k === 'k') toggle();
         else if (k === 'arrowright') seek(time + 5);
@@ -98,11 +120,11 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
       }}
     >
       {kind === 'video' ? (
-        <video ref={media} className={styles.video} src={src} poster={poster} autoPlay={autoPlay} loop={loop} muted={startMuted} playsInline onClick={toggle} />
+        <video ref={media} data-slot="media-player-media" className={styles.video} src={src} poster={poster} autoPlay={autoPlay} loop={loop} muted={startMuted} playsInline onClick={toggle} />
       ) : (
-        <audio ref={media} src={src} autoPlay={autoPlay} loop={loop} muted={startMuted} />
+        <audio ref={media} data-slot="media-player-media" src={src} autoPlay={autoPlay} loop={loop} muted={startMuted} />
       )}
-      <div className={styles.controls}>
+      <div data-slot="media-player-controls" className={styles.controls}>
         <button type="button" className={styles.play} onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
           <Icon d={playing ? PAUSE : PLAY} />
         </button>
@@ -110,6 +132,7 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
         <span className={styles.time}>{clock(time)}</span>
         <input
           type="range"
+          data-slot="media-player-seek"
           className={styles.scrub}
           min={0}
           max={duration || 0}
@@ -126,6 +149,8 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
         </button>
         <input
           type="range"
+          ref={volumeSlider}
+          data-slot="media-player-volume"
           className={styles.volume}
           min={0}
           max={1}
@@ -147,7 +172,8 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
           onClick={() => {
             const next = [1, 1.25, 1.5, 2, 0.75][([1, 1.25, 1.5, 2, 0.75].indexOf(rate) + 1) % 5];
             setRate(next);
-            if (media.current) media.current.playbackRate = next;
+            // The default too, or loading another file would put it back to 1.
+            if (media.current) media.current.defaultPlaybackRate = media.current.playbackRate = next;
           }}
         >
           {rate}×

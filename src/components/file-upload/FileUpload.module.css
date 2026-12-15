@@ -16,20 +16,20 @@
     border: 2px dashed var(--ygg-panel-border-color);
     border-radius: var(--ygg-border-radius-large);
     background-color: var(--ygg-panel-background-color);
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-text-muted);
     text-align: center;
     cursor: pointer;
-    transition: border-color var(--ygg-transition-fast) ease, background-color var(--ygg-transition-fast) ease;
+    transition: border-color var(--ygg-transition-fast) var(--ygg-easing-standard), background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .dropzone:hover {
     border-color: var(--ygg-input-border-color-hover);
   }
 
-  /* The file input inside is visually hidden, so its focus ring has to be drawn here. */
+  /* The file input inside is visually hidden, so its focus has to show here. */
   .dropzone:focus-within {
     border-color: var(--ygg-input-border-color-focus);
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
+    background-color: var(--ygg-surface-raised-color);
   }
 
   .icon {
@@ -50,6 +50,17 @@
   .helpText {
     font-size: var(--ygg-font-size-small);
     color: var(--ygg-input-help-text-color);
+  }
+
+  .error {
+    font-size: var(--ygg-font-size-small);
+    color: var(--ygg-tint-danger-foreground);
+  }
+  .error:empty {
+    display: none;
+  }
+  .invalid {
+    border-color: var(--ygg-tint-danger-border);
   }
 
   .hiddenInput {
@@ -83,7 +94,7 @@
   .removeButton {
     border: none;
     background: transparent;
-    color: var(--ygg-color-neutral-400);
+    color: var(--ygg-text-faint);
     cursor: pointer;
     font-size: 1.1em;
     line-height: 1;
@@ -96,7 +107,7 @@
 
 @layer ygg.state {
   .dragging {
-    border-color: var(--ygg-color-primary-500);
+    border-color: var(--ygg-fill-primary);
     background-color: var(--ygg-tint-primary-background);
   }
 

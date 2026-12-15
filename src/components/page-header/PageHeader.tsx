@@ -16,6 +16,7 @@ export interface PageHeaderBack {
 export type PageHeaderProps = PropsOf<
   'header',
   {
+    /** The page's heading. */
     title: ReactNode;
     /** A line under the title: a date, a count, a status. */
     subtitle?: ReactNode;

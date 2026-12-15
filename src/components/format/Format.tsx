@@ -10,7 +10,9 @@ import { fromISO } from '../calendar/dates';
 const toDate = (value: Date | string | number) => (typeof value === 'string' && fromISO(value)) || new Date(value);
 
 export interface FormatNumberProps extends Intl.NumberFormatOptions {
+  /** The number. */
   value: number;
+  /** Language tag, e.g. `en-GB`. Default: the browser's. */
   locale?: string;
 }
 
@@ -20,7 +22,9 @@ export function FormatNumber({ value, locale, ...options }: FormatNumberProps) {
 }
 
 export interface FormatDateProps extends Intl.DateTimeFormatOptions {
+  /** A `Date`, a timestamp, or a date string. */
   value: Date | string | number;
+  /** Language tag, e.g. `en-GB`. Default: the browser's. */
   locale?: string;
 }
 
@@ -53,7 +57,9 @@ export function relativeTime(value: Date | string | number, locale?: string, now
 }
 
 export interface RelativeTimeProps {
+  /** A `Date`, a timestamp, or a date string. */
   value: Date | string | number;
+  /** Language tag, e.g. `en-GB`. Default: the browser's. */
   locale?: string;
   /** Re-render every N ms so "a minute ago" stays true. 0 disables. Default 60 s. */
   refresh?: number;
@@ -77,10 +83,13 @@ export function RelativeTime({ value, locale, refresh = 60000 }: RelativeTimePro
 }
 
 export interface FormatBytesProps {
+  /** Number of bytes. */
   value: number;
+  /** Language tag, e.g. `en-GB`. Default: the browser's. */
   locale?: string;
   /** 1000 (kB, MB — SI) or 1024 (KiB-style, labelled KB, MB). Default 1024. */
   base?: 1000 | 1024;
+  /** Most decimals shown. */
   maximumFractionDigits?: number;
 }
 

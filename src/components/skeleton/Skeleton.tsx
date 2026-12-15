@@ -7,9 +7,13 @@ export type SkeletonEffect = 'pulse' | 'sheen' | 'none';
 export type SkeletonProps = PropsOf<
   'div',
   {
+    /** A fade, a moving shine, or still. */
     effect?: SkeletonEffect;
+    /** Any CSS length. Default: all of the space. */
     width?: string;
+    /** Any CSS length. */
     height?: string;
+    /** Any CSS length. */
     borderRadius?: string;
     /** Render as a circle (width = height). */
     circle?: boolean;

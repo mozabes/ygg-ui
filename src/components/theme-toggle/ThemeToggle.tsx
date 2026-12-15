@@ -3,18 +3,21 @@ import { Button } from '../button/Button';
 import { MoonIcon, SunIcon } from '../icon/Icon';
 
 export interface ThemeToggleProps {
+  /** Theme names it steps through: `dark` sets the class `ygg-theme-dark`. */
   themes?: string[];
   /**
    * Add an "auto" choice to the cycle: no theme class, so the page follows the system's
    * `prefers-color-scheme` (light gets the light theme, otherwise dark). Default false.
    */
   auto?: boolean;
+  /** Theme before the visitor has chosen. Default: the first. */
   defaultTheme?: string;
   /**
    * localStorage key the choice is saved under. Default `ygg-theme`. Sites on one origin (GitHub
    * Pages project sites, for one) share storage: give each its own key or they share a theme.
    */
   storageKey?: string;
+  /** Fires with the theme name. */
   onChange?: (theme: string) => void;
   /** Element that carries the `ygg-theme-<name>` class. Default: <body>. Prefer `html`, so the page background follows too. */
   target?: 'body' | 'html';

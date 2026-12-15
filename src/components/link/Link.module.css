@@ -6,7 +6,7 @@
     color: var(--ygg-link-color, var(--ygg-text-accent));
     text-decoration: underline;
     text-underline-offset: 0.15em;
-    transition: color var(--ygg-transition-fast) ease;
+    transition: color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .link:hover {

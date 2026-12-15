@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { check } from './check.mjs';
+import { check, distance } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'dist/docs');
@@ -15,15 +15,18 @@ const HELP = `ygg-ui <command>
   docs <Name...>       props, types and an example for each name
   search <words...>    find a component by what you are building
   recipe [name]        whole screens to start from
-  tokens [filter]      design token names
-  check [paths...]     catch unknown tokens, hand-built controls, raw colours (default: src)
+  tokens [filter]      design tokens: dark and light values, and each component's optional overrides
+  check [paths...]     catch unknown tokens, hand-built controls, raw colours and sizes (default: src)
   init                 point this project's agent files at the commands above`;
 
 const index = () => {
   if (!existsSync(join(DOCS, 'index.json'))) fail('No docs in this build of ygg-ui. In the library repo, run `yarn build`.');
   return JSON.parse(read(join(DOCS, 'index.json')));
 };
-const tokens = () => [...new Set(read(join(ROOT, 'dist/ygg.css')).match(/--ygg-[a-z0-9-]*[a-z0-9]/g))].sort();
+const tokens = () => {
+  if (!existsSync(join(DOCS, 'tokens.json'))) fail('No docs in this build of ygg-ui. In the library repo, run `yarn build`.');
+  return JSON.parse(read(join(DOCS, 'tokens.json')));
+};
 const components = () => read(join(ROOT, 'COMPONENTS.md'));
 
 function fail(message) {
@@ -31,35 +34,84 @@ function fail(message) {
   process.exit(1);
 }
 
-const FILLER = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+const FILLER = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with', 'component', 'ui', 'react']);
 
-function search(words) {
+/** Other libraries' words for things here. */
+const ALSO = [
+  [/\b(modal|lightbox dialog|popup)\b/, ['Dialog']],
+  [/\b(snackbar|notification|toast)s?\b/, ['ToastProvider', 'useToast']],
+  [/\b(confirm|confirmation|are you sure)\b/, ['useConfirm', 'AlertDialog']],
+  [/\b(multi ?select|tag select|multiple (choice|select)|select (many|multiple|several))\b/, ['MultiSelect', 'CheckboxGroup']],
+  [/\b(autocomplete|auto complete|typeahead|searchable select|async select|select search)\b/, ['Combobox', 'MultiSelect']],
+  [/\b(chip|pill|label badge)s?\b/, ['Tag', 'Badge']],
+  [/\b(segmented|button group)\b/, ['ToggleGroup', 'Tabs']],
+  [/\b(data ?grid|data ?table)\b/, ['Table']],
+  [/\b(date range|range picker)\b/, ['DateRangePicker']],
+  [/\b(time (picker|input|select)|clock)\b/, ['TimePicker']],
+  [/\b(date ?time)\b/, ['DatePicker', 'TimePicker']],
+  [/\b(date (picker|input|select)|datepicker)\b/, ['DatePicker']],
+  [/\b(otp|one time code|verification code)\b/, ['PinInput']],
+  [/\b(slider)\b/, ['Range', 'RangeSlider']],
+  [/\b(drop ?zone|upload|file picker|drag and drop files?)\b/, ['FileUpload']],
+  [/\b(loader|loading|busy)\b/, ['Spinner', 'Skeleton']],
+  [/\b(side ?panel|off ?canvas)\b/, ['Drawer', 'Sheet']],
+  [/\b(bottom sheet)\b/, ['Drawer', 'Sheet']],
+  [/\b(kebab|action menu|dropdown menu|more menu)\b/, ['Dropdown', 'Menu', 'MenuItem']],
+  [/\b(wizard|steps)\b/, ['Stepper']],
+  [/\b(theme|dark mode)\b/, ['defineTheme', 'ThemeToggle', 'accentVars']],
+];
+
+/** Things people look for that aren't here, so nobody settles for the nearest wrong match. */
+const NOT_HERE = [
+  [/\b(chart|graph|plot|sparkline|histogram|heatmap|donut)s?\b/, 'Charts are in a sibling package, `@mozabes/ygg-charts`, which reads these tokens.'],
+  [/\b(rich text|wysiwyg|markdown editor|text editor|code editor)\b/, 'No editor here. Use a dedicated one (TipTap, CodeMirror) and style it with the tokens; `Prose` sets finished text.'],
+  [/\b(kanban|sortable list|reorder|drag and drop(?! files?)|drag to)\b/, 'No drag-and-drop reordering here. Build it from `Card` and `Stack` with a drag library.'],
+  [/\b(map|geo)s?\b/, 'No maps here.'],
+  [/\b(gantt|event calendar|scheduler|week view|agenda)\b/, 'No scheduler. `Calendar fill` with `renderDay` is a month view with marks on days.'],
+  [/\b(signature|qr|barcode)\b/, 'Not here.'],
+  [/\b(pivot|spreadsheet)\b/, 'No spreadsheet. `Table` sorts, selects, pages and expands rows; `EditableCell` edits one.'],
+  [/\b(tree select|cascader|transfer list|mentions?)\b/, 'Not here. `TreeView`, `MultiSelect` and `Combobox` are the nearest.'],
+];
+
+const words = (text) => text.split(/(?<=[a-z0-9])(?=[A-Z])|[^A-Za-z0-9]+/).filter(Boolean).map((w) => w.toLowerCase());
+
+function search(asked) {
   // `DataTable` is "data" and "table"; filler words would match nearly every line.
-  const terms = words
-    .flatMap((w) => w.split(/(?<=[a-z])(?=[A-Z])|[\s-]+/))
-    .map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, ''))
-    .filter((w) => w && !FILLER.has(w));
+  const said = words(asked.join(' '));
+  const terms = said.filter((w) => !FILLER.has(w));
   if (!terms.length) return false;
+  const phrase = said.join(' ');
   // "confirmation" should find "confirm", "sorting" should find "sort".
   const patterns = terms.map((t) => new RegExp(`\\b${t.length > 4 ? t.replace(/(ations?|ing|ed|es|s)$/, '') : t}`, 'i'));
-  // Names count double against descriptions.
-  const score = (name, text) => patterns.reduce((n, p) => n + (p.test(text) ? 1 : 0) + (p.test(name) ? 1 : 0), 0);
-  const ranked = (entries) =>
-    entries
-      .map(([name, text, line]) => [score(name, text), line])
-      .filter(([n]) => n > 0)
-      .sort((a, b) => b[0] - a[0])
-      .map(([, line]) => line);
+  const named = ALSO.flatMap(([pattern, names]) => (pattern.test(phrase) ? names : []));
+  // A name counts for more than a description, and covering every word for more than either.
+  const score = (name, text) => {
+    const inName = patterns.filter((p) => p.test(words(name).join(' '))).length;
+    const anywhere = patterns.filter((p) => p.test(`${words(name).join(' ')} ${text}`)).length;
+    return { all: anywhere === patterns.length, n: inName * 3 + anywhere + (inName === words(name).length ? 2 : 0) + (named.includes(name) ? 20 - named.indexOf(name) : 0) };
+  };
+  const rank = (entries) => entries.map(([name, text, line]) => ({ ...score(name, text), name, line })).filter((e) => e.n > 0).sort((a, b) => b.n - a.n);
 
   const { summaries } = index();
   const parts = (line) => line.split(line.startsWith('|') ? ' | ' : ' — ')[0];
-  const lines = ranked(components().split('\n').filter((l) => /^(- |\| )/.test(l)).map((l) => [parts(l), l, l]));
-  const described = ranked(Object.entries(summaries).map(([name, text]) => [name, text, `- ${name}: ${text.split(/(?<=\.) /)[0]}`]));
-  if (!lines.length && !described.length) return false;
-  if (described.length) console.log(`Components:\n${described.slice(0, 5).join('\n')}`);
-  if (lines.length) console.log(`${described.length ? '\n' : ''}From the index:\n${lines.slice(0, 5).join('\n')}`);
+  const lines = rank(components().split('\n').filter((l) => /^(- |\| )/.test(l)).map((l) => [parts(l), l, l]));
+  const described = rank(Object.entries(summaries).map(([name, text]) => [name, text, `- ${name}: ${text.split(/(?<=\.) /)[0]}`]));
+  const missing = NOT_HERE.filter(([pattern]) => pattern.test(phrase)).map(([, say]) => say);
+  if (missing.length) console.log(`${missing.join('\n')}\n`);
+  if (!lines.length && !described.length) return missing.length > 0;
+  const sure = named.length > 0 || described.some((e) => e.all) || lines.some((e) => e.all);
+  if (!missing.length && !sure) console.log(`Nothing here covers all of "${asked.join(' ')}". The nearest, which may not be what you need:\n`);
+  if (described.length) console.log(`Components:\n${described.slice(0, 5).map((e) => e.line).join('\n')}`);
+  if (lines.length) console.log(`${described.length ? '\n' : ''}From the index:\n${lines.slice(0, 5).map((e) => e.line).join('\n')}`);
   console.log('\nRead one with `ygg-ui docs <Name>`.');
   return true;
+}
+
+/** Exports a typo or two away. */
+function near(name, names) {
+  const lower = name.toLowerCase();
+  const allowed = Math.min(3, Math.max(1, Math.floor(name.length / 3)));
+  return names.map((n) => [distance(lower, n.toLowerCase()), n]).filter(([d]) => d <= allowed).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, n]) => n);
 }
 
 /** Names people reach for that are a provider and a hook, or live under another name. */
@@ -80,8 +132,9 @@ function docs(asked) {
     const name = exports.find((n) => n === asked) ?? exports.find((n) => n.toLowerCase() === lower) ?? (icons.some((n) => n.toLowerCase() === lower) ? 'Icon' : undefined);
     if (name) return [read(join(DOCS, files[name])).trim()];
     missing = true;
-    console.error(`No export called "${asked}".`);
-    if (!search([asked.replace(/Props$/, '')])) console.error('Nothing similar. `ygg-ui docs` lists everything.');
+    const close = near(asked.replace(/Props$/, ''), exports);
+    console.error(`No export called "${asked}".${close.length ? ` Did you mean ${close.join(', ')}?` : ''}`);
+    if (!close.length && !search([asked.replace(/Props$/, '')])) console.error('Nothing similar. `ygg-ui docs` lists everything.');
     return [];
   });
   console.log(printed.join('\n\n---\n\n'));
@@ -102,11 +155,39 @@ function recipe(name) {
 function runCheck(paths) {
   const targets = paths.length ? paths : [existsSync('src') ? 'src' : '.'];
   for (const path of targets) if (!existsSync(path)) fail(`No such path: ${path}`);
-  const { found, scanned } = check(targets, tokens());
+  const { theme, component, internal } = tokens();
+  const full = (names) => names.map((n) => `--ygg-${n}`);
+  const { found, scanned } = check(targets, { known: full([...Object.keys(theme), ...Object.keys(component)]), internal: full(internal) });
   for (const f of found) console.log(`${f.file}:${f.line}  ${f.severity}  ${f.rule}  ${f.message}`);
   const errors = found.filter((f) => f.severity === 'error').length;
   console.log(`${found.length ? '\n' : ''}${scanned} files checked: ${errors} errors, ${found.length - errors} warnings.`);
   if (errors) process.exitCode = 1;
+}
+
+function listTokens(filter) {
+  const { theme, component } = tokens();
+  const matches = (n) => !filter || n.includes(filter.replace(/^--(ygg-)?/, ''));
+  const rows = [];
+  const ramps = new Map();
+  for (const [name, [dark, light]] of Object.entries(theme)) {
+    if (!matches(name)) continue;
+    const ramp = name.match(/^(color-[a-z]+)-(\d+)$/);
+    // Unfiltered, a ramp is one line; `ygg-ui tokens color-primary` spells it out.
+    if (ramp && !filter) ramps.set(ramp[1], [...(ramps.get(ramp[1]) ?? []), ramp[2]]);
+    else rows.push([name, light === undefined || light === dark ? dark : `${dark}  |  ${light}`]);
+  }
+  const optional = Object.entries(component).filter(([n]) => matches(n));
+  if (!rows.length && !ramps.size && !optional.length) {
+    const close = near(filter, [...new Set([...Object.keys(theme), ...Object.keys(component)].flatMap((n) => [n, ...n.split('-')]))].filter((n) => n.length > 2));
+    return fail(`No token contains "${filter}".${close.length ? ` Try \`ygg-ui tokens ${close[0]}\`.` : ''}`);
+  }
+  const width = Math.max(...[...rows, ...optional].map(([n]) => n.length), 0) + 8;
+  const print = (list) => list.map(([n, v]) => `${`--ygg-${n}`.padEnd(width)}${v}`).join('\n');
+  const sections = [];
+  if (rows.length) sections.push(`Theme tokens: dark  |  light, or one value for both\n\n${print(rows)}`);
+  if (ramps.size) sections.push(`Colour ramps. Prefer the text, surface, tint and fill tokens, which change with the theme\n\n${[...ramps].map(([n, steps]) => `--ygg-${n}-{${steps.join(',')}}`).join('\n')}`);
+  if (optional.length) sections.push(`Component overrides: unset, so each falls back to what is shown\n\n${print(optional)}`);
+  console.log(sections.join('\n\n'));
 }
 
 const START = '<!-- ygg-ui:start -->';
@@ -159,7 +240,7 @@ const commands = {
   docs: () => docs(args),
   search: () => (args.length ? search(args) || fail('Nothing matches. `ygg-ui docs` lists everything.') : fail('ygg-ui search <words...>')),
   recipe: () => recipe(args[0]),
-  tokens: () => console.log(tokens().filter((t) => !args[0] || t.includes(args[0])).join('\n') || `No token contains "${args[0]}".`),
+  tokens: () => listTokens(args[0]),
   check: () => runCheck(args),
   init,
 };

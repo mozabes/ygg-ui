@@ -1,6 +1,7 @@
 import { Fragment, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { mergeRefs } from '../../internal/refs';
 import { useRovingFocus } from '../../internal/roving';
 import { Dropdown } from '../dropdown/Dropdown';
 import { Menu, MenuDivider, MenuItem } from '../menu/Menu';
@@ -24,11 +25,17 @@ export interface MenubarMenu {
   items: MenubarAction[];
 }
 
-export type MenubarProps = PropsOf<'div', { menus: MenubarMenu[] }>;
+export type MenubarProps = PropsOf<
+  'div',
+  {
+    /** The menus along the bar, in order. */
+    menus: MenubarMenu[];
+  }
+>;
 
 function renderItems(items: MenubarAction[]) {
   return items.map((item, i) => (
-    <Fragment key={item.label}>
+    <Fragment key={i}>
       {item.divider && i > 0 && <MenuDivider />}
       <MenuItem
         label={item.label}
@@ -47,7 +54,7 @@ function renderItems(items: MenubarAction[]) {
  * Desktop-app style menu bar. Left/Right move along the bar (and switch menus while one is
  * open), Down or Enter opens, Escape closes. Once a menu is open, hovering another label opens it.
  */
-export function Menubar({ menus, className, onKeyDown, ...rest }: MenubarProps) {
+export function Menubar({ menus, className, onKeyDown, ref, ...rest }: MenubarProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const bar = useRef<HTMLDivElement>(null);
   const roving = useRovingFocus({ itemSelector: '[role="menuitem"]', orientation: 'horizontal', rovingTabIndex: true });
@@ -70,7 +77,7 @@ export function Menubar({ menus, className, onKeyDown, ...rest }: MenubarProps) 
   };
 
   return (
-    <div ref={bar} role="menubar" {...rest} className={cx(styles.bar, className)} onKeyDown={handleKey}>
+    <div ref={mergeRefs(ref, bar)} role="menubar" data-slot="menubar" aria-orientation="horizontal" {...rest} className={cx(styles.bar, className)} onKeyDown={handleKey}>
       {menus.map((menu, i) => (
         <Dropdown
           key={menu.label}

@@ -63,10 +63,9 @@ Treat it as a sign, not a benchmark:
 
 ### Not there yet
 
-- `DatePicker` can't jump between years, which hurts for birth dates.
-- `FileUpload` drops files over `maxSize` without saying so, and checks `accept` only in the picker.
-- `NumberInput` can't be empty.
-- Every component has a description, but many individual props don't.
+- No drag-and-drop lists, rich text editor or scheduler. `ygg-ui search` says so when asked for one.
+- `TimePicker` and the date pickers are separate: there is no single date-and-time field.
+- The agent test above was run before the latest round of fixes and has not been repeated.
 
 ## Principles
 
@@ -129,14 +128,14 @@ function Invite() {
 ## Conventions
 
 - `className` and `style` go on the component's outermost element.
-- `Tabs`, `Dialog`, `AlertDialog`, `Drawer` and `Select` name their parts with `data-slot` (`tabs-tab`,
+- Components with parts worth styling name them with `data-slot` (`tabs-tab`,
   `dialog-title`, `select-input`). The names are public API; the DOM nesting between them is not.
   The idea is borrowed from [UI SDK](https://ui-sdk.dev)'s `data-slot` attributes, so agents can
   look parts up. ygg-ui does not depend on UI SDK.
 - `ref` and the remaining native props go on its main element. For form controls that is the
   native control, so `ref.current.focus()`, `name`, `autoComplete`, `onBlur` and friends work as
   they would on a bare `<input>`.
-- Text fields, `Select`, `Combobox` and the date pickers take `label`, `helpText` and `error`;
+- Text fields, `Select`, `Combobox`, `MultiSelect` and the date and time pickers take `label`, `helpText` and `error`;
   `Switch`, `Checkbox` and `Radio` take `label` and `helpText`. Others differ.
 - `size` on controls is `small | medium | large`.
 - Floating panels (Popover, Dropdown, Tooltip) take `placement`: `top | bottom | left | right`, each
@@ -152,14 +151,14 @@ function Invite() {
 | Actions | Button, CopyButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Heading, Text, Kbd, Blockquote, Prose, Highlight, Code, Link, FormatNumber, FormatDate, RelativeTime, FormatBytes |
 | Layout | AppShell, Container, Section, Stack, Grid, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
-| Forms | Form, FormField, Fieldset, Label, Input, Textarea, Select, Combobox, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, FileUpload |
+| Forms | Form, FormField, Fieldset, Label, Input, Textarea, Select, Combobox, MultiSelect, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload |
 | Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), DescriptionList, Stat, Timeline, TreeView, Badge, Tag, Avatar, AvatarGroup, Progress (bar and ring), VirtualList, InfiniteScroll |
 | Media | Image, Lightbox, Carousel, MediaPlayer (audio + video) |
 | Feedback | Alert, AlertDialog, Banner, Callout, Toast, Spinner, Skeleton, EmptyState, ErrorState |
 | Overlays | Dialog, Drawer, Sheet, Popover, Tooltip, HoverCard, Dropdown, Menu (+ submenus, checkable items), ContextMenu, CommandPalette, Tour |
 | Navigation | Navbar, Sidebar, NavigationMenu, Menubar, Breadcrumb, Tabs, VerticalTabs, Pagination, Stepper, Accordion, Details, TableOfContents, Dock, BackToTop |
 | Marketing and docs | Hero, Eyebrow, FeatureCard, StatCard, SiteFooter, PrevNext, WindowFrame, Swatch |
-| Utility | VisuallyHidden, FocusTrap, ThemeToggle |
+| Utility | VisuallyHidden, FocusTrap, ThemeToggle, ThemeStyle |
 
 Every component has Storybook stories; run `yarn storybook` to browse them.
 
@@ -168,6 +167,13 @@ Every component has Storybook stories; run `yarn storybook` to browse them.
 `useControllableState`, `useDisclosure`, `useMediaQuery`, `usePrefersReducedMotion`,
 `useLocalStorage`, `useClickOutside`, `useEventListener`, `useHotkeys`
 (`useHotkeys({ 'mod+k': open })`, where `mod` is ⌘ on Apple platforms and Ctrl elsewhere).
+
+### Building your own components
+
+The pieces ygg-ui is made of are exported too: `usePopover` (a floating panel), `useRovingFocus`
+(arrow keys, one Tab stop), `FieldShell` + `useFieldIds` (label, help, error, and the messages of a
+surrounding `Form`), `HiddenValue`, `mergeRefs`, `composeHandlers` and the `PropsOf` type.
+`examples/usePopover.tsx`, `FieldShell.tsx` and `useRovingFocus.tsx` are worked examples.
 
 ## Tokens
 
@@ -200,6 +206,12 @@ and five spectrum hues that also supply danger, warning, success and info.
   (light's warning is the exception: bright 400 under 950).
   If you override only some steps of a ramp, override the ones your theme's fills use.
 
+> **Upgrading from 1.6:** `Form` validates by default (`noValidate` for the old behaviour). A `Button` with
+> `href` is a link to assistive tech and tests, not a button. `--ygg-card-border-*` and the radius tokens now
+> reach cards, buttons and fields, so a theme that set them will look different. `--ygg-secondary-text-color`,
+> `--ygg-card-padding` and `--ygg-input-filled-*` did nothing and are gone. So are focus rings, with
+> `--ygg-input-focus-ring-{color,offset}`: keyboard focus now shades the control (`--ygg-focus-wash`).
+
 > **Upgrading from 1.2:** the colours changed, and dark-theme filled controls moved from ramp step
 > 600 to 400. `FormatDate` and `RelativeTime` now read a `YYYY-MM-DD` string as that local day (it
 > showed a day early west of UTC), and `ActionsCell` accepts icon components such as `<TrashIcon />`.
@@ -209,7 +221,18 @@ Themes are generated from TypeScript sources by `yarn tokens:build`:
 machine running Omarchy, the build also mirrors the current desktop theme into
 `ygg-theme-omarchy-current`.
 
-To theme an app, import `@mozabes/ygg-ui/styles` and then one stylesheet of your own that
+The quickest way to theme an app is `defineTheme()`. It writes both modes and works out labels, hovers,
+tints, links and focused borders that stay readable on your accent:
+
+```tsx
+import { defineTheme, ThemeStyle } from '@mozabes/ygg-ui';
+
+const theme = defineTheme({ accent: '#0f9d76', radius: '0.75rem', font: '"Inter", sans-serif', density: 0.9 });
+
+<ThemeStyle theme={theme} />; // once, at the root; or write theme.css to a file
+```
+
+For full control, import `@mozabes/ygg-ui/styles` and then one stylesheet of your own that
 overrides `--ygg-*` at `:root` (role ramps such as `--ygg-color-primary-*`, the chrome groups,
 fonts, radii). Derived values are emitted as `var()`/`color-mix()` over other tokens, so the
 override reaches everything. That includes the status tints, which name the palette steps they
@@ -218,7 +241,7 @@ picked rather than baking in colours.
 Where a theme needs more than colour (a gradient, a glow, a weight), optional component tokens
 override single components and fall back to the normal tokens when unset:
 `--ygg-body-background`, `--ygg-button-{primary,success,warning,danger}-*`,
-`--ygg-button-font-weight`, `--ygg-button-border-radius`, `--ygg-font-display` (headings), `--ygg-card-{background,shadow,body-padding}`
+`--ygg-button-font-weight`, `--ygg-button-border-radius`, `--ygg-font-display` (headings), `--ygg-card-{background,shadow,body-padding,border-color,border-width,border-radius}`
 and `--ygg-tabs-{active-color,pill-background,pill-active-background,pill-active-shadow}`.
 The Theming story (`src/stories/Theming.stories.tsx`) is the worked example; the full table
 is in `CLAUDE.md`.
@@ -232,7 +255,8 @@ yarn install
 yarn storybook        # http://localhost:6006
 yarn site             # the showcase site, http://localhost:5192/ygg-ui/
 yarn typecheck
-yarn vitest run       # every story as a test, in headless Chromium
+yarn test             # every story as a test in both themes, then the ygg-ui command
+yarn vitest run       # only the stories, in the dark theme
 yarn build            # tokens:build, then dist/ and the agent references
 yarn build-site       # runs yarn build, then the site
 ```

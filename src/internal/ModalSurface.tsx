@@ -1,9 +1,11 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { cx } from './cx';
 import type { PropsOf } from './props';
 import { CloseIcon } from './icons';
 import { useModal } from './overlay';
 import { slot } from './slot';
+import { useHostedToasts } from './toastHost';
+import { warn } from './warn';
 import overlay from './overlay.module.css';
 import styles from './ModalSurface.module.css';
 
@@ -13,7 +15,9 @@ export type ModalSize = 'small' | 'medium' | 'large' | 'full';
 export type ModalSurfaceProps = PropsOf<
   'div',
   {
+    /** Whether it is showing. You own this: set it to `false` in `onClose`. */
     open?: boolean;
+    /** Asked to close: Escape, the backdrop or the close button. Set `open` to false. Not called when you close it yourself. */
     onClose?: () => void;
     /** Title, and the accessible name. */
     label?: ReactNode;
@@ -24,8 +28,11 @@ export type ModalSurfaceProps = PropsOf<
     /** Pinned below the scrolling body, usually actions. */
     footer?: ReactNode;
     placement?: ModalPlacement;
+    /** Maximum width; `full` fills the window. */
     size?: ModalSize;
+    /** Let a click outside the panel close it. */
     closeOnBackdrop?: boolean;
+    /** Let Escape close it. */
     closeOnEscape?: boolean;
     /** Drop the body padding, for content that runs edge to edge. */
     flush?: boolean;
@@ -57,13 +64,11 @@ export function ModalSurface({
   const { dialogProps } = useModal({ open, onClose, closeOnBackdrop, closeOnEscape });
   const titleId = useId();
   const descId = useId();
+  const toasts = useHostedToasts(open);
   const plainLabel = typeof label === 'string' ? label : undefined;
-  // Without a header the only name a screen reader gets is a string `label`.
-  useEffect(() => {
-    if (open && noHeader && !plainLabel) {
-      console.warn('ygg-ui: a modal with noHeader needs a string `label`, or it has no accessible name.');
-    }
-  }, [open, noHeader, plainLabel]);
+  if (open && (noHeader ? !plainLabel : label === undefined || label === '')) {
+    warn('Dialog', noHeader ? 'with `noHeader`, `label` must be a string, or screen readers have no name for the dialog.' : '`label` is missing, so the dialog has no title and no accessible name. Pass `label="…"`.');
+  }
 
   return (
     <dialog
@@ -102,6 +107,7 @@ export function ModalSurface({
         <div data-slot={slot(slotName, 'body')} className={cx(styles.body, flush && styles.flush)}>{children}</div>
         {footer && <footer data-slot={slot(slotName, 'footer')} className={styles.footer}>{footer}</footer>}
       </div>
+      {toasts}
     </dialog>
   );
 }

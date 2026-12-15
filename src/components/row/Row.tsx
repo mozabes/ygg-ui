@@ -106,7 +106,10 @@ export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align 
   );
 }
 
-export type RowListProps = PropsOf<'ul', { divided?: boolean }>;
+export type RowListProps = PropsOf<'ul', {
+  /** Lines between rows. */
+  divided?: boolean;
+}>;
 
 /**
  * A list of Rows with real `<ul>`/`<li>` semantics: no bullets, a hairline between rows. Each

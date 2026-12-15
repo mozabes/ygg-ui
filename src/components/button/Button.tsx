@@ -1,5 +1,6 @@
-import type { AnchorHTMLAttributes, ReactNode, MouseEvent } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 import { cx } from '../../internal/cx';
+import { anchorProps } from '../../internal/anchorProps';
 import type { PropsOf } from '../../internal/props';
 import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Button.module.css';
@@ -10,23 +11,33 @@ export type ButtonSize = 'small' | 'medium' | 'large';
 export type ButtonProps = PropsOf<
   'button',
   {
+    /** `primary` for the one main action, `default` and `neutral` for the rest, `danger` to destroy, `text` with no box. */
     variant?: ButtonVariant;
+    /** Height and text size; the same heights as inputs. */
     size?: ButtonSize;
+    /** Fully rounded ends. */
     pill?: boolean;
+    /** Round, for a single icon. Give it an `aria-label`. */
     circle?: boolean;
     /** Trailing dropdown chevron. */
     caret?: boolean;
+    /** Show a spinner in place of the label and block clicks. The width stays the same. */
     loading?: boolean;
     /**
      * Render as a link. Routes use the LinkProvider's router link; absolute URLs and `target` links
-     * are plain anchors. Other native props (`aria-current`, `id`, `data-*`) carry over to the link.
+     * are plain anchors. `ref` and native props (`aria-current`, `id`, `data-*`) carry over to the link,
+     * and assistive tech sees a link, not a button.
      */
     href?: string;
+    /** With `href`: where to open it, e.g. `_blank`. */
     target?: string;
+    /** With `href`: defaults to `noopener noreferrer` when `target` is `_blank`. */
     rel?: string;
     /** With `href`: save the file (optionally under this name) instead of opening it. Always a plain anchor. */
     download?: boolean | string;
+    /** Before the label, usually an icon. */
     prefix?: ReactNode;
+    /** After the label. */
     suffix?: ReactNode;
     /** Stretch to the container's width. */
     block?: boolean;
@@ -132,22 +143,20 @@ export function Button({
   if (href) {
     // Routes go through the app's router (LinkProvider); absolute URLs and new-tab links stay plain anchors.
     const saves = download !== undefined && download !== false;
-    const A = target || saves || isExternalHref(href) ? 'a' : RoutedLink;
-    // Native props (aria-current, id, data-*, title, ...) reach the anchor too; the ones that only
-    // mean something on a <button> are dropped.
-    const { form: _f, formAction: _fa, formEncType: _fe, formMethod: _fm, formNoValidate: _fn, formTarget: _ft, name: _n, value: _v, popoverTarget: _pt, popoverTargetAction: _pa, ...anchorProps } = rest;
+    const A = isDisabled || target || saves || isExternalHref(href) ? 'a' : RoutedLink;
+    // A disabled link has no href, so a middle click or the context menu can't open it either.
     return (
       <A
-        {...(anchorProps as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        {...anchorProps(rest)}
+        ref={ref as unknown as Ref<HTMLAnchorElement>}
         className={cls}
-        href={href}
-        role="button"
+        href={(isDisabled ? undefined : href) as string}
+        role={isDisabled ? 'link' : rest.role}
         target={target}
         download={saves ? (download === true ? '' : download) : undefined}
         rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
-        aria-disabled={isDisabled}
+        aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
-        tabIndex={disabled ? -1 : 0}
         onClick={handleClick}
       >
         {interior}
@@ -162,7 +171,7 @@ export function Button({
       className={cls}
       type={type}
       disabled={isDisabled}
-      aria-disabled={isDisabled}
+      aria-disabled={isDisabled || undefined}
       aria-busy={loading || undefined}
       onClick={handleClick}
     >

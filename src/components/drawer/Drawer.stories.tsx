@@ -24,7 +24,7 @@ export const TestDefault: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <button onClick={() => setOpen(true)} style={{ color: 'white' }}>
+        <button onClick={() => setOpen(true)}>
           Open Drawer
         </button>
         <Drawer open={open} label="Drawer" onClose={() => setOpen(false)}>
@@ -56,7 +56,7 @@ export const Start: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <button onClick={() => setOpen(true)} style={{ color: 'white' }}>
+        <button onClick={() => setOpen(true)}>
           Open Left Drawer
         </button>
         <Drawer open={open} label="Left drawer" placement="start" onClose={() => setOpen(false)}>
@@ -72,7 +72,7 @@ export const Top: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <button onClick={() => setOpen(true)} style={{ color: 'white' }}>
+        <button onClick={() => setOpen(true)}>
           Open Top Drawer
         </button>
         <Drawer open={open} label="Top drawer" placement="top" onClose={() => setOpen(false)}>
@@ -88,7 +88,7 @@ export const Bottom: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <button onClick={() => setOpen(true)} style={{ color: 'white' }}>
+        <button onClick={() => setOpen(true)}>
           Open Bottom Drawer
         </button>
         <Drawer open={open} label="Bottom drawer" placement="bottom" onClose={() => setOpen(false)}>
@@ -105,7 +105,7 @@ export const TestNoHeader: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <button onClick={() => setOpen(true)} style={{ color: 'white' }}>
+        <button onClick={() => setOpen(true)}>
           Open Headerless Drawer
         </button>
         <Drawer open={open} noHeader onClose={() => setOpen(false)}>

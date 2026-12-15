@@ -67,6 +67,11 @@ export const Disabled: Story = {
     disabled: true,
     children: <div>You should not see this.</div>,
   },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole('button', { name: 'Disabled' });
+    expect(trigger).toHaveAttribute('aria-disabled', 'true');
+    expect(trigger).not.toHaveAttribute('aria-expanded');
+  },
 };
 
 /** Without CSS anchor positioning the panel is placed by script and must follow a scroll. */
@@ -106,5 +111,14 @@ export const TestFallbackFollowsScroll: Story = {
     await waitFor(() => expect(Math.abs(gap() - 4)).toBeLessThan(1.5));
     canvas.getByTestId('scroller').scrollTop = 30;
     await waitFor(() => expect(Math.abs(gap() - 4)).toBeLessThan(1.5));
+  },
+};
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <Popover trigger={<Button>Open</Button>} ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel">Hello</Popover>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
   },
 };

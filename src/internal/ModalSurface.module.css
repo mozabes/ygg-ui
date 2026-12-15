@@ -23,7 +23,7 @@
     box-shadow: var(--ygg-shadow-x-large);
     font-family: var(--ygg-font-sans);
     color: var(--ygg-text-strong);
-    transition: translate var(--ygg-transition-medium) ease;
+    transition: translate var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .center .panel {
     width: 100%;
@@ -83,9 +83,6 @@
   .close:hover {
     color: var(--ygg-body-color);
     background-color: var(--ygg-surface-raised-color);
-  }
-  .close:focus-visible {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
   }
   .body {
     flex: 1;

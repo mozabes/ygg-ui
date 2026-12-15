@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const textColor = 'var(--ygg-color-neutral-50, #f5f5f5)';
-const mutedColor = 'var(--ygg-color-neutral-400, #777)';
+const textColor = 'var(--ygg-text-strong)';
+const mutedColor = 'var(--ygg-text-muted)';
 const mono = 'var(--ygg-font-mono, monospace)';
 const sans = 'var(--ygg-font-sans)';
 
@@ -35,7 +35,7 @@ export const Durations: Story = {
             padding: '6px 16px',
             border: '1px solid var(--ygg-color-neutral-600)',
             borderRadius: 'var(--ygg-border-radius-medium)',
-            backgroundColor: 'var(--ygg-color-neutral-800)',
+            backgroundColor: 'var(--ygg-surface-raised-color)',
             color: textColor,
             cursor: 'pointer',
             fontFamily: sans,

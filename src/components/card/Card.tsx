@@ -9,7 +9,9 @@ import styles from './Card.module.css';
 export type CardProps = PropsOf<
   'div',
   {
+    /** Top row, above the body. */
     header?: ReactNode;
+    /** Bottom row, under the body. */
     footer?: ReactNode;
     /** Full-bleed media above the header. */
     image?: ReactNode;
@@ -22,6 +24,7 @@ export type CardProps = PropsOf<
      * `dashed` is a placeholder or drop area; `ghost` has no chrome until `selected`.
      */
     variant?: 'default' | 'solid' | 'accent' | 'dashed' | 'ghost';
+    /** Category colour used by the `solid` and `accent` variants. */
     hue?: Hue;
     /**
      * Lay the body out as a column filling the card, so a child can grow or sit in the middle of the
@@ -37,12 +40,17 @@ export type CardProps = PropsOf<
   }
 >;
 
-/** Bordered panel for grouping content, with optional header, footer and image. */
+/**
+ * Bordered panel for grouping content, with optional header, footer and image.
+ *
+ * Parts, for styling: `card-image`, `card-header`, `card-body`, `card-footer`.
+ */
 export function Card({ header, footer, image, interactive = false, variant = 'default', hue, selected = false, fill = false, gap, padded = true, href, children, className, style, onClick, onKeyDown, ...rest }: CardProps) {
   const pressable = href === undefined && interactive && onClick !== undefined;
   const Tag: ElementType = href === undefined ? 'div' : isExternalHref(href) ? 'a' : RoutedLink;
   return (
     <Tag
+      data-slot="card"
       {...rest}
       href={href}
       {...(pressable ? { role: 'button', tabIndex: 0 } : {})}
@@ -58,10 +66,10 @@ export function Card({ header, footer, image, interactive = false, variant = 'de
       data-selected={selected || undefined}
       style={gap ? { ...style, '--ygg-card-gap': spacing(gap) } as CSSProperties : style}
       className={cx(styles.card, variant !== 'default' && styles[variant], hueClass(hue), fill && styles.fill, gap && styles.gap, !padded && styles.unpadded, interactive && styles.interactive, href !== undefined && styles.link, className)}>
-      {image && <div className={styles.image}>{image}</div>}
-      {header && <div className={styles.header}>{header}</div>}
-      <div className={styles.body}>{children}</div>
-      {footer && <div className={styles.footer}>{footer}</div>}
+      {image && <div data-slot="card-image" className={styles.image}>{image}</div>}
+      {header && <div data-slot="card-header" className={styles.header}>{header}</div>}
+      <div data-slot="card-body" className={styles.body}>{children}</div>
+      {footer && <div data-slot="card-footer" className={styles.footer}>{footer}</div>}
     </Tag>
   );
 }

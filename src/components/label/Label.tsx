@@ -2,7 +2,11 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import styles from './Label.module.css';
 
-export type LabelProps = PropsOf<'label', { required?: boolean; disabled?: boolean }>;
+export type LabelProps = PropsOf<'label', {
+  /** Add an asterisk. Set `required` on the control itself too. */
+  required?: boolean;
+  disabled?: boolean;
+}>;
 
 /** Label for a form control you build yourself; library fields have their own `label`. */
 export function Label({ required = false, disabled = false, children, className, ...rest }: LabelProps) {

@@ -103,7 +103,6 @@ export function tokensFor(s: Settings): Record<string, string> {
   }
   if (s.link) {
     out['--ygg-text-accent'] = s.link;
-    out['--ygg-input-focus-ring-color'] = `color-mix(in oklch, ${s.link} 45%, transparent)`;
   }
   if (s.body !== DEFAULTS.body) out['--ygg-font-sans'] = FONTS[s.body];
   if (s.heading !== s.body) out['--ygg-font-display'] = FONTS[s.heading];

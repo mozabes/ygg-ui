@@ -12,12 +12,14 @@ export type GridProps = PropsOf<
     columns?: number;
     /** Responsive: fit as many columns of at least this width as the row allows, e.g. "14rem". */
     minColumnWidth?: string;
+    /** Space between cells, from the spacing scale. */
     gap?: GridGap;
     /**
      * Two columns where the first (`start`) or last (`end`) child is a side column of `asideWidth`
      * and the other fills. Stacks on narrow screens.
      */
     aside?: 'start' | 'end';
+    /** Width of the side column, any CSS length. */
     asideWidth?: string;
     /** Keep the side column in view while the other scrolls. */
     stickyAside?: boolean;

@@ -27,10 +27,6 @@
   .back:hover {
     background-color: var(--ygg-surface-raised-color);
   }
-  .back:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--ygg-input-focus-ring-color);
-  }
   .backIcon {
     font-size: var(--ygg-font-size-large);
   }

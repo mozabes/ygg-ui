@@ -1,7 +1,8 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuItem, MenuDivider, MenuLabel } from './Menu';
 import { Dropdown } from '../dropdown/Dropdown';
+import { CurrentPath, FakeRouter } from '../../stories/fakeRouter';
 
 const meta: Meta<typeof Menu> = {
   title: 'Components/Menu',
@@ -78,7 +79,7 @@ export const WithPrefixSuffix: Story = {
 export const InDropdown: Story = {
   render: () => (
     <Dropdown
-      trigger={<button style={{ color: 'white' }}>Open menu</button>}
+      trigger={<button>Open menu</button>}
       distance={4}
     >
       <Menu>
@@ -90,4 +91,29 @@ export const InDropdown: Story = {
       </Menu>
     </Dropdown>
   ),
+};
+
+const visited = fn();
+
+export const TestLinkItems: Story = {
+  name: 'Test: Link items route, and keep onSelect, ref and data-*',
+  render: () => (
+    <FakeRouter>
+      <Menu aria-label="Go to">
+        <MenuItem label="Roster" href="/roster" data-testid="roster" onSelect={visited} ref={(el) => { el?.setAttribute('data-ref', el.tagName); }} />
+        <MenuItem label="Docs" href="https://example.com" target="_blank" />
+      </Menu>
+      <CurrentPath />
+    </FakeRouter>
+  ),
+  play: async ({ canvasElement }) => {
+    visited.mockClear();
+    const canvas = within(canvasElement);
+    const item = canvas.getByTestId('roster');
+    await expect(item).toHaveAttribute('data-ref', 'A');
+    await userEvent.click(item);
+    await expect(visited).toHaveBeenCalledTimes(1);
+    await expect(canvas.getByText('path: /roster')).toBeInTheDocument();
+    await expect(canvas.getByRole('menuitem', { name: 'Docs' })).toHaveAttribute('rel', 'noopener noreferrer');
+  },
 };

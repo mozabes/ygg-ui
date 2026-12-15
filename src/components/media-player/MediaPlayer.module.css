@@ -35,7 +35,7 @@
     padding-block-start: 2rem;
     background: linear-gradient(transparent, hsl(0 0% 0% / 0.7));
     color: white;
-    transition: opacity var(--ygg-transition-medium) ease;
+    transition: opacity var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .playing .video + .controls {
     opacity: 0;
@@ -104,6 +104,12 @@
     border-radius: 50%;
     background-color: white;
     box-shadow: var(--ygg-shadow-small);
+  }
+  :is(.scrub, .volume):focus-visible::-webkit-slider-thumb {
+    scale: 1.5;
+  }
+  :is(.scrub, .volume):focus-visible::-moz-range-thumb {
+    scale: 1.5;
   }
   .scrub::-moz-range-thumb,
   .volume::-moz-range-thumb {

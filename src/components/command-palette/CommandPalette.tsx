@@ -20,15 +20,21 @@ export interface Command {
 }
 
 export interface CommandPaletteProps {
+  /** Whether it is showing (controlled). Use with `onOpenChange`. */
   open?: boolean;
+  /** Start open, uncontrolled. */
   defaultOpen?: boolean;
+  /** Fires when it opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Called when it closes, however it closes. */
   onClose?: () => void;
+  /** Everything that can be found and run. */
   commands: Command[];
+  /** Hint in the search box. */
   placeholder?: string;
   /** Global shortcut that opens it, e.g. "mod+k". */
   hotkey?: string;
+  /** Shown when nothing matches. */
   emptyText?: ReactNode;
   className?: string;
 }

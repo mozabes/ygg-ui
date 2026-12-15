@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { ErrorState } from './ErrorState';
 import { Button } from '../button/Button';
 
@@ -19,4 +20,14 @@ export const WithAction: Story = {
       <Button variant="primary">Try again</Button>
     </ErrorState>
   ),
+};
+
+export const TestAnnounced: Story = {
+  name: 'Test: Announced',
+  ...WithAction,
+  play: async ({ canvas }) => {
+    const alert = canvas.getByRole('alert');
+    expect(alert).toHaveTextContent('Something went wrong');
+    expect(alert).toContainElement(canvas.getByRole('button', { name: 'Try again' }));
+  },
 };

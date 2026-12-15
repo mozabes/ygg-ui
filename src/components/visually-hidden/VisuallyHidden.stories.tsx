@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { VisuallyHidden } from './VisuallyHidden';
 
 const meta: Meta<typeof VisuallyHidden> = {
@@ -16,4 +17,18 @@ export const Default: Story = {
       <span style={{ color: 'var(--ygg-text-muted)' }}>(inspect the DOM to see it)</span>
     </p>
   ),
+};
+
+export const TestNamesAButton: Story = {
+  name: 'Test: Names a button',
+  render: () => (
+    <button type="button">
+      × <VisuallyHidden>Remove filter</VisuallyHidden>
+    </button>
+  ),
+  play: async ({ canvas }) => {
+    const hidden = canvas.getByText('Remove filter');
+    expect(canvas.getByRole('button')).toHaveAccessibleName(/Remove filter/);
+    expect(hidden.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+  },
 };

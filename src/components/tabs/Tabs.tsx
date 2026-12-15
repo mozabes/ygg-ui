@@ -25,9 +25,13 @@ export interface TabItem {
 }
 
 export type TabsProps = Omit<PropsOf<'div'>, 'children' | 'onChange' | 'defaultValue'> & {
+  /** The tabs, in order. */
   tabs: TabItem[];
+  /** The selected tab (controlled). Use with `onChange`. */
   value?: string;
+  /** The tab selected at the start. Default: the first. */
   defaultValue?: string;
+  /** Fires with the `value` of the tab chosen. */
   onChange?: (value: string) => void;
   /** Renders the active panel. Use this or per-tab `content`. */
   children?: (value: string) => ReactNode;

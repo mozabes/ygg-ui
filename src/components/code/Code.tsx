@@ -8,6 +8,7 @@ import styles from './Code.module.css';
 export type CodeProps = PropsOf<
   'div',
   {
+    /** The code. Pass a string to get highlighting. */
     children: ReactNode;
     /** A block (`<pre>`) rather than inline `<code>`. */
     block?: boolean;
@@ -18,6 +19,7 @@ export type CodeProps = PropsOf<
     language?: string;
     /** Turn highlighting off for a language that has it. */
     plain?: boolean;
+    /** Show a copy button (block only). */
     copyable?: boolean;
     /** Show line numbers (block only). */
     lineNumbers?: boolean;
@@ -43,7 +45,11 @@ export function Code({ children, block = false, language, plain = false, copyabl
   if (!block) return <code className={cx(styles.inline, className)}>{children}</code>;
 
   const copy = async () => {
-    await navigator.clipboard.writeText(preRef.current?.textContent ?? '');
+    try {
+      await navigator.clipboard.writeText(preRef.current?.textContent ?? '');
+    } catch {
+      return; // Refused: no tick, the text can still be selected.
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

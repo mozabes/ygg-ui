@@ -18,6 +18,7 @@ export type HeroProps = PropsOf<
     actions?: ReactNode;
     /** Extra content between the lede and the actions (an install command, a demo). */
     children?: ReactNode;
+    /** Text at the start, or centred. */
     align?: 'start' | 'center';
     /** `small` inside a panel, `compact` for an inner page, `display` for a landing page's oversized title. */
     size?: 'small' | 'compact' | 'default' | 'display';

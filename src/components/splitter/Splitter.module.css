@@ -21,7 +21,7 @@
     background-color: var(--ygg-panel-border-color);
     touch-action: none;
     outline: none;
-    transition: background-color var(--ygg-transition-fast) ease;
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .horizontal > .handle {
     width: 1px;
@@ -42,12 +42,6 @@
   .handle:active {
     background-color: var(--ygg-color-primary-500);
   }
-  .horizontal > .handle:is(:hover, :focus-visible, :active) {
-    box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
-  }
-  .vertical > .handle:is(:hover, :focus-visible, :active) {
-    box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
-  }
 
   /* Collapsed: the hidden pane gets a zero track but stays in the DOM. */
   .horizontal.collapsed-first { grid-template-columns: 0 0 1fr; }
@@ -58,5 +52,12 @@
   .collapsed-second > .pane:last-child {
     visibility: hidden;
     overflow: hidden;
+  }
+}
+
+@layer ygg.state {
+  /* The line gets thicker. */
+  .handle:is(:hover, :focus-visible, :active) {
+    box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
   }
 }

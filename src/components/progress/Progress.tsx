@@ -10,11 +10,15 @@ export type ProgressSize = 'small' | 'medium' | 'large';
 export type ProgressProps = PropsOf<
   'div',
   {
+    /** How far along, from 0 to `max`. */
     value?: number;
     max?: number;
+    /** Colour, by meaning. */
     variant?: ProgressVariant;
     size?: ProgressSize;
+    /** Shown, and read out as its name. With a ring it is only read out. */
     label?: string;
+    /** Busy with no known end: an animation instead of a value. */
     indeterminate?: boolean;
     /** Show the percentage next to the label. Default: on unless indeterminate. */
     showValue?: boolean;
@@ -26,10 +30,16 @@ export type ProgressProps = PropsOf<
     layout?: 'stacked' | 'inline';
     /** Inline layout: fixed label and value column widths, so a stack of meters lines up (e.g. `4.5rem`). */
     labelWidth?: string;
+    /** Inline layout: fixed width of the value column. */
     valueWidth?: string;
   }
 >;
 
+/**
+ * How far along something is: a bar or a ring.
+ *
+ * Parts, for styling: `progress-track`, `progress-bar`.
+ */
 export function Progress({
   value = 0,
   max = 100,
@@ -62,6 +72,7 @@ export function Progress({
     return (
       <div
         {...a11y}
+        data-slot="progress"
         {...rest}
         className={cx(styles.ring, styles[size], styles[variant], indeterminate && styles.spinning, className)}
         style={{ '--ygg-progress': indeterminate ? 25 : pct, ...style } as StyleWithVars}
@@ -78,10 +89,11 @@ export function Progress({
   if (layout === 'inline') {
     const cols = [label && (labelWidth ?? 'auto'), 'minmax(0, 1fr)', showValue && (valueWidth ?? 'auto')].filter(Boolean).join(' ');
     return (
-      <div {...rest} className={cx(styles.inline, className)} style={{ gridTemplateColumns: cols, ...style }}>
+      <div data-slot="progress" {...rest} className={cx(styles.inline, className)} style={{ gridTemplateColumns: cols, ...style }}>
         {label && <span className={styles.inlineLabel}>{label}</span>}
-        <div {...a11y} className={cx(styles.track, styles[size])}>
+        <div {...a11y} data-slot="progress-track" className={cx(styles.track, styles[size])}>
           <div
+            data-slot="progress-bar"
             className={cx(indeterminate ? styles.indeterminate : styles.bar, styles[variant])}
             style={indeterminate ? undefined : { width: `${pct}%` }}
           />
@@ -92,15 +104,16 @@ export function Progress({
   }
 
   return (
-    <div {...rest} className={cx(styles.progress, className)} style={style}>
+    <div data-slot="progress" {...rest} className={cx(styles.progress, className)} style={style}>
       {(label || showValue) && (
         <div className={styles.label}>
           {label && <span>{label}</span>}
           {showValue && <span className={styles.value}>{valueText}</span>}
         </div>
       )}
-      <div {...a11y} className={cx(styles.track, styles[size])}>
+      <div {...a11y} data-slot="progress-track" className={cx(styles.track, styles[size])}>
         <div
+          data-slot="progress-bar"
           className={cx(indeterminate ? styles.indeterminate : styles.bar, styles[variant])}
           style={indeterminate ? undefined : { width: `${pct}%` }}
         />

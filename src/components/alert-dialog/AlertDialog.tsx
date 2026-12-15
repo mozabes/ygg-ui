@@ -3,14 +3,23 @@ import { ModalSurface } from '../../internal/ModalSurface';
 import { Button } from '../button/Button';
 
 export interface AlertDialogProps {
+  /** Whether it is showing. You own this: set it to `false` in `onConfirm` and `onCancel`. */
   open: boolean;
+  /** The question, shown as the title. */
   label: string;
+  /** What will happen, under the question. */
   description?: ReactNode;
+  /** Text of the button that goes ahead. Name the action: "Delete", not "OK". */
   confirmLabel?: string;
+  /** Text of the button that backs out. */
   cancelLabel?: string;
+  /** `danger` for something that cannot be undone. */
   variant?: 'danger' | 'primary';
+  /** Busy after confirming: a spinner on that button, and cancel is off. */
   loading?: boolean;
+  /** Fires when the confirm button is pressed. */
   onConfirm: () => void;
+  /** Fires on cancel or Escape. A click outside does nothing. */
   onCancel: () => void;
   className?: string;
 }

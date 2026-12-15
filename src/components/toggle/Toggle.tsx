@@ -10,8 +10,11 @@ export type ToggleTone = 'primary' | 'success' | 'warning' | 'danger' | 'neutral
 export type ToggleProps = PropsOf<
   'button',
   {
+    /** Whether it is on (controlled). Use with `onPressedChange`. */
     pressed?: boolean;
+    /** On at the start, uncontrolled. */
     defaultPressed?: boolean;
+    /** Fires with the new state. */
     onPressedChange?: (pressed: boolean) => void;
     size?: ToggleSize;
     /** Colour when pressed. Default `primary`. */

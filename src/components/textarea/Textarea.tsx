@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
+import { slot } from '../../internal/slot';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import styles from './Textarea.module.css';
 
@@ -11,6 +12,7 @@ export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto
 export type TextareaProps = PropsOf<
   'textarea',
   FieldProps & {
+    /** Padding and text size. */
     size?: TextareaSize;
     /** `auto` grows with the content. */
     resize?: TextareaResize;
@@ -21,7 +23,12 @@ export type TextareaProps = PropsOf<
   }
 >;
 
-/** Multi-line text field with label, help, error and optional character count. */
+/**
+ * Multi-line text field with label, help, error and optional character count.
+ *
+ * Parts (`data-slot`): `textarea`, `textarea-label`, `textarea-control` (the box), `textarea-input`
+ * (the `<textarea>`), `textarea-help`, `textarea-error`.
+ */
 export function Textarea({
   label,
   helpText,
@@ -46,7 +53,7 @@ export function Textarea({
   ...rest
 }: TextareaProps) {
   const el = useRef<HTMLTextAreaElement>(null);
-  const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
+  const ids = useFieldIds({ id, name: rest.name, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   const countRef = useRef<HTMLSpanElement>(null);
 
   const sync = () => {
@@ -61,11 +68,12 @@ export function Textarea({
   useLayoutEffect(sync);
 
   return (
-    <FieldShell {...ids} label={label} required={required} error={error} disabled={disabled} className={className} style={style}>
-      <div className={cx(f.control, f[size], styles.control)}>
+    <FieldShell {...ids} slotName="textarea" label={label} required={required} disabled={disabled} className={className} style={style}>
+      <div data-slot={slot('textarea', 'control')} className={cx(f.control, f[size], styles.control)}>
         <textarea
           {...rest}
           {...ids.controlAria}
+          data-slot={slot('textarea', 'input')}
           ref={mergeRefs(ref, el)}
           className={cx(f.native, styles.textarea, styles[resize])}
           rows={rows}

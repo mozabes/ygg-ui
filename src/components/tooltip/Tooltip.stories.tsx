@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { Tooltip } from './Tooltip';
 import { Button } from '../button/Button';
 
@@ -58,5 +59,15 @@ export const Disabled: Story = {
     content: 'You should not see this',
     disabled: true,
     children: <Button>Disabled tooltip</Button>,
+  },
+};
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <Tooltip content="Saves the draft" ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel"><Button>Save</Button></Tooltip>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
+    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveAccessibleDescription('Saves the draft');
   },
 };

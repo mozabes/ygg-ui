@@ -4,7 +4,7 @@
     inset: 0;
     z-index: 9998;
     background-color: hsl(0 0% 0% / 0.55);
-    transition: clip-path var(--ygg-transition-medium) ease;
+    transition: clip-path var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .ring {
     position: fixed;
@@ -12,7 +12,7 @@
     border-radius: var(--ygg-border-radius-medium);
     box-shadow: 0 0 0 2px var(--ygg-color-primary-500);
     pointer-events: none;
-    transition: all var(--ygg-transition-medium) ease;
+    transition: all var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .card {
     width: min(20rem, calc(100vw - 2rem));

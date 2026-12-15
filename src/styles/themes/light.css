@@ -108,18 +108,11 @@
   --ygg-surface-border-soft-color: #e8e8ee;
   --ygg-input-background-color: #ffffff;
   --ygg-input-background-color-hover: #ffffff;
-  --ygg-input-background-color-focus: #ffffff;
   --ygg-input-border-color: #b9b9c4;
   --ygg-input-border-color-hover: #87878f;
   --ygg-input-border-color-focus: #007693;
   --ygg-input-color: #1b1b21;
-  --ygg-input-color-hover: #1b1b21;
-  --ygg-input-color-focus: #1b1b21;
   --ygg-input-placeholder-color: #6e6e7a;
-  --ygg-input-filled-background-color: #e8e8ee;
-  --ygg-input-filled-background-color-hover: #d8d8e0;
-  --ygg-input-focus-ring-color: rgb(0 152 188 / 0.35);
-  --ygg-input-focus-ring-offset: 0;
   --ygg-input-label-color: #2e2e37;
   --ygg-input-help-text-color: #55555f;
   --ygg-body-background-color: #fafafc;
@@ -146,12 +139,7 @@
   --ygg-tint-neutral-background: color-mix(in oklch, var(--ygg-text-muted) 16%, var(--ygg-body-background-color));
   --ygg-tint-neutral-foreground: var(--ygg-text-muted);
   --ygg-tint-neutral-border: var(--ygg-text-faint);
-  --ygg-secondary-text-color: #55555f;
-  --ygg-card-border-color: #d8d8e0;
-  --ygg-card-border-width: 1px;
-  --ygg-card-border-radius: 0.5rem;
-  --ygg-card-padding: 1rem;
-  --ygg-spinner-track-color: #f0f0f4;
+  --ygg-spinner-track-color: var(--ygg-surface-raised-color);
   --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
 }
 
@@ -267,18 +255,11 @@
     --ygg-surface-border-soft-color: #e8e8ee;
     --ygg-input-background-color: #ffffff;
     --ygg-input-background-color-hover: #ffffff;
-    --ygg-input-background-color-focus: #ffffff;
     --ygg-input-border-color: #b9b9c4;
     --ygg-input-border-color-hover: #87878f;
     --ygg-input-border-color-focus: #007693;
     --ygg-input-color: #1b1b21;
-    --ygg-input-color-hover: #1b1b21;
-    --ygg-input-color-focus: #1b1b21;
     --ygg-input-placeholder-color: #6e6e7a;
-    --ygg-input-filled-background-color: #e8e8ee;
-    --ygg-input-filled-background-color-hover: #d8d8e0;
-    --ygg-input-focus-ring-color: rgb(0 152 188 / 0.35);
-    --ygg-input-focus-ring-offset: 0;
     --ygg-input-label-color: #2e2e37;
     --ygg-input-help-text-color: #55555f;
     --ygg-body-background-color: #fafafc;
@@ -305,12 +286,7 @@
     --ygg-tint-neutral-background: color-mix(in oklch, var(--ygg-text-muted) 16%, var(--ygg-body-background-color));
     --ygg-tint-neutral-foreground: var(--ygg-text-muted);
     --ygg-tint-neutral-border: var(--ygg-text-faint);
-    --ygg-secondary-text-color: #55555f;
-    --ygg-card-border-color: #d8d8e0;
-    --ygg-card-border-width: 1px;
-    --ygg-card-border-radius: 0.5rem;
-    --ygg-card-padding: 1rem;
-    --ygg-spinner-track-color: #f0f0f4;
+    --ygg-spinner-track-color: var(--ygg-surface-raised-color);
     --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
   }
 }

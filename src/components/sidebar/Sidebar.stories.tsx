@@ -66,7 +66,7 @@ const PageContent = ({ sidebarOpen }: { sidebarOpen?: boolean }) => (
     padding: '2rem',
     minHeight: '100dvh',
     fontFamily: 'var(--ygg-font-sans)',
-    color: 'var(--ygg-secondary-text-color, hsl(240 5% 65%))',
+    color: 'var(--ygg-text-muted, hsl(240 5% 65%))',
     fontSize: '0.875rem',
   }}>
     <p>Page content shifts with the sidebar.</p>
@@ -238,7 +238,7 @@ export const WithHeaderAndFooter: Story = {
               <span style={{
                 fontWeight: 'var(--ygg-font-weight-semibold, 600)',
                 fontSize: 'var(--ygg-font-size-small, 0.875rem)',
-                color: 'var(--ygg-color-neutral-100, hsl(240 6% 90%))',
+                color: 'var(--ygg-text-strong)',
                 whiteSpace: 'nowrap',
               }}>
                 Acme Corp
@@ -251,22 +251,22 @@ export const WithHeaderAndFooter: Story = {
                 width: '2rem',
                 height: '2rem',
                 borderRadius: '50%',
-                backgroundColor: 'var(--ygg-color-neutral-700, hsl(240 5% 20%))',
+                backgroundColor: 'var(--ygg-surface-raised-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: '0.75rem',
                 fontWeight: '600',
-                color: 'var(--ygg-color-neutral-200, hsl(240 5% 84%))',
+                color: 'var(--ygg-body-color)',
                 flexShrink: 0,
               }}>
                 AJ
               </div>
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: 'var(--ygg-font-size-small, 0.875rem)', fontWeight: '600', color: 'var(--ygg-color-neutral-100, hsl(240 6% 90%))', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: 'var(--ygg-font-size-small, 0.875rem)', fontWeight: '600', color: 'var(--ygg-text-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   Alex Johnson
                 </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--ygg-secondary-text-color, hsl(240 5% 65%))', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--ygg-text-muted, hsl(240 5% 65%))', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   alex@acme.com
                 </div>
               </div>

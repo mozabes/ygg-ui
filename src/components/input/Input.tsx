@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
 import { CloseIcon } from '../../internal/icons';
+import { slot } from '../../internal/slot';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 
 export type InputSize = ControlSize;
@@ -10,17 +11,25 @@ export type InputSize = ControlSize;
 export type InputProps = PropsOf<
   'input',
   FieldProps & {
+    /** Height and text size. */
     size?: InputSize;
     /** Show a clear button while there's a value. */
     clearable?: boolean;
+    /** Inside the box, before the text: an icon or a unit. */
     prefix?: ReactNode;
+    /** Inside the box, after the text. */
     suffix?: ReactNode;
     /** Alias of `readOnly`. */
     readonly?: boolean;
   }
 >;
 
-/** Text-like `<input>`. `ref` and native props go to the input; className/style to the field. */
+/**
+ * Text-like `<input>`. `ref` and native props go to the input; className/style to the field.
+ *
+ * Parts (`data-slot`): `input` (the field), `input-label`, `input-control` (the box), `input-input`
+ * (the `<input>`), `input-help`, `input-error`.
+ */
 export function Input({
   label,
   helpText,
@@ -45,7 +54,7 @@ export function Input({
   ...rest
 }: InputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
+  const ids = useFieldIds({ id, name: rest.name, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   const [uncontrolledHasValue, setHasValue] = useState(Boolean(defaultValue));
   const hasValue = value !== undefined ? String(value) !== '' : uncontrolledHasValue;
 
@@ -59,12 +68,13 @@ export function Input({
   };
 
   return (
-    <FieldShell {...ids} label={label} required={required} error={error} disabled={disabled} className={className} style={style}>
-      <div className={cx(f.control, f[size])}>
+    <FieldShell {...ids} slotName="input" label={label} required={required} disabled={disabled} className={className} style={style}>
+      <div data-slot={slot('input', 'control')} className={cx(f.control, f[size])}>
         {prefix && <span className={f.affix}>{prefix}</span>}
         <input
           {...rest}
           {...ids.controlAria}
+          data-slot={slot('input', 'input')}
           ref={mergeRefs(ref, inputRef)}
           className={f.native}
           value={value}

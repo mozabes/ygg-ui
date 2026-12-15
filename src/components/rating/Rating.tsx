@@ -10,10 +10,14 @@ export type RatingSize = 'small' | 'medium' | 'large';
 export type RatingProps = PropsOf<
   'div',
   {
+    /** Stars filled (controlled). Use with `onChange`. */
     value?: number;
+    /** Stars filled at the start, uncontrolled. */
     defaultValue?: number;
+    /** Number of stars. */
     max?: number;
     size?: RatingSize;
+    /** Show a score nobody can change. */
     readonly?: boolean;
     disabled?: boolean;
     /** Allow half steps. Clicking resolves to the nearer half off the pointer's x. */
@@ -85,6 +89,7 @@ export function Rating({
             'aria-disabled': disabled || undefined,
             tabIndex: disabled ? undefined : 0,
           })}
+      data-slot="rating"
       {...rest}
       className={cx(styles.rating, styles[size], disabled && styles.disabled, readonly && styles.readonly, className)}
       onKeyDown={onKeyDown}

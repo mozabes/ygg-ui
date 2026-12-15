@@ -1,23 +1,40 @@
-import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { slot } from '../../internal/slot';
 import { useControllableState } from '../../hooks/useControllableState';
 import styles from './FileUpload.module.css';
 
+export interface FileRejection {
+  file: File;
+  /** `size`: over `maxSize`. `type`: not in `accept`. */
+  reason: 'size' | 'type';
+}
+
 export type FileUploadProps = Omit<PropsOf<'div'>, 'onChange'> & {
-  /** Filters the file picker only. Dropped files are not checked against it. */
+  /** Allowed types, as on a file input: `.pdf,image/*`. Dropped files are checked too. */
   accept?: string;
+  /** Keep adding files instead of replacing the one chosen. */
   multiple?: boolean;
+  /** Dim it and ignore clicks and drops. */
   disabled?: boolean;
+  /** The prompt in the drop zone, and the input's name. */
   label?: ReactNode;
+  /** Smaller text under the prompt, e.g. the limits. */
   helpText?: ReactNode;
+  /** Message under the drop zone. Replaces the one about refused files. */
+  error?: ReactNode;
   /** Selected files (controlled). */
   files?: File[];
+  /** Files at first, when uncontrolled. */
   defaultFiles?: File[];
+  /** Fires with the whole list when files are added or removed. */
   onChange?: (files: File[]) => void;
-  /** Bytes. Larger files are dropped silently, so say the limit in `helpText`. */
+  /** Bytes. Larger files are refused, with a message. */
   maxSize?: number;
-  /** Form field name for the native input. */
+  /** Fires with the files that were refused. A message shows either way. */
+  onReject?: (rejected: FileRejection[]) => void;
+  /** Form field name. Submits the files in the list. */
   name?: string;
 };
 
@@ -31,17 +48,34 @@ function formatBytes(n: number) {
   return `${n.toFixed(i ? 1 : 0)} ${units[i]}`;
 }
 
-/** Drop zone + file browser. Lists chosen files with sizes and remove buttons. */
+/** The browser's own reading of `accept`: extensions, MIME types, and `image/*` wildcards. */
+function accepts(accept: string | undefined, file: File) {
+  const rules = accept?.split(',').map((r) => r.trim().toLowerCase()).filter(Boolean);
+  if (!rules?.length) return true;
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return rules.some((r) => (r.startsWith('.') ? name.endsWith(r) : r === '*/*' || (r.endsWith('/*') ? type.startsWith(r.slice(0, -1)) : type === r)));
+}
+
+/**
+ * Drop zone + file browser. Lists chosen files with sizes and remove buttons, and says which files
+ * it refused.
+ *
+ * Parts (`data-slot`): `file-upload`, `file-upload-dropzone`, `file-upload-input`, `file-upload-error`,
+ * `file-upload-list`, `file-upload-item`.
+ */
 export function FileUpload({
   accept,
   multiple = false,
   disabled = false,
   label = 'Drop files here or click to browse',
   helpText,
+  error,
   files: filesProp,
   defaultFiles = [],
   onChange,
   maxSize,
+  onReject,
   name,
   className,
   ...rest
@@ -49,13 +83,44 @@ export function FileUpload({
   const [files, setFiles] = useControllableState({ value: filesProp, defaultValue: defaultFiles, onChange });
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const errorId = useId();
+  const [refused, setRefused] = useState<FileRejection[]>([]);
   const [dragging, setDragging] = useState(false);
 
   const handleFiles = (fileList: FileList | null) => {
     if (!fileList) return;
-    const picked = Array.from(fileList).filter((f) => maxSize === undefined || f.size <= maxSize);
-    setFiles(multiple ? [...files, ...picked] : picked.slice(0, 1));
+    const rejected: FileRejection[] = [];
+    const picked: File[] = [];
+    for (const file of Array.from(fileList)) {
+      if (!accepts(accept, file)) rejected.push({ file, reason: 'type' });
+      else if (maxSize !== undefined && file.size > maxSize) rejected.push({ file, reason: 'size' });
+      else picked.push(file);
+    }
+    setRefused(rejected);
+    if (rejected.length) onReject?.(rejected);
+    if (picked.length) setFiles(multiple ? [...files, ...picked] : picked.slice(0, 1));
   };
+
+  // The native input only knows the last pick. Give it the list on screen, so a form submits that
+  // and choosing a removed or refused file again counts as a change.
+  const sync = () => {
+    if (!inputRef.current) return;
+    const data = new DataTransfer();
+    for (const f of files) data.items.add(f);
+    try {
+      inputRef.current.files = data.files;
+    } catch {
+      // user-event's `upload()` replaces `files` with a getter; tests still see `onChange`.
+    }
+  };
+  const syncRef = useRef(sync);
+  syncRef.current = sync;
+  useLayoutEffect(() => syncRef.current(), [files]);
+
+  const refusedText = refused
+    .map(({ file, reason }) => (reason === 'size' ? `${file.name} is larger than ${formatBytes(maxSize ?? 0)}.` : `${file.name} is not an accepted type.`))
+    .join(' ');
+  const message = error || refusedText;
 
   const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
@@ -65,7 +130,7 @@ export function FileUpload({
   };
 
   return (
-    <div {...rest} className={cx(styles.host, className)}>
+    <div {...rest} data-slot="file-upload" className={cx(styles.host, className)}>
       {/*
         A <label>, not a role="button" div. The previous structure nested a focusable file
         input inside an interactive control, which is invalid (axe `nested-interactive`), and
@@ -75,7 +140,8 @@ export function FileUpload({
         no aria-label needed. Focus is drawn on the dropzone via :focus-within.
       */}
       <label
-        className={cx(styles.dropzone, dragging && styles.dragging, disabled && styles.disabled)}
+        data-slot={slot('file-upload', 'dropzone')}
+        className={cx(styles.dropzone, !!message && styles.invalid, dragging && styles.dragging, disabled && styles.disabled)}
         onDragOver={(e) => {
           e.preventDefault();
           if (!disabled) setDragging(true);
@@ -93,6 +159,9 @@ export function FileUpload({
         {helpText && <span className={styles.helpText}>{helpText}</span>}
         <input
           ref={inputRef}
+          data-slot={slot('file-upload', 'input')}
+          aria-describedby={message ? errorId : undefined}
+          aria-invalid={message ? true : undefined}
           id={inputId}
           className={styles.hiddenInput}
           type="file"
@@ -100,14 +169,22 @@ export function FileUpload({
           accept={accept}
           multiple={multiple}
           disabled={disabled}
-          onChange={(e) => handleFiles(e.target.files)}
+          onChange={(e) => {
+            handleFiles(e.target.files);
+            // Also when the list didn't change: the native input now holds the refused file.
+            requestAnimationFrame(() => syncRef.current());
+          }}
         />
       </label>
 
+      <div id={errorId} role="alert" data-slot={slot('file-upload', 'error')} className={styles.error}>
+        {message}
+      </div>
+
       {files.length > 0 && (
-        <ul className={styles.fileList}>
+        <ul data-slot={slot('file-upload', 'list')} className={styles.fileList}>
           {files.map((file, index) => (
-            <li key={`${file.name}-${index}`} className={styles.fileItem}>
+            <li key={`${file.name}-${index}`} data-slot={slot('file-upload', 'item')} className={styles.fileItem}>
               <span className={styles.fileName}>{file.name}</span>
               <span className={styles.fileSize}>{formatBytes(file.size)}</span>
               <button

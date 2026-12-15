@@ -29,6 +29,7 @@ export interface LinkProviderProps {
    * `(href, end) => matchHref(pathname, href, end)` with the router's pathname.
    */
   isActive?: IsLinkActive;
+  /** The app. */
   children?: ReactNode;
 }
 

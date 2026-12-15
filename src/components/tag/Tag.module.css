@@ -40,7 +40,6 @@
   }
   .remove:focus-visible {
     opacity: 1;
-    outline: 2px solid var(--ygg-input-focus-ring-color);
   }
   .removeIcon {
     width: 0.875em;

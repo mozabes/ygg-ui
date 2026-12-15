@@ -7,7 +7,9 @@ export type ContainerSize = 'xSmall' | 'small' | 'medium' | 'large' | 'xLarge' |
 export type ContainerProps = PropsOf<
   'div',
   {
+    /** Widest it gets. */
     size?: ContainerSize;
+    /** Centre it in the space it has. */
     centered?: boolean;
     /** Side gutters (default on). Turn off to cap a reading width inside an already padded page. */
     gutter?: boolean;

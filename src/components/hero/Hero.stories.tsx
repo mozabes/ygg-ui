@@ -22,7 +22,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent('Small files in');
-    expect(canvas.getByRole('button', { name: 'Learn how it works' })).toBeInTheDocument();
+    expect(canvas.getByRole('link', { name: 'Learn how it works' })).toBeInTheDocument();
   },
 };
 export const Centered: Story = { args: { ...Default.args, align: 'center' } };

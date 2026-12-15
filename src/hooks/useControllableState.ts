@@ -19,14 +19,19 @@ export function useControllableState<T>({ value, defaultValue, onChange }: Optio
   const current = isControlled ? value : internal;
 
   // Read the latest value and callback from refs so `setValue` can stay stable.
-  const latest = useRef({ current, isControlled, onChange });
-  latest.current = { current, isControlled, onChange };
+  const latest = useRef({ current, rendered: current, isControlled, onChange });
+  latest.current = { current, rendered: current, isControlled, onChange };
 
   const setValue = useCallback((next: T | ((prev: T) => T)) => {
-    const { current: prev, isControlled: controlled, onChange: cb } = latest.current;
+    const state = latest.current;
+    const { current: prev, isControlled: controlled, onChange: cb } = state;
     const resolved = typeof next === 'function' ? (next as (prev: T) => T)(prev) : next;
     if (Object.is(resolved, prev)) return;
+    // A second update in the same handler builds on this one, before any re-render.
+    state.current = resolved;
     if (!controlled) setInternal(resolved);
+    // The owner may ignore the change; then nothing re-renders and the rendered value still stands.
+    else queueMicrotask(() => { state.current = state.rendered; });
     cb?.(resolved);
   }, []);
 

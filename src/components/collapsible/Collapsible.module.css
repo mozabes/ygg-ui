@@ -2,7 +2,7 @@
   .collapsible {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--ygg-transition-medium) ease;
+    transition: grid-template-rows var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
 
   .inner {

@@ -19,10 +19,10 @@
     border-color: transparent;
     background-color: transparent;
     transition:
-      background-color var(--ygg-transition-fast) ease,
-      color var(--ygg-transition-fast) ease,
-      border-color var(--ygg-transition-fast) ease,
-      box-shadow var(--ygg-transition-fast) ease;
+      background-color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      border-color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      box-shadow var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .spinner {
@@ -80,29 +80,29 @@
   }
 
   .small {
-    height: var(--ygg-input-height-small);
+    height: calc(var(--ygg-input-height-small) * var(--ygg-density, 1));
     font-size: var(--ygg-input-font-size-small);
     padding: 0 var(--ygg-spacing-small);
   }
   .medium {
-    height: var(--ygg-input-height-medium);
+    height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     font-size: var(--ygg-input-font-size-medium);
     padding: 0 var(--ygg-spacing-medium);
   }
   .large {
-    height: var(--ygg-input-height-large);
+    height: calc(var(--ygg-input-height-large) * var(--ygg-density, 1));
     font-size: var(--ygg-input-font-size-large);
     padding: 0 var(--ygg-spacing-large);
   }
 
   .circleSmall {
-    width: var(--ygg-input-height-small);
+    width: calc(var(--ygg-input-height-small) * var(--ygg-density, 1));
   }
   .circleMedium {
-    width: var(--ygg-input-height-medium);
+    width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
   }
   .circleLarge {
-    width: var(--ygg-input-height-large);
+    width: calc(var(--ygg-input-height-large) * var(--ygg-density, 1));
   }
 }
 
@@ -233,8 +233,13 @@
 @layer ygg.state {
   /* In the state layer so it wins over a variant's resting shadow, and composes with it. */
   .button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color), var(--ygg-filled-shadow, 0 0 #0000);
+    box-shadow: inset 0 0 0 100vmax var(--ygg-focus-wash);
+  }
+  /* A fill has its own darker step, with a label known to be readable on it. */
+  .filled:focus-visible {
+    background: var(--ygg-filled-bg-active);
+    background-origin: border-box;
+    box-shadow: var(--ygg-filled-shadow, none);
   }
 
   /* 0.6, not 0.5: the outline tier now has a real background, and axe composites both the

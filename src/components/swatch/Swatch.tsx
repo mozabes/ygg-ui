@@ -5,7 +5,10 @@ import styles from './Swatch.module.css';
 
 export type { Hue };
 
-export type SwatchProps = PropsOf<'span', { hue: Hue }>;
+export type SwatchProps = PropsOf<'span', {
+  /** The colour. */
+  hue: Hue;
+}>;
 
 /** A small square of one spectrum hue: a legend key, or a marker beside a name. Decorative. */
 export function Swatch({ hue, className, ...rest }: SwatchProps) {

@@ -21,7 +21,7 @@ export const Default: Story = {
       { value: 'about', label: 'About' },
     ],
     children: (value: string) => (
-      <div style={{ color: 'var(--ygg-color-neutral-300)' }}>
+      <div style={{ color: 'var(--ygg-text-muted)' }}>
         Content for: {value}
       </div>
     ),
@@ -54,7 +54,7 @@ export const WithDisabled: Story = {
       { value: 'tab3', label: 'Another' },
     ],
     children: (value: string) => (
-      <div style={{ color: 'var(--ygg-color-neutral-300)' }}>
+      <div style={{ color: 'var(--ygg-text-muted)' }}>
         Selected: {value}
       </div>
     ),
@@ -75,7 +75,7 @@ export const Controlled: Story = {
         onChange={setValue}
       >
         {(v) => (
-          <div style={{ color: 'var(--ygg-color-neutral-300)' }}>
+          <div style={{ color: 'var(--ygg-text-muted)' }}>
             {v === 'profile' && 'Your profile information.'}
             {v === 'settings' && 'Application settings.'}
             {v === 'billing' && 'Billing and payment details.'}

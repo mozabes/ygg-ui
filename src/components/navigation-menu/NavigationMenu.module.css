@@ -18,7 +18,7 @@
     align-items: center;
     border: none;
     background: transparent;
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-text-muted);
     font-family: inherit;
     font-size: var(--ygg-font-size-medium);
     cursor: pointer;
@@ -27,5 +27,15 @@
 
   .trigger:hover {
     color: var(--ygg-text-strong);
+  }
+
+  .linkLabel,
+  .description {
+    display: block;
+  }
+  .description {
+    margin-top: 0.125rem;
+    font-size: var(--ygg-font-size-x-small);
+    color: var(--ygg-text-muted);
   }
 }

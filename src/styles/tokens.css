@@ -245,6 +245,8 @@
   --ygg-transition-medium: 250ms;
   --ygg-transition-fast: 150ms;
   --ygg-transition-x-fast: 50ms;
+  --ygg-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ygg-focus-wash: color-mix(in srgb, currentColor 14%, transparent);
   --ygg-z-index-drawer: 700;
   --ygg-z-index-dialog: 800;
   --ygg-z-index-dropdown: 900;
@@ -259,8 +261,8 @@
   --ygg-input-font-size-small: 0.875rem;
   --ygg-input-font-size-medium: 1rem;
   --ygg-input-font-size-large: 1.25rem;
-  --ygg-input-border-radius-small: 0.25rem;
-  --ygg-input-border-radius-medium: 0.25rem;
-  --ygg-input-border-radius-large: 0.25rem;
+  --ygg-input-border-radius-small: var(--ygg-border-radius-medium);
+  --ygg-input-border-radius-medium: var(--ygg-border-radius-medium);
+  --ygg-input-border-radius-large: var(--ygg-border-radius-medium);
   --ygg-input-border-width: 1px;
 }

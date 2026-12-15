@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import { Combobox } from './Combobox';
 
 const fruits = [
@@ -83,7 +84,7 @@ export const TestInteractive: Story = {
         <div
           style={{
             fontSize: '0.875rem',
-            color: 'var(--ygg-color-neutral-300, hsl(240 5% 65%))',
+            color: 'var(--ygg-text-muted)',
           }}
         >
           {selected
@@ -96,3 +97,68 @@ export const TestInteractive: Story = {
 };
 
 export const Interactive: Story = { ...TestInteractive, name: undefined, play: undefined };
+
+export const TestReopensAndSubmits: Story = {
+  name: 'Test: Clicking reopens it, and the form gets the value',
+  render: () => (
+    <form>
+      <Combobox label="Fruit" name="fruit" options={fruits} />
+    </form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('combobox');
+    await userEvent.click(input);
+    await userEvent.type(input, 'dragon');
+    await userEvent.keyboard('{Enter}');
+    await expect(input).toHaveValue('Dragon Fruit');
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await expect(new FormData(canvasElement.querySelector('form')!).get('fruit')).toBe('dragon-fruit');
+    // Still focused: a click has to open it all the same, on the text or the chevron.
+    await userEvent.click(input);
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    const chevron = canvasElement.querySelector('[data-slot="combobox-icon"]')!;
+    await userEvent.click(chevron);
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(chevron);
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Escape}');
+  },
+};
+
+const cities = ['Lima', 'Lisbon', 'London', 'Lyon', 'Oslo'].map((label) => ({ value: label.toLowerCase(), label }));
+
+/** Options from a server: fetch in `onQueryChange`, turn the built-in filter off, and show `loading` meanwhile. */
+export const FromServer: Story = {
+  render: () => {
+    const [options, setOptions] = useState<typeof cities>([]);
+    const [loading, setLoading] = useState(false);
+    const [city, setCity] = useState('');
+    const latest = useRef(0);
+    const search = (q: string) => {
+      const call = ++latest.current;
+      setLoading(true);
+      setTimeout(() => {
+        if (call !== latest.current) return;
+        setOptions(cities.filter((c) => c.label.toLowerCase().startsWith(q.toLowerCase())));
+        setLoading(false);
+      }, 30);
+    };
+    return <Combobox label="City" options={options} filter={false} loading={loading} onQueryChange={search} value={city} onChange={setCity} emptyText="Type a city" />;
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('combobox');
+    await userEvent.click(input);
+    await userEvent.type(input, 'lon');
+    await expect(canvas.getByText('Loading…')).toBeInTheDocument();
+    await userEvent.click(await canvas.findByRole('option', { name: 'London' }));
+    await expect(input).toHaveValue('London');
+    // The next results don't hold London; the field still does.
+    await userEvent.clear(input);
+    await userEvent.type(input, 'os');
+    await canvas.findByRole('option', { name: 'Oslo' });
+    await userEvent.keyboard('{Escape}');
+    await expect(input).toHaveValue('London');
+  },
+};

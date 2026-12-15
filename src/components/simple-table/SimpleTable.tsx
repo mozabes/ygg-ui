@@ -6,10 +6,13 @@ import styles from './SimpleTable.module.css';
 export type SimpleTableProps = PropsOf<
   'table',
   {
+    /** Row height. */
     density?: 'compact' | 'normal' | 'relaxed';
+    /** Shade every other row. */
     striped?: boolean;
     /** Frame the whole table with a border. */
     bordered?: boolean;
+    /** Title of the table, read out with it. */
     caption?: React.ReactNode;
     /** The header row: a tinted `band` (default), or plain labels over a heavy `rule` (a printed table). */
     header?: 'band' | 'rule';

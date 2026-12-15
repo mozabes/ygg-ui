@@ -29,7 +29,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <ColorPicker value={color} onChange={setColor} label="Pick a color" />
-        <div style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-color-neutral-200, hsl(240 5% 84%))' }}>
+        <div style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-body-color)' }}>
           Selected: <strong>{color}</strong>
         </div>
       </div>

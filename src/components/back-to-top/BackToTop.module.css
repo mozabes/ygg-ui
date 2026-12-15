@@ -3,8 +3,8 @@
     position: fixed;
     inset-inline-end: var(--ygg-spacing-large);
     bottom: var(--ygg-spacing-large);
-    width: var(--ygg-input-height-medium);
-    height: var(--ygg-input-height-medium);
+    width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
+    height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     border-radius: var(--ygg-border-radius-circle);
     border: 1px solid var(--ygg-panel-border-color);
     background-color: var(--ygg-panel-background-color);
@@ -17,8 +17,8 @@
     transform: translateY(0.5rem);
     pointer-events: none;
     transition:
-      opacity var(--ygg-transition-fast) ease,
-      transform var(--ygg-transition-fast) ease;
+      opacity var(--ygg-transition-fast) var(--ygg-easing-standard),
+      transform var(--ygg-transition-fast) var(--ygg-easing-standard);
     z-index: var(--ygg-z-index-dropdown, 900);
   }
 

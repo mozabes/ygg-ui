@@ -45,7 +45,7 @@ export const Closable: Story = {
           This alert can be dismissed.
         </Alert>
         {!open && (
-          <button onClick={() => setOpen(true)} style={{ marginTop: '1rem', color: 'white' }}>
+          <button onClick={() => setOpen(true)} style={{ marginTop: '1rem' }}>
             Show again
           </button>
         )}

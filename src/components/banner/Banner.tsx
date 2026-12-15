@@ -5,7 +5,14 @@ import { CloseIcon } from '../../internal/icons';
 import styles from './Banner.module.css';
 
 export type BannerVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
-export type BannerProps = PropsOf<'div', { variant?: BannerVariant; actions?: ReactNode; onDismiss?: () => void }>;
+export type BannerProps = PropsOf<'div', {
+  /** Colour, by meaning. */
+  variant?: BannerVariant;
+  /** Buttons or links at the end. */
+  actions?: ReactNode;
+  /** Adds a dismiss button that calls this. Stop rendering the banner to hide it. */
+  onDismiss?: () => void;
+}>;
 
 /** Full-width message bar, typically pinned to the top of a page or section. */
 export function Banner({ variant = 'primary', actions, onDismiss, children, className, ...rest }: BannerProps) {

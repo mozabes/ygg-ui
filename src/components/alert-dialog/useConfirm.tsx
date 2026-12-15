@@ -36,6 +36,6 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
  */
 export function useConfirm(): ConfirmFn {
   const ask = useContext(ConfirmContext);
-  if (!ask) throw new Error('useConfirm needs a <ConfirmProvider> above it');
+  if (!ask) throw new Error('ygg-ui useConfirm: no <ConfirmProvider> above this component. Wrap the app in <ConfirmProvider>…</ConfirmProvider> once, at the root. (npx ygg-ui docs ConfirmProvider)');
   return ask;
 }

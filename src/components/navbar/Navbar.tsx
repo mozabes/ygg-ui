@@ -10,8 +10,11 @@ import styles from './Navbar.module.css';
 export type NavbarProps = PropsOf<
   'header',
   {
+    /** Logo or name, at the start. */
     brand?: ReactNode;
+    /** Buttons or an account menu, at the end. */
     actions?: ReactNode;
+    /** Stay at the top while the page scrolls. */
     sticky?: boolean;
     /**
      * Keep the bar's background full width but align its content to a `Container` of this size

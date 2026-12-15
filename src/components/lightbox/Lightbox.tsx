@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../../internal/icons';
 import { useModal } from '../../internal/overlay';
+import { useHostedToasts } from '../../internal/toastHost';
 import overlay from '../../internal/overlay.module.css';
 import styles from './Lightbox.module.css';
 
@@ -15,9 +16,11 @@ export interface LightboxItem {
 }
 
 export type LightboxProps = {
+  /** What it pages through. */
   items: LightboxItem[];
   /** Index of the item shown; `null` closes it. */
   index: number | null;
+  /** Fires with the next index, or `null` to close. */
   onIndexChange: (index: number | null) => void;
   /** Wrap from last to first. */
   loop?: boolean;
@@ -28,6 +31,7 @@ export type LightboxProps = {
 export function Lightbox({ items, index, onIndexChange, loop = true, className }: LightboxProps) {
   const open = index !== null && index >= 0 && index < items.length;
   const { dialogProps } = useModal({ open, onClose: () => onIndexChange(null) });
+  const toasts = useHostedToasts(open);
   const go = (delta: number) => {
     if (index === null) return;
     const next = index + delta;
@@ -48,7 +52,7 @@ export function Lightbox({ items, index, onIndexChange, loop = true, className }
 
   const item = open ? items[index] : undefined;
   return (
-    <dialog {...dialogProps} aria-label="Media viewer" className={cx(overlay.modal, styles.lightbox, className)}>
+    <dialog {...dialogProps} data-slot="lightbox" aria-label="Media viewer" className={cx(overlay.modal, styles.lightbox, className)}>
       {item && (
         <div className={styles.stage} onClick={(e) => e.target === e.currentTarget && onIndexChange(null)}>
           {item.type === 'video' ? (
@@ -56,7 +60,7 @@ export function Lightbox({ items, index, onIndexChange, loop = true, className }
           ) : (
             <img key={item.src} className={styles.media} src={item.src} alt={item.alt ?? ''} />
           )}
-          {item.caption && <p className={styles.caption}>{item.caption}</p>}
+          {item.caption && <p data-slot="lightbox-caption" className={styles.caption}>{item.caption}</p>}
           <span className={styles.counter}>
             {(index ?? 0) + 1} / {items.length}
           </span>
@@ -75,6 +79,7 @@ export function Lightbox({ items, index, onIndexChange, loop = true, className }
           )}
         </div>
       )}
+      {toasts}
     </dialog>
   );
 }

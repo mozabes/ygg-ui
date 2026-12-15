@@ -120,3 +120,12 @@ export const Controlled: Story = {
     );
   },
 };
+
+export const TestRef: StoryObj = {
+  name: 'Test: ref reaches the element that takes the props',
+  render: () => <Dropdown trigger={<Button>Open</Button>} ref={(el) => { el?.setAttribute('data-ref', 'yes'); }} data-testid="panel"><Menu><MenuItem label="One" /></Menu></Dropdown>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
+  },
+};

@@ -10,6 +10,7 @@ export type SelectSize = ControlSize;
 export type SelectProps = PropsOf<
   'select',
   FieldProps & {
+    /** Height and text size. */
     size?: SelectSize;
     /** Disabled first option shown while nothing is chosen. */
     placeholder?: string;
@@ -49,9 +50,9 @@ export function Select({
   'aria-invalid': invalid,
   ...rest
 }: SelectProps) {
-  const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
+  const ids = useFieldIds({ id, name: rest.name, helpText, error, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   return (
-    <FieldShell {...ids} slotName="select" label={label} required={required} error={error} disabled={disabled} className={cx(inline && styles.inline, className)} style={style}>
+    <FieldShell {...ids} slotName="select" label={label} required={required} disabled={disabled} className={cx(inline && styles.inline, className)} style={style}>
       <div data-slot={slot('select', 'control')} className={cx(f.control, f[size], styles.control, styles[size], variant === 'button' && styles.button)}>
         <select
           {...rest}

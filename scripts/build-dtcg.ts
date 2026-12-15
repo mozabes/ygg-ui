@@ -85,6 +85,18 @@ function duration(raw: string): Json | null {
   return { $value: { value: Number(m[1]), unit: m[2] } };
 }
 
+/** CSS `box-shadow` layers -> DTCG shadow objects. Lengths are always written x, y, blur, spread. */
+function shadow(raw: string, path: string): Json {
+  // Split on the commas between layers, not the ones inside a colour.
+  const layers = raw.split(/,(?![^(]*\))/).map((layer) => {
+    const color = /(?:hsl|rgb|oklch)a?\([^)]*\)|#[0-9a-f]+/i.exec(layer)![0];
+    const px = layer.replace(color, '').trim().split(/\s+/).map((v) => ({ value: parseFloat(v), unit: 'px' }));
+    const zero = { value: 0, unit: 'px' };
+    return { color: hex(color, path), offsetX: px[0], offsetY: px[1], blur: px[2] ?? zero, spread: px[3] ?? zero };
+  });
+  return { $value: layers.length === 1 ? layers[0] : layers };
+}
+
 const group = ($type: string, tokens: Json): Json => ({ $type, ...tokens });
 
 function ramp(r: Record<string, string>, path: string): Json {
@@ -131,6 +143,9 @@ const base: Json = {
       .map(([k, v]) => [k, duration(v)])
       .filter(([, v]) => v !== null) as [string, Json][],
   )),
+  easing: group('cubicBezier', Object.fromEntries(
+    Object.entries(scales.easing).map(([k, v]) => [k, { $value: v.match(/-?[\d.]+/g)!.map(Number) }]),
+  )),
   zIndex: group('number', Object.fromEntries(
     Object.entries(scales.zIndex).map(([k, v]) => [k, { $value: Number(v) }]),
   )),
@@ -169,7 +184,23 @@ function themeFile(t: ThemeSource): Json {
           border: { $value: hex(tint.border, `tint.${role}.border`) },
         }]),
       ),
+      panel: {
+        background: { $value: hex(t.panel.backgroundColor, 'panel.background') },
+        border: { $value: hex(t.panel.borderColor, 'panel.border') },
+      },
+      input: Object.fromEntries(Object.entries(t.inputColor).map(([k, v]) => [k, { $value: hex(v, `input.${k}`) }])),
+      // Aliases, as in the CSS: a ramp edit reaches the filled controls.
+      fill: Object.fromEntries(
+        (['primary', 'success', 'warning', 'danger'] as const).map((role) => [
+          role,
+          Object.fromEntries(Object.entries(t.fillByRole?.[role] ?? t.fill).map(([state, step]) => [state, { $value: `{color.${role}.${step}}` }])),
+        ]),
+      ),
+      spectrum: Object.fromEntries(Object.entries(t.spectrum).map(([k, v]) => [k, { $value: hex(v, `spectrum.${k}`) }])),
+      solid: Object.fromEntries(Object.entries(t.solid).map(([k, v]) => [k, { $value: hex(v, `solid.${k}`) }])),
     }),
+    shadow: group('shadow', Object.fromEntries(Object.entries(t.shadow).map(([k, v]) => [k, shadow(v, `shadow.${k}`)]))),
+    panelBorderWidth: group('dimension', { default: dimension(t.panel.borderWidth) }),
   };
 }
 

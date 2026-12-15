@@ -13,14 +13,20 @@ export interface TimelineItem {
   variant?: 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
 }
 
-export type TimelineProps = PropsOf<'ol', { items: TimelineItem[] }>;
+export type TimelineProps = PropsOf<
+  'ol',
+  {
+    /** The events, in the order shown. */
+    items: TimelineItem[];
+  }
+>;
 
 /** A vertical sequence of events. */
 export function Timeline({ items, className, ...rest }: TimelineProps) {
   return (
-    <ol {...rest} className={cx(styles.timeline, className)}>
+    <ol data-slot="timeline" {...rest} className={cx(styles.timeline, className)}>
       {items.map((item, i) => (
-        <li key={i} className={cx(styles.item, styles[item.variant ?? 'neutral'])}>
+        <li key={i} data-slot="timeline-item" className={cx(styles.item, styles[item.variant ?? 'neutral'])}>
           <span className={cx(styles.marker, item.icon !== undefined && styles.iconMarker)} aria-hidden="true">
             {item.icon}
           </span>

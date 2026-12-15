@@ -17,6 +17,7 @@ export interface ToggleGroupOption {
 }
 
 type Base = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'> & {
+  /** The buttons, in order. */
   options: ToggleGroupOption[];
   size?: ToggleGroupSize;
   /** Stretch the options to fill the row, equal widths. */
@@ -24,8 +25,26 @@ type Base = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'> & {
 };
 
 export type ToggleGroupProps =
-  | (Base & { type?: 'single'; value?: string; defaultValue?: string; onChange?: (value: string) => void })
-  | (Base & { type: 'multiple'; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void });
+  | (Base & {
+    /** One choice, or any number of them. */
+    type?: 'single';
+    /** What is pressed (controlled). Use with `onChange`. */
+    value?: string;
+    /** What is pressed at the start, uncontrolled. */
+    defaultValue?: string;
+    /** Fires with what is pressed now. */
+    onChange?: (value: string) => void;
+  })
+  | (Base & {
+    /** One choice, or any number of them. */
+    type: 'multiple';
+    /** What is pressed (controlled). Use with `onChange`. */
+    value?: string[];
+    /** What is pressed at the start, uncontrolled. */
+    defaultValue?: string[];
+    /** Fires with what is pressed now. */
+    onChange?: (value: string[]) => void;
+  });
 
 /**
  * Segmented control: `single` acts like radios, `multiple` like checkboxes. Arrow keys move. In

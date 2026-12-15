@@ -21,9 +21,9 @@ type Story = StoryObj<typeof ContextMenu>;
 
 const triggerAreaStyles: React.CSSProperties = {
   padding: '4rem 2rem',
-  border: '2px dashed hsl(240 5% 26%)',
+  border: '2px dashed var(--ygg-input-border-color)',
   borderRadius: '0.25rem',
-  color: 'hsl(240 5% 65%)',
+  color: 'var(--ygg-text-muted)',
   textAlign: 'center',
   userSelect: 'none',
 };

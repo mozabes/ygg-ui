@@ -56,14 +56,10 @@
     cursor: pointer;
     border-radius: var(--ygg-border-radius-medium);
     -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--ygg-transition-fast) ease;
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .pressable:hover {
     background-color: var(--ygg-surface-raised-color);
-  }
-  .pressable:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
 
   .divided > .item + .item {

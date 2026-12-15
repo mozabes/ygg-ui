@@ -23,13 +23,13 @@
     border-inline-end: 2px solid transparent;
     margin-inline-end: calc(-1 * var(--ygg-spacing-medium) - 2px);
     background: transparent;
-    color: var(--ygg-color-neutral-300);
+    color: var(--ygg-text-muted);
     font-family: inherit;
     font-size: var(--ygg-input-font-size-medium);
     font-weight: var(--ygg-font-weight-semibold);
     cursor: pointer;
     border-radius: var(--ygg-border-radius-small) 0 0 var(--ygg-border-radius-small);
-    transition: color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
+    transition: color var(--ygg-transition-fast) var(--ygg-easing-standard), border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .tab:not(:disabled):hover {

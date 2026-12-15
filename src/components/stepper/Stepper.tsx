@@ -7,17 +7,22 @@ import styles from './Stepper.module.css';
 
 export interface StepperStep {
   label: ReactNode;
+  /** A smaller line under the label. */
   description?: ReactNode;
 }
 
 export type StepperProps = PropsOf<
   'ol',
   {
+    /** The steps, in order. */
     steps: StepperStep[];
     /** Index of the current step (controlled). */
     current?: number;
+    /** Step at the start (0-based), uncontrolled. */
     defaultCurrent?: number;
+    /** Fires with the index of the step pressed. */
     onChange?: (index: number) => void;
+    /** In a row, or stacked. */
     orientation?: 'horizontal' | 'vertical';
     /** Let steps be clicked. Default: only completed steps. */
     clickable?: 'all' | 'completed' | 'none';

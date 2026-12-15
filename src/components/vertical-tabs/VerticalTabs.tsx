@@ -13,22 +13,31 @@ export interface VerticalTabItem {
 }
 
 export type VerticalTabsProps = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'> & {
+  /** The tabs, each with the panel it shows. */
   items: VerticalTabItem[];
+  /** The open tab (controlled). Use with `onChange`. */
   value?: string;
+  /** The tab open at the start. Default: the first that isn't disabled. */
   defaultValue?: string;
+  /** Fires with the tab's `value`. */
   onChange?: (value: string) => void;
 };
 
-/** Tabs down the side. Up/Down move and select, Home/End jump to the ends. */
-export function VerticalTabs({ items, value, defaultValue = items[0]?.value ?? '', onChange, className, ...rest }: VerticalTabsProps) {
+/**
+ * Tabs down the side. Up/Down move and select, Home/End jump to the ends.
+ *
+ * Parts, for styling: `vertical-tabs-list`, `vertical-tabs-tab`, `vertical-tabs-panel`.
+ */
+export function VerticalTabs({ items, value, defaultValue = items.find((i) => !i.disabled)?.value ?? '', onChange, className, ...rest }: VerticalTabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange });
   const id = useId();
   const roving = useRovingFocus({ itemSelector: '[role="tab"]', orientation: 'vertical', rovingTabIndex: true });
   const active = items.find((i) => i.value === current);
   return (
-    <div {...rest} className={cx(styles.host, className)}>
+    <div data-slot="vertical-tabs" {...rest} className={cx(styles.host, className)}>
       <div
         role="tablist"
+        data-slot="vertical-tabs-list"
         aria-orientation="vertical"
         className={styles.tabList}
         onKeyDown={(e) => {
@@ -43,6 +52,8 @@ export function VerticalTabs({ items, value, defaultValue = items[0]?.value ?? '
             id={`${id}-${item.value}`}
             type="button"
             role="tab"
+            data-slot="vertical-tabs-tab"
+            aria-controls={item.value === current ? `${id}-panel` : undefined}
             data-value={item.value}
             tabIndex={item.value === current ? 0 : -1}
             className={cx(styles.tab, item.value === current && styles.active)}
@@ -54,7 +65,7 @@ export function VerticalTabs({ items, value, defaultValue = items[0]?.value ?? '
           </button>
         ))}
       </div>
-      <div className={styles.panel} role="tabpanel" aria-labelledby={`${id}-${current}`}>
+      <div id={`${id}-panel`} data-slot="vertical-tabs-panel" className={styles.panel} role="tabpanel" aria-labelledby={`${id}-${current}`}>
         {active?.panel}
       </div>
     </div>

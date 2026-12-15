@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const textColor = 'var(--ygg-color-neutral-50, #f5f5f5)';
-const mutedColor = 'var(--ygg-color-neutral-400, #777)';
+const textColor = 'var(--ygg-text-strong)';
+const mutedColor = 'var(--ygg-text-muted)';
 const mono = 'var(--ygg-font-mono, monospace)';
 const sans = 'var(--ygg-font-sans)';
 
@@ -33,7 +33,7 @@ export const Elevations: Story = {
               style={{
                 width: 120,
                 height: 80,
-                backgroundColor: 'var(--ygg-color-neutral-800, hsl(240 4% 16%))',
+                backgroundColor: 'var(--ygg-surface-raised-color)',
                 borderRadius: 'var(--ygg-border-radius-medium, 0.25rem)',
                 boxShadow: `var(${name})`,
               }}

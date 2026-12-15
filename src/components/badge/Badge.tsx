@@ -7,7 +7,9 @@ export type BadgeVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutr
 export type BadgeProps = PropsOf<
   'span',
   {
+    /** Colour, by meaning. */
     variant?: BadgeVariant;
+    /** Fully rounded ends. */
     pill?: boolean;
   }
 >;

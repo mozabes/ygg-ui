@@ -8,6 +8,7 @@ export type { NavItem };
 export type TabBarProps = PropsOf<
   'nav',
   {
+    /** The destinations, in order. Five at most fit a phone. */
     items: NavItem[];
     /**
      * `sticky` (default) pins it to the bottom of its scrolling ancestor, so it works as the

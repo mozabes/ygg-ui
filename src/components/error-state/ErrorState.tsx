@@ -3,12 +3,22 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import styles from './ErrorState.module.css';
 
-export type ErrorStateProps = PropsOf<'div', { icon?: ReactNode; title: ReactNode; description?: ReactNode }>;
+export type ErrorStateProps = PropsOf<
+  'div',
+  {
+    /** Replaces the default exclamation mark. */
+    icon?: ReactNode;
+    /** What went wrong, in a few words. */
+    title: ReactNode;
+    /** What to do about it. */
+    description?: ReactNode;
+  }
+>;
 
 /** EmptyState's danger-toned sibling, for load/request failures. `children` are the actions. */
 export function ErrorState({ icon, title, description, children, className, ...rest }: ErrorStateProps) {
   return (
-    <div role="alert" {...rest} className={cx(styles.host, className)}>
+    <div role="alert" data-slot="error-state" {...rest} className={cx(styles.host, className)}>
       <div className={styles.icon} aria-hidden="true">
         {icon ?? (
           <svg viewBox="0 0 24 24" className={styles.defaultIcon} aria-hidden="true">

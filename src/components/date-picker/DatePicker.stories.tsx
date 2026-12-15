@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import { DatePicker, DateRangePicker } from './DatePicker';
 
 const meta: Meta<typeof DatePicker> = {
@@ -68,7 +69,7 @@ export const TestControlled: Story = {
           onChange={setDate}
           placeholder="Pick a date"
         />
-        <div style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-color-neutral-200, hsl(240 5% 84%))' }}>
+        <div style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-body-color)' }}>
           Selected: <strong>{date || 'none'}</strong>
         </div>
       </div>
@@ -80,4 +81,59 @@ export const Controlled: Story = { ...TestControlled, name: undefined, play: und
 
 export const DateRange: StoryObj<typeof DateRangePicker> = {
   render: () => <DateRangePicker label="Trip" />,
+};
+
+export const TestProps: StoryObj = {
+  name: 'Test: ref and native props reach the button',
+  render: () => <DatePicker label="Day" defaultValue="2026-03-10" locale="en-US" data-testid="day" ref={(el) => { el?.setAttribute('data-ref', el.tagName); }} />,
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByTestId('day');
+    await expect(button).toHaveAttribute('data-ref', 'BUTTON');
+    await expect(button).toHaveTextContent('Mar 10, 2026');
+  },
+};
+
+/** The header's menus jump to any month and year. `clearable` adds a button that empties it. */
+export const JumpAndClear: StoryObj = {
+  render: () => <DatePicker label="Founded" defaultValue="2026-03-10" locale="en-US" clearable />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Founded' }));
+    await userEvent.selectOptions(await canvas.findByRole('combobox', { name: 'Year' }), '1988');
+    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Month' }), 'June');
+    await userEvent.click(canvasElement.querySelector('[data-date="1988-06-15"]')!);
+    const button = canvas.getByRole('button', { name: 'Founded' });
+    await expect(button).toHaveTextContent('Jun 15, 1988');
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
+    await expect(button).toHaveTextContent('Select a date');
+  },
+};
+
+/** For a date people know, such as a birthday. */
+export const Editable: StoryObj = {
+  render: () => (
+    <form>
+      <DatePicker label="Birthday" name="born" editable max="2026-12-31" locale="en-US" />
+    </form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('textbox', { name: 'Birthday' });
+    const born = () => new FormData(canvasElement.querySelector('form')!).get('born');
+    for (const [typed, iso] of [['3/10/1990', '1990-03-10'], ['11 feb 1991', '1991-02-11'], ['1992-01-05', '1992-01-05'], ['Jul 4, 93', '2093-07-04']] as const) {
+      await userEvent.clear(input);
+      await userEvent.type(input, typed);
+      await userEvent.tab();
+      if (iso <= '2026-12-31') await expect(born()).toBe(iso);
+      else await expect(input).toHaveAccessibleDescription(/can’t be chosen/);
+    }
+    await userEvent.clear(input);
+    await userEvent.type(input, '31/31/2020');
+    await userEvent.tab();
+    await expect(input).toHaveAccessibleDescription('“31/31/2020” is not a date');
+    await expect(input).toHaveValue('31/31/2020');
+    await userEvent.clear(input);
+    await userEvent.tab();
+    await expect(born()).toBe('');
+  },
 };

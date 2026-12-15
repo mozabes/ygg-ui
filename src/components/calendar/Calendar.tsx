@@ -12,8 +12,11 @@ export interface DateRange {
 }
 
 interface CommonProps {
+  /** First day that can be chosen. */
   min?: ISODate;
+  /** Last day that can be chosen. */
   max?: ISODate;
+  /** Return true for days that can't be chosen. */
   isDateDisabled?: (date: ISODate) => boolean;
   /** 0 = Sunday … 6 = Saturday. */
   weekStartsOn?: number;
@@ -27,19 +30,29 @@ interface CommonProps {
   dayLabel?: (date: ISODate) => string | undefined;
   /** Stretch to the container's width with square days: a month view rather than a picker. */
   fill?: boolean;
+  /** Month and year menus in the header, for dates far from today such as a birthday. `DatePicker` has them on. */
+  monthYearSelect?: boolean;
 }
 
 type SingleProps = CommonProps & {
+  /** Pick one day (default), or `range` for a start and an end. */
   mode?: 'single';
+  /** The chosen day, `YYYY-MM-DD` (controlled). Use with `onChange`. */
   value?: ISODate;
+  /** The day chosen at the start, uncontrolled. */
   defaultValue?: ISODate;
+  /** Fires with the day, `YYYY-MM-DD`. */
   onChange?: (value: ISODate) => void;
 };
 
 type RangeProps = CommonProps & {
+  /** Pick a start and an end. */
   mode: 'range';
+  /** `{ start, end }` in `YYYY-MM-DD`, or `null` (controlled). */
   value?: DateRange | null;
+  /** The range chosen at the start, uncontrolled. */
   defaultValue?: DateRange | null;
+  /** Fires when both ends are picked. */
   onChange?: (value: DateRange) => void;
 };
 
@@ -47,7 +60,8 @@ export type CalendarProps = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'> & 
 
 /**
  * A month grid. Arrows move a day / week, PageUp/PageDown a month (Shift: a year),
- * Home/End the start / end of the week, Enter or Space selects.
+ * Home/End the start / end of the week, Enter or Space selects. `monthYearSelect` adds menus to jump
+ * to any month or year.
  */
 export function Calendar(props: CalendarProps) {
   const {
@@ -64,6 +78,7 @@ export function Calendar(props: CalendarProps) {
     renderDay,
     dayLabel,
     fill = false,
+    monthYearSelect = false,
     className,
     ...rest
   } = props;
@@ -109,6 +124,25 @@ export function Calendar(props: CalendarProps) {
     const start = addDays(first, -((first.getDay() - weekStartsOn + 7) % 7));
     return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)));
   }, [focus, weekStartsOn]);
+
+  // Every year between the limits, or a century back and ten years on.
+  const years = useMemo(() => {
+    if (!monthYearSelect) return [];
+    const year = focus.getFullYear();
+    const from = Math.min(minD?.getFullYear() ?? today.getFullYear() - 100, year);
+    const to = Math.max(maxD?.getFullYear() ?? today.getFullYear() + 10, year);
+    return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monthYearSelect, focus, min, max]);
+  const months = useMemo(() => {
+    const fmt = new Intl.DateTimeFormat(locale, { month: 'long' });
+    return Array.from({ length: 12 }, (_, i) => fmt.format(new Date(2023, i, 1)));
+  }, [locale]);
+  const turnTo = (year: number, month: number) => {
+    // The grid must not take focus from the menu.
+    shouldFocus.current = false;
+    setFocus(addMonths(focus, (year - focus.getFullYear()) * 12 + month - focus.getMonth()));
+  };
 
   const shouldFocus = useRef(autoFocus);
   useEffect(() => {
@@ -164,9 +198,24 @@ export function Calendar(props: CalendarProps) {
         <button type="button" className={styles.nav} aria-label="Previous month" onClick={() => setFocus(addMonths(focus, -1))}>
           <ChevronLeftIcon />
         </button>
-        <span className={styles.month} aria-live="polite">
-          {monthLabel}
-        </span>
+        {monthYearSelect ? (
+          <span className={styles.jump}>
+            <select aria-label="Month" className={styles.select} value={focus.getMonth()} onChange={(e) => turnTo(focus.getFullYear(), Number(e.target.value))}>
+              {months.map((m, i) => (
+                <option key={m} value={i}>{m}</option>
+              ))}
+            </select>
+            <select aria-label="Year" className={styles.select} value={focus.getFullYear()} onChange={(e) => turnTo(Number(e.target.value), focus.getMonth())}>
+              {years.map((y) => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </select>
+          </span>
+        ) : (
+          <span className={styles.month} aria-live="polite">
+            {monthLabel}
+          </span>
+        )}
         <button type="button" className={styles.nav} aria-label="Next month" onClick={() => setFocus(addMonths(focus, 1))}>
           <ChevronRightIcon />
         </button>

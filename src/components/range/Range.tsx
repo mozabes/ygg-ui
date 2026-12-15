@@ -2,13 +2,16 @@ import { useState } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import type { StyleWithVars } from '../../internal/overlay';
+import { slot } from '../../internal/slot';
 import { FieldShell, useFieldIds, type FieldProps } from '../../internal/field';
 import styles from './Range.module.css';
 
 export type RangeProps = PropsOf<
   'input',
   Omit<FieldProps, 'required'> & {
+    /** The number (controlled). Use with the native `onChange`. */
     value?: number;
+    /** The number at the start, uncontrolled. */
     defaultValue?: number;
     min?: number;
     max?: number;
@@ -20,7 +23,11 @@ export type RangeProps = PropsOf<
   }
 >;
 
-/** A native range `<input>` with a filled track. */
+/**
+ * A native range `<input>` with a filled track.
+ *
+ * Parts (`data-slot`): `range`, `range-label`, `range-input`, `range-help`, `range-error`.
+ */
 export function Range({
   label,
   helpText,
@@ -40,18 +47,19 @@ export function Range({
   'aria-describedby': describedBy,
   ...rest
 }: RangeProps) {
-  const ids = useFieldIds({ id, helpText, error, 'aria-describedby': describedBy });
+  const ids = useFieldIds({ id, name: rest.name, helpText, error, 'aria-describedby': describedBy });
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
   const pct = ((current - min) / (max - min || 1)) * 100;
 
   return (
-    <FieldShell {...ids} label={label} error={error} disabled={disabled} className={className} style={style}>
+    <FieldShell {...ids} slotName="range" label={label} disabled={disabled} className={className} style={style}>
       <div className={styles.wrap} style={{ '--ygg-range-pct': `${pct}%` } as StyleWithVars}>
         {tooltip !== 'none' && <output className={cx(styles.bubble, styles[tooltip])}>{format(current)}</output>}
         <input
           {...rest}
           {...ids.controlAria}
+          data-slot={slot('range', 'input')}
           type="range"
           className={styles.range}
           value={value}

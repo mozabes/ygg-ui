@@ -1,6 +1,6 @@
 // Settings in tabs: a validated profile form, switches, and a confirmed destructive action.
 // App root: import '@mozabes/ygg-ui/styles'; wrap in <ToastProvider>.
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import {
   AlertDialog, Button, Card, Container, Fieldset, Form, Input, PageHeader, RadioGroup, Stack, Switch, Tabs, Text, Textarea,
   useToast,
@@ -8,20 +8,13 @@ import {
 
 export function SettingsPage({ leave }: { leave: () => void }) {
   const { toast } = useToast();
-  const [error, setError] = useState('');
   const [leaving, setLeaving] = useState(false);
-
-  const save = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const name = String(new FormData(event.currentTarget).get('name') ?? '').trim();
-    setError(name ? '' : 'Enter your name');
-    if (name) toast({ title: 'Profile saved', variant: 'success' });
-  };
 
   const profile = (
     <Card>
-      <Form onSubmit={save} noValidate>
-        <Input label="Name" name="name" defaultValue="Sam Poe" error={error} />
+      {/* Form only submits once its fields are valid, and shows what is wrong in them. */}
+      <Form onSubmit={(event) => { event.preventDefault(); toast({ title: 'Profile saved', variant: 'success' }); }}>
+        <Input label="Name" name="name" defaultValue="Sam Poe" required />
         <Textarea label="About" name="about" maxLength={160} showCount />
         <Button type="submit" variant="primary">Save profile</Button>
       </Form>

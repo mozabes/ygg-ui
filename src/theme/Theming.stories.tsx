@@ -1,7 +1,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
+import { tokenContrast } from '../stories/contrast';
 import { accentVars } from './accent';
+import { defineTheme } from './defineTheme';
 import { Badge } from '../components/badge/Badge';
 import { Button } from '../components/button/Button';
 import { Callout } from '../components/callout/Callout';
@@ -24,7 +26,7 @@ function Sample({ accent, id }: { accent: string; id: string }) {
 }
 
 /**
- * One colour re-colours everything that names the primary ramp: buttons, badges, callouts, focus rings.
+ * One colour re-colours everything that names the primary ramp: buttons, badges, callouts, focused borders.
  * `accentVars()` builds the whole 50–950 ramp from it, so nothing keeps the old hue. The same in
  * plain CSS (no JavaScript):
  *
@@ -56,6 +58,80 @@ export const OneAccent: Story = {
     const callout = (id: string) => getComputedStyle(canvas.getByTestId(id).querySelector('div > div:last-child') as Element);
     expect(callout('red').backgroundColor).not.toBe(callout('green').backgroundColor);
     expect(getComputedStyle(canvas.getByTestId('red')).getPropertyValue('--ygg-color-primary-500').trim()).toBe('#e8452c');
+  },
+};
+
+const HARD = ['#e8452c', '#ffc53d', '#22c55e', '#0ea5e9', '#4f46e5', '#1e3a8a', '#ffffff', '#000000', '#808080', '#ff00ff', 'rebeccapurple'];
+
+/** Yellow, navy, white: whatever the accent, labels, links and tinted text stay readable in both themes. */
+export const AnyAccent: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+      {(['dark', 'light'] as const).map((theme) => (
+        <div key={theme} className={`ygg-theme-${theme}`} style={{ display: 'grid', gap: 12, padding: 20, background: 'var(--ygg-body-background-color)' }}>
+          {HARD.map((accent) => (
+            <div key={accent} data-accent={`${theme} ${accent}`} className="ygg-accent" style={{ ...accentVars(accent), display: 'flex', gap: 12, alignItems: 'center' }}>
+              <Button variant="primary" size="small">Save</Button>
+              <Badge>{accent}</Badge>
+              <a href="#link" style={{ color: 'var(--ygg-text-accent)' }}>Link</a>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const weak: string[] = [];
+    for (const el of canvasElement.querySelectorAll<HTMLElement>('[data-accent]')) {
+      for (const [a, b, needs] of [
+        ['fill-primary', 'fill-primary-label', 4.5],
+        ['fill-primary-hover', 'fill-primary-label', 4.5],
+        ['fill-primary-active', 'fill-primary-label', 4.5],
+        ['tint-primary-background', 'tint-primary-foreground', 4.5],
+        ['body-background-color', 'text-accent', 4.5],
+        ['body-background-color', 'input-border-color-focus', 3],
+      ] as const) {
+        const ratio = tokenContrast(el, a, b);
+        if (ratio < needs) weak.push(`${el.dataset.accent}: ${b} on ${a} ${ratio.toFixed(2)}`);
+      }
+    }
+    expect(weak).toEqual([]);
+  },
+};
+
+const club = defineTheme({
+  accent: '#b4532a',
+  radius: '14px',
+  density: 1.1,
+  light: { background: '#fbf6ee', panel: '#ffffff', text: '#2b1f17' },
+  dark: { background: '#17110d', panel: '#221a15', text: '#f2e8df' },
+  tokens: { 'card-shadow': 'none' },
+});
+
+/** `defineTheme()` writes both modes from a few choices. `<ThemeStyle theme={theme} />` applies it to the page; here each half takes its variables. */
+export const DefineTheme: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+      {(['dark', 'light'] as const).map((mode) => (
+        <div key={mode} data-testid={mode} className={`ygg-theme-${mode} ygg-accent`} style={{ ...club[mode], '--ygg-input-border-radius-medium': 'var(--ygg-border-radius-medium)', colorScheme: mode, display: 'grid', gap: 20, padding: 28, background: 'var(--ygg-body-background-color)', color: 'var(--ygg-body-color)' } as React.CSSProperties}>
+          <Callout variant="primary" title="Season starts Saturday">Kick-off is at ten.</Callout>
+          <p style={{ margin: 0, color: 'var(--ygg-text-faint)' }}>Faint text, mixed from the body colour.</p>
+          <Button variant="primary">Join the club</Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const mode of ['dark', 'light']) {
+      const el = canvas.getByTestId(mode);
+      expect(tokenContrast(el, 'body-background-color', 'body-color')).toBeGreaterThan(7);
+      expect(getComputedStyle(el.querySelector('button')!).borderRadius).toBe('14px');
+      expect(el.querySelector('button')!.getBoundingClientRect().height).toBeCloseTo(44, 0);
+    }
+    // Both modes and the system setting, from one call.
+    expect(club.css.match(/--ygg-body-background-color: #fbf6ee/g)).toHaveLength(2);
+    expect(club.css.match(/--ygg-body-background-color: #17110d/g)).toHaveLength(1);
   },
 };
 

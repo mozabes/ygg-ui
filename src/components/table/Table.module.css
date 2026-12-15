@@ -86,6 +86,37 @@
     border-radius: 0;
     background-color: transparent;
   }
+  /* With pages the wrapper stays put and the table scrolls inside it. */
+  .paged {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .scroll {
+    min-height: 0;
+    overflow: auto;
+  }
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem 1rem;
+    border-block-start: 1px solid var(--ygg-panel-border-color);
+    font-family: var(--ygg-font-sans);
+  }
+  .count {
+    font-size: var(--ygg-font-size-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--ygg-text-muted);
+  }
+  .foot {
+    border-block: 1px solid var(--ygg-panel-border-color);
+    border-block-end: 0;
+    font-weight: var(--ygg-font-weight-semibold);
+    color: var(--ygg-text-strong);
+  }
   .expandCell {
     width: 1.875rem;
     padding-inline: 0.5rem 0;
@@ -101,6 +132,9 @@
   }
   .clickable {
     cursor: pointer;
+  }
+  .clickable:focus-visible > td {
+    background-color: var(--ygg-surface-raised-color-hover);
   }
   .start { text-align: start; }
   .center { text-align: center; }
@@ -142,10 +176,6 @@
   .editable:hover {
     box-shadow: inset 0 0 0 1px var(--ygg-input-border-color);
   }
-  .editable:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 2px var(--ygg-input-focus-ring-color);
-  }
   .editInput {
     width: 100%;
     margin: -0.25rem -0.5rem;
@@ -156,7 +186,6 @@
     color: var(--ygg-input-color);
     font: inherit;
     outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
 
   .status {
@@ -211,7 +240,7 @@
 }
 
 @layer ygg.size {
-  .compact { --ygg-table-pad-y: 0.4rem; }
-  .normal { --ygg-table-pad-y: 0.7rem; }
-  .relaxed { --ygg-table-pad-y: 1rem; }
+  .compact { --ygg-table-pad-y: calc(0.4rem * var(--ygg-density, 1)); }
+  .normal { --ygg-table-pad-y: calc(0.7rem * var(--ygg-density, 1)); }
+  .relaxed { --ygg-table-pad-y: calc(1rem * var(--ygg-density, 1)); }
 }

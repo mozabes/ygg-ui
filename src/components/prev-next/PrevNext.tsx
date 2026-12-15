@@ -12,7 +12,12 @@ export interface PrevNextLink {
   label?: ReactNode;
 }
 
-export type PrevNextProps = PropsOf<'nav', { previous?: PrevNextLink; next?: PrevNextLink }>;
+export type PrevNextProps = PropsOf<'nav', {
+  /** The page before. Leave out on the first page. */
+  previous?: PrevNextLink;
+  /** The page after. Leave out on the last page. */
+  next?: PrevNextLink;
+}>;
 
 /** Previous / next page links at the foot of a docs page. Routes through the LinkProvider. */
 export function PrevNext({ previous, next, className, ...rest }: PrevNextProps) {

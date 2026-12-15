@@ -50,3 +50,64 @@ export const Nullable: StoryObj = {
     await expect(input).toHaveValue('1');
   },
 };
+
+const submitted = (form: HTMLElement | null, name: string) => new FormData(form as HTMLFormElement).getAll(name);
+
+export const TestTypedThenStepped: StoryObj = {
+  name: 'Test: Steps start from what is typed, and the form gets the number',
+  render: () => (
+    <form>
+      <NumberInput label="Price" name="price" defaultValue={0} max={5000} format={{ style: 'currency', currency: 'USD' }} locale="en-US" />
+    </form>
+  ),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('spinbutton');
+    await userEvent.clear(input);
+    await userEvent.type(input, '1199');
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(input).toHaveValue('1200');
+    await userEvent.tab();
+    await expect(input).toHaveValue('$1,200.00');
+    await expect(submitted(canvasElement.querySelector('form'), 'price')).toEqual(['1200']);
+  },
+};
+
+export const TestNoError: StoryObj = {
+  name: 'Test: error={false} keeps the help text',
+  render: () => <NumberInput label="Guests" helpText="Up to 8" error={false} />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('spinbutton');
+    await expect(input).toHaveAccessibleDescription('Up to 8');
+    await expect(input).not.toHaveAttribute('aria-invalid');
+  },
+};
+
+export const TestReadsLocalNumbers: StoryObj = {
+  name: 'Test: Reads numbers as typed',
+  render: () => (
+    <>
+      <NumberInput label="English" locale="en-US" defaultValue={0} />
+      <NumberInput label="German" locale="de-DE" defaultValue={0} format={{}} />
+      <NumberInput label="Share" locale="en-US" defaultValue={0} format={{ style: 'percent' }} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const type = async (label: string, text: string) => {
+      const input = canvas.getByLabelText<HTMLInputElement>(label);
+      await userEvent.clear(input);
+      await userEvent.type(input, text);
+      await userEvent.tab();
+      return Number(input.getAttribute('aria-valuenow'));
+    };
+    expect(await type('English', '1,200')).toBe(1200);
+    expect(await type('English', '1,5')).toBe(1.5);
+    expect(await type('English', '$1,234,567.25')).toBe(1234567.25);
+    expect(await type('English', '1.200,50')).toBe(1200.5);
+    expect(await type('English', '\u22125')).toBe(-5);
+    expect(await type('German', '1,200')).toBe(1.2);
+    expect(await type('German', '12 500,5')).toBe(12500.5);
+    expect(await type('Share', '7%')).toBe(0.07);
+    // Not a number: the last one comes back.
+    expect(await type('English', '12abc')).toBe(-5);
+  },
+};

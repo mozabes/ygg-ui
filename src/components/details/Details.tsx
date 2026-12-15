@@ -7,9 +7,13 @@ import styles from './Details.module.css';
 export type DetailsProps = PropsOf<
   'details',
   {
+    /** The line you click to open it. */
     summary: ReactNode;
+    /** Whether it is open (controlled). Use with `onOpenChange`. */
     open?: boolean;
+    /** Start open, uncontrolled. */
     defaultOpen?: boolean;
+    /** Fires when it opens or closes. */
     onOpenChange?: (open: boolean) => void;
     disabled?: boolean;
   }

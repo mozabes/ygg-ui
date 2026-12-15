@@ -14,7 +14,7 @@
     font-family: var(--ygg-font-sans);
     overflow: auto;
     z-index: var(--ygg-z-index-drawer, 700);
-    transition: transform var(--ygg-transition-medium) ease;
+    transition: transform var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
 }
 

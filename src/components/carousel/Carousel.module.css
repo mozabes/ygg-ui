@@ -16,10 +16,6 @@
   .track::-webkit-scrollbar {
     display: none;
   }
-  .track:focus-visible {
-    outline: 2px solid var(--ygg-input-focus-ring-color);
-    outline-offset: 2px;
-  }
   .slide {
     scroll-snap-align: start;
     min-width: 0;
@@ -39,7 +35,7 @@
     color: var(--ygg-body-color);
     box-shadow: var(--ygg-shadow-medium);
     cursor: pointer;
-    transition: opacity var(--ygg-transition-fast) ease;
+    transition: opacity var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .arrow:disabled {
     opacity: 0;
@@ -61,10 +57,17 @@
     border-radius: var(--ygg-border-radius-pill);
     background-color: var(--ygg-input-border-color);
     cursor: pointer;
-    transition: width var(--ygg-transition-medium) ease, background-color var(--ygg-transition-fast) ease;
+    transition: width var(--ygg-transition-medium) var(--ygg-easing-standard), background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .activeDot {
     width: 1.25rem;
     background-color: var(--ygg-color-primary-500);
+  }
+}
+
+@layer ygg.state {
+  /* The slides cover the track, so they are what dims. */
+  .track:focus-visible > .slide {
+    opacity: 0.8;
   }
 }

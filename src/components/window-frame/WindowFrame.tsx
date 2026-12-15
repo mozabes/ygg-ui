@@ -14,8 +14,8 @@ export type WindowFrameProps = Omit<PropsOf<'div'>, 'title'> & {
  */
 export function WindowFrame({ title, children, className, ...rest }: WindowFrameProps) {
   return (
-    <div {...rest} className={cx(styles.window, className)}>
-      <div className={styles.bar}>
+    <div data-slot="window-frame" {...rest} className={cx(styles.window, className)}>
+      <div data-slot="window-frame-bar" className={styles.bar}>
         <span className={styles.dots} aria-hidden="true">
           <i />
           <i />

@@ -1,4 +1,4 @@
-/* Shared form-field layout and the input "chrome" (box, border, focus ring, sizes) reused by
+/* Shared form-field layout and the input "chrome" (box, border, sizes) reused by
    Input, Textarea, Select, NumberInput, SearchInput, PasswordInput, Combobox, DatePicker... */
 
 @layer ygg.base {
@@ -37,17 +37,18 @@
     border: var(--ygg-input-border-width) solid var(--ygg-input-border-color);
     color: var(--ygg-input-color);
     transition:
-      border-color var(--ygg-transition-fast) ease,
-      background-color var(--ygg-transition-fast) ease,
-      box-shadow var(--ygg-transition-fast) ease;
+      border-color var(--ygg-transition-fast) var(--ygg-easing-standard),
+      background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .control:hover {
     background-color: var(--ygg-input-background-color-hover);
+    color: var(--ygg-input-color-hover, var(--ygg-input-color));
     border-color: var(--ygg-input-border-color-hover);
   }
   .control:focus-within {
+    background-color: var(--ygg-input-background-color-focus, var(--ygg-input-background-color));
+    color: var(--ygg-input-color-focus, var(--ygg-input-color));
     border-color: var(--ygg-input-border-color-focus);
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
   .control:has(:invalid:user-invalid),
   .control:has([aria-invalid='true']) {
@@ -98,19 +99,19 @@
 
 @layer ygg.size {
   .small {
-    min-height: var(--ygg-input-height-small);
+    min-height: calc(var(--ygg-input-height-small) * var(--ygg-density, 1));
     border-radius: var(--ygg-input-border-radius-small);
     font-size: var(--ygg-input-font-size-small);
     padding-inline: var(--ygg-input-spacing-small);
   }
   .medium {
-    min-height: var(--ygg-input-height-medium);
+    min-height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     border-radius: var(--ygg-input-border-radius-medium);
     font-size: var(--ygg-input-font-size-medium);
     padding-inline: var(--ygg-input-spacing-medium);
   }
   .large {
-    min-height: var(--ygg-input-height-large);
+    min-height: calc(var(--ygg-input-height-large) * var(--ygg-density, 1));
     border-radius: var(--ygg-input-border-radius-large);
     font-size: var(--ygg-input-font-size-large);
     padding-inline: var(--ygg-input-spacing-large);
@@ -118,6 +119,10 @@
 }
 
 @layer ygg.state {
+  /* The box around it shows the focus. */
+  .native:focus-visible {
+    box-shadow: none;
+  }
   .disabled {
     opacity: 0.6;
   }

@@ -101,7 +101,7 @@
         font-size: var(--ygg-font-size-small);
         opacity: 0;
         transition:
-          opacity var(--ygg-transition-fast) ease,
+          opacity var(--ygg-transition-fast) var(--ygg-easing-standard),
           overlay var(--ygg-transition-fast) allow-discrete,
           display var(--ygg-transition-fast) allow-discrete;
       }

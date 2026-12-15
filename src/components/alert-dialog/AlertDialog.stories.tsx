@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { expect } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AlertDialog } from './AlertDialog';
 import { Button } from '../button/Button';
@@ -56,5 +56,27 @@ export const TestParts: Story = {
       'alert-dialog-body',
       'alert-dialog-footer',
     ]);
+  },
+};
+
+const confirmed = fn();
+const cancelled = fn();
+
+export const TestConfirmIsNotCancel: Story = {
+  name: 'Test: Confirming does not also cancel',
+  render: () => {
+    const [open, setOpen] = useState(true);
+    return <AlertDialog open={open} label="Delete?" confirmLabel="Delete" onConfirm={() => { confirmed(); setOpen(false); }} onCancel={() => { cancelled(); setOpen(false); }} />;
+  },
+  play: async ({ canvasElement }) => {
+    confirmed.mockClear();
+    cancelled.mockClear();
+    const dialog = canvasElement.querySelector('dialog')!;
+    await waitFor(() => expect(dialog.open).toBe(true));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(dialog.open).toBe(false));
+    await new Promise((r) => setTimeout(r, 60));
+    await expect(confirmed).toHaveBeenCalledTimes(1);
+    await expect(cancelled).not.toHaveBeenCalled();
   },
 };

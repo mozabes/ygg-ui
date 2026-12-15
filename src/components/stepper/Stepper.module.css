@@ -29,14 +29,10 @@
     font-size: var(--ygg-font-size-small);
     font-weight: var(--ygg-font-weight-semibold);
     cursor: pointer;
-    transition: background-color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard), border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .marker:disabled {
     cursor: default;
-  }
-  .marker:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
   .text {
     display: flex;

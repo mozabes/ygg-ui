@@ -51,7 +51,7 @@
     background-color: var(--ygg-progress-color);
   }
   .bar {
-    transition: width var(--ygg-transition-medium) ease;
+    transition: width var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .indeterminate {
     position: absolute;
@@ -88,7 +88,7 @@
     stroke: var(--ygg-progress-color);
     stroke-linecap: round;
     stroke-dasharray: var(--ygg-progress) 100;
-    transition: stroke-dasharray var(--ygg-transition-medium) ease;
+    transition: stroke-dasharray var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
   .ringValue {
     position: absolute;

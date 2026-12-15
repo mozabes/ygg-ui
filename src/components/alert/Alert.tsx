@@ -9,12 +9,17 @@ export type AlertVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutr
 export type AlertProps = PropsOf<
   'div',
   {
+    /** Colour, by meaning. */
     variant?: AlertVariant;
     /** Bold first line. */
     title?: ReactNode;
+    /** Before the text. Decorative. */
     icon?: ReactNode;
+    /** Set to `false` to hide it. */
     open?: boolean;
+    /** Show a close button. It only calls `onClose`: hide the alert with `open`. */
     closable?: boolean;
+    /** Fires when the close button is pressed. */
     onClose?: () => void;
     /** Trailing actions, e.g. buttons. */
     actions?: ReactNode;

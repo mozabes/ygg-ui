@@ -1,11 +1,13 @@
-import { createContext, useContext, useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cx } from '../../internal/cx';
+import { anchorProps } from '../../internal/anchorProps';
 import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
 import { CheckIcon, ChevronRightIcon } from '../../internal/icons';
 import { getItems, useRovingFocus } from '../../internal/roving';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
+import { RoutedLink, isExternalHref } from '../link/LinkProvider';
 import styles from './Menu.module.css';
 
 const ITEM = '[role^="menuitem"]';
@@ -29,6 +31,7 @@ export function Menu({ className, onKeyDown, children, ...rest }: MenuProps) {
   return (
     <div
       role="menu"
+      data-slot="menu"
       {...rest}
       className={cx(styles.menu, className)}
       onKeyDown={(e) => {
@@ -46,9 +49,13 @@ export type MenuItemProps = PropsOf<
   {
     /** Item text. `children` works too. */
     label?: ReactNode;
-    /** Render as a link. */
+    /** Render as a link. Routes use the LinkProvider's router link; absolute URLs and `target` links are plain anchors. */
     href?: string;
+    /** With `href`: where to open it, e.g. `_blank`. */
+    target?: string;
+    /** Before the label, usually an icon. */
     prefix?: ReactNode;
+    /** After the label. */
     suffix?: ReactNode;
     /** Keyboard shortcut hint, e.g. "⌘K". Display only. */
     shortcut?: ReactNode;
@@ -58,7 +65,7 @@ export type MenuItemProps = PropsOf<
     danger?: boolean;
     /** Nested menu content (MenuItems). Opens on hover, Enter or ArrowRight. */
     submenu?: ReactNode;
-    /** Fires when chosen by click, Enter or Space. */
+    /** Fires when chosen by click, Enter or Space. Links too, before they navigate. */
     onSelect?: () => void;
     /** Close the containing menu after choosing. Default true, false for checkable items. */
     closeOnSelect?: boolean;
@@ -69,6 +76,7 @@ export type MenuItemProps = PropsOf<
 export function MenuItem({
   label,
   href,
+  target,
   prefix,
   suffix,
   shortcut,
@@ -82,6 +90,8 @@ export function MenuItem({
   className,
   onClick,
   onKeyDown,
+  onPointerEnter,
+  style,
   ref,
   ...rest
 }: MenuItemProps) {
@@ -122,6 +132,7 @@ export function MenuItem({
   );
 
   const shared = {
+    'data-slot': 'menu-item',
     role: isCheckable ? 'menuitemcheckbox' : 'menuitem',
     'aria-checked': isCheckable ? checked : undefined,
     'aria-haspopup': submenu ? ('menu' as const) : undefined,
@@ -129,8 +140,7 @@ export function MenuItem({
     'aria-disabled': disabled || undefined,
     tabIndex: -1,
     className: cx(styles.item, danger && styles.danger, disabled && styles.disabled, submenu ? overlay.anchor : undefined, className),
-    style: submenu ? sub.triggerProps.style : undefined,
-    onPointerEnter: submenu && !disabled ? () => sub.setOpen(true) : undefined,
+    style: submenu ? { ...sub.triggerProps.style, ...style } : style,
     onKeyDown: (e: KeyboardEvent<HTMLElement>) => {
       if (submenu && (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -160,18 +170,25 @@ export function MenuItem({
   );
 
   if (href && !disabled) {
+    const A = target || isExternalHref(href) ? 'a' : RoutedLink;
     return (
-      <a
+      <A
+        rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        {...anchorProps(rest)}
         {...shared}
-        ref={(el) => {
+        ref={mergeRefs(ref as unknown as Ref<HTMLAnchorElement>, (el: HTMLAnchorElement | null) => {
           itemRef.current = el;
-          sub.triggerProps.ref(el);
-        }}
+        })}
         href={href}
-        onClick={() => ctx?.close()}
+        target={target}
+        onPointerEnter={onPointerEnter as never}
+        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+          choose();
+          onClick?.(e as unknown as MouseEvent<HTMLButtonElement>);
+        }}
       >
         {body}
-      </a>
+      </A>
     );
   }
 
@@ -185,6 +202,10 @@ export function MenuItem({
           itemRef.current = el;
           sub.triggerProps.ref(el);
         })}
+        onPointerEnter={(e) => {
+          if (submenu && !disabled) sub.setOpen(true);
+          onPointerEnter?.(e);
+        }}
         onClick={(e) => {
           choose();
           onClick?.(e);
@@ -198,10 +219,10 @@ export function MenuItem({
 }
 
 export function MenuDivider({ className, ...rest }: PropsOf<'hr'>) {
-  return <hr role="separator" {...rest} className={cx(styles.divider, className)} />;
+  return <hr role="separator" data-slot="menu-divider" {...rest} className={cx(styles.divider, className)} />;
 }
 
 /** Heading for a group of MenuItems. */
 export function MenuLabel({ className, ...rest }: PropsOf<'div'>) {
-  return <div role="presentation" {...rest} className={cx(styles.groupLabel, className)} />;
+  return <div role="presentation" data-slot="menu-label" {...rest} className={cx(styles.groupLabel, className)} />;
 }

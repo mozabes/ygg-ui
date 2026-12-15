@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent } from 'storybook/test';
 import { PasswordInput } from './PasswordInput';
 
 const meta: Meta<typeof PasswordInput> = {
@@ -26,3 +27,16 @@ export const Default: Story = { render: () => <Demo /> };
 export const WithHelpText: Story = { render: () => <Demo helpText="At least 12 characters." /> };
 export const WithError: Story = { render: () => <Demo error="Too short." /> };
 export const Disabled: Story = { render: () => <Demo disabled /> };
+
+export const TestReveal: Story = {
+  name: 'Test: Reveal',
+  render: () => <Demo />,
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText('Password');
+    expect(input).toHaveAttribute('type', 'password');
+    await userEvent.click(canvas.getByRole('button', { name: 'Show password' }));
+    expect(input).toHaveAttribute('type', 'text');
+    await userEvent.click(canvas.getByRole('button', { name: 'Hide password' }));
+    expect(input).toHaveAttribute('type', 'password');
+  },
+};

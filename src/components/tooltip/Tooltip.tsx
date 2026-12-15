@@ -1,15 +1,19 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
-import { usePopover, type Placement } from '../../internal/overlay';
+import { mergeRefs } from '../../internal/refs';
+import { usePopover, useWrappedTriggerAria, type Placement } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
 import styles from './Tooltip.module.css';
 
 export type TooltipProps = PropsOf<
   'div',
   {
+    /** What the bubble says. It is also read out as the control's description. */
     content: ReactNode;
+    /** Side and alignment; it flips when there is no room. */
     placement?: Placement;
+    /** Never show. */
     disabled?: boolean;
     /** Gap between trigger and tooltip, px. */
     distance?: number;
@@ -18,7 +22,10 @@ export type TooltipProps = PropsOf<
   }
 >;
 
-/** Shows on hover and keyboard focus. Props go to the tooltip bubble. */
+/**
+ * Shows on hover and keyboard focus, and describes the first focusable control in `children`. A
+ * button with only an icon still needs its own `aria-label`. `ref` and props go to the bubble.
+ */
 export function Tooltip({
   content,
   placement = 'top',
@@ -28,12 +35,18 @@ export function Tooltip({
   children,
   className,
   style,
+  ref,
+  id: idProp,
   ...rest
 }: TooltipProps) {
   const pop = usePopover({ mode: 'manual', placement, distance });
-  const id = useId();
+  const generated = useId();
+  const id = idProp ?? generated;
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const { setOpen } = pop;
+
+  // On the control, and from the start: set when the bubble opens, it would miss the announcement.
+  useWrappedTriggerAria(pop.triggerRef, { 'aria-describedby': disabled || !content ? undefined : id });
 
   const show = (wait: number) => {
     if (disabled) return;
@@ -58,7 +71,6 @@ export function Tooltip({
         ref={pop.triggerProps.ref}
         style={pop.triggerProps.style}
         className={cx(overlay.anchor, styles.trigger)}
-        aria-describedby={pop.open ? id : undefined}
         onPointerEnter={() => show(delay)}
         onPointerLeave={hide}
         onFocus={() => show(0)}
@@ -68,9 +80,11 @@ export function Tooltip({
       </span>
       <div
         role="tooltip"
-        id={id}
+        data-slot="tooltip"
         {...rest}
+        id={id}
         {...pop.panelProps}
+        ref={mergeRefs(ref, pop.panelProps.ref)}
         className={cx(overlay.popover, styles.tooltip, className)}
         style={{ ...pop.panelProps.style, ...style }}
       >

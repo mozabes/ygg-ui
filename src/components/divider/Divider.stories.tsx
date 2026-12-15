@@ -18,7 +18,7 @@ type Story = StoryObj<typeof Divider>;
 
 export const Default: Story = {
   render: () => (
-    <div style={{ color: 'var(--ygg-color-neutral-300, hsl(240 5% 65%))' }}>
+    <div style={{ color: 'var(--ygg-text-muted)' }}>
       <p>Content above</p>
       <Divider />
       <p>Content below</p>
@@ -28,7 +28,7 @@ export const Default: Story = {
 
 export const Spacings: Story = {
   render: () => (
-    <div style={{ color: 'var(--ygg-color-neutral-300, hsl(240 5% 65%))' }}>
+    <div style={{ color: 'var(--ygg-text-muted)' }}>
       <p>Small spacing</p>
       <Divider spacing="small" />
       <p>Medium spacing</p>
@@ -42,7 +42,7 @@ export const Spacings: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', height: '2rem', color: 'var(--ygg-color-neutral-300, hsl(240 5% 65%))' }}>
+    <div style={{ display: 'flex', alignItems: 'center', height: '2rem', color: 'var(--ygg-text-muted)' }}>
       <span>Left</span>
       <Divider vertical />
       <span>Center</span>

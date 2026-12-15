@@ -8,8 +8,11 @@ const FOCUSABLE_SELECTOR =
 export type FocusTrapProps = PropsOf<
   'div',
   {
+    /** Keep focus inside. Turn off to let it go. */
     active?: boolean;
+    /** Move focus to the first control inside when it starts. */
     autoFocus?: boolean;
+    /** Give focus back to where it was when it ends. */
     restoreFocus?: boolean;
   }
 >;

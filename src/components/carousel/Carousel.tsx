@@ -9,10 +9,13 @@ export type CarouselProps = PropsOf<
   {
     /** Slides visible at once. */
     perView?: number;
+    /** Space between slides, any CSS length. */
     gap?: string;
     /** Advance every N ms; paused on hover/focus. 0 disables. */
     autoplay?: number;
+    /** Previous and next buttons. */
     showArrows?: boolean;
+    /** A dot per position, to jump to it. */
     showDots?: boolean;
     /** Accessible name. */
     label?: string;

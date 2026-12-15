@@ -9,12 +9,15 @@ export type PaginationProps = PropsOf<
   {
     /** Current page, 1-based (controlled). */
     page?: number;
+    /** Page at the start, uncontrolled. */
     defaultPage?: number;
     /** Total item count. */
     total: number;
+    /** Items on each page. */
     pageSize?: number;
     /** Pages shown either side of the current one. */
     siblingCount?: number;
+    /** Fires with the page asked for, 1-based. */
     onChange?: (page: number) => void;
     size?: 'small' | 'medium';
   }

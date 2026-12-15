@@ -50,6 +50,7 @@ export * from './components/input/Input';
 export * from './components/textarea/Textarea';
 export * from './components/select/Select';
 export * from './components/combobox/Combobox';
+export * from './components/multi-select/MultiSelect';
 export * from './components/number-input/NumberInput';
 export * from './components/search-input/SearchInput';
 export * from './components/password-input/PasswordInput';
@@ -67,6 +68,7 @@ export * from './components/color-picker/ColorPicker';
 export * from './components/calendar/Calendar';
 export * from './components/calendar/dates';
 export * from './components/date-picker/DatePicker';
+export * from './components/time-picker/TimePicker';
 export * from './components/file-upload/FileUpload';
 
 // Data display
@@ -141,6 +143,11 @@ export * from './components/theme-toggle/ThemeToggle';
 // Hooks
 export * from './hooks';
 export * from './theme/accent';
+export * from './theme/defineTheme';
+export * from './theme/ThemeStyle';
+
+// For building your own components
+export * from './extend';
 
 // Shared types
 export type { Placement } from './internal/overlay';

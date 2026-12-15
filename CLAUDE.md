@@ -61,7 +61,7 @@ site/                    the public showcase site (see "Showcase site")
   `ref` and remaining native props go on the main element (the native control for form fields).
 - Stateful props come in threes via `useControllableState`: `value`/`defaultValue`/`onChange`,
   `open`/`defaultOpen`/`onOpenChange`.
-- Part names are `data-slot` via `internal/slot.ts` (so far Tabs, Dialog, AlertDialog, Drawer, Select):
+- Part names are `data-slot` via `internal/slot.ts` (a plain string where no name is shared):
   `<component>` on the element that takes `className`, `<component>-<part>` inside, only for parts an
   app might style or find. State stays in ARIA / native attributes. Shared internals take a
   `slotName` so each public component gets its own names. Renaming or removing one is breaking;
@@ -75,7 +75,13 @@ site/                    the public showcase site (see "Showcase site")
   item closes them and returns focus.
 - Composite widgets use `useRovingFocus`. `getItems` scopes to the nearest composite role, so a
   menu never steps into its submenu's items.
-- Form controls render through `FieldShell` and reuse `fieldStyles.control` / `.native`.
+- Form controls render through `FieldShell` and reuse `fieldStyles.control` / `.native`. Pass `name` to
+  `useFieldIds` so a surrounding `Form` can address its message, and render `HiddenValue` when the visible
+  input isn't what should be submitted.
+- `internal/warn.ts` is for mistakes the types allow: development only, once each, and it says what to
+  write instead. `duplicates()` finds repeated keys.
+- `src/extend.tsx` is the public door to the internals (`usePopover`, `useRovingFocus`, `FieldShell`, …).
+  What it exports is API; the rest of `internal/` can change.
 - Internal links (anything with an `href` that isn't explicitly external) render through
   `RoutedLink` from `components/link/LinkProvider`, never a bare `<a>`, so the app's router
   handles them. Nav items take `href`, `end` and `active`; resolve "current" with
@@ -102,6 +108,10 @@ site/                    the public showcase site (see "Showcase site")
 
 ### Testing notes
 
+- `yarn test` runs every story in the dark theme, again in the light one (`STORYBOOK_THEME=light`, axe's
+  contrast checks included), then `scripts/cli.test.mjs` against `scripts/fixtures/`. A new `check` rule
+  gets a line in `Bad.tsx`, and its likely false alarm one in `Good.tsx`. Stories use tokens, never a fixed
+  colour, or they fail in one theme.
 - Overlays fade in/out (`@starting-style` + `allow-discrete`), so `toBeVisible()` right after
   opening/closing must be wrapped in `waitFor`.
 - `userEvent` from `storybook/test` fires synthetic events. The browser ignores untrusted
@@ -139,6 +149,14 @@ site/                    the public showcase site (see "Showcase site")
 - Geist loads from Google Fonts in the site and Storybook only. The library downloads no fonts.
 
 ## Styling
+
+### No focus rings
+
+Deliberate, and the owner's decision: never draw an outline or a glow around a focused control. One
+rule in `src/index.css` shades whatever the Tab key reaches with `--ygg-focus-wash`; text fields change
+their border colour. Where a shade can't show (a slider thumb, a swatch, a checkbox) the part grows or
+its background changes, in the component's `ygg.state` layer. Never leave focus with no sign at all:
+`Foundations/Focus` tabs through the components and checks both.
 
 ### Cascade layers decide precedence
 
@@ -197,7 +215,9 @@ exist where a theme legitimately needs more than colour (a gradient fill, a glow
 | `--ygg-button-{primary,success,warning,danger}-{background,background-hover,background-active,color,shadow}` | `--ygg-fill-<role>{,-hover,-active,-label}`, no shadow |
 | `--ygg-font-display` (Heading, Hero and FeatureCard titles) | `--ygg-font-sans` |
 | `--ygg-button-font-weight`, `--ygg-button-border-radius` | medium, input radius |
-| `--ygg-card-background`, `--ygg-card-shadow`, `--ygg-card-body-padding` | panel bg, shadow-small, small/medium |
+| `--ygg-card-background`, `--ygg-card-shadow`, `--ygg-card-body-padding`, `--ygg-card-border-{color,width,radius}` | panel bg, shadow-small, small/medium, panel border, large radius |
+| `--ygg-input-color-{hover,focus}`, `--ygg-input-background-color-focus` | the resting colour |
+| `--ygg-density` (control heights, table rows) | 1 |
 | `--ygg-tabs-active-color`, `--ygg-tabs-pill-background`, `--ygg-tabs-pill-active-background`, `--ygg-tabs-pill-active-shadow` | text-strong, raised, panel, shadow-small |
 | `--ygg-nav-background`, `--ygg-nav-active-color`, `--ygg-nav-indicator` (TabBar, NavRail) | panel bg, tabs active colour else text-accent, tint-primary bg |
 | `--ygg-link-color`, `--ygg-link-hover-color` (Link; `currentColor` for links in the text's colour) | text-accent, text-strong |
@@ -207,7 +227,8 @@ exist where a theme legitimately needs more than colour (a gradient fill, a glow
 | `--ygg-section-divider`, `--ygg-section-divider-space` | panel border, large |
 | `--ygg-table-header-text-transform`, `--ygg-table-header-letter-spacing` (SimpleTable) | none, normal |
 
-`src/stories/Theming.stories.tsx` is the worked example. Add a component token when a real app
+`ygg-ui tokens <word>` prints every one with its fallback, read from the CSS. `defineTheme()` writes
+these and the theme tokens from a handful of choices. `src/stories/Theming.stories.tsx` is the worked example. Add a component token when a real app
 needs it, not speculatively.
 
 ### Button variant tiers

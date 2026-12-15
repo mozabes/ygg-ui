@@ -108,18 +108,11 @@
   --ygg-surface-border-soft-color: #32344a;
   --ygg-input-background-color: #32344a;
   --ygg-input-background-color-hover: #444b6a;
-  --ygg-input-background-color-focus: #32344a;
   --ygg-input-border-color: #444b6a;
   --ygg-input-border-color-hover: #787c99;
   --ygg-input-border-color-focus: #7aa2f7;
   --ygg-input-color: #a9b1d6;
-  --ygg-input-color-hover: #a9b1d6;
-  --ygg-input-color-focus: #a9b1d6;
   --ygg-input-placeholder-color: #787c99;
-  --ygg-input-filled-background-color: #32344a;
-  --ygg-input-filled-background-color-hover: #444b6a;
-  --ygg-input-focus-ring-color: color-mix(in oklch, #7aa2f7 33%, transparent);
-  --ygg-input-focus-ring-offset: 0;
   --ygg-input-label-color: #a9b1d6;
   --ygg-input-help-text-color: #787c99;
   --ygg-body-background-color: #1a1b26;
@@ -146,12 +139,7 @@
   --ygg-tint-neutral-background: color-mix(in oklch, var(--ygg-text-muted) 16%, var(--ygg-body-background-color));
   --ygg-tint-neutral-foreground: var(--ygg-body-color);
   --ygg-tint-neutral-border: var(--ygg-text-muted);
-  --ygg-secondary-text-color: #787c99;
-  --ygg-card-border-color: #444b6a;
-  --ygg-card-border-width: 1px;
-  --ygg-card-border-radius: 0.5rem;
-  --ygg-card-padding: 1rem;
-  --ygg-spinner-track-color: #444b6a;
+  --ygg-spinner-track-color: var(--ygg-surface-raised-color);
   --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
 }
 

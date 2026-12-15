@@ -18,7 +18,10 @@ export interface DockItem {
   end?: boolean;
 }
 
-export type DockProps = PropsOf<'div', { items: DockItem[] }>;
+export type DockProps = PropsOf<'div', {
+  /** The icons, in order. */
+  items: DockItem[];
+}>;
 
 /** A row of round icon buttons (or links) with a hover-scale. Arrow keys move between them. */
 export function Dock({ items, className, ...rest }: DockProps) {

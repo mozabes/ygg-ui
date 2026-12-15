@@ -20,6 +20,7 @@ export type HeadingProps = PropsOf<
     level?: HeadingLevel;
     /** Visual size, if it should differ from the level's default. */
     size?: TextSize;
+    /** Text colour. */
     tone?: TextTone;
     /** Large, tight display style for heroes. */
     display?: boolean;
@@ -53,13 +54,17 @@ export function Heading({ level = 2, size, tone = 'strong', display = false, lin
 export type TextProps = PropsOf<
   'p',
   {
+    /** Element to render, e.g. `span` inside a sentence. */
     as?: ElementType;
     /** `inherit` takes the surrounding font entirely, for a coloured word inside a heading. It keeps the surrounding colour too, unless `tone` is set. */
     size?: TextSize | 'inherit';
     /** Colour from the spectrum, for naming a category. For status use `tone`. */
     hue?: Hue;
+    /** Text colour. */
     tone?: TextTone;
+    /** How bold. */
     weight?: TextWeight;
+    /** The monospace font. */
     mono?: boolean;
     /** Set in the display face (`--ygg-font-display`), like headings: for big figures that aren't headings. */
     display?: boolean;
@@ -68,6 +73,7 @@ export type TextProps = PropsOf<
      * shrink: inside a flex/grid parent (Row, Stack) that already holds.
      */
     lines?: number;
+    /** Text alignment. */
     align?: 'start' | 'center' | 'end';
   }
 >;
@@ -101,7 +107,12 @@ export function Kbd({ className, ...rest }: PropsOf<'kbd'>) {
   return <kbd {...rest} className={cx(styles.kbd, className)} />;
 }
 
-export type BlockquoteProps = PropsOf<'blockquote', { cite?: string; attribution?: ReactNode }>;
+export type BlockquoteProps = PropsOf<'blockquote', {
+  /** Address of the source, for machines. Not shown. */
+  cite?: string;
+  /** Who said it, shown under the quote. */
+  attribution?: ReactNode;
+}>;
 
 /** A quotation, with an optional attribution line. */
 export function Blockquote({ attribution, children, className, ...rest }: BlockquoteProps) {
@@ -124,6 +135,7 @@ export function Prose({ className, ...rest }: PropsOf<'div'>) {
 }
 
 export type HighlightProps = Omit<PropsOf<'span'>, 'children'> & {
+  /** The text to search in. */
   children: string;
   /** Text to highlight. Case-insensitive; several terms allowed. */
   query: string | string[];

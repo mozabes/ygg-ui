@@ -19,15 +19,11 @@
     font: inherit;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
-    transition: background-color var(--ygg-transition-fast) ease, color var(--ygg-transition-fast) ease;
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard), color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .button:hover:not(:disabled) {
     background-color: var(--ygg-surface-raised-color);
     color: var(--ygg-body-color);
-  }
-  .button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--ygg-input-focus-ring-color);
   }
   .button:disabled {
     opacity: 0.4;

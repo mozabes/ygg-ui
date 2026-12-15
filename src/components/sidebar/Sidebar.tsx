@@ -12,10 +12,15 @@ const SidebarContext = createContext(true);
 export type SidebarProps = PropsOf<
   'aside',
   {
+    /** Expanded, or folded to icons (controlled). Use with `onOpenChange`. */
     open?: boolean;
+    /** Expanded at the start, uncontrolled. */
     defaultOpen?: boolean;
+    /** Fires when it is folded or expanded. */
     onOpenChange?: (open: boolean) => void;
+    /** Above the items. */
     header?: ReactNode;
+    /** Below the items, at the bottom. */
     footer?: ReactNode;
     /** Hide the collapse toggle. */
     noToggle?: boolean;
@@ -67,12 +72,16 @@ export function Sidebar({
 export type SidebarItemProps = PropsOf<
   'a',
   {
+    /** The text. */
     label: ReactNode;
+    /** The current page. Default: asked from the LinkProvider. */
     active?: boolean;
     disabled?: boolean;
     /** Usually an icon; stays visible when collapsed. */
     prefix?: ReactNode;
+    /** After the label, e.g. a Badge. */
     suffix?: ReactNode;
+    /** Fires when pressed. */
     onClick?: () => void;
     /** With a LinkProvider `isActive`: match `href` exactly rather than as a prefix. */
     end?: boolean;

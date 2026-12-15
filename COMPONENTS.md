@@ -33,6 +33,14 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Month view with a mark on certain days | `Calendar fill` with `renderDay` + `dayLabel` |
 | Download link / button | `Button href download`, or `Row href download` |
 | Optional number field | `NumberInput nullable` |
+| Pick several from a list | `MultiSelect`; `CheckboxGroup` for a handful |
+| Search as you type against a server | `Combobox` or `MultiSelect` with `onQueryChange`, `filter={false}`, `loading` |
+| Birth date, or any far-off date | `DatePicker editable` (type it) and its month and year menus |
+| Time of day | `TimePicker` |
+| Form with validation | `Form`: it checks `required`, types, `min`/`max` and shows each message in its field. `errors` for the server's |
+| Table in pages | `Table pageSize`; `rowCount` with `onPageChange` when the server pages |
+| Your brand's colours, corners and fonts | `defineTheme({ accent, radius, font })` with `ThemeStyle` |
+| A control ygg-ui lacks | `usePopover`, `useRovingFocus`, `FieldShell` + `useFieldIds` (see "Build your own") |
 | Headline number | `Stat` |
 | Charts (line, bar, heatmap, donut, ...) | Not in ygg-ui: `@mozabes/ygg-charts` (sibling repo, its `CHARTS.md`), which reads ygg-ui's tokens |
 | "Are you sure?" | `AlertDialog`, never `window.confirm` |
@@ -87,17 +95,17 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`; `fill` lets content grow or centre in a card that shares a row's height; `gap` spaces the body's children; `padded={false}` leaves only the frame.
 
 ### Forms
-- Form, FormField, Fieldset, Label — structure; FormField wires `label`/`helpText`/`error`.
+- **Form** — validates by default: the submit stops, messages show in the fields and the first one gets the focus. `errors` by field name for what the server says; `noValidate` opts out. FormField (wires `label`/`helpText`/`error` to any control), Fieldset, Label.
 - **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `helpText`, `error` built in (PinInput takes only a boolean `error`).
-- **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options).
+- **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options); `onQueryChange`, `filter={false}` and `loading` for results from a server. **MultiSelect** — the same, for several.
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
 - Range, RangeSlider, Rating, ColorPicker.
-- **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
-- FileUpload — drop zone + list.
+- **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `DatePicker` has month and year menus, `editable` (type the date) and `clearable`. **TimePicker** — `HH:MM`, typed or picked from a list. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
+- FileUpload — drop zone + list; says which files it refused and why (`accept`, `maxSize`, `onReject`).
 
 ### Data display
 - **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number; row markers on `<tr>`: `data-highlight` (your row), `data-muted`, `data-break="strong"|"dashed"` (a group or cut line); `<tfoot>` rows are totals; a `Link data-row-link` in a cell makes the whole row a link; `stickyColumn` pins the first column. Use `Table` for sorting/selection.
-- **Table** — columns/rows, sorting, expandable rows, cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
+- **Table** — columns/rows, sorting, pages (`pageSize`), selection, expandable rows, `rowProps`, column `footer`; cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
 - Timeline, TreeView.
@@ -137,8 +145,10 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **SiteFooter** — `brand`, `columns` of links (internal ones route, `external` opens a tab), fine print as children and `end`; `contained` aligns it to a Container. With no `columns` or `brand` it is one line under the rule (`--ygg-site-footer-border`).
 
 ### Utility
+- **defineTheme**, **ThemeStyle**, `accentVars` — a whole theme, light and dark, from a colour, corners and fonts; or only the accent.
 - VisuallyHidden, FocusTrap. **ThemeToggle** (`auto` adds a follow-the-system choice; with no `ygg-theme-*` class on `<html>` the page follows `prefers-color-scheme`, and an explicit class always wins).
 - Hooks: `useControllableState`, `useDisclosure`, `useMediaQuery`, `useHotkeys`, ...
+- Build your own: `usePopover` (a floating panel), `useRovingFocus` (arrow keys, one Tab stop), **FieldShell** + `useFieldIds` (label, help, error and `Form` messages), HiddenValue (form value), `mergeRefs`, `useMergedRefs`, `composeHandlers`, and the types `PropsOf`, `FieldProps`, `StyleWithVars`.
 
 ## Rules for app code
 
@@ -169,7 +179,10 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 - **Categories, not status**: `--ygg-spectrum-{coral,amber,mint,sky,violet}` for families, series and calendars.
   For a bright fill under dark text use `--ygg-solid-<hue>` with `--ygg-solid-label`. Components take a `hue` prop.
 - **Filled surfaces** you draw yourself use `--ygg-fill-<role>` with `--ygg-fill-<role>-label`.
-- **One accent, whole palette**: `accentVars('#e8452c')` (from `@mozabes/ygg-ui`) returns the primary ramp
+- **A whole theme**: `defineTheme({ accent, background, panel, text, border, radius, font, density, light, dark, tokens })`
+  works out both modes and keeps text readable on any accent. Render `<ThemeStyle theme={theme} />` at the root, or write
+  `theme.css` to a file.
+- **One accent only**: `accentVars('#e8452c')` returns the primary ramp, its labels, tints, links and focused borders
   as CSS variables; spread it into `style` (on a subtree also add `className="ygg-accent"` so the tinted
   surfaces re-derive) or set each entry on `document.documentElement` with `style.setProperty`. See the `Theming` story.
 - **Theme in one stylesheet** that overrides `--ygg-*` (see README / `Theming` story). Brand
@@ -188,7 +201,7 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
 
 ## Smaller CSS (per-component entry points)
 
-`@mozabes/ygg-ui/styles` is everything (~170 kB). To ship only what an app uses, import the base once, then one stylesheet per component you render (each already includes the CSS of what it builds on):
+`@mozabes/ygg-ui/styles` is everything (~200 kB, 30 kB gzipped). To ship only what an app uses, import the base once, then one stylesheet per component you render (each already includes the CSS of what it builds on):
 
 ```ts
 import '@mozabes/ygg-ui/css/base.css';   // layer order, tokens, themes, page defaults

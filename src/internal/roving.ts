@@ -34,6 +34,11 @@ export function getItems(container: HTMLElement, selector: string): HTMLElement[
   );
 }
 
+/** Every visible match, disabled ones included: a tree's disabled nodes can still be reached. */
+export function getVisible(container: HTMLElement, selector: string): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(selector)).filter((el) => el.getClientRects().length > 0);
+}
+
 export function focusItem(items: HTMLElement[], index: number, roving: boolean) {
   const target = items[index];
   if (!target) return;

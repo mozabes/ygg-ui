@@ -6,8 +6,11 @@ import styles from './EmptyState.module.css';
 export type EmptyStateProps = PropsOf<
   'div',
   {
+    /** Above the title. Decorative. */
     icon?: ReactNode;
+    /** What is missing, e.g. "No games yet". */
     title: ReactNode;
+    /** What to do about it. */
     description?: ReactNode;
   }
 >;

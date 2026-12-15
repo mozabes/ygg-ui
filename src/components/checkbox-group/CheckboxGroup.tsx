@@ -10,6 +10,7 @@ export type CheckboxGroupSize = 'small' | 'medium' | 'large';
 export interface CheckboxGroupOption {
   value: string;
   label: ReactNode;
+  /** A smaller line under the label. */
   helpText?: ReactNode;
   disabled?: boolean;
 }
@@ -17,16 +18,21 @@ export interface CheckboxGroupOption {
 export type CheckboxGroupProps = PropsOf<
   'div',
   {
+    /** Form name: each ticked box submits its value under it. */
     name?: string;
+    /** Ticked values (controlled). Use with `onChange`. */
     value?: string[];
+    /** Values ticked at the start, uncontrolled. */
     defaultValue?: string[];
+    /** The boxes, in order. */
     options: CheckboxGroupOption[];
     size?: CheckboxGroupSize;
     disabled?: boolean;
-    /** Accessible name of the group. */
     /** Accessible name only, not shown. Wrap the group in a `Fieldset` for a visible one. */
     label?: string;
+    /** Stacked, or in a row that wraps. */
     orientation?: 'vertical' | 'horizontal';
+    /** Fires with every ticked value. */
     onChange?: (value: string[]) => void;
   }
 >;
@@ -48,7 +54,7 @@ export function CheckboxGroup({
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange });
   const toggle = (v: string) => setCurrent(current.includes(v) ? current.filter((x) => x !== v) : [...current, v]);
   return (
-    <div role="group" aria-label={label} {...rest} className={cx(styles.group, styles[orientation], className)}>
+    <div role="group" data-slot="checkbox-group" aria-label={label} {...rest} className={cx(styles.group, styles[orientation], className)}>
       {options.map((o) => (
         <Checkbox
           key={o.value}

@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
+import { componentTokens } from './component-tokens';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SRC = join(ROOT, 'src');
@@ -303,5 +304,21 @@ if (existsSync(recipes)) {
   for (const file of readdirSync(recipes).filter((f) => f.endsWith('.tsx'))) printed.set(`recipe-${basename(file, '.tsx')}`, readFileSync(join(recipes, file), 'utf8'));
 }
 compileExamples(printed);
+// What `ygg-ui tokens` and `ygg-ui check` know: each token's value per theme, what a component token
+// falls back to, and the names components keep to themselves.
+const declared = (file: string) => {
+  const css = readFileSync(join(SRC, 'styles', file), 'utf8');
+  // The first block is the theme itself; later ones re-declare parts of it for subtrees.
+  return new Map([...css.slice(0, css.indexOf('}')).matchAll(/--ygg-([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+};
+const [scale, darkTheme, lightTheme] = ['tokens.css', 'themes/dark.css', 'themes/light.css'].map(declared);
+const themeNames = new Set([...scale.keys(), ...darkTheme.keys(), ...lightTheme.keys()]);
+const { optional, internal } = componentTokens(themeNames);
+const tokens = {
+  theme: Object.fromEntries([...themeNames].map((n) => [n, scale.has(n) ? [scale.get(n)] : [darkTheme.get(n), lightTheme.get(n)]])),
+  component: Object.fromEntries(optional),
+  internal: [...internal].sort(),
+};
+writeFileSync(join(OUT, 'tokens.json'), `${JSON.stringify(tokens)}\n`);
 writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ exports: documented, files, summaries, icons })}\n`);
 console.log(`docs: ${documented.length} references, ${icons.length} icons, ${[...printed.keys()].filter((k) => !k.startsWith('recipe-')).length} with a compiled example`);

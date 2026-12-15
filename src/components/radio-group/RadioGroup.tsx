@@ -10,6 +10,7 @@ export type RadioGroupSize = 'small' | 'medium' | 'large';
 export interface RadioGroupOption {
   value: string;
   label: ReactNode;
+  /** A smaller line under the label. */
   helpText?: ReactNode;
   disabled?: boolean;
 }
@@ -19,15 +20,19 @@ export type RadioGroupProps = PropsOf<
   {
     /** Shared `name` for the radios; generated if omitted. */
     name?: string;
+    /** The chosen option (controlled). Use with `onChange`. */
     value?: string;
+    /** The option chosen at the start, uncontrolled. */
     defaultValue?: string;
+    /** The choices, in order. */
     options: RadioGroupOption[];
     size?: RadioGroupSize;
     disabled?: boolean;
-    /** Accessible name of the group. */
     /** Accessible name only, not shown. Wrap the group in a `Fieldset` for a visible one. */
     label?: string;
+    /** Stacked, or in a row that wraps. */
     orientation?: 'vertical' | 'horizontal';
+    /** Fires with the chosen `value`. */
     onChange?: (value: string) => void;
   }
 >;

@@ -9,6 +9,7 @@ export type FeatureCardProps = PropsOf<
   {
     /** A small label above the title: a number ("01"), a tag, an icon. */
     label?: ReactNode;
+    /** The heading. */
     title: ReactNode;
     /** Heading level of the title. Default 3. */
     headingLevel?: 2 | 3 | 4;
@@ -29,7 +30,12 @@ export function FeatureCard({ label, title, headingLevel = 3, hue, children, cla
   );
 }
 
-export type StatCardProps = PropsOf<'div', { label: ReactNode; value: ReactNode }>;
+export type StatCardProps = PropsOf<'div', {
+  /** What the figure is. */
+  label: ReactNode;
+  /** The figure. */
+  value: ReactNode;
+}>;
 
 /** A card whose point is one big number, with a label and a line of context. */
 export function StatCard({ label, value, children, className, ...rest }: StatCardProps) {

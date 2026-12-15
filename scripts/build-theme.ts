@@ -73,6 +73,8 @@ const tokenVars: Record<string, string> = {
   ...flatten('line-height', scales.lineHeight),
   ...flatten('border-radius', scales.borderRadius),
   ...flatten('transition', scales.transition),
+  ...flatten('easing', scales.easing),
+  ...flatten('focus', scales.focus),
   ...flatten('z-index', scales.zIndex),
   ...flatten('input', scales.inputSizing),
 };
@@ -81,22 +83,10 @@ write(resolve(ROOT, 'src/styles/tokens.css'), cssBlock(':root', tokenVars));
 
 // ---- per-theme CSS -----------------------------------------------------------------------
 
-// Var names the components still reference from the StyleX era. They are emitted as
-// theme-derived aliases rather than left undefined: every call site spells them
-// `var(--ygg-legacy-name, <hardcoded hsl>)`, so an unemitted alias silently pins 33
-// components to a fixed grey that ignores the active theme. Aliasing them here is what
-// makes an Omarchy-derived theme actually reach that text.
-function compatAliases(theme: ThemeSource): Record<string, string> {
-  return {
-    'secondary-text-color': theme.text.muted,
-    'card-border-color': theme.panel.borderColor,
-    'card-border-width': theme.panel.borderWidth,
-    'card-border-radius': scales.borderRadius.large,
-    'card-padding': scales.spacing.medium,
-    'spinner-track-color': theme.surface.raisedColor,
-    'spinner-indicator-color': 'var(--ygg-color-primary-500)',
-  };
-}
+const spinnerVars = {
+  'spinner-track-color': 'var(--ygg-surface-raised-color)',
+  'spinner-indicator-color': 'var(--ygg-color-primary-500)',
+};
 
 const FILLED_ROLES = ['primary', 'success', 'warning', 'danger'] as const;
 
@@ -130,7 +120,7 @@ function themeVars(theme: ThemeSource): Record<string, string> {
     ...flatten('body', theme.body),
     ...flatten('text', theme.text),
     ...tintVars(theme.tints, theme.semanticColors, theme),
-    ...compatAliases(theme),
+    ...spinnerVars,
   };
 }
 

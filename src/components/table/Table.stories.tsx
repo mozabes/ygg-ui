@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
@@ -112,7 +112,7 @@ export const Default: Story = {
       {
         key: 'name',
         label: 'Project',
-        render: row => <strong style={{ color: 'var(--ygg-color-neutral-100, hsl(240 6% 90%))' }}>{row.name}</strong>,
+        render: row => <strong style={{ color: 'var(--ygg-text-strong)' }}>{row.name}</strong>,
       },
       {
         key: 'status',
@@ -432,7 +432,7 @@ export const Selectable: Story = {
       {
         key: 'name',
         label: 'Project',
-        render: row => <strong style={{ color: 'var(--ygg-color-neutral-100, hsl(240 6% 90%))' }}>{row.name}</strong>,
+        render: row => <strong style={{ color: 'var(--ygg-text-strong)' }}>{row.name}</strong>,
       },
       {
         key: 'status',
@@ -463,7 +463,7 @@ export const Selectable: Story = {
           selectedKeys={selected}
           onSelectionChange={setSelected}
         />
-        <p style={{ fontFamily: 'var(--ygg-font-sans)', fontSize: '0.875rem', color: 'var(--ygg-secondary-text-color, hsl(240 5% 65%))' }}>
+        <p style={{ fontFamily: 'var(--ygg-font-sans)', fontSize: '0.875rem', color: 'var(--ygg-text-muted, hsl(240 5% 65%))' }}>
           {selected.size} row{selected.size !== 1 ? 's' : ''} selected: [{[...selected].join(', ')}]
         </p>
       </div>
@@ -495,7 +495,7 @@ export const Sortable: Story = {
         key: 'name',
         label: 'Project',
         sortable: true,
-        render: row => <strong style={{ color: 'var(--ygg-color-neutral-100, hsl(240 6% 90%))' }}>{row.name}</strong>,
+        render: row => <strong style={{ color: 'var(--ygg-text-strong)' }}>{row.name}</strong>,
       },
       {
         key: 'status',
@@ -576,5 +576,94 @@ export const Expandable: StoryObj = {
     // The row itself toggles too.
     await userEvent.click(canvas.getByText('Monday'));
     await expect(canvas.queryByText('Details of Monday')).not.toBeInTheDocument();
+  },
+};
+
+const people = [
+  { id: 'c', name: 'Cleo', age: 31 as number | null },
+  { id: 'a', name: 'Ada', age: null },
+  { id: 'b', name: 'Bo', age: 24 },
+];
+const names = (root: HTMLElement) => [...root.querySelectorAll('[data-slot="table-row"]')].map((r) => r.querySelector('[data-slot="table-cell"]')!.textContent);
+const peopleColumns = [
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'age', label: 'Age', sortable: true, align: 'end' as const },
+];
+
+export const TestSelectionFollowsRow: StoryObj = {
+  name: 'Test: Selection stays with its row when sorting',
+  render: () => <Table columns={peopleColumns} rows={people} selectable />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select row 1' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await expect(names(canvasElement)).toEqual(['Ada', 'Bo', 'Cleo']);
+    const checked = canvas.getByRole('checkbox', { checked: true });
+    await expect(checked.closest('tr')).toHaveTextContent('Cleo');
+  },
+};
+
+export const TestEmptyLast: StoryObj = {
+  name: 'Test: Empty values sort last both ways',
+  render: () => <Table columns={peopleColumns} rows={people} rowKey="id" />,
+  play: async ({ canvasElement }) => {
+    const age = within(canvasElement).getByRole('button', { name: 'Age' });
+    await userEvent.click(age);
+    await expect(names(canvasElement)).toEqual(['Bo', 'Cleo', 'Ada']);
+    await userEvent.click(age);
+    await expect(names(canvasElement)).toEqual(['Cleo', 'Bo', 'Ada']);
+  },
+};
+
+const opened = fn();
+
+export const TestRowKeyboard: StoryObj = {
+  name: 'Test: Clickable rows work from the keyboard',
+  render: () => <Table columns={peopleColumns} rows={people} rowKey="id" onRowClick={(row) => opened(row.name)} rowProps={(row) => ({ 'data-person': row.id })} />,
+  play: async ({ canvasElement }) => {
+    opened.mockClear();
+    await userEvent.tab(); // Name header
+    await userEvent.tab(); // Age header
+    await userEvent.tab();
+    await expect(document.activeElement).toHaveAttribute('data-person', 'c');
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await userEvent.keyboard(' ');
+    await expect(opened.mock.calls.flat()).toEqual(['Cleo', 'Ada']);
+    await expect(canvasElement.querySelector('[data-person="a"]')).toBe(document.activeElement);
+  },
+};
+
+/** `pageSize` adds the controls. From a server, pass the page's rows with `rowCount`. A column's `footer` is a total. */
+export const Pages: StoryObj = {
+  render: () => (
+    <Table
+      columns={[{ key: 'n', label: 'Round', sortable: true, footer: 'Total' }, { key: 'points', label: 'Points', align: 'end', footer: 325 }]}
+      rows={Array.from({ length: 25 }, (_, i) => ({ n: i + 1, points: i + 1 }))}
+      rowKey="n"
+      pageSize={10}
+      selectable
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select row 2' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Page 3' }));
+    await expect(canvas.getByText('21–25 of 25')).toBeInTheDocument();
+    await expect(canvasElement.querySelectorAll('[data-slot="table-row"]')).toHaveLength(5);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select all rows on this page' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Page 1' }));
+    await expect(canvas.getByRole('checkbox', { name: 'Select row 2' })).toBeChecked();
+    await expect(canvas.getByRole('checkbox', { name: 'Select row 1' })).not.toBeChecked();
+  },
+};
+
+export const TestPlainDate: StoryObj = {
+  name: 'Test: DateCell keeps a plain date on its day',
+  render: () => <DateCell value="2026-03-10" locale="en-US" />,
+  play: async ({ canvasElement }) => {
+    const time = canvasElement.querySelector('time')!;
+    await expect(time).toHaveTextContent('Mar 10, 2026');
+    await expect(time).toHaveAttribute('datetime', '2026-03-10');
   },
 };

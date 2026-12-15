@@ -1,17 +1,23 @@
 import { Children, useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { mergeRefs } from '../../internal/refs';
 import type { StyleWithVars } from '../../internal/overlay';
 import { useControllableState } from '../../hooks/useControllableState';
 import styles from './Splitter.module.css';
 
 export type SplitterProps = Omit<PropsOf<'div'>, 'onChange' | 'defaultValue'> & {
+  /** Panes side by side (`horizontal`) or stacked. */
   orientation?: 'horizontal' | 'vertical';
   /** Size of the first pane, in % of the container (controlled). */
   value?: number;
+  /** Starting size when uncontrolled; double-clicking the handle goes back to it. */
   defaultValue?: number;
+  /** Fires with the new percentage while dragging. */
   onChange?: (percent: number) => void;
+  /** Smallest size of the first pane, %. */
   min?: number;
+  /** Largest size of the first pane, %. */
   max?: number;
   /** Accessible name of the handle. */
   handleLabel?: string;
@@ -38,6 +44,7 @@ export function Splitter({
   children,
   className,
   style,
+  ref,
   ...rest
 }: SplitterProps) {
   const [pct, setPct] = useControllableState({ value, defaultValue, onChange });
@@ -68,7 +75,7 @@ export function Splitter({
   return (
     <div
       {...rest}
-      ref={box}
+      ref={mergeRefs(ref, box)}
       className={cx(styles.splitter, styles[orientation], collapsed && styles[`collapsed-${collapsed}`], className)}
       style={{ '--ygg-split': `${pct}%`, ...style } as StyleWithVars}
     >

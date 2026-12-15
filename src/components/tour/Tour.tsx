@@ -10,18 +10,25 @@ import styles from './Tour.module.css';
 export interface TourStep {
   /** CSS selector of the element to highlight. Omit for a centred step. */
   target?: string;
+  /** The heading of the card. */
   title: ReactNode;
+  /** The text under it. */
   content?: ReactNode;
   placement?: Placement;
 }
 
 export interface TourProps {
+  /** The stops, in order. */
   steps: TourStep[];
+  /** Whether it is running. Set it to `false` in `onClose`. */
   open: boolean;
+  /** Fires when it is finished, skipped or Escape is pressed. */
   onClose: () => void;
   /** Current step (controlled). */
   step?: number;
+  /** Fires with the index of the step shown. */
   onStepChange?: (step: number) => void;
+  /** Button texts, to translate them. */
   labels?: { next?: string; back?: string; done?: string; skip?: string };
   className?: string;
 }

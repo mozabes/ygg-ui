@@ -18,7 +18,7 @@ type Story = StoryObj<typeof Code>;
 
 export const Inline: Story = {
   render: () => (
-    <p style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-color-neutral-200, hsl(240 5% 84%))' }}>
+    <p style={{ fontFamily: 'var(--ygg-font-sans)', color: 'var(--ygg-body-color)' }}>
       Use the <Code>useState</Code> hook to manage local component state, or{' '}
       <Code>useReducer</Code> for more complex state logic.
     </p>
@@ -169,8 +169,11 @@ export const DarkSurface: Story = {
         '--ygg-code-keyword': '#ff7a90',
         '--ygg-code-string': '#9ece6a',
         '--ygg-code-number': '#ffb86c',
-        '--ygg-code-comment': '#6b7280',
+        '--ygg-code-comment': '#8a90a0',
         '--ygg-code-function': '#7aa2f7',
+        '--ygg-code-type': '#e5c07b',
+        '--ygg-code-property': '#7dcfff',
+        '--ygg-code-variable': '#e6e8ee',
         '--ygg-code-punctuation': '#a0a6b8',
       } as React.CSSProperties}
     >

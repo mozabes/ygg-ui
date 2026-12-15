@@ -5,6 +5,20 @@
     text-align: start;
     cursor: pointer;
   }
+  .box {
+    position: relative;
+  }
+  .clearable {
+    padding-inline-end: 2.25em;
+  }
+  /* Beside the trigger, not in it: a button can't hold another. */
+  .clear {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0.5em;
+    margin-block: auto;
+    height: fit-content;
+  }
   .placeholder {
     color: var(--ygg-input-placeholder-color);
   }

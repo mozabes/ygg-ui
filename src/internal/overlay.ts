@@ -243,6 +243,10 @@ export function useModal({
   const ref = useRef<HTMLDialogElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const openRef = useRef(open);
+  openRef.current = open;
+  // Where the press that became this click started: see onClick below.
+  const pressedBackdrop = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -258,8 +262,17 @@ export function useModal({
       e.preventDefault();
       if (closeOnEscape) onCloseRef.current?.();
     };
-    // `close` also fires for <form method="dialog"> submits; keep React in step.
-    const onNativeClose = () => onCloseRef.current?.();
+    // `close` fires for every close, including the one the effect above makes once `open` is
+    // already false: that one has been reported. Only tell the app about a close it didn't ask for
+    // (a <form method="dialog"> submit, or the browser insisting on Escape).
+    const onNativeClose = () => {
+      if (!openRef.current) return;
+      onCloseRef.current?.();
+      // The app may say no and keep `open`; put the dialog back in step with it.
+      requestAnimationFrame(() => {
+        if (openRef.current && el.isConnected && !el.open) el.showModal();
+      });
+    };
     el.addEventListener('cancel', onCancel);
     el.addEventListener('close', onNativeClose);
     return () => {
@@ -285,8 +298,20 @@ export function useModal({
     ref: (el: HTMLDialogElement | null) => {
       ref.current = el;
     },
+    // Without this, Chrome closes the dialog on a second Escape whatever `cancel` says.
+    closedby: closeOnEscape ? ('closerequest' as const) : ('none' as const),
+    // Selecting text and letting go outside the panel also clicks the <dialog>. Only a press that
+    // starts and ends on the backdrop counts.
+    onPointerDown: (e: ReactPointerEvent<HTMLDialogElement>) => {
+      pressedBackdrop.current = e.target === e.currentTarget;
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLDialogElement>) => {
+      if (e.target !== e.currentTarget) pressedBackdrop.current = false;
+    },
     onClick: (e: ReactMouseEvent<HTMLDialogElement>) => {
-      if (closeOnBackdrop && e.target === e.currentTarget) onCloseRef.current?.();
+      const onBackdrop = pressedBackdrop.current && e.target === e.currentTarget;
+      pressedBackdrop.current = false;
+      if (closeOnBackdrop && onBackdrop) onCloseRef.current?.();
     },
   };
 
@@ -296,9 +321,10 @@ export function useModal({
 const CONTROL = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [role="menuitem"], [role="button"]';
 
 /**
- * Popover and Dropdown take any node as their trigger and wrap it in a span for anchoring. ARIA
- * state on that span is never announced: it belongs on the control inside. This puts it there,
- * on the wrapper's first focusable descendant, and takes it off again on unmount.
+ * Popover, Dropdown and Tooltip take any node as their trigger and wrap it in a span for anchoring.
+ * ARIA state on that span is never announced: it belongs on the control inside. This puts it there,
+ * on the wrapper's first focusable descendant, and takes it off again on unmount. A description is
+ * added to the control's own; for the rest the control's own value wins.
  */
 export function useWrappedTriggerAria(
   wrapper: { current: HTMLElement | null },
@@ -322,8 +348,12 @@ export function useWrappedTriggerAria(
     const before: Record<string, string | null> = {};
     for (const [name, value] of Object.entries(set)) {
       before[name] = control.getAttribute(name);
+      if (name === 'aria-describedby' && value !== undefined && before[name] !== null) {
+        control.setAttribute(name, `${before[name]} ${value}`);
+        continue;
+      }
       // The trigger's own value wins (a Menubar item already says aria-haspopup="menu").
-      if (value === undefined || (before[name] !== null && name !== 'aria-expanded')) continue;
+      if (value === undefined || (before[name] !== null && name !== 'aria-expanded' && name !== 'aria-disabled')) continue;
       control.setAttribute(name, value);
     }
     return () => {

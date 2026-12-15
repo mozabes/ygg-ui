@@ -1,6 +1,8 @@
-import { cloneElement, useId, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { FormErrorsContext } from '../../internal/formErrors';
+import { useFieldIds } from '../../internal/field';
 import { Label } from '../label/Label';
 import styles from './FormField.module.css';
 
@@ -9,14 +11,22 @@ interface ControlProps {
   'aria-describedby'?: string;
   'aria-invalid'?: boolean;
   disabled?: boolean;
+  required?: boolean;
+  name?: string;
 }
 
 export type FormFieldProps = Omit<PropsOf<'div'>, 'children'> & {
+  /** Visible label, tied to the control. */
   label?: ReactNode;
+  /** Shown under the control, and read out with it. */
   helpText?: ReactNode;
+  /** Replaces the help text and marks the control invalid. `false`, `null` and `''` mean no error. */
   error?: ReactNode;
+  /** Marks the label and passes `required` to the control. */
   required?: boolean;
+  /** Dims the label and passes `disabled` to the control. */
   disabled?: boolean;
+  /** One control that accepts `id`, `aria-*`, `disabled` and `required`. */
   children: ReactElement<ControlProps>;
 };
 
@@ -26,25 +36,28 @@ export type FormFieldProps = Omit<PropsOf<'div'>, 'children'> & {
  * directly; use this for third-party or custom controls.
  */
 export function FormField({ label, helpText, error, required = false, disabled = false, children, className, ...rest }: FormFieldProps) {
-  const generated = useId();
-  const descId = useId();
-  const id = children.props.id ?? generated;
-  const description = error ?? helpText;
+  const { controlId, descId, description, error: shown, controlAria } = useFieldIds({
+    ...children.props,
+    helpText,
+    error,
+  });
   return (
     <div {...rest} className={cx(styles.field, className)}>
       {label && (
-        <Label htmlFor={id} required={required} disabled={disabled}>
+        <Label htmlFor={controlId} required={required} disabled={disabled}>
           {label}
         </Label>
       )}
+      {/* The message shows here; without this, a ygg-ui control inside would repeat it. */}
+      <FormErrorsContext.Provider value={null}>
       {cloneElement(children, {
-        id,
-        'aria-describedby': description ? descId : children.props['aria-describedby'],
-        'aria-invalid': error ? true : children.props['aria-invalid'],
+        ...(controlAria as ControlProps),
         disabled: disabled || children.props.disabled,
+        required: required || children.props.required,
       })}
+      </FormErrorsContext.Provider>
       {description && (
-        <div id={descId} className={error ? styles.error : styles.helpText}>
+        <div id={descId} className={shown ? styles.error : styles.helpText}>
           {description}
         </div>
       )}

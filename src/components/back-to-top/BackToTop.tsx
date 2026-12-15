@@ -3,7 +3,15 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import styles from './BackToTop.module.css';
 
-export type BackToTopProps = PropsOf<'button', { threshold?: number; label?: string }>;
+export type BackToTopProps = PropsOf<
+  'button',
+  {
+    /** Scroll distance, px, before it appears. */
+    threshold?: number;
+    /** Accessible name. */
+    label?: string;
+  }
+>;
 
 /** Floating button that appears after scrolling `threshold` px and scrolls to the top. */
 export function BackToTop({ threshold = 400, label = 'Back to top', className, onClick, ...rest }: BackToTopProps) {
@@ -17,10 +25,11 @@ export function BackToTop({ threshold = 400, label = 'Back to top', className, o
   return (
     <button
       type="button"
+      data-slot="back-to-top"
       {...rest}
       className={cx(styles.button, visible && styles.visible, className)}
       onClick={(e) => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         onClick?.(e);
       }}
       aria-label={label}

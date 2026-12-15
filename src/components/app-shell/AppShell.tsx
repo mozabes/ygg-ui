@@ -31,6 +31,7 @@ export type AppShellProps = PropsOf<
     navFooter?: ReactNode;
     /** Optional right-hand panel, hidden on narrow screens. */
     aside?: ReactNode;
+    /** Under the main content. */
     footer?: ReactNode;
     /** Below this width the sidebar becomes a drawer. */
     breakpoint?: string;

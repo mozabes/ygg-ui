@@ -46,7 +46,8 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    theme: 'dark',
+    // `yarn test:light` runs every story, and its contrast checks, in the light theme.
+    theme: (import.meta as { env?: Record<string, string> }).env?.STORYBOOK_THEME ?? 'dark',
   },
   decorators: [withTheme],
   parameters: {

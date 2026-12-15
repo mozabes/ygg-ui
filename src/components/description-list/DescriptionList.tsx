@@ -11,6 +11,7 @@ export interface DescriptionItem {
 export type DescriptionListProps = PropsOf<
   'dl',
   {
+    /** The pairs, in order. */
     items: DescriptionItem[];
     /** `horizontal`: term and value side by side; `vertical`: stacked; `grid`: tiles. */
     layout?: 'horizontal' | 'vertical' | 'grid';
@@ -22,11 +23,11 @@ export type DescriptionListProps = PropsOf<
 /** Key/value pairs, e.g. a record's details. */
 export function DescriptionList({ items, layout = 'horizontal', divided = true, className, ...rest }: DescriptionListProps) {
   return (
-    <dl {...rest} className={cx(styles.list, styles[layout], divided && styles.divided, className)}>
+    <dl data-slot="description-list" {...rest} className={cx(styles.list, styles[layout], divided && styles.divided, className)}>
       {items.map((item, i) => (
         <div key={i} className={styles.row}>
-          <dt className={styles.term}>{item.term}</dt>
-          <dd className={styles.description}>{item.description}</dd>
+          <dt data-slot="description-list-term" className={styles.term}>{item.term}</dt>
+          <dd data-slot="description-list-description" className={styles.description}>{item.description}</dd>
         </div>
       ))}
     </dl>

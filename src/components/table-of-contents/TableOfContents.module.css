@@ -17,11 +17,11 @@
     display: block;
     padding: var(--ygg-spacing-3x-small) var(--ygg-spacing-small);
     font-size: var(--ygg-font-size-small);
-    color: var(--ygg-color-neutral-400);
+    color: var(--ygg-text-muted);
     text-decoration: none;
     border-inline-start: 2px solid transparent;
     margin-inline-start: -2px;
-    transition: color var(--ygg-transition-fast) ease, border-color var(--ygg-transition-fast) ease;
+    transition: color var(--ygg-transition-fast) var(--ygg-easing-standard), border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
   .link:hover {

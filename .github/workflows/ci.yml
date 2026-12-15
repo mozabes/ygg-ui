@@ -35,3 +35,9 @@ jobs:
 
       - name: Run Storybook interaction tests
         run: yarn vitest run
+
+      - name: The same in the light theme
+        run: yarn test:light
+
+      - name: Run command line tests
+        run: yarn test:cli
