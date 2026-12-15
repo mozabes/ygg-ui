@@ -129,6 +129,11 @@
     .collapse {
       position: relative;
     }
+    /* The actions and the menu button read as one group at the end of the bar. */
+    .collapse,
+    .collapse .inner {
+      gap: var(--ygg-spacing-3x-small);
+    }
     .collapse .menuButton {
       display: inline-flex;
       flex-shrink: 0;

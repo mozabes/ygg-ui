@@ -1,6 +1,8 @@
 @layer ygg.base {
   .group {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     gap: var(--ygg-toggle-group-gap, var(--ygg-spacing-3x-small));
   }
 }
@@ -8,6 +10,7 @@
 @layer ygg.variant {
   .fill {
     display: flex;
+    flex-wrap: nowrap;
   }
   .fill > * {
     flex: 1 1 0;

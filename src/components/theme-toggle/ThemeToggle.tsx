@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Button } from '../button/Button';
 import { MoonIcon, SunIcon } from '../icon/Icon';
 
-const STORAGE_KEY = 'ygg-theme';
-
 export interface ThemeToggleProps {
   themes?: string[];
   /**
@@ -12,6 +10,11 @@ export interface ThemeToggleProps {
    */
   auto?: boolean;
   defaultTheme?: string;
+  /**
+   * localStorage key the choice is saved under. Default `ygg-theme`. Sites on one origin (GitHub
+   * Pages project sites, for one) share storage: give each its own key or they share a theme.
+   */
+  storageKey?: string;
   onChange?: (theme: string) => void;
   /** Element that carries the `ygg-theme-<name>` class. Default: <body>. Prefer `html`, so the page background follows too. */
   target?: 'body' | 'html';
@@ -19,12 +22,12 @@ export interface ThemeToggleProps {
 }
 
 /** Cycles through theme classes (`ygg-theme-<name>`), persisted to localStorage. */
-export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = false, defaultTheme, onChange, target = 'body', className }: ThemeToggleProps) {
+export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = false, defaultTheme, storageKey = 'ygg-theme', onChange, target = 'body', className }: ThemeToggleProps) {
   const themes = auto ? [...themeList, 'auto'] : themeList;
   const [theme, setTheme] = useState(() => {
     let stored: string | null = null;
     try {
-      stored = typeof window === 'undefined' ? null : window.localStorage.getItem(STORAGE_KEY);
+      stored = typeof window === 'undefined' ? null : window.localStorage.getItem(storageKey);
     } catch {
       /* storage unavailable */
     }
@@ -36,7 +39,7 @@ export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = fals
     el.classList.remove(...themes.map((t) => `ygg-theme-${t}`));
     if (theme !== 'auto') el.classList.add(`ygg-theme-${theme}`);
     try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
+      window.localStorage.setItem(storageKey, theme);
     } catch {
       /* storage unavailable */
     }

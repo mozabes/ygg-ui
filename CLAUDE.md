@@ -115,7 +115,7 @@ site/                    the public showcase site (see "Showcase site")
 - Every control, card, table, layout and decoration is a ygg-ui component. If one lacks a look or a
   behaviour, add it to the library. `site/src/site.css` is a font and radius theme plus placement of
   components' root elements: no selectors that reach inside a component, no colours of its own.
-  The one exception is branding (the spectrum rule and rainbow arcs, `site/src/Brand.tsx`), which
+  The one exception is branding (the spectrum rule and voxel corner, `site/src/Brand.tsx`), which
   was deliberately kept out of the library.
   `yarn build-site` runs `ygg-ui check` on `site/src` (it does not read `site.css`).
 - The Components page shows every component live (`site/src/gallery/`). A new component folder needs

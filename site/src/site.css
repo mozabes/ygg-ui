@@ -35,7 +35,14 @@ body { margin: 0; }
   border-radius: var(--ygg-border-radius-pill);
   background: linear-gradient(90deg, var(--ygg-solid-coral) 0 20%, var(--ygg-solid-amber) 0 40%, var(--ygg-solid-mint) 0 60%, var(--ygg-solid-sky) 0 80%, var(--ygg-solid-violet) 0);
 }
-.arcs { display: block; max-width: 100%; height: auto; }
-.arcs path { fill: none; stroke-width: 48; stroke-dasharray: 1; animation: draw 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-@media (prefers-reduced-motion: reduce) { .arcs path { animation: none; } }
+.voxels { display: block; width: 100%; height: auto; }
+/* Beside the hero text: short enough that the peak clears the header. */
+@media (min-width: 60.01rem) { .voxels { width: 84%; margin-inline-start: auto; } }
+.voxels path {
+  fill: var(--ygg-body-background-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes settle { from { opacity: 0; transform: translateY(-24px); } }
+@media (prefers-reduced-motion: reduce) { .voxels path { animation: none; } }

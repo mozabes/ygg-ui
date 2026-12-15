@@ -3,7 +3,7 @@ import {
   Stack, Stat, StatGroup, SuccessIcon, SunIcon, Text,
 } from '@mozabes/ygg-ui';
 import { check, guess } from 'virtual:agent-loop';
-import { SpectrumArcs } from '../Brand';
+import { VoxelCorner } from '../Brand';
 import { INSTALL, REPO } from '../content';
 import { RESULTS } from '../evaluation';
 import { Families } from '../Families';
@@ -16,7 +16,7 @@ export function Home() {
       <Hero
         size="display"
         contained
-        art={<SpectrumArcs />}
+        art={<VoxelCorner />}
         title={<>Built for <Text as="span" size="inherit" hue="amber">people</Text> <br />and <Text as="span" size="inherit" hue="sky">agents</Text>.</>}
         lede="About 100 React components, nothing to install but React, and a command your coding agent uses to look things up and check its work."
         actions={
