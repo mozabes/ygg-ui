@@ -42,12 +42,15 @@ export const TestFollowsScroll: Story = {
   play: async ({ canvas }) => {
     const current = () => canvas.getAllByRole('link').find((a) => a.hasAttribute('aria-current'))?.textContent;
     const go = (screens: number) => window.scrollTo(0, window.innerHeight * screens);
-    await waitFor(() => expect(current()).toBe('A'));
-    go(1.6);
-    await waitFor(() => expect(current()).toBe('B'));
-    // Back up into A's text, with A's own heading still off screen.
-    go(1);
-    await waitFor(() => expect(current()).toBe('A'));
-    go(0);
+    // Many times over: on a busy machine the highlight could stick after a quick jump there and back.
+    for (let i = 0; i < 40; i++) {
+      await waitFor(() => expect(current()).toBe('A'));
+      go(1.6);
+      await waitFor(() => expect(current()).toBe('B'));
+      // Back up into A's text, with A's own heading still off screen.
+      go(1);
+      await waitFor(() => expect(current()).toBe('A'));
+      go(0);
+    }
   },
 };

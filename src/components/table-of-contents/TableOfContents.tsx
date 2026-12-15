@@ -35,11 +35,16 @@ export function TableOfContents({ items, className, ...rest }: TableOfContentsPr
     if (els.length === 0) return;
     // The observed area is everything above the line, however far up, so it reports each crossing,
     // even in one long jump. The current section is the last heading that has crossed.
+    // Trust what it reports rather than measuring here: a report can arrive after the page has moved
+    // on, and if the page then moves back, no further report comes to correct the measurement.
+    const passed = new Set<Element>();
     const io = new IntersectionObserver(
-      () => {
-        const line = window.innerHeight * LINE;
-        const passed = els.filter((el) => el.getBoundingClientRect().top <= line);
-        setActiveId((passed[passed.length - 1] ?? els[0]).id);
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) passed.add(e.target);
+          else passed.delete(e.target);
+        }
+        setActiveId((els.filter((el) => passed.has(el)).pop() ?? els[0]).id);
       },
       // Naming the root makes the margin count inside an iframe too.
       { root: document, rootMargin: `1000000px 0px -${(1 - LINE) * 100}% 0px` },
