@@ -3,6 +3,10 @@
     overflow-x: auto;
     border-radius: var(--ygg-border-radius-medium, 0.5rem);
   }
+  /* Inside Prose, which spaces out a bare table. */
+  .frame > .table {
+    margin: 0;
+  }
   .bordered {
     border: 1px solid var(--ygg-panel-border-color);
   }

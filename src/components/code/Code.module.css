@@ -54,6 +54,13 @@
     color: var(--ygg-code-color, var(--ygg-body-color));
     background-color: color-mix(in srgb, currentColor 12%, transparent);
   }
+  /* Inside Prose, which frames and spaces a bare pre. */
+  .block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
   .copied {
     color: var(--ygg-tint-success-foreground);
   }
