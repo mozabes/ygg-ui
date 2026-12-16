@@ -8,7 +8,7 @@ import { extname, join, relative } from 'node:path';
 const SKIP = new Set(['node_modules', 'dist', 'build', 'coverage', '.git', '.next', 'out']);
 const CODE = new Set(['.tsx', '.jsx', '.ts', '.js']);
 
-function files(path) {
+export function files(path) {
   if (statSync(path).isFile()) return [path];
   return readdirSync(path, { withFileTypes: true }).flatMap((e) => {
     if (e.isDirectory()) return SKIP.has(e.name) ? [] : files(join(path, e.name));
@@ -17,8 +17,8 @@ function files(path) {
   });
 }
 
-/** Blank out comments (and, optionally, template literals) without moving any line. */
-function blank(source, { css = false, templates = false } = {}) {
+/** Blank out comments without moving anything. `templates` also blanks code held as text: template literals, and strings with a tag in them. */
+export function blank(source, { css = false, templates = false } = {}) {
   let out = '';
   let i = 0;
   const erase = (to) => {
@@ -43,7 +43,7 @@ function blank(source, { css = false, templates = false } = {}) {
       if (!closed) {
         out += c;
         i += 1;
-      } else if (c === '`' && templates) erase(j + 1);
+      } else if (templates && (c === '`' || (/[:=(,[?]\s*$/.test(source.slice(Math.max(0, i - 40), i)) && /<\/?[a-zA-Z]/.test(source.slice(i, j))))) erase(j + 1);
       else {
         out += source.slice(i, j + 1);
         i = j + 1;
@@ -80,7 +80,7 @@ const INPUTS = {
   checkbox: 'Checkbox or Switch',
   radio: 'Radio or RadioGroup',
   range: 'Range or RangeSlider',
-  file: 'FileUpload',
+  file: 'FileButton or FileUpload',
   search: 'SearchInput',
   password: 'PasswordInput',
   number: 'NumberInput',
@@ -128,7 +128,7 @@ const RAMP = /var\(\s*--ygg-color-(primary|success|warning|danger|info|neutral)-
 const UTILITY = /^(?:(?:sm|md|lg|xl|hover|focus|dark):)*(?:-?(?:p|m)[trblxy]?-(?:\d|px|auto)\S*|(?:gap|space-[xy]|w|h|min-[wh]|max-[wh]|size|z|top|left|right|bottom|inset)-(?:\d|full|screen|auto|px)\S*|(?:text|bg|border|ring|fill|stroke|from|to)-(?:white|black|[a-z]+-\d{2,3})\S*|text-(?:xs|sm|base|lg|[2-9]?xl|center)|font-(?:medium|semibold|bold|normal)|rounded(?:-(?:sm|md|lg|xl|2xl|3xl|full))?|items-(?:start|center|end)|justify-(?:start|center|end|between)|flex(?:-(?:col|row|1|wrap))?|grid(?:-cols-\d+)?|shadow(?:-(?:sm|md|lg|xl))?)$/;
 
 /** From an opening bracket to just past the one that closes it, skipping strings. */
-function balanced(text, open) {
+export function balanced(text, open) {
   const pairs = { '{': '}', '(': ')', '[': ']' };
   const close = pairs[text[open]];
   let depth = 0;
@@ -144,10 +144,14 @@ function balanced(text, open) {
 }
 
 /** The opening tags of the given elements, with everything up to their `>` (arrow functions included). */
-function* tags(markup, names) {
-  for (const m of markup.matchAll(new RegExp(`<(${names})(?=[\\s/>])`, 'g'))) {
+export function* tags(markup, names) {
+  // `Ref<Row>` is a type, not an element.
+  for (const m of markup.matchAll(new RegExp(`(?<![\\w$])<(${names})(?=[\\s/>])`, 'g'))) {
     let i = m.index + m[0].length;
-    while (i < markup.length && markup[i] !== '>') i = markup[i] === '{' ? balanced(markup, i) : i + 1;
+    while (i < markup.length && markup[i] !== '>') {
+      const quoted = /["']/.test(markup[i]) ? markup.indexOf(markup[i], i + 1) : -1;
+      i = markup[i] === '{' ? balanced(markup, i) : quoted !== -1 ? quoted + 1 : i + 1;
+    }
     yield { name: m[1], index: m.index, attrs: markup.slice(m.index + m[0].length, i) };
   }
 }
@@ -161,11 +165,49 @@ function* styleObjects(code) {
   }
 }
 
+/** Local name → exported name, for everything a file imports from ygg-ui. */
+export function imported(code) {
+  const names = new Map();
+  for (const m of code.matchAll(/import\s+(?!type\b)\{([^}]*)\}\s*from\s*['"]@mozabes\/ygg-ui['"]/g)) {
+    for (const part of m[1].split(',')) {
+      const [, name, as] = part.trim().match(/^(?!type\s)(\w+)(?:\s+as\s+(\w+))?$/) ?? [];
+      if (name) names.set(as ?? name, name);
+    }
+  }
+  return names;
+}
+
+/** The attribute names of an opening tag, and whether it spreads anything. */
+export function attributes(attrs) {
+  const names = [];
+  let spread = false;
+  for (let i = 0; i < attrs.length; ) {
+    if (attrs[i] === '{') {
+      spread ||= /^\{\s*\.\.\./.test(attrs.slice(i));
+      i = balanced(attrs, i);
+      continue;
+    }
+    const name = attrs.slice(i).match(/^[A-Za-z_][\w-]*/)?.[0];
+    if (!name) {
+      i += 1;
+      continue;
+    }
+    names.push(name);
+    i += name.length;
+    const value = attrs.slice(i).match(/^\s*=\s*/)?.[0];
+    if (!value) continue;
+    i += value.length;
+    const end = attrs[i] === '{' ? balanced(attrs, i) : attrs.indexOf(attrs[i], i + 1) + 1;
+    i = end > i ? end : attrs.length;
+  }
+  return { names, spread };
+}
+
 const OTHER_LIBRARIES = /from\s+['"](@mui\/|antd['"/]|@chakra-ui\/|@radix-ui\/|@headlessui\/|@mantine\/|react-bootstrap)/g;
 const LENGTH = /(^|[\s(,])-?(?!0(px|rem|em)\b)\d*\.?\d+(px|rem|em)\b/;
 
-/** `tokens`: `{ known, internal }`, names with their `--ygg-` prefix. */
-export function check(paths, { known: names, internal: own }) {
+/** `known` and `internal` are token names with their `--ygg-` prefix; `api` is `props.json` from the docs build. */
+export function check(paths, { known: names, internal: own, api }) {
   const known = new Set(names);
   const internal = new Set(own);
   const found = [];
@@ -235,6 +277,24 @@ export function check(paths, { known: names, internal: own }) {
     const code = text;
     const markup = blank(source, { templates: true });
     if (/\.[jt]sx$/.test(file)) {
+      const ours = imported(code);
+      const components = [...ours].filter(([, name]) => api.props[name]);
+      for (const { name: local, index, attrs } of components.length ? tags(markup, components.map(([as]) => as).join('|')) : []) {
+        const name = ours.get(local);
+        const { own: takes, dom } = api.props[name];
+        const native = api.domProps[dom].split(' ');
+        const { names: given, spread } = attributes(attrs);
+        for (const prop of given) {
+          if (prop.includes('-') || prop === 'key' || prop === 'ref' || takes.includes(prop) || native.includes(prop)) continue;
+          const close = takes.map((p) => [distance(prop.toLowerCase(), p.toLowerCase()), p]).sort((a, b) => a[0] - b[0])[0];
+          const hint = close && close[0] <= 2 ? `Did you mean ${close[1]}?` : `It takes ${takes.slice(0, 8).join(', ')}${takes.length > 8 ? '…' : ''}.`;
+          report(index, 'error', 'unknown-prop', `<${local}> has no \`${prop}\` prop. ${hint} See \`ygg-ui docs ${name}\`.`);
+        }
+        // Passes the type checker, and shows nothing: on these `title` is only the browser's tooltip.
+        if (given.includes('title') && !takes.includes('title') && (takes.includes('children') || native.includes('children')) && !given.includes('children') && !spread && /\/\s*$/.test(attrs)) {
+          report(index, 'error', 'unknown-prop', `<${local} title> is only a hover tooltip, and this one is empty. Put the text between the tags.`);
+        }
+      }
       for (const [element, use] of Object.entries(ELEMENTS)) {
         each(new RegExp(`<${element}(?=[\\s/>])`, 'g'), markup, (m) => report(m.index, 'error', 'hand-built', `<${element}>: use ${use}.`));
       }

@@ -871,6 +871,12 @@
     },
     "bold": {
       "$value": 700
+    },
+    "heavy": {
+      "$value": 800
+    },
+    "black": {
+      "$value": 900
     }
   },
   "lineHeight": {

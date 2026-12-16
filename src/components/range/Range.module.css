@@ -5,6 +5,16 @@
     align-items: center;
     height: 1.5rem;
   }
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ygg-spacing-small);
+  }
+  .value {
+    color: var(--ygg-text-muted);
+    font-weight: var(--ygg-font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
   .range {
     --track: 0.375rem;
     --thumb: 1.125rem;

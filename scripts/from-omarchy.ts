@@ -4,6 +4,27 @@ import type { ThemeSource } from '../tokens/source/theme-types';
 import { tintsFromRamps } from '../tokens/source/tints';
 import { dark } from '../tokens/source/themes/dark';
 
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * `color`, lightened toward `toward` only as far as it takes to be readable (4.5:1) on `on`. A terminal
+ * palette's greys are for its own background, and are too dim for small text on a panel.
+ */
+function readable(color: string, toward: string, on: string) {
+  const mix = (t: number) => `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * (1 - t) + parseInt(toward.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`;
+  for (let t = 0; t < 1; t += 0.05) {
+    const [a, b] = [luminance(mix(t)), luminance(on)];
+    if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5) return mix(t);
+  }
+  return toward;
+}
+
 /**
  * Maps an Omarchy `colors.toml`-shaped palette (16 ANSI colors + accent/fg/bg/cursor/selection)
  * onto a full ygg-ui ThemeSource: role colors via generateRamp() from the matching swatch,
@@ -12,6 +33,8 @@ import { dark } from '../tokens/source/themes/dark';
  * so shadow depth is borrowed from the built-in `dark` theme rather than re-derived.
  */
 export function fromOmarchy(source: OmarchySource): ThemeSource {
+  const muted = readable(source.color7, source.foreground, source.color0);
+  const faint = readable(source.color8, source.foreground, source.background);
   const base: Omit<ThemeSource, 'tints'> = {
     name: source.slug,
     colorScheme: 'dark',
@@ -59,9 +82,9 @@ export function fromOmarchy(source: OmarchySource): ThemeSource {
       borderColorHover: source.color7,
       borderColorFocus: source.accent,
       color: source.foreground,
-      placeholderColor: source.color7,
+      placeholderColor: muted,
       labelColor: source.foreground,
-      helpTextColor: source.color7,
+      helpTextColor: muted,
     },
     body: {
       backgroundColor: source.background,
@@ -70,8 +93,8 @@ export function fromOmarchy(source: OmarchySource): ThemeSource {
     text: {
       // color15 is the terminal's bright-white; foreground is its normal text.
       strong: source.color15 || source.foreground,
-      muted: source.color7,
-      faint: source.color8,
+      muted,
+      faint,
       accent: source.accent,
     },
   };

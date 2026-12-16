@@ -1,5 +1,5 @@
 import {
-  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileUpload, FilterBar, Form,
+  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileButton, FileUpload, FilterBar, Form,
   FormField, FormRow, Input, Label, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
   SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator,
 } from '@mozabes/ygg-ui';
@@ -44,6 +44,7 @@ export const FORMS: Demo[] = [
   { id: 'color-picker', name: 'ColorPicker', render: () => <ColorPicker label="Kit color" defaultValue="#ff5d73" swatches={['#ff5d73', '#ffc53d', '#7be0a0', '#4cc9f0', '#b18cff']} /> },
   { id: 'date-picker', name: 'DatePicker', render: () => <DatePicker label="Match day" editable clearable /> },
   { id: 'time-picker', name: 'TimePicker', render: () => <TimePicker label="Kick-off" defaultValue="10:30" /> },
+  { id: 'file-button', name: 'FileButton', render: () => <FileButton accept="image/*" onFiles={() => {}}>Add photo</FileButton> },
   { id: 'file-upload', name: 'FileUpload', render: () => <FileUpload label="Team photo" accept="image/*" /> },
   { id: 'form', name: 'Form', render: () => <Form onSubmit={(e) => e.preventDefault()}><Input label="Name" name="name" required /><Button type="submit" variant="primary">Save</Button></Form> },
   { id: 'form', name: 'FormField', render: () => <FormField label="Nickname" error="Already taken"><Input defaultValue="Ace" /></FormField> },

@@ -1,6 +1,6 @@
 {
   "name": "@mozabes/ygg-ui",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "license": "MIT",
   "type": "module",
   "main": "dist/ygg.js",
@@ -10,7 +10,10 @@
       "types": "./dist/ygg.d.ts",
       "import": "./dist/ygg.js"
     },
-    "./styles": "./dist/ygg.css",
+    "./styles": {
+      "types": "./styles.d.ts",
+      "default": "./dist/ygg.css"
+    },
     "./css/*": "./dist/css/*",
     "./stylelint": "./stylelint/index.js",
     "./COMPONENTS.md": "./COMPONENTS.md",
@@ -81,6 +84,7 @@
   "files": [
     "bin",
     "dist",
+    "styles.d.ts",
     "stylelint",
     "AGENTS.md",
     "COMPONENTS.md",

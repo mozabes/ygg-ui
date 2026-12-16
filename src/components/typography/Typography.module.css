@@ -173,6 +173,8 @@
   .weightMedium { font-weight: var(--ygg-font-weight-medium); }
   .weightSemibold { font-weight: var(--ygg-font-weight-semibold); }
   .weightBold { font-weight: var(--ygg-font-weight-bold); }
+  .weightHeavy { font-weight: var(--ygg-font-weight-heavy); }
+  .weightBlack { font-weight: var(--ygg-font-weight-black); }
 }
 
 @layer ygg.variant {

@@ -16,9 +16,11 @@ export type RangeProps = PropsOf<
     min?: number;
     max?: number;
     step?: number;
+    /** Show the number at the far end of the label, always. The bubble is then off unless you set `tooltip`. */
+    showValue?: boolean;
     /** Value bubble shown while focused or dragging. */
     tooltip?: 'top' | 'bottom' | 'none';
-    /** Formats the bubble and aria-valuetext. */
+    /** How the number reads: in the bubble, beside the label, and to a screen reader. */
     format?: (value: number) => string;
   }
 >;
@@ -26,7 +28,7 @@ export type RangeProps = PropsOf<
 /**
  * A native range `<input>` with a filled track.
  *
- * Parts (`data-slot`): `range`, `range-label`, `range-input`, `range-help`, `range-error`.
+ * Parts (`data-slot`): `range`, `range-label`, `range-value`, `range-input`, `range-help`, `range-error`.
  */
 export function Range({
   label,
@@ -37,7 +39,8 @@ export function Range({
   min = 0,
   max = 100,
   step = 1,
-  tooltip = 'top',
+  showValue = false,
+  tooltip = showValue ? 'none' : 'top',
   format = String,
   disabled,
   className,
@@ -52,8 +55,19 @@ export function Range({
   const current = value ?? internal;
   const pct = ((current - min) / (max - min || 1)) * 100;
 
+  const heading =
+    showValue && label ? (
+      <span className={styles.heading}>
+        <span>{label}</span>
+        {/* Hidden from the name: the slider already reads its value out. */}
+        <span data-slot={slot('range', 'value')} className={styles.value} aria-hidden="true">{format(current)}</span>
+      </span>
+    ) : (
+      label
+    );
+
   return (
-    <FieldShell {...ids} slotName="range" label={label} disabled={disabled} className={className} style={style}>
+    <FieldShell {...ids} slotName="range" label={heading} disabled={disabled} className={className} style={style}>
       <div className={styles.wrap} style={{ '--ygg-range-pct': `${pct}%` } as StyleWithVars}>
         {tooltip !== 'none' && <output className={cx(styles.bubble, styles[tooltip])}>{format(current)}</output>}
         <input

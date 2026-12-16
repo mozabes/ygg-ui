@@ -244,10 +244,10 @@
         "$value": "#acb0d0"
       },
       "muted": {
-        "$value": "#787c99"
+        "$value": "#959cbe"
       },
       "faint": {
-        "$value": "#444b6a"
+        "$value": "#7c83a5"
       },
       "accent": {
         "$value": "#7aa2f7"
@@ -311,13 +311,13 @@
       },
       "neutral": {
         "background": {
-          "$value": "#272937"
+          "$value": "#2a2d3c"
         },
         "foreground": {
-          "$value": "#a9b1d6"
+          "$value": "#959cbe"
         },
         "border": {
-          "$value": "#787c99"
+          "$value": "#7c83a5"
         }
       }
     },
@@ -349,13 +349,13 @@
         "$value": "#a9b1d6"
       },
       "placeholderColor": {
-        "$value": "#787c99"
+        "$value": "#959cbe"
       },
       "labelColor": {
         "$value": "#a9b1d6"
       },
       "helpTextColor": {
-        "$value": "#787c99"
+        "$value": "#959cbe"
       }
     },
     "fill": {

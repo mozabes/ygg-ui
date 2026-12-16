@@ -1,0 +1,9 @@
+.box { padding: var(--ygg-spacing-medium); border: 1px solid var(--ygg-panel-border-color); border-radius: var(--ygg-border-radius-medium); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.figure { font-variant-numeric: tabular-nums; }
+.figure.on { position: absolute; }
+.chip { padding: 0 var(--ygg-spacing-x-small); border-radius: var(--ygg-border-radius-pill); background: var(--ygg-tint-primary-background); }
+.line { display: grid; grid-template-columns: auto 1fr auto; gap: var(--ygg-spacing-small); }
+.small { font-size: var(--ygg-font-size-small); }
+.sunset { background: linear-gradient(red, gold); border-radius: var(--ygg-border-radius-medium); }
+.overlay { position: absolute; inset: 0; background: var(--ygg-surface-overlay-color); border-radius: var(--ygg-border-radius-medium); }

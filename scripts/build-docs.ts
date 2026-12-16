@@ -82,6 +82,9 @@ interface Props {
   table: string;
   native?: string;
   types: string;
+  /** Every prop the types allow: ours, and the ones that come from the DOM. */
+  own: string[];
+  dom: string[];
 }
 
 function propsOf(symbol: ts.Symbol): Props | undefined {
@@ -117,7 +120,8 @@ function propsOf(symbol: ts.Symbol): Props | undefined {
   const types = mentioned(rows.map((r) => r.type).join(' '))
     .map((n) => exportedByName.get(n)!.declarations![0].getText().replace(/^export /, ''))
     .join('\n\n');
-  return { table, native, types };
+  const all = new Set(members.map((p) => p.name).filter((n) => !n.startsWith('aria-')));
+  return { table, native, types, own: [...own.keys()], dom: [...all].filter((n) => !own.has(n)).sort() };
 }
 
 // ---- examples ------------------------------------------------------------
@@ -253,6 +257,9 @@ const icons = values.filter(isIcon).map((s) => s.name);
 const documented: string[] = [];
 const files: Record<string, string> = {};
 const summaries: Record<string, string> = {};
+const props: Record<string, { own: string[]; dom: number }> = {};
+/** Most components share one of a few lists of DOM props, so each list is stored once. */
+const domProps: string[] = [];
 const taken = new Set<string>();
 const printed = new Map<string, string>();
 
@@ -263,10 +270,15 @@ for (const symbol of values.filter((s) => !isIcon(s)).sort((a, b) => a.name.toLo
   parts.push(`\`import { ${symbol.name} } from '@mozabes/ygg-ui';\``);
 
   if (component) {
-    const props = propsOf(symbol);
-    if (props?.table) parts.push(`## Props\n\n${props.table}`);
-    if (props?.native) parts.push(`Also takes every native \`<${props.native}>\` prop, including \`ref\`, \`className\` and \`style\`.`);
-    if (props?.types) parts.push(`## Types\n\n\`\`\`ts\n${props.types}\n\`\`\``);
+    const found = propsOf(symbol);
+    if (found) {
+      const list = found.dom.join(' ');
+      if (!domProps.includes(list)) domProps.push(list);
+      props[symbol.name] = { own: found.own, dom: domProps.indexOf(list) };
+    }
+    if (found?.table) parts.push(`## Props\n\n${found.table}`);
+    if (found?.native) parts.push(`Also takes every native \`<${found.native}>\` prop, including \`ref\`, \`className\` and \`style\`.`);
+    if (found?.types) parts.push(`## Types\n\n\`\`\`ts\n${found.types}\n\`\`\``);
   } else {
     const decl = symbol.valueDeclaration!;
     const signature = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()[0];
@@ -292,6 +304,8 @@ for (const symbol of values.filter((s) => !isIcon(s)).sort((a, b) => a.name.toLo
   writeFileSync(join(OUT, files[symbol.name]), `${parts.filter(Boolean).join('\n\n')}\n`);
   documented.push(symbol.name);
 }
+
+writeFileSync(join(OUT, 'props.json'), `${JSON.stringify({ props, domProps })}\n`);
 
 const recipes = join(EXAMPLES, 'recipes');
 if (existsSync(recipes)) {

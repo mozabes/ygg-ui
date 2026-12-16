@@ -9,7 +9,7 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type TextSize = '2xSmall' | 'xSmall' | 'small' | 'medium' | 'large' | 'xLarge' | '2xLarge' | '3xLarge' | '4xLarge' | '5xLarge' | '6xLarge';
 /** `inherit` takes the surrounding colour, for text inside a link or button. */
 export type TextTone = 'default' | 'strong' | 'muted' | 'faint' | 'accent' | 'success' | 'warning' | 'danger' | 'inherit';
-export type TextWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
+export type TextWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | 'heavy' | 'black';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -28,13 +28,15 @@ export type HeadingProps = PropsOf<
     lines?: number;
     /** Digits of equal width, so figures line up in a column and don't jitter as they change. */
     numeric?: boolean;
+    /** Text alignment. */
+    align?: 'start' | 'center' | 'end';
   }
 >;
 
 const LEVEL_SIZE: Record<HeadingLevel, TextSize> = { 1: '3xLarge', 2: '2xLarge', 3: 'xLarge', 4: 'large', 5: 'medium', 6: 'small' };
 
 /** Heading, h1 to h6, with size and tone independent of the level. */
-export function Heading({ level = 2, size, tone = 'strong', display = false, lines, numeric = false, className, style, ...rest }: HeadingProps) {
+export function Heading({ level = 2, size, tone = 'strong', display = false, lines, numeric = false, align, className, style, ...rest }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
   return (
     <Tag
@@ -47,6 +49,7 @@ export function Heading({ level = 2, size, tone = 'strong', display = false, lin
         numeric && styles.numeric,
         lines === 1 && styles.truncate,
         lines !== undefined && lines > 1 && styles.clamp,
+        align && styles[`align${cap(align)}`],
         className,
       )}
       style={lines && lines > 1 ? ({ WebkitLineClamp: lines, ...style } as CSSProperties) : style}

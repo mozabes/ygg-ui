@@ -23,6 +23,7 @@ npx ygg-ui docs Table Dialog           # props, defaults, types and a compiled e
 npx ygg-ui recipe list                 # a whole screen: sign-in, list, settings or dashboard
 npx ygg-ui tokens spacing              # design token names
 npx ygg-ui check                       # what the type checker can't catch
+npx ygg-ui adopt                       # how much of the app is on ygg-ui, and what else could be
 ```
 
 | `check` reports | Example message |

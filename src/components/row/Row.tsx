@@ -33,6 +33,15 @@ export type RowProps = PropsOf<
     href?: string;
     /** With `href`: save the file (optionally under this name) instead of opening it. Always a plain anchor. */
     download?: boolean | string;
+    /** On its own card, with the theme's card look. For rows outside a `RowList`, such as a long virtual list. */
+    card?: boolean;
+    /**
+     * Looks like something you can pick up: grab cursor, no text selection. Only the look: your drag
+     * library's ref, listeners and transform go on the Row as usual.
+     */
+    movable?: boolean;
+    /** Lifted off the list while it is being dragged. */
+    dragging?: boolean;
     /** Makes the whole row a keyboard-reachable button. */
     onClick?: PropsOf<'div'>['onClick'];
   }
@@ -45,9 +54,9 @@ export type RowProps = PropsOf<
  * column after the body (a schedule row: time | matchup | where to watch | result) that drops under
  * the body on a phone.
  */
-export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align = 'center', startWidth, padded = true, as, href, download, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
+export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align = 'center', startWidth, padded = true, card = false, movable = false, dragging = false, as, href, download, onClick, children, className, style, onKeyDown, ...rest }: RowProps) {
   const columns = [start !== undefined && (startWidth ?? 'auto'), 'minmax(0, 1fr)', detail !== undefined && `minmax(0, ${detailWidth}fr)`, end !== undefined && 'auto'].filter(Boolean).join(' ');
-  const cls = cx(styles.row, detail !== undefined && styles.withDetail, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, className);
+  const cls = cx(styles.row, detail !== undefined && styles.withDetail, padded && styles.padded, styles[`align${align.charAt(0).toUpperCase()}${align.slice(1)}`], (href !== undefined || onClick) && styles.pressable, card && styles.card, movable && styles.movable, dragging && styles.dragging, className);
   // On a phone a detail column moves under the body: two rows of named areas.
   const hasStart = start !== undefined;
   const hasEnd = end !== undefined;
@@ -100,7 +109,7 @@ export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align 
       }
     : { onKeyDown };
   return (
-    <Tag {...rest} {...pressProps} className={cls} style={css}>
+    <Tag {...rest} {...pressProps} data-dragging={dragging || undefined} className={cls} style={css}>
       {body}
     </Tag>
   );

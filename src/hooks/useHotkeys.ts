@@ -31,14 +31,21 @@ function matches(combo: string, e: KeyboardEvent): boolean {
   );
 }
 
-function isTyping(target: EventTarget | null) {
+/** Inputs you don't type letters into, and the keys they do use. */
+const NON_TEXT = /^(range|checkbox|radio|button|submit|reset|color|file)$/;
+const CONTROL_KEYS = /^( |Enter|Arrow.*|Home|End|Page.*)$/;
+
+/** Whether this key belongs to the field it was pressed in. A slider keeps its arrows but not letters. */
+function isTyping({ target, key }: KeyboardEvent) {
   const el = target as HTMLElement | null;
-  return !!el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName));
+  if (!el) return false;
+  if (el instanceof HTMLInputElement && NON_TEXT.test(el.type)) return CONTROL_KEYS.test(key);
+  return el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName);
 }
 
 /**
  * Global keyboard shortcuts: `useHotkeys({ 'mod+k': openPalette, '?': showHelp })`.
- * Ignored while typing in a field unless `allowInInputs` is set.
+ * Ignored while typing in a field (a slider or checkbox only keeps its own keys, such as the arrows) unless `allowInInputs` is set.
  */
 export function useHotkeys(map: HotkeyMap, { enabled = true, allowInInputs = false } = {}) {
   const saved = useRef(map);
@@ -47,7 +54,7 @@ export function useHotkeys(map: HotkeyMap, { enabled = true, allowInInputs = fal
   useEffect(() => {
     if (!enabled) return;
     const onKey = (e: KeyboardEvent) => {
-      if (!allowInInputs && isTyping(e.target)) return;
+      if (!allowInInputs && isTyping(e)) return;
       for (const [combo, handler] of Object.entries(saved.current)) {
         if (combo.split(',').some((c) => matches(c, e))) {
           e.preventDefault();

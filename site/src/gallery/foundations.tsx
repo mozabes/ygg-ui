@@ -1,7 +1,7 @@
 import {
   AppShell, AspectRatio, Blockquote, Button, Card, Code, Collapsible, Container, Divider, Eyebrow, FeatureCard,
   FocusTrap, FormatBytes, FormatDate, FormatNumber, Grid, Heading, Hero, Highlight, HomeIcon, Icon, Input, Kbd, Link,
-  List, PageHeader, RelativeTime, Row, RowList, ScrollArea, Section, SiteFooter, Splitter, Stack,
+  DragHandle, List, PageHeader, RelativeTime, Row, RowList, ScrollArea, Section, SiteFooter, Splitter, Stack,
   StarIcon, Swatch, Text, WindowFrame,
   UsersIcon, VisuallyHidden, HeartIcon, BellIcon, CalendarIcon, SearchIcon,
 } from '@mozabes/ygg-ui';
@@ -26,6 +26,7 @@ export const LAYOUT: Demo[] = [
   { id: 'container', name: 'Container', render: () => <Container size="xSmall"><Box>A centred reading column</Box></Container> },
   { id: 'stack', name: 'Stack', render: () => <Stack direction="row" gap="small"><Box>One</Box><Box>Two</Box><Box>Three</Box></Stack> },
   { id: 'grid', name: 'Grid', render: () => <Grid columns={3} gap="small">{['1', '2', '3', '4', '5', '6'].map((n) => <Box key={n}>{n}</Box>)}</Grid> },
+  { id: 'drag-handle', name: 'DragHandle', render: () => <Stack gap="small"><Row card end={<DragHandle label="Move Dune" />}>Dune</Row><Row card dragging end={<DragHandle label="Move Emma" />}>Emma</Row></Stack> },
   { id: 'row', name: 'Row', render: () => <RowList><Row start={<StarIcon />} end="7">Ana Kim</Row><Row start={<StarIcon />} end="5">Mo Sato</Row></RowList> },
   { id: 'card', name: 'Card', render: () => <Card header="Saturday" footer={<Button size="small">RSVP</Button>}>Falcons v Otters</Card> },
   { id: 'list', name: 'List', render: () => <List items={['Boots', 'Shin guards', 'Water']} /> },

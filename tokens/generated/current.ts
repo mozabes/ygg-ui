@@ -131,9 +131,9 @@ export const omarchyCurrent: ThemeSource = {
     "borderColorHover": "#787c99",
     "borderColorFocus": "#7aa2f7",
     "color": "#a9b1d6",
-    "placeholderColor": "#787c99",
+    "placeholderColor": "#959cbe",
     "labelColor": "#a9b1d6",
-    "helpTextColor": "#787c99",
+    "helpTextColor": "#959cbe",
   },
   "body": {
     "backgroundColor": "#1a1b26",
@@ -141,8 +141,8 @@ export const omarchyCurrent: ThemeSource = {
   },
   "text": {
     "strong": "#acb0d0",
-    "muted": "#787c99",
-    "faint": "#444b6a",
+    "muted": "#959cbe",
+    "faint": "#7c83a5",
     "accent": "#7aa2f7",
   },
   "tints": {
@@ -172,9 +172,9 @@ export const omarchyCurrent: ThemeSource = {
       "border": "#30838f",
     },
     "neutral": {
-      "background": "#272937",
-      "foreground": "#a9b1d6",
-      "border": "#787c99",
+      "background": "#2a2d3c",
+      "foreground": "#959cbe",
+      "border": "#7c83a5",
     },
   },
 };

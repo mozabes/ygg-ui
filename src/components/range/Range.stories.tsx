@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { expect, within } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Range } from './Range';
+import { useHotkeys } from '../../hooks/useHotkeys';
 
 const meta: Meta<typeof Range> = {
   title: 'Components/Range',
@@ -93,5 +94,38 @@ export const Interactive: Story = {
         />
       </div>
     );
+  },
+};
+
+export const TestShowValue: Story = {
+  name: 'Test: The number beside the label',
+  args: { label: 'Fog', min: 0, max: 1, step: 0.01, defaultValue: 0.5, value: undefined, showValue: true, format: (v) => v.toFixed(2) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // The number is on screen but stays out of the slider's name.
+    const slider = canvas.getByRole('slider', { name: 'Fog' });
+    await expect(canvas.getByText('0.50')).toBeVisible();
+    await expect(slider).toHaveAttribute('aria-valuetext', '0.50');
+    await expect(canvasElement.querySelector('output')).toBeNull();
+  },
+};
+
+const hidePanel = fn();
+const nextSong = fn();
+function Shortcuts() {
+  useHotkeys({ p: hidePanel, arrowright: nextSong });
+  return <><Range label="Volume" /><input aria-label="Name" /></>;
+}
+export const TestShortcuts: Story = {
+  name: 'Test: A focused slider keeps its arrows, not your letter shortcuts',
+  render: () => <Shortcuts />,
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('slider').focus();
+    await userEvent.keyboard('p{ArrowRight}');
+    await expect(hidePanel).toHaveBeenCalledTimes(1);
+    await expect(nextSong).not.toHaveBeenCalled();
+    canvas.getByLabelText('Name').focus();
+    await userEvent.keyboard('p');
+    await expect(hidePanel).toHaveBeenCalledTimes(1);
   },
 };

@@ -1,0 +1,32 @@
+@layer ygg.base {
+  .handle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ygg-border-radius-medium);
+    background: none;
+    color: var(--ygg-text-faint);
+    font-size: 1.25rem;
+    cursor: grab;
+    /* The handle is only for dragging, so a touch on it never scrolls. */
+    touch-action: none;
+  }
+}
+
+@layer ygg.state {
+  .handle:hover {
+    background-color: var(--ygg-surface-raised-color);
+    color: var(--ygg-text-strong);
+  }
+  .handle:active {
+    cursor: grabbing;
+  }
+  .handle:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}

@@ -14,16 +14,23 @@ The package installs a `ygg-ui` command. Run it with `npx --no-install` (or `yar
 | Learn its API | `ygg-ui docs Table Dialog` — props, defaults, types and a compiled example |
 | Start a screen | `ygg-ui recipe` — sign-in, list, settings, dashboard |
 | Find a token | `ygg-ui tokens spacing` — names, dark and light values, and what each component override falls back to |
-| Check your work | `tsc --noEmit`, then `ygg-ui check` |
+| Check your work | `tsc --noEmit` (`tsc -b --noEmit` if `tsconfig.json` has `references`, or it checks nothing), then `ygg-ui check` |
+| See what is left | `ygg-ui adopt` — how much of the app is on ygg-ui, and which elements still could be |
 
 Read the docs for a component before using it: don't guess props, and don't read the built
 JavaScript. `ygg-ui init` writes these steps into a project's `AGENTS.md` / `CLAUDE.md`.
 
-`ygg-ui check` reports what the type checker can't: token names that don't exist, controls built by
+`ygg-ui check` reports props a component doesn't take, and what the type checker can't see: token names that don't exist, controls built by
 hand (`<button>`, `<div onClick>`, `role="dialog"`), bare links to app routes, `window.confirm`,
 Tailwind classes, and literal colours and sizes in CSS modules and in inline `style` (colours held as
 data are fine). Each message names the replacement. A deliberate exception takes a `ygg-allow` comment on that line or the one above.
 It reads text, so a clean run does not prove the UI is right: look at it in both themes if you can.
+
+A clean `check` means no mistakes, not that the app uses ygg-ui. `ygg-ui adopt` answers that: it follows each
+class into its stylesheet, names the component that already does what the rule does (`Text`, `Stack`,
+`Card`, `Row`…) and gives a percentage. Run it before saying a screen or an app has been moved over. They are
+suggestions, so it never fails. `ygg-allow` keeps one element as the app's own; `ygg-allow-file` keeps a
+whole file, such as a drawing.
 
 In development, components also warn in the console about mistakes the types allow: a dialog with no
 name, duplicate keys or option values, a value with no matching option, a bad date, an unreadable

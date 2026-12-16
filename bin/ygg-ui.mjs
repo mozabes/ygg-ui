@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { adopt } from './adopt.mjs';
 import { check, distance } from './check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,7 +17,8 @@ const HELP = `ygg-ui <command>
   search <words...>    find a component by what you are building
   recipe [name]        whole screens to start from
   tokens [filter]      design tokens: dark and light values, and each component's optional overrides
-  check [paths...]     catch unknown tokens, hand-built controls, raw colours and sizes (default: src)
+  check [paths...]     catch unknown props and tokens, hand-built controls, raw colours and sizes (default: src)
+  adopt [paths...]     how much of the app is on ygg-ui, and what else could be (default: src)
   init                 point this project's agent files at the commands above`;
 
 const index = () => {
@@ -60,6 +62,8 @@ const ALSO = [
   [/\b(wizard|steps)\b/, ['Stepper']],
   [/\b(cover|poster|artwork|thumbnail|album|photo|picture|image|gallery)s?\b.*\b(tile|grid|wall|art|card|list|gallery|picker)s?\b|\b((book|album) cover|cover art|poster|thumbnail|select photo)s?\b/, ['MediaTile', 'Image', 'Grid']],
   [/\b(album|book|movie|film|artist|profile|player|detail|contact) (header|page|hero)\b/, ['MediaHeader']],
+  [/\b(drag( handle| and drop|gable)?|reorder|sortable|grip)\b/, ['DragHandle', 'Row']],
+  [/\b(file (button|picker|input)|choose a file|pick a file|import button)\b/, ['FileButton', 'FileUpload']],
   [/\b(filter (bar|row|toolbar)|filters|search and filter)\b/, ['FilterBar', 'SearchInput']],
   [/\b(side by side|two (fields|inputs|columns? form)|first (and )?last name|field row|inline fields)\b/, ['FormRow']],
   [/\b((divider|line|rule|separator) with (text|words?|label)|or (divider|separator))\b/, ['Divider']],
@@ -163,15 +167,42 @@ function recipe(name) {
   if (name) process.exitCode = 1;
 }
 
-function runCheck(paths) {
+function targetsOf(paths) {
   const targets = paths.length ? paths : [existsSync('src') ? 'src' : '.'];
   for (const path of targets) if (!existsSync(path)) fail(`No such path: ${path}`);
+  return targets;
+}
+
+function runAdopt(args) {
+  const all = args.includes('--all');
+  const { could, own, used } = adopt(targetsOf(args.filter((a) => !a.startsWith('--'))), index().exports);
+  const byFile = Map.groupBy(could, (c) => c.file);
+  for (const [file, entries] of [...byFile].sort((a, b) => b[1].length - a[1].length)) {
+    console.log(`${file}  ${entries.length}`);
+    for (const [use, same] of [...Map.groupBy(entries, (e) => e.use)].sort((a, b) => b[1].length - a[1].length)) {
+      const whats = [...new Set(same.map((e) => e.what))].join(' ');
+      console.log(`  ${use}: ${whats}, ${[...new Set(same.map((e) => e.why))].join('; ')} (line${same.length > 1 ? 's' : ''} ${same.map((e) => e.line).join(', ')})`);
+    }
+    console.log('');
+  }
+  if (all && own.length) console.log(`The app's own styling, left alone:\n${own.map((o) => `  ${o.file}:${o.line}  ${o.what}`).join('\n')}\n`);
+  const on = [...used.values()].reduce((a, b) => a + b, 0);
+  const total = on + could.length;
+  console.log(`On ygg-ui: ${on} elements. Could be: ${could.length}. The app's own styling: ${own.length}${own.length && !all ? ' (list with --all)' : ''}.`);
+  if (total) console.log(`${Math.floor((on / total) * 100)}% of what could be ygg-ui is.`);
+  if (could.length) console.log('These are suggestions: `ygg-ui docs <Name>` first. Mark what should stay with `ygg-allow`, or a whole file with `ygg-allow-file`.');
+}
+
+function runCheck(paths) {
+  const targets = targetsOf(paths);
   const { theme, component, internal } = tokens();
   const full = (names) => names.map((n) => `--ygg-${n}`);
-  const { found, scanned } = check(targets, { known: full([...Object.keys(theme), ...Object.keys(component)]), internal: full(internal) });
+  const { found, scanned } = check(targets, { known: full([...Object.keys(theme), ...Object.keys(component)]), internal: full(internal), api: JSON.parse(read(join(DOCS, 'props.json'))) });
   for (const f of found) console.log(`${f.file}:${f.line}  ${f.severity}  ${f.rule}  ${f.message}`);
   const errors = found.filter((f) => f.severity === 'error').length;
   console.log(`${found.length ? '\n' : ''}${scanned} files checked: ${errors} errors, ${found.length - errors} warnings.`);
+  const more = adopt(targets, index().exports).could.length;
+  if (more) console.log(`Could also be ygg-ui: ${more} element${more === 1 ? '' : 's'}. \`ygg-ui adopt\` lists them.`);
   if (errors) process.exitCode = 1;
 }
 
@@ -203,6 +234,8 @@ function listTokens(filter) {
 
 const START = '<!-- ygg-ui:start -->';
 const END = '<!-- ygg-ui:end -->';
+// A tsconfig that only points at others (Vite's template) checks no files without `-b`, and says nothing.
+const TYPECHECK = existsSync('tsconfig.json') && /"references"/.test(read('tsconfig.json')) ? 'tsc -b --noEmit' : 'tsc --noEmit';
 const POINTER = `${START}
 ## UI
 
@@ -212,7 +245,8 @@ Build UI with \`@mozabes/ygg-ui\`. Look before you write a component.
 - Before using one: \`npx --no-install ygg-ui docs Table Dialog\` (props, types, a compiled example)
 - Starting a screen: \`npx --no-install ygg-ui recipe\`
 - Token names: \`npx --no-install ygg-ui tokens spacing\`
-- After editing UI: \`npx --no-install tsc --noEmit && npx --no-install ygg-ui check\`
+- After editing UI: \`npx --no-install ${TYPECHECK} && npx --no-install ygg-ui check\`
+- After moving a screen to ygg-ui: \`npx --no-install ygg-ui adopt\` lists what is still hand-made
 - Setup and rules: \`node_modules/@mozabes/ygg-ui/AGENTS.md\`
 ${END}`;
 
@@ -253,6 +287,7 @@ const commands = {
   recipe: () => recipe(args[0]),
   tokens: () => listTokens(args[0]),
   check: () => runCheck(args),
+  adopt: () => runAdopt(args),
   init,
 };
 

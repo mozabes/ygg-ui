@@ -81,6 +81,27 @@
     padding: var(--ygg-row-padding, var(--ygg-spacing-small) var(--ygg-spacing-medium));
   }
 
+  /* A Row that is its own card, outside a RowList. */
+  .card {
+    border: var(--ygg-card-border-width, var(--ygg-panel-border-width)) solid var(--ygg-card-border-color, var(--ygg-panel-border-color));
+    border-radius: var(--ygg-card-border-radius, var(--ygg-border-radius-large));
+    background: var(--ygg-card-background, var(--ygg-panel-background-color));
+    box-shadow: var(--ygg-card-shadow, var(--ygg-shadow-small));
+  }
+  .card.padded {
+    padding: var(--ygg-row-padding, var(--ygg-spacing-small) var(--ygg-spacing-medium));
+  }
+
+  .movable {
+    cursor: grab;
+    user-select: none;
+    /* Panning stays with the browser; a touch drag starts on press-and-hold. */
+    touch-action: manipulation;
+  }
+  .movable:hover {
+    background-color: var(--ygg-surface-raised-color);
+  }
+
   .divided > .item + .item {
     border-block-start: 1px solid var(--ygg-surface-border-soft-color);
   }
@@ -98,5 +119,15 @@
     .withDetail > .body { grid-area: body; }
     .withDetail > .detail { grid-area: detail; }
     .withDetail > .end { grid-area: end; }
+  }
+}
+
+@layer ygg.state {
+  .dragging {
+    position: relative;
+    z-index: 1;
+    cursor: grabbing;
+    background-color: var(--ygg-surface-raised-color);
+    box-shadow: var(--ygg-shadow-x-large);
   }
 }

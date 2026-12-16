@@ -112,14 +112,14 @@
   --ygg-input-border-color-hover: #787c99;
   --ygg-input-border-color-focus: #7aa2f7;
   --ygg-input-color: #a9b1d6;
-  --ygg-input-placeholder-color: #787c99;
+  --ygg-input-placeholder-color: #959cbe;
   --ygg-input-label-color: #a9b1d6;
-  --ygg-input-help-text-color: #787c99;
+  --ygg-input-help-text-color: #959cbe;
   --ygg-body-background-color: #1a1b26;
   --ygg-body-color: #a9b1d6;
   --ygg-text-strong: #acb0d0;
-  --ygg-text-muted: #787c99;
-  --ygg-text-faint: #444b6a;
+  --ygg-text-muted: #959cbe;
+  --ygg-text-faint: #7c83a5;
   --ygg-text-accent: #7aa2f7;
   --ygg-tint-primary-background: color-mix(in oklch, var(--ygg-color-primary-500) 18%, var(--ygg-body-background-color));
   --ygg-tint-primary-foreground: var(--ygg-color-primary-400);
@@ -137,8 +137,8 @@
   --ygg-tint-info-foreground: var(--ygg-color-info-400);
   --ygg-tint-info-border: var(--ygg-color-info-600);
   --ygg-tint-neutral-background: color-mix(in oklch, var(--ygg-text-muted) 16%, var(--ygg-body-background-color));
-  --ygg-tint-neutral-foreground: var(--ygg-body-color);
-  --ygg-tint-neutral-border: var(--ygg-text-muted);
+  --ygg-tint-neutral-foreground: var(--ygg-text-muted);
+  --ygg-tint-neutral-border: var(--ygg-text-faint);
   --ygg-spinner-track-color: var(--ygg-surface-raised-color);
   --ygg-spinner-indicator-color: var(--ygg-color-primary-500);
 }

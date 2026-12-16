@@ -224,6 +224,8 @@
   --ygg-font-weight-medium: 500;
   --ygg-font-weight-semibold: 600;
   --ygg-font-weight-bold: 700;
+  --ygg-font-weight-heavy: 800;
+  --ygg-font-weight-black: 900;
   --ygg-letter-spacing-denser: -0.03em;
   --ygg-letter-spacing-dense: -0.015em;
   --ygg-letter-spacing-normal: normal;

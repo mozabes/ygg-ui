@@ -31,6 +31,9 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Two or three fields side by side | `FormRow` |
 | "or" between two ways to sign in | `Divider` with words in it |
 | List where each row is its own card | `RowList cards` |
+| Row you drag to reorder | `Row movable dragging`, or `DragHandle` in its `end`; the dragging itself is your library's |
+| Button that opens the file picker | `FileButton`; `FileUpload` for a drop area |
+| Slider with its number showing | `Range showValue format` |
 | Figures that line up, a running clock | `Text numeric` |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
 | Key/value facts | `DescriptionList` |
@@ -96,6 +99,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size. `gutter={false}` (with `centered={false}`) caps a reading width inside an already padded page.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `detail` adds a column after the body that drops under it on a phone (a schedule row: time | matchup | where to watch | result); `RowList` adds `<ul>` semantics and hairlines.
+- **DragHandle** — the grip to pick a row up by; `Row` has the lifted look (`dragging`), its own card (`card`) and the grab cursor (`movable`).
 - **FilterBar** — search box, filters, and an `end` slot above a list; wraps. **FormRow** — fields side by side in equal widths; stacks when narrow.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
@@ -107,9 +111,9 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `helpText`, `error` built in (PinInput takes only a boolean `error`).
 - **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options); `onQueryChange`, `filter={false}` and `loading` for results from a server. **MultiSelect** — the same, for several.
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
-- Range, RangeSlider, Rating, ColorPicker.
+- Range (`showValue` puts the number beside the label), RangeSlider, Rating, ColorPicker.
 - **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `DatePicker` has month and year menus, `editable` (type the date) and `clearable`. **TimePicker** — `HH:MM`, typed or picked from a list. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
-- FileUpload — drop zone + list; says which files it refused and why (`accept`, `maxSize`, `onReject`).
+- **FileButton** — a Button that opens the file picker. FileUpload — drop zone + list; says which files it refused and why (`accept`, `maxSize`, `onReject`).
 
 ### Data display
 - **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number; row markers on `<tr>`: `data-highlight` (your row), `data-muted`, `data-break="strong"|"dashed"` (a group or cut line); `<tfoot>` rows are totals; a `Link data-row-link` in a cell makes the whole row a link; `stickyColumn` pins the first column. Use `Table` for sorting/selection.

@@ -35,12 +35,16 @@ body { margin: 0; }
   border-radius: var(--ygg-border-radius-pill);
   background: linear-gradient(90deg, var(--ygg-solid-coral) 0 20%, var(--ygg-solid-amber) 0 40%, var(--ygg-solid-mint) 0 60%, var(--ygg-solid-sky) 0 80%, var(--ygg-solid-violet) 0);
 }
-.voxels { display: block; width: 100%; height: auto; }
-/* Beside the hero text: short enough that the peak clears the header. */
-@media (min-width: 60.01rem) { .voxels { width: 84%; margin-inline-start: auto; } }
+.voxels { display: block; width: 92%; height: auto; margin-inline-start: auto; }
+.voxelsPhone { display: none; }
+/* The Hero puts its art under the text from here down. */
+@media (max-width: 60rem) {
+  .voxelsWide { display: none; }
+  .voxelsPhone { display: block; width: 86%; }
+}
 .voxels path {
   fill: var(--ygg-body-background-color);
-  stroke-width: 2;
+  stroke-width: 3;
   stroke-linejoin: round;
   animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }

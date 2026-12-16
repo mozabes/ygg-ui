@@ -34,8 +34,36 @@ test('check finds what is hand-made', () => {
 
 test('check leaves good code alone', () => {
   const { out, status } = run('check', 'src/Good.tsx');
-  assert.match(out, /^1 files checked: 0 errors, 0 warnings\.\n$/);
+  // Its plain external <a> is fine, and could be a Link: that is for `adopt` to say.
+  assert.match(out, /^1 files checked: 0 errors, 0 warnings\.\nCould also be ygg-ui: 1 element\./);
   assert.equal(status, 0);
+});
+
+test('check knows each component’s props', () => {
+  const { out, status } = run('check', 'src/Props.tsx');
+  assert.equal(status, 1);
+  assert.match(out, /Props\.tsx:6 .*unknown-prop.*<Row> has no `actions` prop\. It takes start, end/);
+  assert.match(out, /Props\.tsx:7 .*Did you mean variant\?/);
+  assert.match(out, /Props\.tsx:8 .*only a hover tooltip/);
+  // DOM props, data- and aria-, spreads, generics in types and code shown as text are all fine.
+  assert.equal(out.match(/unknown-prop/g).length, 3, out);
+});
+
+test('adopt names the component a class is standing in for', () => {
+  const { out, status } = run('adopt', 'src/Adopt.tsx');
+  assert.equal(status, 0);
+  const says = (use, line) => assert.match(out, new RegExp(`^  ${use}: .*\\(lines? [\\d, ]*\\b${line}\\b`, 'm'), `${use} ${line}\n${out}`);
+  says('Card', 7);
+  says('Text lines', 8);
+  says('Text numeric', 9);
+  says('Badge or Tag', 10);
+  says('Stack', 11);
+  says('Row href, or Card href', 12);
+  says('Row', 13);
+  says('Text', 14);
+  // The gradient, the one marked ygg-allow and the overlay stay the app's own; a bare div is only structure.
+  assert.match(out, /On ygg-ui: 2 elements\. Could be: 8\. The app's own styling: 3 /);
+  assert.match(out, /^20% of what could be ygg-ui is\.$/m);
 });
 
 test('search puts the right component first', () => {
