@@ -11,10 +11,12 @@ export type ImageProps = PropsOf<
     ratio?: number;
     /** Fill the frame and crop (`cover`), or show all of it (`contain`). */
     fit?: 'cover' | 'contain';
-    /** Shown if the image fails to load. */
+    /** Shown if the image fails to load, or there is no `src`. */
     fallback?: ReactNode;
-    /** Rounded corners. */
-    rounded?: boolean;
+    /** Rounded corners (`true` is `large`), or a circle: give that `ratio={1}`. */
+    rounded?: boolean | 'small' | 'medium' | 'large' | 'circle';
+    /** Width of the image on the page: pixels, or any CSS length such as `100%`. With `ratio`, the height follows. */
+    width?: number | string;
     /** A version for dark themes (a logo drawn for a dark background). Used whenever the image sits in a dark colour scheme. */
     darkSrc?: string;
   }
@@ -25,14 +27,16 @@ export type ImageProps = PropsOf<
  * With `darkSrc` it swaps to that file under a dark theme (read from the computed `color-scheme`, so
  * any theme and a themed subtree both work) and back when the theme changes.
  */
-export function Image({ ratio, fit = 'cover', fallback, rounded = false, darkSrc, src, className, style, onLoad, onError, loading = 'lazy', alt = '', ...rest }: ImageProps) {
-  const [state, setState] = useState<'loading' | 'loaded' | 'error'>('loading');
+export function Image({ ratio, fit = 'cover', fallback, rounded = false, width, darkSrc, src, className, style, onLoad, onError, loading = 'lazy', alt = '', ...rest }: ImageProps) {
+  const [state, setState] = useState<'loading' | 'loaded'>('loading');
   const frame = useRef<HTMLSpanElement>(null);
+  const [failed, setFailed] = useState<string>();
+  const missing = !src || failed === src;
   const dark = useDarkScheme(frame, darkSrc !== undefined);
   return (
-    <span ref={frame} className={cx(styles.frame, rounded && styles.rounded, className)} style={{ aspectRatio: ratio, ...style }} data-state={state}>
-      {state === 'error' ? (
-        <span className={styles.fallback}>{fallback ?? <span aria-hidden="true">🖼</span>}</span>
+    <span ref={frame} className={cx(styles.frame, rounded && styles[rounded === true ? 'large' : rounded], className)} style={{ aspectRatio: ratio, width, ...style }} data-state={missing ? 'error' : state}>
+      {missing ? (
+        <span className={styles.fallback}>{fallback === undefined ? <span aria-hidden="true">🖼</span> : fallback}</span>
       ) : (
         <img
           {...rest}
@@ -46,7 +50,7 @@ export function Image({ ratio, fit = 'cover', fallback, rounded = false, darkSrc
             onLoad?.(e);
           }}
           onError={(e) => {
-            setState('error');
+            setFailed(src);
             onError?.(e);
           }}
         />

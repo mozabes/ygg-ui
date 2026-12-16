@@ -3,7 +3,8 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import styles from './Avatar.module.css';
 
-export type AvatarSize = 'small' | 'medium' | 'large';
+/** `xLarge` and `2xLarge` are for the top of a person's page. */
+export type AvatarSize = 'small' | 'medium' | 'large' | 'xLarge' | '2xLarge';
 export type AvatarShape = 'circle' | 'square';
 
 export type AvatarProps = PropsOf<
@@ -45,7 +46,7 @@ export function Avatar({
   const [failed, setFailed] = useState<string | null>(null);
   const showImage = image && failed !== image;
   return (
-    <span {...rest} className={cx(styles.avatar, styles[size], styles[shape], className)} role="img" aria-label={label}>
+    <span {...rest} className={cx(styles.avatar, styles[size === '2xLarge' ? 'xxLarge' : size], styles[shape], className)} role="img" aria-label={label}>
       {showImage ? (
         <img className={styles.image} src={image} alt="" onError={() => setFailed(image)} />
       ) : (

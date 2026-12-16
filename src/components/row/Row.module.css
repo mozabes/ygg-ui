@@ -62,6 +62,25 @@
     background-color: var(--ygg-surface-raised-color);
   }
 
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-small);
+  }
+  .cards > .item {
+    border: var(--ygg-card-border-width, var(--ygg-panel-border-width)) solid var(--ygg-card-border-color, var(--ygg-panel-border-color));
+    border-radius: var(--ygg-card-border-radius, var(--ygg-border-radius-large));
+    background: var(--ygg-card-background, var(--ygg-panel-background-color));
+    box-shadow: var(--ygg-card-shadow, var(--ygg-shadow-small));
+  }
+  .cards > .item > .row {
+    height: 100%;
+    border-radius: inherit;
+  }
+  .cards > .item > .padded {
+    padding: var(--ygg-row-padding, var(--ygg-spacing-small) var(--ygg-spacing-medium));
+  }
+
   .divided > .item + .item {
     border-block-start: 1px solid var(--ygg-surface-border-soft-color);
   }

@@ -182,3 +182,13 @@ export const WithDetail: Story = {
     await expect(c.getByText('path: /games/Bruins at Rangers')).toBeVisible();
   },
 };
+
+/** Each row on its own card, in whatever look the theme gives cards. */
+export const Cards: Story = {
+  render: () => (
+    <RowList cards>
+      <Row href="/players/7" end="7">Ana Kim</Row>
+      <Row href="/players/5" end="5">Mo Sato</Row>
+    </RowList>
+  ),
+};

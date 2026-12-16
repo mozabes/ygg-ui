@@ -35,6 +35,7 @@
   .mono { font-family: var(--ygg-font-mono); }
   /* min-width: 0 lets a flex/grid child shrink below its text width, so the ellipsis can happen. */
   .truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .numeric { font-variant-numeric: tabular-nums; }
   .clamp { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
   .alignStart { text-align: start; }
   .alignCenter { text-align: center; }

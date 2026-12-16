@@ -88,6 +88,10 @@ export * from './components/infinite-scroll/InfiniteScroll';
 
 // Media
 export * from './components/image/Image';
+export * from './components/filter-bar/FilterBar';
+export * from './components/form-row/FormRow';
+export * from './components/media-header/MediaHeader';
+export * from './components/media-tile/MediaTile';
 export * from './components/lightbox/Lightbox';
 export * from './components/carousel/Carousel';
 export * from './components/media-player/MediaPlayer';

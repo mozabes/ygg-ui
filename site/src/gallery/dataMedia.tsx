@@ -1,5 +1,5 @@
 import {
-  ActionsCell, Avatar, AvatarGroup, Badge, Button, Carousel, DescriptionList, EditIcon, Image, InfiniteScroll,
+  ActionsCell, Avatar, AvatarGroup, Badge, Button, Carousel, DescriptionList, EditIcon, Grid, Heading, Image, InfiniteScroll, MediaHeader, MediaTile,
   Lightbox, MediaPlayer, Progress, ScrollArea, SimpleTable, Stack, Stat, StatGroup, StatusCell, Table, Tag, Text,
   Timeline, TreeView, UserCell, VirtualList,
 } from '@mozabes/ygg-ui';
@@ -82,6 +82,8 @@ export const DATA: Demo[] = [
   { id: 'avatar', name: 'Avatar', render: () => <Stack direction="row" gap="medium" align="center"><Avatar initials="AK" label="Ana Kim" size="large" /><AvatarGroup max={3}><Avatar label="Jo Reyes" /><Avatar label="Mo Sato" /><Avatar label="Li Wu" /><Avatar label="Sam Poe" /></AvatarGroup></Stack> },
   { id: 'virtual-list', name: 'VirtualList', render: () => <VirtualList items={Array.from({ length: 10000 }, (_, i) => i)} itemHeight={28} height={150} renderItem={(i) => <Text>Row {i + 1} of 10,000</Text>} /> },
   { id: 'infinite-scroll', name: 'InfiniteScroll', render: () => <More /> },
+  { id: 'media-tile', name: 'MediaTile', render: () => <Grid minColumnWidth="7rem">{SHOTS.slice(0, 2).map((s, i) => <MediaTile key={i} href="#media-tile" src={s} title={['Tides', 'Northern Lights'][i]} subtitle="Ana Kim" />)}<MediaTile src={null} title="No cover" /></Grid> },
+  { id: 'media-header', name: 'MediaHeader', render: () => <MediaHeader image={<Image src={SHOTS[0]} alt="" ratio={1} width="100%" rounded />} imageWidth="8rem"><Heading level={3}>Tides</Heading><Text tone="muted">Ana Kim, 2019</Text></MediaHeader> },
   { id: 'image', name: 'Image', render: () => <Image src={SHOTS[0]} alt="Coral and amber placeholder" ratio={16 / 9} rounded /> },
   { id: 'carousel', name: 'Carousel', render: () => <Carousel label="Photos">{SHOTS.map((s, i) => <Image key={i} src={s} alt={`Photo ${i + 1}`} ratio={16 / 9} rounded />)}</Carousel> },
   { id: 'lightbox', name: 'Lightbox', render: () => <Gallery /> },

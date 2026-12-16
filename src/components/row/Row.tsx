@@ -109,15 +109,17 @@ export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align 
 export type RowListProps = PropsOf<'ul', {
   /** Lines between rows. */
   divided?: boolean;
+  /** Each row on its own card, with space between them instead of lines. Takes the theme's card look. */
+  cards?: boolean;
 }>;
 
 /**
- * A list of Rows with real `<ul>`/`<li>` semantics: no bullets, a hairline between rows. Each
- * child is wrapped in an `<li>`.
+ * A list of Rows with real `<ul>`/`<li>` semantics: no bullets, a hairline between rows, or each on
+ * its own card (`cards`). Each child is wrapped in an `<li>`.
  */
-export function RowList({ divided = true, children, className, ...rest }: RowListProps) {
+export function RowList({ divided = true, cards = false, children, className, ...rest }: RowListProps) {
   return (
-    <ul {...rest} className={cx(styles.list, divided && styles.divided, className)}>
+    <ul {...rest} className={cx(styles.list, cards ? styles.cards : divided && styles.divided, className)}>
       {Children.toArray(children).map((child, i) => (
         <li key={isValidElement(child) && child.key !== null ? child.key : i} className={styles.item}>
           {child}

@@ -51,3 +51,5 @@ export const Vertical: Story = {
     </div>
   ),
 };
+
+export const WithWords: Story = { args: { children: 'or' } };

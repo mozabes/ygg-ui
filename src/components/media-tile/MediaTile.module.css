@@ -1,0 +1,106 @@
+@layer ygg.base {
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-x-small);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--ygg-font-sans);
+    text-align: start;
+    text-decoration: none;
+  }
+  .picture {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--ygg-surface-raised-color);
+    transition:
+      translate var(--ygg-transition-fast) var(--ygg-easing-standard),
+      opacity var(--ygg-transition-fast) var(--ygg-easing-standard),
+      box-shadow var(--ygg-transition-fast) var(--ygg-easing-standard);
+  }
+  .image {
+    display: block;
+  }
+  .small { border-radius: var(--ygg-border-radius-small); }
+  .medium { border-radius: var(--ygg-border-radius-medium); }
+  .large { border-radius: var(--ygg-border-radius-large); }
+  .circle { border-radius: 50%; }
+
+  /* No picture: the title on a panel, like a plain cloth binding. */
+  .blank {
+    padding: var(--ygg-spacing-small);
+    color: var(--ygg-text-muted);
+    font-size: var(--ygg-font-size-medium);
+    font-weight: var(--ygg-font-weight-semibold);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ygg-spacing-3x-small);
+    min-width: 0;
+  }
+
+  .badge {
+    position: absolute;
+    inset-block-end: var(--ygg-spacing-2x-small);
+    inset-inline-end: var(--ygg-spacing-2x-small);
+    padding: 0.1em 0.45em;
+    border-radius: var(--ygg-border-radius-small);
+    background-color: var(--ygg-surface-overlay-color);
+    color: var(--ygg-text-strong);
+    font-size: var(--ygg-font-size-x-small);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Over a photo, so white on a dark veil in every theme. */
+  .check {
+    position: absolute;
+    inset-block-start: var(--ygg-spacing-x-small);
+    inset-inline-start: var(--ygg-spacing-x-small);
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid white;
+    border-radius: 50%;
+    background-color: rgb(0 0 0 / 0.4);
+    color: white;
+  }
+}
+
+@layer ygg.state {
+  .pressable {
+    cursor: pointer;
+  }
+  .pressable:hover > .picture {
+    translate: 0 -0.25rem;
+    box-shadow: var(--ygg-shadow-large);
+  }
+  /* The picture would cover a shade, so it lifts and dims. */
+  .pressable:focus-visible {
+    box-shadow: none;
+  }
+  .pressable:focus-visible > .picture {
+    translate: 0 -0.25rem;
+    box-shadow: var(--ygg-shadow-large);
+    opacity: 0.75;
+  }
+  .tile[data-selected] .image {
+    opacity: 0.6;
+  }
+  .tile[data-selected] .check {
+    border-color: var(--ygg-fill-primary);
+    background-color: var(--ygg-fill-primary);
+    color: var(--ygg-fill-primary-label);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pressable:is(:hover, :focus-visible) > .picture {
+      translate: none;
+    }
+  }
+}

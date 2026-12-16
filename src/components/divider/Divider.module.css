@@ -5,6 +5,21 @@
     margin-inline: 0;
     margin-block: var(--ygg-divider-spacing);
   }
+  .labelled {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+    margin-block: var(--ygg-divider-spacing);
+    color: var(--ygg-text-muted);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+  }
+  .labelled::before,
+  .labelled::after {
+    content: '';
+    flex: 1;
+    border-block-start: 1px solid var(--ygg-panel-border-color);
+  }
   .vertical {
     display: inline-block;
     align-self: stretch;

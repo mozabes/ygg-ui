@@ -4,6 +4,8 @@
     border-radius: var(--ygg-border-radius-medium);
     padding: var(--ygg-spacing-medium);
     margin: 0;
+    /* A fieldset is as wide as its contents by default, which can push a phone page sideways. */
+    min-width: 0;
     font-family: var(--ygg-font-sans);
   }
 

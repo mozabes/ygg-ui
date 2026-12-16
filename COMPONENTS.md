@@ -24,7 +24,14 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Masthead: title row, rule, links on their own row | `Navbar stacked` |
 | Phone nav: links behind a menu button at the top right | `Navbar collapseLinks` |
 | Icons | `HomeIcon`, `CalendarIcon`, ... (see Icon story); `<Icon>` for custom paths |
-| Photo with initials fallback | `Avatar` (`image`, `initials`, `label`) |
+| Photo with initials fallback | `Avatar` (`image`, `initials`, `label`; `size="2xLarge"` tops a person's page) |
+| Book, film, album or photo tile | `MediaTile` (`src`, `title`, `ratio`) in a `Grid minColumnWidth`; `selected` to pick several |
+| One thing's page: its picture beside title, details, buttons | `MediaHeader` |
+| Search box and filters above a list | `FilterBar` (`search`, `end`) |
+| Two or three fields side by side | `FormRow` |
+| "or" between two ways to sign in | `Divider` with words in it |
+| List where each row is its own card | `RowList cards` |
+| Figures that line up, a running clock | `Text numeric` |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
 | Key/value facts | `DescriptionList` |
 | Docs-style table you write as markup (cells hold anything) | `SimpleTable` |
@@ -89,6 +96,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size. `gutter={false}` (with `centered={false}`) caps a reading width inside an already padded page.
 - **Stack** — flexbox with token gaps/padding.
 - **Row**, **RowList** — leading / body / trailing media row (truncating body); optional link or button; `detail` adds a column after the body that drops under it on a phone (a schedule row: time | matchup | where to watch | result); `RowList` adds `<ul>` semantics and hairlines.
+- **FilterBar** — search box, filters, and an `end` slot above a list; wraps. **FormRow** — fields side by side in equal widths; stacks when narrow.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
@@ -114,7 +122,8 @@ at these tools, run `npx --no-install ygg-ui init`.
 - Progress (bar or ring; `layout="inline"` + `valueLabel` for labelled meters), VirtualList, InfiniteScroll.
 
 ### Media
-- Image (lazy, fade-in, fallback; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer.
+- **MediaTile** — picture with a title under it, as a link or button; the title stands in for a missing picture. **MediaHeader** — a picture beside its title, details and buttons; stacks when narrow.
+- Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer.
 
 ### Feedback
 - **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).
@@ -194,7 +203,7 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
   `--ygg-border-radius-{small,medium,large,x-large,pill,circle}`, colours from the chrome
   groups (`--ygg-text-muted`, `--ygg-surface-raised-color`, `--ygg-panel-border-color`, tints).
   No raw `px`/`rem` for spacing, font size or radius; no hex colours.
-- **Layout has primitives; don't hand-write it.** `Row`, `Stack`, `Grid`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
+- **Layout has primitives; don't hand-write it.** `Row`, `Stack`, `Grid`, `FormRow`, `FilterBar`, `MediaHeader`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
 - Check it: `ygg-ui check` needs nothing installed and also catches unknown token names and hand-built
   controls. If the app uses stylelint, `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` enforces the same
   CSS rules in the editor (add `--allow-empty-input` when there may be no `*.module.css` yet).

@@ -58,6 +58,17 @@ const ALSO = [
   [/\b(bottom sheet)\b/, ['Drawer', 'Sheet']],
   [/\b(kebab|action menu|dropdown menu|more menu)\b/, ['Dropdown', 'Menu', 'MenuItem']],
   [/\b(wizard|steps)\b/, ['Stepper']],
+  [/\b(cover|poster|artwork|thumbnail|album|photo|picture|image|gallery)s?\b.*\b(tile|grid|wall|art|card|list|gallery|picker)s?\b|\b((book|album) cover|cover art|poster|thumbnail|select photo)s?\b/, ['MediaTile', 'Image', 'Grid']],
+  [/\b(album|book|movie|film|artist|profile|player|detail|contact) (header|page|hero)\b/, ['MediaHeader']],
+  [/\b(filter (bar|row|toolbar)|filters|search and filter)\b/, ['FilterBar', 'SearchInput']],
+  [/\b(side by side|two (fields|inputs|columns? form)|first (and )?last name|field row|inline fields)\b/, ['FormRow']],
+  [/\b((divider|line|rule|separator) with (text|words?|label)|or (divider|separator))\b/, ['Divider']],
+  [/\b(big|large|huge) (avatar|photo|portrait)\b/, ['Avatar', 'MediaHeader']],
+  [/\b(scoreboard|score strip|stat (strip|row|tile)s?|totals)\b/, ['StatGroup', 'Stat']],
+  [/\b(bar (list|row)s?|meters?|labell?ed bars?)\b/, ['Progress']],
+  [/\b(facts|key value|details list)\b/, ['DescriptionList']],
+  [/\b(tabular|aligned (numbers|figures|digits)|monospaced (numbers|digits))\b/, ['Text']],
+  [/\b(card|boxed|bordered) (list|row)s?\b/, ['RowList', 'Row']],
   [/\b(theme|dark mode)\b/, ['defineTheme', 'ThemeToggle', 'accentVars']],
 ];
 

@@ -7,9 +7,10 @@
     background-color: var(--ygg-surface-raised-color);
     vertical-align: middle;
   }
-  .rounded {
-    border-radius: var(--ygg-border-radius-large);
-  }
+  .small { border-radius: var(--ygg-border-radius-small); }
+  .medium { border-radius: var(--ygg-border-radius-medium); }
+  .large { border-radius: var(--ygg-border-radius-large); }
+  .circle { border-radius: 50%; }
   .img {
     display: block;
     width: 100%;

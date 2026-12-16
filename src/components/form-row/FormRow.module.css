@@ -1,0 +1,12 @@
+@layer ygg.base {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--ygg-form-row-min), 100%), 1fr));
+    gap: var(--ygg-spacing-medium);
+    /* Help or an error under one field must not stretch or move the others. */
+    align-items: start;
+  }
+  .row > * {
+    min-width: 0;
+  }
+}

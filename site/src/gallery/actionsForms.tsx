@@ -1,6 +1,6 @@
 import {
-  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileUpload, Form,
-  FormField, Input, Label, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
+  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileUpload, FilterBar, Form,
+  FormField, FormRow, Input, Label, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
   SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator,
 } from '@mozabes/ygg-ui';
 import { options, type Demo } from './shared';
@@ -25,6 +25,7 @@ export const FORMS: Demo[] = [
   { id: 'input', name: 'Input', render: () => <Input label="Email" type="email" placeholder="you@example.com" /> },
   { id: 'textarea', name: 'Textarea', render: () => <Textarea label="Notes" placeholder="Bring water" showCount maxLength={120} /> },
   { id: 'password-input', name: 'PasswordInput', render: () => <PasswordInput label="Password" autoComplete="off" /> },
+  { id: 'filter-bar', name: 'FilterBar', wide: true, render: () => <FilterBar search={<SearchInput aria-label="Search books" placeholder="Search titles" />}><Select aria-label="Genre"><option>All genres</option><option>Fiction</option></Select></FilterBar> },
   { id: 'search-input', name: 'SearchInput', render: () => <SearchInput label="Search" /> },
   { id: 'number-input', name: 'NumberInput', render: () => <NumberInput label="Players" defaultValue={7} min={1} max={11} /> },
   { id: 'pin-input', name: 'PinInput', render: () => <PinInput length={4} aria-label="Code" /> },
@@ -46,6 +47,7 @@ export const FORMS: Demo[] = [
   { id: 'file-upload', name: 'FileUpload', render: () => <FileUpload label="Team photo" accept="image/*" /> },
   { id: 'form', name: 'Form', render: () => <Form onSubmit={(e) => e.preventDefault()}><Input label="Name" name="name" required /><Button type="submit" variant="primary">Save</Button></Form> },
   { id: 'form', name: 'FormField', render: () => <FormField label="Nickname" error="Already taken"><Input defaultValue="Ace" /></FormField> },
+  { id: 'form-row', name: 'FormRow', render: () => <FormRow><Input label="First name" /><Input label="Last name" /></FormRow> },
   { id: 'fieldset', name: 'Fieldset', render: () => <Fieldset legend="Contact"><Input label="Phone" /></Fieldset> },
   { id: 'label', name: 'Label', render: () => <Label required>Required field</Label> },
   { id: 'calendar', name: 'Calendar', render: () => <Calendar /> },

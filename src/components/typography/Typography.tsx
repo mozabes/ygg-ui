@@ -26,13 +26,15 @@ export type HeadingProps = PropsOf<
     display?: boolean;
     /** Truncate with an ellipsis after this many lines (`1` = one line). */
     lines?: number;
+    /** Digits of equal width, so figures line up in a column and don't jitter as they change. */
+    numeric?: boolean;
   }
 >;
 
 const LEVEL_SIZE: Record<HeadingLevel, TextSize> = { 1: '3xLarge', 2: '2xLarge', 3: 'xLarge', 4: 'large', 5: 'medium', 6: 'small' };
 
 /** Heading, h1 to h6, with size and tone independent of the level. */
-export function Heading({ level = 2, size, tone = 'strong', display = false, lines, className, style, ...rest }: HeadingProps) {
+export function Heading({ level = 2, size, tone = 'strong', display = false, lines, numeric = false, className, style, ...rest }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
   return (
     <Tag
@@ -42,6 +44,7 @@ export function Heading({ level = 2, size, tone = 'strong', display = false, lin
         styles[`size${cap(size ?? (display ? '4xLarge' : LEVEL_SIZE[level]))}`],
         styles[tone],
         display && styles.display,
+        numeric && styles.numeric,
         lines === 1 && styles.truncate,
         lines !== undefined && lines > 1 && styles.clamp,
         className,
@@ -73,13 +76,15 @@ export type TextProps = PropsOf<
      * shrink: inside a flex/grid parent (Row, Stack) that already holds.
      */
     lines?: number;
+    /** Digits of equal width, so figures line up in a column and don't jitter as they change. */
+    numeric?: boolean;
     /** Text alignment. */
     align?: 'start' | 'center' | 'end';
   }
 >;
 
 /** Body text with size, tone, weight, alignment and truncation (`lines`). */
-export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono = false, display = false, lines, align, className, style, ...rest }: TextProps) {
+export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono = false, display = false, lines, numeric = false, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
       {...rest}
@@ -92,6 +97,7 @@ export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono =
         weight && styles[`weight${cap(weight)}`],
         mono && styles.mono,
         display && styles.textDisplay,
+        numeric && styles.numeric,
         lines === 1 && styles.truncate,
         lines !== undefined && lines > 1 && styles.clamp,
         align && styles[`align${cap(align)}`],

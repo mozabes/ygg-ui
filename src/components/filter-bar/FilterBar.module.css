@@ -1,0 +1,24 @@
+@layer ygg.base {
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+  }
+  .search {
+    flex: 1 1 14rem;
+    max-width: 24rem;
+  }
+  /* Selects and other fields: a steady width whatever their longest option, two to a line on a phone. */
+  .bar > :has(> [data-slot$='-control']) {
+    flex: 1 1 8rem;
+    max-width: 12rem;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+    margin-inline-start: auto;
+  }
+}
