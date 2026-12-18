@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'site/public');
-const SITE = 'https://mozabes.github.io/ygg-ui';
+const SITE = 'https://ygg-ui.mikeobrien.io';
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8').trim();
 
 mkdirSync(OUT, { recursive: true });

@@ -8,7 +8,7 @@ desktop theme).
 npm install @mozabes/ygg-ui
 ```
 
-**Site:** https://mozabes.github.io/ygg-ui/ · **Storybook:** https://mozabes.github.io/ygg-ui/storybook/
+**Site:** https://ygg-ui.mikeobrien.io/ · **Storybook:** https://ygg-ui.mikeobrien.io/storybook/
 
 ## For agents
 
@@ -254,7 +254,7 @@ Uses Yarn 4 with a regular `node_modules` (see `.yarnrc.yml`).
 ```bash
 yarn install
 yarn storybook        # http://localhost:6006
-yarn site             # the showcase site, http://localhost:5192/ygg-ui/
+yarn site             # the showcase site, http://localhost:5192/
 yarn typecheck
 yarn test             # every story as a test in both themes, then the ygg-ui command
 yarn vitest run       # only the stories, in the dark theme

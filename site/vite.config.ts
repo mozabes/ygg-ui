@@ -37,8 +37,8 @@ const galleryIsComplete = (): Plugin => ({
 
 export default defineConfig({
   root: here,
-  // https://mozabes.github.io/ygg-ui/ (set SITE_BASE=/ for a root deploy)
-  base: process.env.SITE_BASE ?? '/ygg-ui/',
+  // https://ygg-ui.mikeobrien.io/ (set SITE_BASE=/folder/ to serve it from a folder)
+  base: process.env.SITE_BASE ?? '/',
   plugins: [react(), galleryIsComplete(), agentLoop(path.join(here, '..')), staticRoutes()],
   resolve: {
     // The site uses the library's own source, so every demo is the real component.
