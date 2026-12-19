@@ -127,7 +127,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 
 ### Media
 - **MediaTile** — picture with a title under it, as a link or button; the title stands in for a missing picture. **MediaHeader** — a picture beside its title, details and buttons; stacks when narrow.
-- Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer.
+- Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer (double tap a side of the video to jump 10 s; `expanded` + `onExpandedChange` add a theater button).
 
 ### Feedback
 - **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).

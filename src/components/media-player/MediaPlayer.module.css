@@ -11,6 +11,9 @@
     width: 100%;
     background-color: black;
     cursor: pointer;
+    /* A double tap jumps; it doesn't zoom the page. */
+    touch-action: manipulation;
+    user-select: none;
   }
   .controls {
     display: flex;
@@ -32,10 +35,21 @@
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
-    padding-block-start: 2rem;
-    background: linear-gradient(transparent, hsl(0 0% 0% / 0.7));
+    container: ygg-media-controls / inline-size;
+    flex-wrap: wrap;
+    row-gap: 0;
+    isolation: isolate;
     color: white;
     transition: opacity var(--ygg-transition-medium) var(--ygg-easing-standard);
+  }
+  /* The shade behind them reaches higher than they do, and lets taps through to the picture. */
+  .video + .controls::before {
+    content: '';
+    position: absolute;
+    inset: -1.5rem 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, hsl(0 0% 0% / 0.7));
+    pointer-events: none;
   }
   .playing .video + .controls {
     opacity: 0;
@@ -73,6 +87,62 @@
   .icon:hover,
   .rate:hover {
     background-color: color-mix(in srgb, currentColor 15%, transparent);
+  }
+  /* In the browser's fullscreen there is nothing left to expand into. */
+  .player:fullscreen .expand {
+    display: none;
+  }
+  .cue {
+    position: absolute;
+    pointer-events: none;
+  }
+  .cue:is(.play, .pause) {
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    border-radius: 50%;
+    background-color: hsl(0 0% 0% / 0.5);
+    color: white;
+    font-size: 2.5rem;
+    animation: cue-icon 500ms var(--ygg-easing-standard) both;
+  }
+  /* A jump: one soft band of light across that side, in the direction of travel. */
+  .cue:is(.back, .forward) {
+    inset-block: 0;
+    width: 40%;
+    overflow: hidden;
+    /* Fades out towards the middle, so the side has no visible edge. */
+    mask-image: linear-gradient(var(--cue-to), transparent, black 60%);
+  }
+  .back {
+    left: 0;
+    --cue-to: to left;
+    --cue-from: 100%;
+  }
+  .forward {
+    right: 0;
+    --cue-to: to right;
+    --cue-from: -100%;
+  }
+  .cue:is(.back, .forward)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 15%, hsl(0 0% 100% / 0.28) 50%, transparent 85%);
+    animation: cue-shimmer 450ms var(--ygg-easing-standard) both;
+  }
+  @keyframes cue-icon {
+    from { opacity: 0; scale: 0.85; }
+    30% { opacity: 1; }
+    to { opacity: 0; scale: 1.1; }
+  }
+  @keyframes cue-shimmer {
+    from { translate: var(--cue-from); }
+    to { translate: calc(var(--cue-from) * -1); }
   }
   .title {
     max-width: 12rem;
@@ -136,5 +206,19 @@
     border: 0;
     border-radius: 50%;
     background-color: white;
+  }
+  /* A narrow video: seeking gets a row to itself, and the buttons fit on the one below. Mute stays;
+     a screen this size has volume keys. */
+  @container ygg-media-controls (max-width: 30rem) {
+    .scrub {
+      order: -1;
+      flex-basis: 100%;
+    }
+    .volume {
+      display: none;
+    }
+    .time + .icon {
+      margin-inline-start: auto;
+    }
   }
 }
