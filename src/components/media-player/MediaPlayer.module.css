@@ -110,39 +110,55 @@
     font-size: 2.5rem;
     animation: cue-icon 500ms var(--ygg-easing-standard) both;
   }
-  /* A jump: one soft band of light across that side, in the direction of travel. */
+  /* A jump: a faint curved glow on that side, with a soft band of light moving out across it. Drawn for the right and
+     mirrored for the left. */
   .cue:is(.back, .forward) {
     inset-block: 0;
-    width: 40%;
-    overflow: hidden;
-    /* Fades out towards the middle, so the side has no visible edge. */
-    mask-image: linear-gradient(var(--cue-to), transparent, black 60%);
-  }
-  .back {
-    left: 0;
-    --cue-to: to left;
-    --cue-from: 100%;
-  }
-  .forward {
     right: 0;
-    --cue-to: to right;
-    --cue-from: -100%;
+    width: 38%;
+    overflow: hidden;
+    /* The lit area bows towards the middle, about a tenth of the picture wider there than at the
+       top and bottom, and has a soft edge. */
+    mask-image: radial-gradient(ellipse 100% 72% at 100% 50%, black 72%, transparent);
+    background-color: hsl(0 0% 100% / 0.08);
+    animation: cue-glow 500ms var(--ygg-easing-standard) both;
+  }
+  .cue.back {
+    right: auto;
+    left: 0;
+    scale: -1 1;
   }
   .cue:is(.back, .forward)::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 15%, hsl(0 0% 100% / 0.28) 50%, transparent 85%);
-    animation: cue-shimmer 450ms var(--ygg-easing-standard) both;
+    inset-block: 0;
+    left: 0;
+    width: 200%;
+    /* The rim of a large ellipse, so the band has the same bow. */
+    background: radial-gradient(
+      ellipse 100% 98% at 100% 50%,
+      transparent 70%,
+      hsl(0 0% 100% / 0.07) 77%,
+      hsl(0 0% 100% / 0.16) 85%,
+      hsl(0 0% 100% / 0.07) 93%,
+      transparent
+    );
+    animation: cue-shimmer 500ms linear both;
   }
   @keyframes cue-icon {
     from { opacity: 0; scale: 0.85; }
     30% { opacity: 1; }
     to { opacity: 0; scale: 1.1; }
   }
+  @keyframes cue-glow {
+    from { opacity: 0; }
+    30%,
+    60% { opacity: 1; }
+    to { opacity: 0; }
+  }
   @keyframes cue-shimmer {
-    from { translate: var(--cue-from); }
-    to { translate: calc(var(--cue-from) * -1); }
+    from { translate: -45%; }
+    to { translate: 50%; }
   }
   .title {
     max-width: 12rem;
