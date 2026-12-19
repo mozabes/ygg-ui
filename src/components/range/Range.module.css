@@ -5,6 +5,10 @@
     align-items: center;
     height: 1.5rem;
   }
+  /* Room for a finger. */
+  @media (pointer: coarse) {
+    .wrap { height: 2.75rem; }
+  }
   .heading {
     display: flex;
     justify-content: space-between;
@@ -20,20 +24,34 @@
     --thumb: 1.125rem;
     appearance: none;
     width: 100%;
-    height: var(--track);
+    /* All of the height takes the pointer; only the track part is painted. */
+    height: 100%;
     margin: 0;
-    border-radius: var(--ygg-border-radius-pill);
-    background: linear-gradient(
+    background: transparent;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+    --fill: linear-gradient(
       to right,
       var(--ygg-color-primary-500) var(--ygg-range-pct),
       var(--ygg-surface-raised-color-hover) var(--ygg-range-pct)
     );
-    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: var(--track);
+    border-radius: var(--ygg-border-radius-pill);
+    background: var(--fill);
+  }
+  .range::-moz-range-track {
+    height: var(--track);
+    border-radius: var(--ygg-border-radius-pill);
+    background: var(--fill);
   }
   .range::-webkit-slider-thumb {
     appearance: none;
+    box-sizing: border-box;
     width: var(--thumb);
     height: var(--thumb);
+    margin-top: calc((var(--track) - var(--thumb)) / 2);
     border-radius: 50%;
     border: 2px solid var(--ygg-color-primary-500);
     background-color: var(--ygg-color-neutral-50);
@@ -41,6 +59,7 @@
     transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
   .range::-moz-range-thumb {
+    box-sizing: border-box;
     width: var(--thumb);
     height: var(--thumb);
     border-radius: 50%;

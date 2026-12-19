@@ -6,7 +6,8 @@
   .list {
     display: flex;
     gap: 0.25rem;
-    overflow-x: auto;
+    /* Sideways only: left alone, `overflow-y` becomes `auto` too and a finger can drag the row up and down. */
+    overflow: auto hidden;
     scrollbar-width: none;
   }
   .bar {
@@ -65,11 +66,15 @@
   .line > .bar {
     border-block-end: 1px solid var(--ygg-panel-border-color);
   }
+  /* The underline covers the bar's border without sticking out of the row. */
+  .line > .bar > .list {
+    margin-block-end: -1px;
+  }
   .line .tab::after {
     content: '';
     position: absolute;
     inset-inline: 0.5rem;
-    inset-block-end: -1px;
+    inset-block-end: 0;
     height: 2px;
     border-radius: 2px;
     background-color: var(--ygg-color-primary-500);

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
+import { useSliderTouch } from '../../internal/sliderDrag';
 import styles from './MediaPlayer.module.css';
 
 export type MediaPlayerProps = Omit<PropsOf<'div'>, 'children'> & {
@@ -52,6 +53,8 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
   const kind = type ?? (AUDIO.test(src) ? 'audio' : 'video');
   const media = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const seekTouch = useSliderTouch(0.75);
+  const volumeTouch = useSliderTouch(0.75);
   const volumeSlider = useRef<HTMLInputElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -131,6 +134,7 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
         {kind === 'audio' && title && <span className={styles.title}>{title}</span>}
         <span className={styles.time}>{clock(time)}</span>
         <input
+          {...seekTouch}
           type="range"
           data-slot="media-player-seek"
           className={styles.scrub}
@@ -148,6 +152,7 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
           <Icon d={muted || volume === 0 ? MUTED : VOLUME} />
         </button>
         <input
+          {...volumeTouch}
           type="range"
           ref={volumeSlider}
           data-slot="media-player-volume"

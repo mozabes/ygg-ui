@@ -26,3 +26,33 @@ export const TestKeepsOrder: Story = {
     expect(new FormData(canvas.getByTestId<HTMLFormElement>('form')).getAll('price')).toEqual(['30', '40']);
   },
 };
+
+export const TestPress: Story = {
+  name: 'Test: A press on the track moves the nearer handle',
+  args: { label: 'Price', defaultValue: [20, 80] },
+  play: async ({ canvas }) => {
+    const low = canvas.getByRole('slider', { name: 'Minimum' });
+    const high = canvas.getByRole('slider', { name: 'Maximum' });
+    const box = low.getBoundingClientRect();
+    const y = box.top + box.height / 2;
+    const track = document.elementFromPoint(box.left + box.width / 2, y)!;
+    const at = (share: number, pointerType = 'touch') => ({ pointerId: 5, pointerType, button: 0, bubbles: true, clientX: box.left + box.width * share, clientY: y });
+    const press = (from: number, to = from, type = 'touch') => {
+      fireEvent.pointerDown(track, at(from, type));
+      if (to !== from) fireEvent.pointerMove(track, at(to, type));
+      fireEvent.pointerUp(track, at(to, type));
+    };
+
+    press(0.5, 0.5, 'mouse');
+    await expect(high).toHaveValue('50');
+    await expect(high).toHaveFocus();
+    press(0);
+    await expect(low).toHaveValue('0');
+    press(0, 0.5);
+    await expect(low).toHaveValue('50');
+    // Both handles are now at 50: the way it moves picks the one to take.
+    press(0.5, 1);
+    await expect(low).toHaveValue('50');
+    await expect(high).toHaveValue('100');
+  },
+};

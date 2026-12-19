@@ -204,3 +204,18 @@ export const TestLinkParts: Story = {
     await expect(names).toEqual(['tabs', 'tabs-bar', 'tabs-list', 'tabs-tab', 'tabs-tab', 'tabs-actions', 'tabs-panel']);
   },
 };
+
+export const TestSidewaysOnly: Story = {
+  name: 'Test: A row too long for its space scrolls sideways only',
+  render: () => (
+    <div style={{ width: '10rem' }}>
+      <Tabs tabs={['Model', 'Cut list', 'Sheets', 'Steps'].map((t) => ({ value: t, label: t }))} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const row = canvas.getByRole('tablist');
+    await expect(row.scrollWidth).toBeGreaterThan(row.clientWidth);
+    await expect(row.scrollHeight).toBe(row.clientHeight);
+    await expect(getComputedStyle(row).overflowY).toBe('hidden');
+  },
+};

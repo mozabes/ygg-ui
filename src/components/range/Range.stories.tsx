@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fireEvent, fn, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Range } from './Range';
 import { useHotkeys } from '../../hooks/useHotkeys';
@@ -127,5 +127,31 @@ export const TestShortcuts: Story = {
     canvas.getByLabelText('Name').focus();
     await userEvent.keyboard('p');
     await expect(hidePanel).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const TestTouch: Story = {
+  name: 'Test: A tap or drag anywhere on the track moves it, a scroll does not',
+  args: { label: 'Fog', value: undefined, defaultValue: 0, onChange: fn() },
+  play: async ({ canvas, args }) => {
+    const slider = canvas.getByRole('slider', { name: 'Fog' });
+    const box = slider.getBoundingClientRect();
+    const at = (share: number) => ({ pointerId: 5, pointerType: 'touch', button: 0, bubbles: true, clientX: box.left + box.width * share, clientY: box.top + 2 });
+    await expect(box.height).toBeGreaterThanOrEqual(24);
+
+    fireEvent.pointerDown(slider, at(0.5));
+    await expect(slider).toHaveValue('0');
+    fireEvent.pointerCancel(slider, at(0.5));
+    await expect(args.onChange).not.toHaveBeenCalled();
+
+    fireEvent.pointerDown(slider, at(0.5));
+    fireEvent.pointerUp(slider, at(0.5));
+    await expect(slider).toHaveValue('50');
+
+    fireEvent.pointerDown(slider, at(0.2));
+    fireEvent.pointerMove(slider, at(1));
+    await expect(slider).toHaveValue('100');
+    fireEvent.pointerUp(slider, at(1));
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
   },
 };

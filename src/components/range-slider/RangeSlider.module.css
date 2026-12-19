@@ -3,6 +3,24 @@
     position: relative;
     height: 1.5rem;
   }
+  /* Room for a finger. */
+  @media (pointer: coarse) {
+    .slider { height: 2.75rem; }
+  }
+  .hit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+  }
+  /* Also tells Chrome this can be tapped: without it, a finger near the top goes to the label instead. */
+  .hit:active {
+    cursor: grabbing;
+  }
+  .hit.disabled {
+    cursor: not-allowed;
+  }
   .track {
     position: absolute;
     inset-inline: 0;
@@ -17,7 +35,7 @@
       var(--ygg-surface-raised-color-hover) var(--ygg-hi)
     );
   }
-  /* Two transparent full-width range inputs stacked; only their thumbs catch the pointer. */
+  /* Two transparent full-width range inputs stacked, for the keyboard and screen readers. `.hit` takes the pointer. */
   .thumb {
     position: absolute;
     inset: 0;
@@ -33,7 +51,6 @@
   }
   .thumb::-webkit-slider-thumb {
     appearance: none;
-    pointer-events: auto;
     width: 1.125rem;
     height: 1.125rem;
     border-radius: 50%;
@@ -41,16 +58,13 @@
     background-color: var(--ygg-color-neutral-50);
     box-shadow: var(--ygg-shadow-small);
     transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard);
-    cursor: grab;
   }
   .thumb::-moz-range-thumb {
-    pointer-events: auto;
     width: 1.125rem;
     height: 1.125rem;
     border-radius: 50%;
     border: 2px solid var(--ygg-color-primary-500);
     background-color: var(--ygg-color-neutral-50);
-    cursor: grab;
   }
   .thumb:focus-visible::-webkit-slider-thumb {
     scale: 1.3;

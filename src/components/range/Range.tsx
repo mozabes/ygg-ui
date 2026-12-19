@@ -4,6 +4,7 @@ import type { PropsOf } from '../../internal/props';
 import type { StyleWithVars } from '../../internal/overlay';
 import { slot } from '../../internal/slot';
 import { FieldShell, useFieldIds, type FieldProps } from '../../internal/field';
+import { useSliderTouch } from '../../internal/sliderDrag';
 import styles from './Range.module.css';
 
 export type RangeProps = PropsOf<
@@ -52,6 +53,7 @@ export function Range({
 }: RangeProps) {
   const ids = useFieldIds({ id, name: rest.name, helpText, error, 'aria-describedby': describedBy });
   const [internal, setInternal] = useState(defaultValue);
+  const touch = useSliderTouch(1.125);
   const current = value ?? internal;
   const pct = ((current - min) / (max - min || 1)) * 100;
 
@@ -68,7 +70,7 @@ export function Range({
 
   return (
     <FieldShell {...ids} slotName="range" label={heading} disabled={disabled} className={className} style={style}>
-      <div className={styles.wrap} style={{ '--ygg-range-pct': `${pct}%` } as StyleWithVars}>
+      <div {...touch} className={styles.wrap} style={{ '--ygg-range-pct': `${pct}%` } as StyleWithVars}>
         {tooltip !== 'none' && <output className={cx(styles.bubble, styles[tooltip])}>{format(current)}</output>}
         <input
           {...rest}

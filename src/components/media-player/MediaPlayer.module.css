@@ -89,18 +89,36 @@
   .scrub,
   .volume {
     appearance: none;
+    /* All of the height takes the pointer; only the track part is painted. */
+    height: 2rem;
+    margin: 0;
+    background: transparent;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+    --fill: linear-gradient(to right, var(--ygg-color-primary-500) var(--ygg-media-pct), color-mix(in srgb, currentColor 25%, transparent) var(--ygg-media-pct));
+  }
+  @media (pointer: coarse) {
+    .scrub,
+    .volume { height: 2.75rem; }
+  }
+  :is(.scrub, .volume)::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: var(--ygg-border-radius-pill);
-    background: linear-gradient(to right, var(--ygg-color-primary-500) var(--ygg-media-pct), color-mix(in srgb, currentColor 25%, transparent) var(--ygg-media-pct));
-    cursor: pointer;
+    background: var(--fill);
+  }
+  :is(.scrub, .volume)::-moz-range-track {
+    height: 4px;
+    border-radius: var(--ygg-border-radius-pill);
+    background: var(--fill);
   }
   .scrub { flex: 1; min-width: 4rem; }
   .volume { width: 4.5rem; }
   .scrub::-webkit-slider-thumb,
   .volume::-webkit-slider-thumb {
     appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: calc((4px - 0.75rem) / 2);
     border-radius: 50%;
     background-color: white;
     box-shadow: var(--ygg-shadow-small);
@@ -113,8 +131,8 @@
   }
   .scrub::-moz-range-thumb,
   .volume::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
+    width: 0.75rem;
+    height: 0.75rem;
     border: 0;
     border-radius: 50%;
     background-color: white;
