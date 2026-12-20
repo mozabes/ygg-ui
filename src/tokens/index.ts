@@ -420,6 +420,7 @@ export type TokenName = (typeof tokenNames)[number];
  * falls back to a token above. Set them in CSS or with `defineTheme({ tokens })`.
  */
 export const componentTokenNames = [
+  'app-shell-header-height',
   'body-background',
   'button-border-radius',
   'button-danger-background',

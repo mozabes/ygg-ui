@@ -50,9 +50,11 @@
     font-size: var(--ygg-font-size-x-small);
     cursor: pointer;
   }
-  .copy:hover {
-    color: var(--ygg-code-color, var(--ygg-body-color));
-    background-color: color-mix(in srgb, currentColor 12%, transparent);
+  @media (hover: hover) {
+    .copy:hover {
+      color: var(--ygg-code-color, var(--ygg-body-color));
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
+    }
   }
   /* Inside Prose, which frames and spaces a bare pre. */
   .block pre {

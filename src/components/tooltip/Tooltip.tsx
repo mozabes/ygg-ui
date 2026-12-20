@@ -23,7 +23,7 @@ export type TooltipProps = PropsOf<
 >;
 
 /**
- * Shows on hover and keyboard focus, and describes the first focusable control in `children`. A
+ * Shows on hover, keyboard focus and, on a phone, while a finger rests on it. It describes the first focusable control in `children`. A
  * button with only an icon still needs its own `aria-label`. `ref` and props go to the bubble.
  */
 export function Tooltip({
@@ -73,7 +73,9 @@ export function Tooltip({
         className={cx(overlay.anchor, styles.trigger)}
         onPointerEnter={() => show(delay)}
         onPointerLeave={hide}
-        onFocus={() => show(0)}
+        // A tap focuses the control too, and the bubble would stay up over the page.
+        onFocus={(e) => (e.target as Element).matches(':focus-visible') && show(0)}
+        onPointerCancel={hide}
         onBlur={hide}
       >
         {children}

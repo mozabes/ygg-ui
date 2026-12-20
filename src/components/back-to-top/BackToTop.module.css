@@ -2,7 +2,7 @@
   .button {
     position: fixed;
     inset-inline-end: var(--ygg-spacing-large);
-    bottom: var(--ygg-spacing-large);
+    bottom: calc(var(--ygg-spacing-large) + var(--ygg-tab-bar-space, env(safe-area-inset-bottom, 0px)));
     width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     border-radius: var(--ygg-border-radius-circle);

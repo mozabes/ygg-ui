@@ -5,6 +5,11 @@
   }
 
   .box {
+    /* Long codes share the width of a phone. */
+    box-sizing: border-box;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0;
     width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     height: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
     text-align: center;

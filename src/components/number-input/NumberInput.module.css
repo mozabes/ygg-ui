@@ -21,9 +21,11 @@
     font-size: 0.9em;
     cursor: pointer;
   }
-  .step:hover:not(:disabled) {
-    background-color: var(--ygg-surface-raised-color-hover);
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .step:hover:not(:disabled) {
+      background-color: var(--ygg-surface-raised-color-hover);
+      color: var(--ygg-body-color);
+    }
   }
   .step:disabled {
     opacity: 0.4;

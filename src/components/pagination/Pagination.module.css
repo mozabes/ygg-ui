@@ -9,9 +9,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: var(--ygg-pagination-size);
+    /* Squares that give way evenly, down to their number, when the row is short of room. */
+    box-sizing: border-box;
+    flex: 0 1 auto;
+    width: var(--ygg-pagination-size);
+    min-width: min-content;
     height: var(--ygg-pagination-size);
-    padding: 0 0.5rem;
+    padding: 0 0.25rem;
     border: 1px solid transparent;
     border-radius: var(--ygg-border-radius-medium);
     background: transparent;
@@ -21,9 +25,11 @@
     cursor: pointer;
     transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard), color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .button:hover:not(:disabled) {
-    background-color: var(--ygg-surface-raised-color);
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .button:hover:not(:disabled) {
+      background-color: var(--ygg-surface-raised-color);
+      color: var(--ygg-body-color);
+    }
   }
   .button:disabled {
     opacity: 0.4;
@@ -35,7 +41,8 @@
     color: var(--ygg-fill-primary-label);
   }
   .gap {
-    min-width: 1.5rem;
+    flex: 0 1 1.5rem;
+    min-width: 0.75rem;
     text-align: center;
     color: var(--ygg-text-faint);
   }

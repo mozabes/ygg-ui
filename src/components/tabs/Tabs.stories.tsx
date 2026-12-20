@@ -219,3 +219,19 @@ export const TestSidewaysOnly: Story = {
     await expect(getComputedStyle(row).overflowY).toBe('hidden');
   },
 };
+
+export const TestCurrentInView: Story = {
+  name: 'Test: Current tab in view',
+  render: () => (
+    <div style={{ width: 280 }}>
+      <Tabs label="Weeks" defaultValue="w9" tabs={Array.from({ length: 12 }, (_, i) => ({ value: `w${i}`, label: `Week ${i}`, content: `Week ${i}` }))} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const row = canvas.getByRole('tablist').getBoundingClientRect();
+    const tab = canvas.getByRole('tab', { selected: true }).getBoundingClientRect();
+    expect(tab.left).toBeGreaterThanOrEqual(row.left);
+    expect(tab.right).toBeLessThanOrEqual(row.right);
+  },
+};

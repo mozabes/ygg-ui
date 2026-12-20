@@ -22,8 +22,10 @@
     transition: border-color var(--ygg-transition-fast) var(--ygg-easing-standard), background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .dropzone:hover {
-    border-color: var(--ygg-input-border-color-hover);
+  @media (hover: hover) {
+    .dropzone:hover {
+      border-color: var(--ygg-input-border-color-hover);
+    }
   }
 
   /* The file input inside is visually hidden, so its focus has to show here. */
@@ -100,8 +102,10 @@
     line-height: 1;
   }
 
-  .removeButton:hover {
-    color: var(--ygg-tint-danger-foreground);
+  @media (hover: hover) {
+    .removeButton:hover {
+      color: var(--ygg-tint-danger-foreground);
+    }
   }
 }
 

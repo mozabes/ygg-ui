@@ -57,3 +57,16 @@ export const TestRefusals: StoryObj = {
     await waitFor(() => expect(files()).toEqual(['cat.png']));
   },
 };
+
+export const TestDisabledList: Story = {
+  name: 'Test: Disabled keeps its files',
+  args: { disabled: true, defaultFiles: [new File(['x'], 'notes.txt')], onChange: fn() },
+  // Disabled text is dimmed on purpose; WCAG exempts it.
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
+  play: async ({ args, canvas }) => {
+    const remove = canvas.getByRole('button', { name: 'Remove notes.txt' });
+    expect(remove).toBeDisabled();
+    fireEvent.click(remove);
+    expect(args.onChange).not.toHaveBeenCalled();
+  },
+};

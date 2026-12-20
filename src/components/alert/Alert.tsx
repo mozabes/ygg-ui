@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { CloseIcon } from '../../internal/icons';
+import touch from '../../internal/touch.module.css';
 import styles from './Alert.module.css';
 
 export type AlertVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -48,7 +49,7 @@ export function Alert({
       </div>
       {actions && <div className={styles.actions}>{actions}</div>}
       {closable && (
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
+        <button type="button" className={cx(styles.close, touch.target)} onClick={onClose} aria-label="Close">
           <CloseIcon />
         </button>
       )}

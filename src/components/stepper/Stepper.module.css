@@ -9,6 +9,7 @@
   .step {
     position: relative;
     flex: 1;
+    min-width: 0;
     display: flex;
     gap: 0.625rem;
   }
@@ -38,6 +39,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
+    min-width: 0;
+    overflow-wrap: break-word;
     padding-block-start: 0.3rem;
   }
   .label {
@@ -56,17 +59,34 @@
     position: absolute;
     background-color: var(--ygg-input-border-color);
   }
+  /* It starts where the words end, rather than running behind them: hiding it there took a patch of
+     the page's colour, which showed on a card. */
   .horizontal .step:not(:last-child)::after {
-    inset-block-start: 1rem;
-    inset-inline: 2.5rem 0.5rem;
+    position: static;
+    flex: 1 0 1rem;
     height: 2px;
+    margin-block-start: 1rem;
+    margin-inline-end: 0.625rem;
   }
-  .horizontal .text {
-    padding-inline-end: 1rem;
-    background-color: var(--ygg-surface-base-color);
-    position: relative;
-    z-index: 1;
-    align-self: flex-start;
+  /* On a phone a row of steps has no room for words beside the numbers: they go beneath. */
+  @media (max-width: 40rem) {
+    .horizontal .step {
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+    .horizontal .step:not(:last-child)::after {
+      position: absolute;
+      inset-inline: 2.5rem 0.5rem;
+      margin-inline-end: 0;
+    }
+    .horizontal .text {
+      box-sizing: border-box;
+      max-width: 100%;
+      padding: 0 0.5rem 0 0;
+    }
+    .horizontal .label {
+      font-size: var(--ygg-font-size-x-small);
+    }
   }
   .vertical {
     flex-direction: column;

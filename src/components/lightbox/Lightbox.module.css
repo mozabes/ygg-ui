@@ -8,9 +8,12 @@
     background-color: hsl(0 0% 0% / 0.9);
   }
   .stage {
+    box-sizing: border-box;
     position: relative;
     display: grid;
     place-items: center;
+    /* A tall picture shrinks to the screen instead of stretching its row. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     width: 100%;
     height: 100%;
     padding: 3.5rem 4.5rem;
@@ -55,10 +58,34 @@
     cursor: pointer;
     transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .button:hover {
-    background-color: hsl(0 0% 100% / 0.2);
+  @media (hover: hover) {
+    .button:hover {
+      background-color: hsl(0 0% 100% / 0.2);
+    }
   }
   .close { inset-block-start: 0.75rem; inset-inline-end: 0.75rem; }
   .prev { inset-inline-start: 1rem; top: 50%; translate: 0 -50%; }
   .next { inset-inline-end: 1rem; top: 50%; translate: 0 -50%; }
+
+  /* On a phone the picture takes the full width, and the arrows sit under it, either side of the caption. */
+  @media (max-width: 40rem) {
+    .stage {
+      padding: calc(4rem + env(safe-area-inset-top, 0px)) 0 calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .media {
+      border-radius: 0;
+    }
+    .prev,
+    .next {
+      top: auto;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      translate: none;
+    }
+    .close { inset-block-start: calc(0.5rem + env(safe-area-inset-top, 0px)); }
+    .counter { inset-block-start: calc(1.125rem + env(safe-area-inset-top, 0px)); }
+    .caption {
+      inset-block-end: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      overflow-wrap: anywhere;
+    }
+  }
 }

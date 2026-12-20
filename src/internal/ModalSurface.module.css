@@ -8,13 +8,18 @@
   .modal[open] {
     display: flex;
   }
-  .center { align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .center {
+    align-items: center;
+    justify-content: center;
+    padding: max(2rem, env(safe-area-inset-top, 0px)) 1rem max(2rem, env(safe-area-inset-bottom, 0px));
+  }
   .start { justify-content: flex-start; }
   .end { justify-content: flex-end; }
   .top { flex-direction: column; justify-content: flex-start; }
   .bottom { flex-direction: column; justify-content: flex-end; }
 
   .panel {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     max-height: 100%;
@@ -30,10 +35,13 @@
     border-radius: var(--ygg-border-radius-large);
   }
   .start .panel, .end .panel { height: 100%; width: min(24rem, 100%); }
-  .top .panel, .bottom .panel { width: 100%; max-height: 80vh; }
+  .top .panel, .bottom .panel { width: 100%; max-height: 80dvh; }
   .start .panel { border-inline-start: 0; }
   .end .panel { border-inline-end: 0; }
   .top .panel { border-block-start: 0; }
+  /* Against the screen's edge: keep clear of the notch and the home indicator. */
+  .start .panel, .end .panel, .top .panel { padding-block-start: env(safe-area-inset-top, 0px); }
+  .start .panel, .end .panel, .bottom .panel { padding-block-end: env(safe-area-inset-bottom, 0px); }
   .bottom .panel { border-block-end: 0; border-start-start-radius: var(--ygg-border-radius-large); border-start-end-radius: var(--ygg-border-radius-large); }
 
   /* Slide edge panels in from their edge. */
@@ -60,6 +68,7 @@
   }
   .title {
     margin: 0;
+    overflow-wrap: anywhere;
     font-size: var(--ygg-font-size-large);
     font-weight: var(--ygg-font-weight-semibold);
     line-height: 1.4;
@@ -80,13 +89,17 @@
     font-size: 1.1rem;
     cursor: pointer;
   }
-  .close:hover {
-    color: var(--ygg-body-color);
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .close:hover {
+      color: var(--ygg-body-color);
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .body {
     flex: 1;
     overflow: auto;
+    /* Reaching the end doesn't start moving the page behind. */
+    overscroll-behavior: contain;
     padding: 1.25rem;
   }
   .flush {
@@ -97,6 +110,7 @@
   }
   .footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.5rem;
     padding: 1rem 1.25rem;

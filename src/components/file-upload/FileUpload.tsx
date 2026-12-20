@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { slot } from '../../internal/slot';
 import { useControllableState } from '../../hooks/useControllableState';
+import touch from '../../internal/touch.module.css';
 import styles from './FileUpload.module.css';
 
 export interface FileRejection {
@@ -146,7 +147,10 @@ export function FileUpload({
           e.preventDefault();
           if (!disabled) setDragging(true);
         }}
-        onDragLeave={() => setDragging(false)}
+        onDragLeave={(e) => {
+          // Also fires on the way from the zone onto the icon or text inside it.
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
+        }}
         onDrop={handleDrop}
         htmlFor={inputId}
       >
@@ -189,7 +193,8 @@ export function FileUpload({
               <span className={styles.fileSize}>{formatBytes(file.size)}</span>
               <button
                 type="button"
-                className={styles.removeButton}
+                className={cx(styles.removeButton, touch.target)}
+                disabled={disabled}
                 onClick={() => setFiles(files.filter((_, i) => i !== index))}
                 aria-label={`Remove ${file.name}`}
               >

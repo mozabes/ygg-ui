@@ -25,11 +25,21 @@
     cursor: pointer;
     outline: none;
   }
-  .item:hover,
+  /* Room for a finger. */
+  @media (pointer: coarse) {
+    .item {
+      padding-block: 0.625rem;
+    }
+  }
   .item:focus-visible,
   .item:focus,
   .item[aria-expanded='true'] {
     background-color: var(--ygg-surface-raised-color-hover);
+  }
+  @media (hover: hover) {
+    .item:hover {
+      background-color: var(--ygg-surface-raised-color-hover);
+    }
   }
   .label {
     flex: 1;
@@ -75,7 +85,9 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
-  .disabled:hover {
-    background-color: transparent;
+  @media (hover: hover) {
+    .disabled:hover {
+      background-color: transparent;
+    }
   }
 }

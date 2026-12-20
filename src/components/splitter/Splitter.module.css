@@ -37,10 +37,19 @@
     position: absolute;
     inset: -4px;
   }
-  .handle:hover,
+  @media (pointer: coarse) {
+    .handle::before {
+      inset: -12px;
+    }
+  }
   .handle:focus-visible,
   .handle:active {
     background-color: var(--ygg-color-primary-500);
+  }
+  @media (hover: hover) {
+    .handle:hover {
+      background-color: var(--ygg-color-primary-500);
+    }
   }
 
   /* Collapsed: the hidden pane gets a zero track but stays in the DOM. */
@@ -57,7 +66,12 @@
 
 @layer ygg.state {
   /* The line gets thicker. */
-  .handle:is(:hover, :focus-visible, :active) {
+  .handle:is(:focus-visible, :active) {
     box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
+  }
+  @media (hover: hover) {
+    .handle:hover {
+      box-shadow: 0 0 0 1px var(--ygg-color-primary-500);
+    }
   }
 }

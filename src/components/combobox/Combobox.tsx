@@ -9,6 +9,7 @@ import { ChevronDownIcon, CloseIcon } from '../../internal/icons';
 import { matchLabel, OptionList, optionStyles as styles, useOptionList, type ListOption } from '../../internal/OptionList';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
+import touch from '../../internal/touch.module.css';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import { useClickOutside } from '../../hooks/useClickOutside';
@@ -207,7 +208,7 @@ export function Combobox({
           <button
             type="button"
             data-slot={slot('combobox', 'clear')}
-            className={f.iconButton}
+            className={cx(f.iconButton, touch.target)}
             tabIndex={-1}
             aria-label="Clear"
             onClick={() => {

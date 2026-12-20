@@ -9,6 +9,7 @@ import { warn } from '../../internal/warn';
 import { CalendarIcon, CloseIcon } from '../../internal/icons';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
+import touch from '../../internal/touch.module.css';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import { Calendar, type DateRange } from '../calendar/Calendar';
@@ -73,7 +74,7 @@ function PickerShell({ component, empty, text, placeholder, clear, panelLabel, s
           <>
             {field({ ...rest, ...ids.controlAria, ref, disabled, onClick, onPointerDown, onKeyDown, placeholder, className: f.native, 'data-slot': slot(component, 'input') })}
             {clear && <ClearButton component={component} onClick={clear} />}
-            <button type="button" ref={pop.triggerProps.ref} aria-label={panelLabel} data-slot={slot(component, 'trigger')} className={f.iconButton} {...opener}>
+            <button type="button" ref={pop.triggerProps.ref} aria-label={panelLabel} data-slot={slot(component, 'trigger')} className={cx(f.iconButton, touch.target)} {...opener}>
               <CalendarIcon />
             </button>
           </>
@@ -99,7 +100,7 @@ function PickerShell({ component, empty, text, placeholder, clear, panelLabel, s
         )}
       </div>
       {children}
-      <div {...pop.panelProps} data-slot={slot(component, 'panel')} role="dialog" aria-label={panelLabel} className={cx(overlay.popover, overlay.panel)}>
+      <div {...pop.panelProps} data-slot={slot(component, 'panel')} role="dialog" aria-label={panelLabel} className={cx(overlay.popover, overlay.panel, overlay.scroll)}>
         {pop.open &&
           calendar(() => {
             pop.setOpen(false);
@@ -112,7 +113,7 @@ function PickerShell({ component, empty, text, placeholder, clear, panelLabel, s
 
 function ClearButton({ component, onClick, className }: { component: string; onClick: () => void; className?: string }) {
   return (
-    <button type="button" data-slot={slot(component, 'clear')} aria-label="Clear" className={cx(f.iconButton, className)} onClick={onClick}>
+    <button type="button" data-slot={slot(component, 'clear')} aria-label="Clear" className={cx(f.iconButton, touch.target, className)} onClick={onClick}>
       <CloseIcon />
     </button>
   );

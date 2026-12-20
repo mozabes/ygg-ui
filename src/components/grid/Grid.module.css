@@ -41,7 +41,7 @@
     .sticky.asideEnd > :last-child {
       position: sticky;
       top: 4.5rem;
-      max-height: calc(100vh - 6rem);
+      max-height: calc(100dvh - 6rem);
       overflow: auto;
     }
   }

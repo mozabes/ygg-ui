@@ -77,9 +77,11 @@
   .pressable {
     cursor: pointer;
   }
-  .pressable:hover > .picture {
-    translate: 0 -0.25rem;
-    box-shadow: var(--ygg-shadow-large);
+  @media (hover: hover) {
+    .pressable:hover > .picture {
+      translate: 0 -0.25rem;
+      box-shadow: var(--ygg-shadow-large);
+    }
   }
   /* The picture would cover a shade, so it lifts and dims. */
   .pressable:focus-visible {

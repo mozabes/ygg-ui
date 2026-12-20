@@ -24,8 +24,10 @@
     transition: color var(--ygg-transition-fast) var(--ygg-easing-standard), border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .link:hover {
-    color: var(--ygg-text-strong);
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--ygg-text-strong);
+    }
   }
 }
 

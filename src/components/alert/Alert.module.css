@@ -43,9 +43,13 @@
     font-size: 1em;
     cursor: pointer;
   }
-  .close:hover,
   .close:focus-visible {
     opacity: 1;
+  }
+  @media (hover: hover) {
+    .close:hover {
+      opacity: 1;
+    }
   }
 }
 

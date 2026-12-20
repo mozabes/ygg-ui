@@ -33,8 +33,10 @@
     flex-shrink: 0;
   }
 
-  .dismiss:hover {
-    opacity: 1;
+  @media (hover: hover) {
+    .dismiss:hover {
+      opacity: 1;
+    }
   }
 
   .dismissIcon {

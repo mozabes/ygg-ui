@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { CheckIcon } from '../../internal/icons';
 import { highlight, languageOf, type TokenType } from './highlight';
+import touch from '../../internal/touch.module.css';
 import styles from './Code.module.css';
 
 export type CodeProps = PropsOf<
@@ -66,7 +67,7 @@ export function Code({ children, block = false, language, plain = false, copyabl
         <div className={styles.header}>
           <span className={styles.language}>{language}</span>
           {copyable && (
-            <button type="button" className={cx(styles.copy, copied && styles.copied)} onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
+            <button type="button" className={cx(styles.copy, touch.target, copied && styles.copied)} onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
               {copied ? <CheckIcon /> : <CopyIcon />}
               {copied ? 'Copied' : 'Copy'}
             </button>

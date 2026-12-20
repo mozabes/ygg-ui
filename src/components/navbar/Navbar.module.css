@@ -24,8 +24,10 @@
     color: var(--ygg-navbar-link-color, var(--ygg-text-accent));
     text-decoration: none;
   }
-  .plain a:hover {
-    color: var(--ygg-navbar-link-hover-color, var(--ygg-link-hover-color, var(--ygg-text-strong)));
+  @media (hover: hover) {
+    .plain a:hover {
+      color: var(--ygg-navbar-link-hover-color, var(--ygg-link-hover-color, var(--ygg-text-strong)));
+    }
   }
   .plain a > svg {
     display: none;
@@ -69,6 +71,16 @@
 
 @layer ygg.variant {
   @media (max-width: 40rem) {
+    /* Without `wrapLinks` or `collapseLinks`, links that don't fit scroll sideways in the bar. */
+    .navbar:not(.wrap, .collapse, .stacked) .nav {
+      min-width: 0;
+      justify-content: flex-start;
+      overflow: auto hidden;
+      scrollbar-width: none;
+      white-space: nowrap;
+      /* Room for the current link's underline. */
+      padding-block: 0.5rem;
+    }
     .wrap,
     .wrap .inner {
       flex-wrap: wrap;

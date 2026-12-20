@@ -93,7 +93,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Icon** + ~70 named icons (`HomeIcon`, `CalendarIcon`, `UsersIcon`, `ChatIcon`, `PlusIcon`, `EditIcon`, `TrashIcon`, `ChevronLeftIcon`, ...) — 1em, `currentColor`, `label` makes them meaningful.
 
 ### Layout
-- **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones).
+- **AppShell** — header + navigation + main (+ aside, footer). `sidebar` (drawer on phones) and/or `nav` items (rail on desktop, bottom tabs on phones). `--ygg-app-shell-header-height` for a header taller than 3.5rem.
 - **PageHeader** — back link, title, subtitle, actions, eyebrow.
 - **Section** — a titled stretch of a page: `title` (`<h2>`; optional, for an untitled ruled band with `aria-label`), `lede`, `size`, `hue`/`rule` underline, `divider` (a rule across the top; `--ygg-section-divider`; `divider="heavy"` for a thick newspaper rule).
 - **Container** — max-width column (`xSmall`..`xLarge`, `full`, `custom`), `as` (e.g. `main`). `custom` reads `--ygg-container-max`; `--ygg-container-gutter` sets the side padding for every size. `gutter={false}` (with `centered={false}`) caps a reading width inside an already padded page.
@@ -127,7 +127,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 
 ### Media
 - **MediaTile** — picture with a title under it, as a link or button; the title stands in for a missing picture. **MediaHeader** — a picture beside its title, details and buttons; stacks when narrow.
-- Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox, Carousel (scroll-snap), MediaPlayer (double tap a side of the video to jump 10 s; `expanded` + `onExpandedChange` add a theater button).
+- Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox (arrow keys, or a swipe on a phone), Carousel (scroll-snap), MediaPlayer (double tap a side of the video to jump 10 s; `expanded` + `onExpandedChange` add a theater button).
 
 ### Feedback
 - **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).
@@ -138,7 +138,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 ### Overlays
 - **Dialog** — centred modal. **Drawer** — modal panel from an edge. **Sheet** — non-modal edge panel.
 - Popover, Tooltip, HoverCard.
-- **Dropdown** + **Menu**, MenuItem, MenuLabel, MenuDivider — action menus. ContextMenu — right-click.
+- **Dropdown** + **Menu**, MenuItem, MenuLabel, MenuDivider — action menus. ContextMenu — right-click, or a long press on a phone.
 - CommandPalette, Tour.
 
 ### Navigation

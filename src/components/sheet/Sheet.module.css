@@ -1,5 +1,6 @@
 @layer ygg.base {
   .sheet {
+    box-sizing: border-box;
     position: fixed;
     /* Undo the UA popover box (inset: 0, margin: auto, padding), which centred the sheet. */
     inset: auto;
@@ -13,6 +14,7 @@
     color: var(--ygg-text-strong);
     font-family: var(--ygg-font-sans);
     overflow: auto;
+    overscroll-behavior: contain;
     z-index: var(--ygg-z-index-drawer, 700);
     transition: transform var(--ygg-transition-medium) var(--ygg-easing-standard);
   }
@@ -48,7 +50,7 @@
     top: 0;
     inset-inline-start: 0;
     width: 100%;
-    max-height: 50vh;
+    max-height: 50dvh;
     border-bottom-width: 1px;
     transform: translateY(-100%);
   }
@@ -56,9 +58,23 @@
     bottom: 0;
     inset-inline-start: 0;
     width: 100%;
-    max-height: 50vh;
+    max-height: 50dvh;
     border-top-width: 1px;
     transform: translateY(100%);
+  }
+}
+
+/* Against the screen's edge: keep clear of the notch and the home indicator. */
+@layer ygg.variant {
+  .start,
+  .end,
+  .top {
+    padding-block-start: env(safe-area-inset-top, 0px);
+  }
+  .start,
+  .end,
+  .bottom {
+    padding-block-end: env(safe-area-inset-bottom, 0px);
   }
 }
 

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cx } from '../../internal/cx';
 import { anchorProps } from '../../internal/anchorProps';
 import type { PropsOf } from '../../internal/props';
@@ -98,6 +98,7 @@ export function MenuItem({
   const ctx = useContext(MenuContext);
   const sub = usePopover({ placement: 'right-start', distance: 2 });
   const itemRef = useRef<HTMLElement | null>(null);
+  const subId = useId();
   const isCheckable = checked !== undefined;
 
   // Focus the submenu's first item when it opens from the keyboard.
@@ -106,6 +107,26 @@ export function MenuItem({
     if (sub.open && openedByKey.current) requestAnimationFrame(() => focusMenuItem(sub.panelRef.current));
     openedByKey.current = false;
   }, [sub.open, sub.panelRef]);
+
+  // Resting the mouse on another item of the same menu closes the submenu. Not at once: the straight
+  // line from the item to its submenu can cross the next item.
+  const { open: subOpen, setOpen: setSubOpen, panelRef: subPanel } = sub;
+  useEffect(() => {
+    const menu = itemRef.current?.closest<HTMLElement>('[role="menu"]');
+    if (!subOpen || !menu) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onOver = (e: PointerEvent) => {
+      clearTimeout(timer);
+      const item = (e.target as Element).closest('[role^="menuitem"]');
+      if (e.pointerType === 'touch' || !item || item === itemRef.current || subPanel.current?.contains(item)) return;
+      timer = setTimeout(() => setSubOpen(false), 250);
+    };
+    menu.addEventListener('pointerover', onOver);
+    return () => {
+      clearTimeout(timer);
+      menu.removeEventListener('pointerover', onOver);
+    };
+  }, [subOpen, setSubOpen, subPanel]);
 
   const choose = () => {
     if (disabled) return;
@@ -153,7 +174,7 @@ export function MenuItem({
   };
 
   const submenuPanel = submenu && (
-    <div {...sub.panelProps} className={cx(overlay.popover, overlay.panel)}>
+    <div {...sub.panelProps} id={subId} className={cx(overlay.popover, overlay.panel, overlay.scroll)}>
       <Menu
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft' || e.key === 'Escape') {
@@ -202,6 +223,10 @@ export function MenuItem({
           itemRef.current = el;
           sub.triggerProps.ref(el);
         })}
+        // Tells the browser the submenu is this button's, so pressing the button isn't a click
+        // outside it that closes it.
+        popoverTarget={submenu && !disabled ? subId : undefined}
+        popoverTargetAction={submenu && !disabled ? 'show' : undefined}
         onPointerEnter={(e) => {
           if (submenu && !disabled) sub.setOpen(true);
           onPointerEnter?.(e);

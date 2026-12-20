@@ -22,8 +22,10 @@
   .summary::-webkit-details-marker {
     display: none;
   }
-  .summary:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .summary:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .caret {
     width: 1em;
@@ -54,7 +56,9 @@
   .disabled > .summary {
     cursor: not-allowed;
   }
-  .disabled > .summary:hover {
-    background-color: transparent;
+  @media (hover: hover) {
+    .disabled > .summary:hover {
+      background-color: transparent;
+    }
   }
 }

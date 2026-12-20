@@ -32,8 +32,10 @@
     transition: color var(--ygg-transition-fast) var(--ygg-easing-standard), border-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .tab:not(:disabled):hover {
-    color: var(--ygg-text-strong);
+  @media (hover: hover) {
+    .tab:not(:disabled):hover {
+      color: var(--ygg-text-strong);
+    }
   }
 
   .tab:disabled {

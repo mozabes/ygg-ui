@@ -58,8 +58,10 @@
     -webkit-tap-highlight-color: transparent;
     transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .pressable:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .pressable:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
 
   .cards {
@@ -98,8 +100,10 @@
     /* Panning stays with the browser; a touch drag starts on press-and-hold. */
     touch-action: manipulation;
   }
-  .movable:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .movable:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
 
   .divided > .item + .item {

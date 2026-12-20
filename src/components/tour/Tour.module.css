@@ -45,8 +45,10 @@
     color: var(--ygg-text-faint);
     cursor: pointer;
   }
-  .close:hover {
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .close:hover {
+      color: var(--ygg-body-color);
+    }
   }
   .title {
     font-size: var(--ygg-font-size-medium);

@@ -2,6 +2,13 @@
   .area {
     display: contents;
   }
+  /* A long press opens the menu here, not the phone's own callout or a text selection. */
+  @media (pointer: coarse) {
+    .pressable {
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+  }
   /* Positioned at the pointer, not anchored. */
   .panel {
     position-anchor: none;

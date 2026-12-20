@@ -12,6 +12,7 @@ import {
 import { cx } from '../../internal/cx';
 import { CloseIcon } from '../../internal/icons';
 import { ToastHostContext } from '../../internal/toastHost';
+import touch from '../../internal/touch.module.css';
 import styles from './Toast.module.css';
 
 export type ToastVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -84,7 +85,7 @@ function ToastItem({ data, onClose }: { data: ToastData; onClose: (id: string) =
           {data.action.label}
         </button>
       )}
-      <button type="button" data-slot="toast-close" className={styles.close} onClick={() => onClose(data.id)} aria-label="Close">
+      <button type="button" data-slot="toast-close" className={cx(styles.close, touch.target)} onClick={() => onClose(data.id)} aria-label="Close">
         <CloseIcon />
       </button>
     </div>

@@ -40,10 +40,12 @@
       border-color var(--ygg-transition-fast) var(--ygg-easing-standard),
       background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .control:hover {
-    background-color: var(--ygg-input-background-color-hover);
-    color: var(--ygg-input-color-hover, var(--ygg-input-color));
-    border-color: var(--ygg-input-border-color-hover);
+  @media (hover: hover) {
+    .control:hover {
+      background-color: var(--ygg-input-background-color-hover);
+      color: var(--ygg-input-color-hover, var(--ygg-input-color));
+      border-color: var(--ygg-input-border-color-hover);
+    }
   }
   .control:focus-within {
     background-color: var(--ygg-input-background-color-focus, var(--ygg-input-background-color));
@@ -67,6 +69,12 @@
     background: transparent;
     color: inherit;
     font: inherit;
+  }
+  /* iOS zooms the page into a field whose text is under 16px, and stays zoomed. */
+  @media (pointer: coarse) {
+    .native {
+      font-size: max(16px, 1em);
+    }
   }
   .native::placeholder {
     color: var(--ygg-input-placeholder-color);
@@ -92,8 +100,10 @@
     line-height: 1;
     cursor: pointer;
   }
-  .iconButton:hover {
-    color: var(--ygg-input-color);
+  @media (hover: hover) {
+    .iconButton:hover {
+      color: var(--ygg-input-color);
+    }
   }
 }
 
@@ -130,8 +140,10 @@
   .disabled .native {
     cursor: not-allowed;
   }
-  .disabled .control:hover {
-    background-color: var(--ygg-input-background-color);
-    border-color: var(--ygg-input-border-color);
+  @media (hover: hover) {
+    .disabled .control:hover {
+      background-color: var(--ygg-input-background-color);
+      border-color: var(--ygg-input-border-color);
+    }
   }
 }

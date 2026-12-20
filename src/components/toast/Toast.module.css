@@ -1,5 +1,6 @@
 @layer ygg.base {
   .region {
+    box-sizing: border-box;
     position: fixed;
     inset: auto;
     margin: 0;
@@ -12,6 +13,17 @@
     gap: 0.5rem;
     width: min(24rem, 100vw);
     pointer-events: none;
+  }
+  .top-start,
+  .top,
+  .top-end {
+    padding-block-start: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+  /* Above a TabBar pinned to the bottom, which sets this (see TabBar.module.css). */
+  .bottom-start,
+  .bottom,
+  .bottom-end {
+    padding-block-end: calc(1rem + var(--ygg-tab-bar-space, env(safe-area-inset-bottom, 0px)));
   }
   .region:not(:popover-open) {
     display: none;
@@ -51,6 +63,7 @@
   .content {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
   .title {
     font-weight: var(--ygg-font-weight-semibold);
@@ -77,8 +90,10 @@
     color: var(--ygg-text-faint);
     cursor: pointer;
   }
-  .close:hover {
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .close:hover {
+      color: var(--ygg-body-color);
+    }
   }
 }
 

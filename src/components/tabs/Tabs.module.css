@@ -46,8 +46,10 @@
   a.tab {
     text-decoration: none;
   }
-  .tab:hover:not(:disabled, [data-disabled]) {
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .tab:hover:not(:disabled, [data-disabled]) {
+      color: var(--ygg-body-color);
+    }
   }
   .tab:is([aria-selected='true'], [aria-current='page']) {
     color: var(--ygg-tabs-active-color, var(--ygg-text-strong));

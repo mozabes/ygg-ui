@@ -24,8 +24,10 @@
     text-decoration: none;
     cursor: pointer;
   }
-  .back:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .back:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .backIcon {
     font-size: var(--ygg-font-size-large);

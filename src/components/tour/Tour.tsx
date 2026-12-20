@@ -5,6 +5,7 @@ import { CloseIcon } from '../../internal/icons';
 import type { Placement, StyleWithVars } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
 import { Button } from '../button/Button';
+import touch from '../../internal/touch.module.css';
 import styles from './Tour.module.css';
 
 export interface TourStep {
@@ -115,7 +116,7 @@ export function Tour({ steps, open, onClose, step: stepProp, onStepChange, label
           <span className={styles.progress}>
             {step + 1} / {steps.length}
           </span>
-          <button type="button" className={styles.close} aria-label={labels.skip ?? 'Skip tour'} onClick={onClose}>
+          <button type="button" className={cx(styles.close, touch.target)} aria-label={labels.skip ?? 'Skip tour'} onClick={onClose}>
             <CloseIcon />
           </button>
         </div>

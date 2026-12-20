@@ -3,11 +3,16 @@
    --ygg-nav-active-color    tabs active colour, else text-accent
    --ygg-nav-indicator       tint-primary background behind the active icon */
 @layer ygg.base {
+  /* The room a pinned bar takes, for what floats at the bottom of the window (toasts, BackToTop). */
+  :root:has(.sticky, .fixed) {
+    --ygg-tab-bar-space: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
   .bar {
     z-index: 2;
     display: flex;
     align-items: stretch;
-    padding-inline: var(--ygg-spacing-2x-small);
+    padding-inline: max(var(--ygg-spacing-2x-small), env(safe-area-inset-left, 0px)) max(var(--ygg-spacing-2x-small), env(safe-area-inset-right, 0px));
     padding-block-end: env(safe-area-inset-bottom, 0);
     border-block-start: var(--ygg-panel-border-width, 1px) solid var(--ygg-panel-border-color);
     background: var(--ygg-nav-background, var(--ygg-panel-background-color));
@@ -15,6 +20,7 @@
   }
 
   .item {
+    box-sizing: border-box;
     flex: 1;
     min-width: 0;
     min-height: 3.5rem;
@@ -35,8 +41,10 @@
     -webkit-tap-highlight-color: transparent;
     transition: color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .item:hover {
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .item:hover {
+      color: var(--ygg-body-color);
+    }
   }
 
   .icon {

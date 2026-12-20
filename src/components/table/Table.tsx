@@ -10,6 +10,7 @@ import { ChevronDownIcon, ChevronRightIcon } from '../icon/Icon';
 import { Pagination } from '../pagination/Pagination';
 import { VisuallyHidden } from '../visually-hidden/VisuallyHidden';
 import { useControllableState } from '../../hooks/useControllableState';
+import touch from '../../internal/touch.module.css';
 import styles from './Table.module.css';
 
 type Key = string | number;
@@ -275,7 +276,7 @@ export function Table<T extends object>({
                   aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}
                 >
                   {col.sortable ? (
-                    <button type="button" className={styles.sortButton} onClick={() => toggleSort(col)}>
+                    <button type="button" className={cx(styles.sortButton, touch.target)} onClick={() => toggleSort(col)}>
                       {col.label}
                       <svg viewBox="0 0 24 24" className={styles.sortIcon} aria-hidden="true">
                         {(!active || sort.dir === 'asc') && <path d="M7 9l5-5 5 5" />}
@@ -482,6 +483,8 @@ export function EditableCell({ value, onChange, placeholder = 'Click to edit', d
         value={draft}
         placeholder={placeholder}
         onChange={(e) => setDraft(e.target.value)}
+        // Placing the caret is not a click on the row.
+        onClick={(e) => e.stopPropagation()}
         onBlur={() => done(true)}
         onKeyDown={(e: KeyboardEvent) => {
           if (e.key === 'Enter') done(true);

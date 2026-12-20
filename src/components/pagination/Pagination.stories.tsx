@@ -69,3 +69,16 @@ export const SmallDataset: Story = {
     );
   },
 };
+
+export const TestNarrow: Story = {
+  name: 'Test: Fits a narrow box',
+  render: () => (
+    <div data-testid="box" style={{ width: 288 }}>
+      <Pagination total={500} defaultPage={25} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const box = canvas.getByTestId('box');
+    expect(box.scrollWidth).toBe(box.clientWidth);
+  },
+};

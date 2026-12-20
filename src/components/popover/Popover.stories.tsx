@@ -122,3 +122,20 @@ export const TestRef: StoryObj = {
     await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
   },
 };
+
+export const TestTallContent: Story = {
+  name: 'Test: Tall content scrolls',
+  render: () => (
+    <Popover trigger={<Button>Open</Button>}>
+      <div style={{ height: 3000 }}>Tall</div>
+    </Popover>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
+    const panel = canvasElement.querySelector('[data-slot="popover"]')!;
+    await waitFor(() => expect(panel).toBeVisible());
+    expect(panel.getBoundingClientRect().height).toBeLessThanOrEqual(window.innerHeight);
+    expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight);
+  },
+};

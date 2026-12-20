@@ -1,5 +1,6 @@
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import touch from '../../internal/touch.module.css';
 import styles from './Tag.module.css';
 
 export type TagVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -34,7 +35,7 @@ export function Tag({
     <span {...rest} className={cx(styles.tag, styles[variant], pill && styles.pill, className)}>
       {children}
       {removable && (
-        <button type="button" className={styles.remove} onClick={onRemove} aria-label={removeLabel}>
+        <button type="button" className={cx(styles.remove, touch.target)} onClick={onRemove} aria-label={removeLabel}>
           <svg viewBox="0 0 24 24" className={styles.removeIcon} aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />

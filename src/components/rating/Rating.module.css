@@ -16,8 +16,10 @@
     cursor: pointer;
     transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .star:hover {
-    scale: 1.1;
+  @media (hover: hover) {
+    .star:hover {
+      scale: 1.1;
+    }
   }
   .hovering {
     color: var(--ygg-color-warning-300);
@@ -56,9 +58,11 @@
   .disabled .star {
     cursor: default;
   }
-  .readonly .star:hover,
-  .disabled .star:hover {
-    scale: 1;
+  @media (hover: hover) {
+    .readonly .star:hover,
+    .disabled .star:hover {
+      scale: 1;
+    }
   }
   .disabled {
     opacity: 0.6;

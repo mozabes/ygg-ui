@@ -24,10 +24,12 @@
     transition: transform var(--ygg-transition-fast) var(--ygg-easing-standard), background-color var(--ygg-transition-fast) var(--ygg-easing-standard), color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .item:hover {
-    transform: translateY(-0.25rem) scale(1.1);
-    background-color: var(--ygg-surface-raised-color-hover);
-    color: var(--ygg-text-strong);
+  @media (hover: hover) {
+    .item:hover {
+      transform: translateY(-0.25rem) scale(1.1);
+      background-color: var(--ygg-surface-raised-color-hover);
+      color: var(--ygg-text-strong);
+    }
   }
 }
 

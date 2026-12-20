@@ -55,11 +55,13 @@
     cursor: pointer;
     transition: color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .item:hover {
-    color: var(--ygg-body-color);
-  }
-  .item:hover .icon {
-    background-color: var(--ygg-surface-raised-color-hover);
+  @media (hover: hover) {
+    .item:hover {
+      color: var(--ygg-body-color);
+    }
+    .item:hover .icon {
+      background-color: var(--ygg-surface-raised-color-hover);
+    }
   }
 
   .icon {

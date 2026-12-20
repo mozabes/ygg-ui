@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CurrentPath, FakeRouter, usePathname } from '../../stories/fakeRouter';
 import { Avatar } from '../avatar/Avatar';
@@ -145,4 +145,21 @@ export const SidebarAndNav: Story = {
       </AppShell>
     </FakeRouter>
   ),
+};
+
+/** In the phone drawer a Sidebar is open, with no fold button: folding it there left an icon rail in a wide drawer. */
+export const TestSidebarInDrawer: Story = {
+  name: 'Test: Sidebar in the drawer',
+  render: () => (
+    <AppShell breakpoint="9999px" header="Yggdrasil" sidebar={<Sidebar defaultOpen={false}><SidebarItem label="Today" href="#" /></Sidebar>}>
+      <Heading level={1}>Today</Heading>
+    </AppShell>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Open navigation' }));
+    const drawer = within(canvas.getByRole('dialog'));
+    await waitFor(() => expect(drawer.getByText('Today')).toBeVisible());
+    expect(drawer.queryByRole('button', { name: /sidebar/ })).toBeNull();
+  },
 };

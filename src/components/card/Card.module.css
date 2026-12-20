@@ -14,9 +14,11 @@
     cursor: pointer;
     transition: box-shadow var(--ygg-transition-fast) var(--ygg-easing-standard), translate var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .interactive:hover {
-    box-shadow: var(--ygg-shadow-medium);
-    translate: 0 -1px;
+  @media (hover: hover) {
+    .interactive:hover {
+      box-shadow: var(--ygg-shadow-medium);
+      translate: 0 -1px;
+    }
   }
   .link {
     text-decoration: none;

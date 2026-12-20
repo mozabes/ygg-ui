@@ -1,6 +1,7 @@
 @layer ygg.base {
   .sidebar {
     --ygg-sidebar-width: 15rem;
+    box-sizing: border-box;
     position: sticky;
     inset-block-start: 0;
     display: flex;
@@ -56,9 +57,11 @@
   .collapsed .toggle {
     align-self: center;
   }
-  .toggle:hover {
-    background-color: var(--ygg-surface-raised-color);
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .toggle:hover {
+      background-color: var(--ygg-surface-raised-color);
+      color: var(--ygg-body-color);
+    }
   }
   .item {
     display: flex;
@@ -81,9 +84,11 @@
     cursor: pointer;
     transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard), color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .item:hover {
-    background-color: var(--ygg-sidebar-item-hover-background, var(--ygg-surface-raised-color));
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .item:hover {
+      background-color: var(--ygg-sidebar-item-hover-background, var(--ygg-surface-raised-color));
+      color: var(--ygg-body-color);
+    }
   }
   .active,
   .active:hover {

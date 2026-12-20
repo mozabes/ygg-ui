@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { useRovingFocus } from '../../internal/roving';
@@ -81,6 +81,21 @@ export function Tabs({
   const panelId = (v: string) => `${id}-panel-${v}`;
   const linkMode = tabs.some((t) => t.href !== undefined);
 
+  // A row too long for the screen starts scrolled to the current tab, and follows it. Only the row
+  // moves (scrollIntoView would move the page as well).
+  const list = useRef<HTMLDivElement>(null);
+  const shown = useRef<Element | null | undefined>(null);
+  useEffect(() => {
+    const row = list.current;
+    const tab = row?.querySelector('[aria-selected="true"], [aria-current="page"]');
+    if (tab && tab !== shown.current) {
+      const r = row!.getBoundingClientRect();
+      const t = tab.getBoundingClientRect();
+      if (t.left < r.left || t.right > r.right) row!.scrollLeft += t.left - r.left - (r.width - t.width) / 2;
+    }
+    shown.current = tab;
+  });
+
   if (linkMode) {
     // Navigation, not a tablist: links are ordinary tab stops and the URL says what's current.
     const isCurrent = (t: TabItem) => (value !== undefined && t.active === undefined ? value === t.value : linkActive(t.href, t.end ?? false, t.active));
@@ -89,7 +104,7 @@ export function Tabs({
     return (
       <div {...rest} data-slot={slot('tabs')} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
         <div data-slot={slot('tabs', 'bar')} className={styles.bar}>
-          <nav data-slot={slot('tabs', 'list')} aria-label={label} className={cx(styles.list, fill && styles.fill)}>
+          <nav ref={list} data-slot={slot('tabs', 'list')} aria-label={label} className={cx(styles.list, fill && styles.fill)}>
             {tabs.map((t) =>
               t.disabled || t.href === undefined ? (
                 <span key={t.value} data-slot={slot('tabs', 'tab')} className={styles.tab} aria-disabled="true" data-disabled="">
@@ -123,6 +138,7 @@ export function Tabs({
     <div {...rest} data-slot={slot('tabs')} className={cx(styles.tabs, styles[variant], styles[size], stretch && styles.stretch, className)}>
       <div data-slot={slot('tabs', 'bar')} className={styles.bar}>
         <div
+          ref={list}
           data-slot={slot('tabs', 'list')}
           role="tablist"
           aria-label={label}

@@ -31,8 +31,10 @@
     text-align: start;
     cursor: pointer;
   }
-  .header:hover:not(:disabled) {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .header:hover:not(:disabled) {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .header:disabled {
     opacity: 0.6;

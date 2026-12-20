@@ -40,9 +40,11 @@
     border-color: var(--ygg-panel-border-color);
     font-weight: var(--ygg-font-weight-semibold);
   }
-  .button:hover {
-    background-color: var(--ygg-surface-raised-color-hover);
-    border-color: var(--ygg-panel-border-color);
+  @media (hover: hover) {
+    .button:hover {
+      background-color: var(--ygg-surface-raised-color-hover);
+      border-color: var(--ygg-panel-border-color);
+    }
   }
   .button .chevron {
     color: var(--ygg-text-muted);

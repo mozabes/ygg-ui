@@ -87,7 +87,7 @@ export function TagsInput({
     <FieldShell {...ids} slotName="tags-input" label={label} required={required} disabled={disabled} className={className} style={style}>
       <div data-slot={slot('tags-input', 'control')} className={cx(f.control, f[size], styles.wrapper)}>
         {tags.map((t) => (
-          <Tag key={t} variant="neutral" removable removeLabel={`Remove ${t}`} onRemove={() => setTags(tags.filter((x) => x !== t))}>
+          <Tag key={t} variant="neutral" removable={!disabled} removeLabel={`Remove ${t}`} onRemove={() => setTags(tags.filter((x) => x !== t))}>
             {t}
           </Tag>
         ))}
@@ -101,7 +101,11 @@ export function TagsInput({
           value={draft}
           placeholder={tags.length === 0 ? placeholder : undefined}
           disabled={disabled}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            // Android's keyboards send no key for a comma, so it is caught in the text.
+            if (e.target.value.includes(',')) add(e.target.value.split(','));
+            else setDraft(e.target.value);
+          }}
           onPaste={(e) => {
             onPaste?.(e);
             if (e.defaultPrevented) return;

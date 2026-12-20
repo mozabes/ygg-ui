@@ -34,9 +34,11 @@
     border-radius: 50%;
     cursor: pointer;
   }
-  .remove:hover {
-    opacity: 1;
-    background-color: color-mix(in srgb, currentColor 15%, transparent);
+  @media (hover: hover) {
+    .remove:hover {
+      opacity: 1;
+      background-color: color-mix(in srgb, currentColor 15%, transparent);
+    }
   }
   .remove:focus-visible {
     opacity: 1;

@@ -1,4 +1,4 @@
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuItem, MenuDivider, MenuLabel } from './Menu';
 import { Dropdown } from '../dropdown/Dropdown';
@@ -115,5 +115,33 @@ export const TestLinkItems: Story = {
     await expect(visited).toHaveBeenCalledTimes(1);
     await expect(canvas.getByText('path: /roster')).toBeInTheDocument();
     await expect(canvas.getByRole('menuitem', { name: 'Docs' })).toHaveAttribute('rel', 'noopener noreferrer');
+  },
+};
+
+export const TestSubmenuMouse: Story = {
+  name: 'Test: Submenu with the mouse',
+  render: () => (
+    <Dropdown trigger={<button>Open</button>}>
+      <Menu>
+        <MenuItem label="Share" submenu={<MenuItem label="By email" />} />
+        <MenuItem label="Print" />
+      </Menu>
+    </Dropdown>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
+    const share = canvas.getByRole('menuitem', { name: 'Share' });
+    await userEvent.hover(share);
+    const email = canvas.getByText('By email');
+    await waitFor(() => expect(email).toBeVisible());
+    // The browser closes popovers on a press outside them, except on the button they belong to.
+    expect((share as HTMLButtonElement).popoverTargetElement).toContainElement(email);
+    await userEvent.click(share);
+    expect(share).toHaveAttribute('aria-expanded', 'true');
+
+    await userEvent.hover(canvas.getByRole('menuitem', { name: 'Print' }));
+    await waitFor(() => expect(share).toHaveAttribute('aria-expanded', 'false'));
+    await waitFor(() => expect(email).not.toBeVisible());
   },
 };

@@ -8,6 +8,7 @@ import { MenuIcon } from '../icon/Icon';
 import { NavRail } from '../nav-rail/NavRail';
 import { TabBar } from '../tab-bar/TabBar';
 import type { NavItem } from '../../internal/NavEntry';
+import { SidebarDrawerContext } from '../../internal/sidebarDrawer';
 import styles from './AppShell.module.css';
 
 export type AppShellProps = PropsOf<
@@ -92,7 +93,7 @@ export function AppShell({
       {drawerNav && (
         <Drawer open={drawer.isOpen} onClose={drawer.close} placement="start" label="Navigation" noHeader flush>
           <div className={styles.drawerNav} onClick={(e) => (e.target as HTMLElement).closest('a, button') && drawer.close()}>
-            {sidebar}
+            <SidebarDrawerContext.Provider value={true}>{sidebar}</SidebarDrawerContext.Provider>
           </div>
         </Drawer>
       )}

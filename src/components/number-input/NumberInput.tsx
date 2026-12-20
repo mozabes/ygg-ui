@@ -7,6 +7,7 @@ import { slot } from '../../internal/slot';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import { parseNumber } from './parseNumber';
+import touch from '../../internal/touch.module.css';
 import styles from './NumberInput.module.css';
 
 export type NumberInputSize = ControlSize;
@@ -23,7 +24,7 @@ export type NumberInputProps = Omit<PropsOf<'input'>, 'value' | 'defaultValue' |
     nullable?: boolean;
     /** Fires when a `nullable` field is emptied; set your value to `null`. */
     onClear?: () => void;
-    /** Smallest value; lower ones are raised to it when committed. */
+    /** Smallest value; lower ones are raised to it when committed. Below zero, phones show the full keyboard, which has a minus sign. */
     min?: number;
     /** Largest value; higher ones are lowered to it when committed. */
     max?: number;
@@ -116,7 +117,7 @@ export function NumberInput({
   return (
     <FieldShell {...ids} slotName="number-input" label={label} required={required} disabled={disabled} className={className} style={style}>
       <div data-slot={slot('number-input', 'control')} className={cx(f.control, f[size], styles.wrapper)}>
-        <button type="button" data-slot={slot('number-input', 'decrease')} className={styles.step} disabled={disabled || (min !== undefined && num !== null && num <= min)} onClick={() => bump(-1)} aria-label="Decrease" tabIndex={-1}>
+        <button type="button" data-slot={slot('number-input', 'decrease')} className={cx(styles.step, touch.target)} disabled={disabled || (min !== undefined && num !== null && num <= min)} onClick={() => bump(-1)} aria-label="Decrease" tabIndex={-1}>
           <MinusIcon />
         </button>
         <input
@@ -124,7 +125,8 @@ export function NumberInput({
           {...ids.controlAria}
           data-slot={slot('number-input', 'input')}
           role="spinbutton"
-          inputMode="decimal"
+          // A phone's number pad has no minus sign.
+          inputMode={min !== undefined && min < 0 ? 'text' : 'decimal'}
           aria-valuenow={num ?? undefined}
           aria-valuemin={min}
           aria-valuemax={max}
@@ -153,7 +155,7 @@ export function NumberInput({
             rest.onKeyDown?.(e);
           }}
         />
-        <button type="button" data-slot={slot('number-input', 'increase')} className={styles.step} disabled={disabled || (max !== undefined && num !== null && num >= max)} onClick={() => bump(1)} aria-label="Increase" tabIndex={-1}>
+        <button type="button" data-slot={slot('number-input', 'increase')} className={cx(styles.step, touch.target)} disabled={disabled || (max !== undefined && num !== null && num >= max)} onClick={() => bump(1)} aria-label="Increase" tabIndex={-1}>
           <PlusIcon />
         </button>
       </div>

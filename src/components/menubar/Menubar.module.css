@@ -21,9 +21,14 @@
   }
 
 
-  [aria-expanded='true'] > .trigger,
-  .trigger:hover {
+  [aria-expanded='true'] > .trigger {
     background-color: var(--ygg-surface-raised-color-hover);
     color: var(--ygg-text-strong);
+  }
+  @media (hover: hover) {
+    .trigger:hover {
+      background-color: var(--ygg-surface-raised-color-hover);
+      color: var(--ygg-text-strong);
+    }
   }
 }

@@ -20,13 +20,15 @@
     background: transparent;
     color: var(--ygg-text-muted);
     font-family: inherit;
-    font-size: var(--ygg-font-size-medium);
+    font-size: inherit;
     cursor: pointer;
     padding: 0;
   }
 
-  .trigger:hover {
-    color: var(--ygg-text-strong);
+  @media (hover: hover) {
+    .trigger:hover {
+      color: var(--ygg-text-strong);
+    }
   }
 
   .linkLabel,
@@ -35,6 +37,8 @@
   }
   .description {
     margin-top: 0.125rem;
+    max-width: 20rem;
+    white-space: normal;
     font-size: var(--ygg-font-size-x-small);
     color: var(--ygg-text-muted);
   }

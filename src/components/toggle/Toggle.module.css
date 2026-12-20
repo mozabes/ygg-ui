@@ -18,9 +18,11 @@
       color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .toggle:not(.disabled):hover {
-    border-color: var(--ygg-toggle-border-color-hover, var(--ygg-input-border-color-hover));
-    color: var(--ygg-text-strong);
+  @media (hover: hover) {
+    .toggle:not(.disabled):hover {
+      border-color: var(--ygg-toggle-border-color-hover, var(--ygg-input-border-color-hover));
+      color: var(--ygg-text-strong);
+    }
   }
 
 }

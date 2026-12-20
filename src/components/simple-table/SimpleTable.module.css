@@ -137,8 +137,12 @@
   .table tr:has([data-row-link]) {
     cursor: pointer;
   }
-  .table tr:has([data-row-link]):hover > :is(th, td),
   .table tr:has([data-row-link]:focus-visible) > :is(th, td) {
     background: var(--ygg-surface-raised-color-hover, var(--ygg-surface-raised-color));
+  }
+  @media (hover: hover) {
+    .table tr:has([data-row-link]):hover > :is(th, td) {
+      background: var(--ygg-surface-raised-color-hover, var(--ygg-surface-raised-color));
+    }
   }
 }

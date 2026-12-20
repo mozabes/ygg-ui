@@ -51,8 +51,10 @@
   .link {
     text-decoration: none;
   }
-  .link:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration: underline;
+    }
   }
   .fine {
     display: flex;

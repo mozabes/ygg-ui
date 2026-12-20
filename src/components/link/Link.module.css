@@ -9,8 +9,10 @@
     transition: color var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
 
-  .link:hover {
-    color: var(--ygg-link-hover-color, var(--ygg-text-strong));
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--ygg-link-hover-color, var(--ygg-text-strong));
+    }
   }
 
   .icon {
@@ -29,8 +31,10 @@
     color: var(--ygg-text-muted);
     text-decoration: none;
   }
-  .muted:hover {
-    color: var(--ygg-text-strong);
-    text-decoration: underline;
+  @media (hover: hover) {
+    .muted:hover {
+      color: var(--ygg-text-strong);
+      text-decoration: underline;
+    }
   }
 }

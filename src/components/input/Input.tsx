@@ -4,6 +4,7 @@ import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
 import { CloseIcon } from '../../internal/icons';
 import { slot } from '../../internal/slot';
+import touch from '../../internal/touch.module.css';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 
 export type InputSize = ControlSize;
@@ -88,7 +89,7 @@ export function Input({
           }}
         />
         {clearable && hasValue && !disabled && !readOnly && (
-          <button type="button" className={f.iconButton} onClick={clear} tabIndex={-1} aria-label="Clear">
+          <button type="button" className={cx(f.iconButton, touch.target)} onClick={clear} tabIndex={-1} aria-label="Clear">
             <CloseIcon />
           </button>
         )}

@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { cx } from '../../internal/cx';
 import { Input, type InputProps } from '../input/Input';
+import touch from '../../internal/touch.module.css';
 import styles from './PasswordInput.module.css';
 
 export type PasswordInputProps = Omit<InputProps, 'type' | 'suffix'>;
@@ -16,7 +18,7 @@ export function PasswordInput({ autoComplete = 'current-password', ...rest }: Pa
         <button
           type="button"
           data-slot="password-input-reveal"
-          className={styles.reveal}
+          className={cx(styles.reveal, touch.target)}
           disabled={rest.disabled}
           onClick={() => setRevealed((r) => !r)}
           aria-label={revealed ? 'Hide password' : 'Show password'}

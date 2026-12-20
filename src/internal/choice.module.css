@@ -43,10 +43,12 @@
       border-color var(--ygg-transition-fast) var(--ygg-easing-standard),
       scale var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .box:hover,
-  .radio:hover,
-  .switch:hover {
-    border-color: var(--ygg-input-border-color-hover);
+  @media (hover: hover) {
+    .box:hover,
+    .radio:hover,
+    .switch:hover {
+      border-color: var(--ygg-input-border-color-hover);
+    }
   }
   .box[aria-invalid='true'],
   .radio[aria-invalid='true'],

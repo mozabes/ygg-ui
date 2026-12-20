@@ -16,9 +16,11 @@
     color: var(--ygg-text-strong);
     transition: border-color var(--ygg-transition-fast, 120ms), background-color var(--ygg-transition-fast, 120ms);
   }
-  .link:hover {
-    border-color: var(--ygg-color-primary-500);
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .link:hover {
+      border-color: var(--ygg-color-primary-500);
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .next {
     text-align: end;

@@ -8,6 +8,7 @@ import { ChevronDownIcon, CloseIcon } from '../../internal/icons';
 import { matchLabel, OptionList, optionStyles, useOptionList, type ListOption } from '../../internal/OptionList';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
+import touch from '../../internal/touch.module.css';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import { useClickOutside } from '../../hooks/useClickOutside';
@@ -195,7 +196,7 @@ export function MultiSelect({
           <button
             type="button"
             data-slot={slot('multi-select', 'clear')}
-            className={f.iconButton}
+            className={cx(f.iconButton, touch.target)}
             aria-label="Clear all"
             onClick={() => {
               setSelected([]);

@@ -30,6 +30,15 @@
   .audio .controls {
     padding: 0.625rem 0.875rem;
   }
+  /* As on a narrow video: a phone has volume keys, and the time needs the room. */
+  @media (max-width: 40rem) {
+    .audio .controls {
+      flex-wrap: wrap;
+    }
+    .audio .volume {
+      display: none;
+    }
+  }
   /* Video: controls float over the bottom of the frame and fade while playing. */
   .video + .controls {
     position: absolute;
@@ -84,9 +93,11 @@
     font-size: var(--ygg-font-size-x-small);
     font-variant-numeric: tabular-nums;
   }
-  .icon:hover,
-  .rate:hover {
-    background-color: color-mix(in srgb, currentColor 15%, transparent);
+  @media (hover: hover) {
+    .icon:hover,
+    .rate:hover {
+      background-color: color-mix(in srgb, currentColor 15%, transparent);
+    }
   }
   /* In the browser's fullscreen there is nothing left to expand into. */
   .player:fullscreen .expand {

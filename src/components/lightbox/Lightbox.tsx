@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, type TouchEvent } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../../internal/icons';
@@ -27,7 +27,10 @@ export type LightboxProps = {
   className?: string;
 };
 
-/** Full-screen viewer for images and videos. Arrow keys page, Escape closes. */
+/** How far a finger travels sideways to turn the page, px. */
+const SWIPE = 50;
+
+/** Full-screen viewer for images and videos. Arrow keys and a sideways swipe page, Escape closes. */
 export function Lightbox({ items, index, onIndexChange, loop = true, className }: LightboxProps) {
   const open = index !== null && index >= 0 && index < items.length;
   const { dialogProps } = useModal({ open, onClose: () => onIndexChange(null) });
@@ -50,13 +53,27 @@ export function Lightbox({ items, index, onIndexChange, loop = true, className }
     return () => document.removeEventListener('keydown', onKey);
   });
 
+  const from = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    // Two fingers zoom, a zoomed picture is dragged about, and a video has its own slider.
+    const turns = e.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1.01 && !(e.target as Element).closest('video');
+    from.current = turns ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!from.current) return;
+    const dx = e.changedTouches[0].clientX - from.current.x;
+    const dy = e.changedTouches[0].clientY - from.current.y;
+    from.current = null;
+    if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  };
+
   const item = open ? items[index] : undefined;
   return (
     <dialog {...dialogProps} data-slot="lightbox" aria-label="Media viewer" className={cx(overlay.modal, styles.lightbox, className)}>
       {item && (
-        <div className={styles.stage} onClick={(e) => e.target === e.currentTarget && onIndexChange(null)}>
+        <div className={styles.stage} onClick={(e) => e.target === e.currentTarget && onIndexChange(null)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {item.type === 'video' ? (
-            <video key={item.src} className={styles.media} src={item.src} controls autoPlay />
+            <video key={item.src} className={styles.media} src={item.src} controls autoPlay playsInline />
           ) : (
             <img key={item.src} className={styles.media} src={item.src} alt={item.alt ?? ''} />
           )}

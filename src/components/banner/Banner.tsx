@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { CloseIcon } from '../../internal/icons';
+import touch from '../../internal/touch.module.css';
 import styles from './Banner.module.css';
 
 export type BannerVariant = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -21,7 +22,7 @@ export function Banner({ variant = 'primary', actions, onDismiss, children, clas
       <span className={styles.content}>{children}</span>
       {actions && <span className={styles.actions}>{actions}</span>}
       {onDismiss && (
-        <button type="button" className={styles.dismiss} onClick={onDismiss} aria-label="Dismiss">
+        <button type="button" className={cx(styles.dismiss, touch.target)} onClick={onDismiss} aria-label="Dismiss">
           <CloseIcon />
         </button>
       )}

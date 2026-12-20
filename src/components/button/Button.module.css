@@ -1,5 +1,7 @@
 @layer ygg.base {
   .button {
+    /* A link is content-box, so as a link it came out taller, and wider than its box with `block`. */
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -127,9 +129,11 @@
     border-color: transparent;
     box-shadow: var(--ygg-filled-shadow);
   }
-  .filled:not(.disabled):hover {
-    background: var(--ygg-filled-bg-hover);
-    background-origin: border-box;
+  @media (hover: hover) {
+    .filled:not(.disabled):hover {
+      background: var(--ygg-filled-bg-hover);
+      background-origin: border-box;
+    }
   }
   .filled:not(.disabled):active {
     background: var(--ygg-filled-bg-active);
@@ -178,9 +182,11 @@
     background-color: var(--ygg-surface-raised-color);
     border-color: var(--ygg-panel-border-color);
   }
-  .default:not(.disabled):hover {
-    background-color: var(--ygg-surface-raised-color-hover);
-    border-color: var(--ygg-input-border-color-hover);
+  @media (hover: hover) {
+    .default:not(.disabled):hover {
+      background-color: var(--ygg-surface-raised-color-hover);
+      border-color: var(--ygg-input-border-color-hover);
+    }
   }
 
   /* Ghost tier: no chrome at rest, surface appears only on hover. */
@@ -192,15 +198,19 @@
   .neutral {
     color: var(--ygg-text-muted);
   }
-  .neutral:not(.disabled):hover {
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .neutral:not(.disabled):hover {
+      color: var(--ygg-body-color);
+    }
   }
   .text {
     color: var(--ygg-text-accent);
   }
-  .neutral:not(.disabled):hover,
-  .text:not(.disabled):hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .neutral:not(.disabled):hover,
+    .text:not(.disabled):hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .default:not(.disabled):active,
   .neutral:not(.disabled):active,
@@ -219,9 +229,11 @@
     background: transparent;
     color: var(--ygg-text-muted);
   }
-  .dashed:not(.disabled):hover {
-    border-color: var(--ygg-input-border-color-hover);
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .dashed:not(.disabled):hover {
+      border-color: var(--ygg-input-border-color-hover);
+      color: var(--ygg-body-color);
+    }
   }
 
   .circle {

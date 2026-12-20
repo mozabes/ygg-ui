@@ -1,0 +1,17 @@
+/* For a finger, a small icon button answers to a wider area than it draws. */
+
+@layer ygg.base {
+  @media (pointer: coarse) {
+    :where(.target) {
+      position: relative;
+    }
+    :where(.target)::after {
+      content: '';
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: max(100%, 2.25rem);
+      height: max(100%, 2.25rem);
+      translate: -50% -50%;
+    }
+  }
+}

@@ -1,5 +1,8 @@
+/* Component token: --ygg-app-shell-header-height, 3.5rem. A `sidebar` sticks right under it. */
 @layer ygg.base {
   .shell {
+    /* Header height, plus the notch when the page runs under it (viewport-fit=cover). */
+    --_header: calc(var(--ygg-app-shell-header-height, 3.5rem) + env(safe-area-inset-top, 0px));
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
@@ -14,8 +17,9 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 3.5rem;
-    padding: 0 1rem;
+    box-sizing: border-box;
+    min-height: var(--_header);
+    padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px));
     border-block-end: 1px solid var(--ygg-panel-border-color);
     background-color: color-mix(in srgb, var(--ygg-surface-base-color) 85%, transparent);
     backdrop-filter: blur(12px);
@@ -32,8 +36,10 @@
     font-size: 1.25rem;
     cursor: pointer;
   }
-  .menu:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .menu:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
   }
   .body {
     flex: 1;
@@ -45,8 +51,8 @@
   }
   /* The sidebar is sticky under the header. */
   .wide:has(> .header) .sidebar > * {
-    inset-block-start: 3.5rem;
-    height: calc(100dvh - 3.5rem);
+    inset-block-start: var(--_header);
+    height: calc(100dvh - var(--_header));
   }
   .main {
     flex: 1;

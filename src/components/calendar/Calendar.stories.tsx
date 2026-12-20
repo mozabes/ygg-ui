@@ -32,3 +32,16 @@ export const MonthView: StoryObj = {
     await expect(day).toHaveAttribute('aria-selected', 'true');
   },
 };
+
+export const TestNarrow: Story = {
+  name: 'Test: Fits a narrow box',
+  render: () => (
+    <div data-testid="box" style={{ width: 240 }}>
+      <Calendar defaultValue="2026-12-19" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const box = canvas.getByTestId('box');
+    expect(box.scrollWidth).toBe(box.clientWidth);
+  },
+};

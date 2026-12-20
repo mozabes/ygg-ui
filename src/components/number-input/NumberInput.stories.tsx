@@ -111,3 +111,19 @@ export const TestReadsLocalNumbers: StoryObj = {
     expect(await type('English', '12abc')).toBe(-5);
   },
 };
+
+/** A phone's number pad has no minus sign, so a range below zero asks for the full keyboard. */
+export const TestKeyboardForNegatives: Story = {
+  name: 'Test: Keyboard for negatives',
+  render: () => (
+    <>
+      <NumberInput label="Temperature" min={-40} max={50} defaultValue={4} />
+      <NumberInput label="Players" min={1} defaultValue={4} />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.getByLabelText('Temperature')).toHaveAttribute('inputmode', 'text');
+    expect(canvas.getByLabelText('Players')).toHaveAttribute('inputmode', 'decimal');
+  },
+};

@@ -38,3 +38,16 @@ export const TestWidths: Story = {
     await expect(new Set(items.map((x) => Math.round(x.getBoundingClientRect().top / 20))).size).toBeLessThan(items.length);
   },
 };
+
+export const TestNarrow: Story = {
+  name: 'Test: Fits a narrow box',
+  render: () => (
+    <div data-testid="box" style={{ width: 220 }}>
+      <FilterBar search={<SearchInput aria-label="Search" />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const box = canvas.getByTestId('box');
+    expect(box.scrollWidth).toBe(box.clientWidth);
+  },
+};

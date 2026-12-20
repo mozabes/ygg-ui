@@ -1,5 +1,7 @@
 @layer ygg.base {
   .calendar {
+    box-sizing: border-box;
+    max-width: 100%;
     display: inline-flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -32,8 +34,16 @@
     font-weight: var(--ygg-font-weight-semibold);
     cursor: pointer;
   }
-  .select:hover {
-    background-color: var(--ygg-surface-raised-color);
+  @media (hover: hover) {
+    .select:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
+  }
+  /* iOS zooms the page into a control whose text is under 16px. */
+  @media (pointer: coarse) {
+    .select {
+      font-size: max(16px, 1em);
+    }
   }
   /* The open list is the OS's own in some browsers, with its own background. */
   .select option {
@@ -51,9 +61,11 @@
     color: var(--ygg-text-muted);
     cursor: pointer;
   }
-  .nav:hover {
-    background-color: var(--ygg-surface-raised-color);
-    color: var(--ygg-body-color);
+  @media (hover: hover) {
+    .nav:hover {
+      background-color: var(--ygg-surface-raised-color);
+      color: var(--ygg-body-color);
+    }
   }
   .grid {
     display: flex;
@@ -62,7 +74,7 @@
   }
   .row {
     display: grid;
-    grid-template-columns: repeat(7, 2.25rem);
+    grid-template-columns: repeat(7, minmax(0, 2.25rem));
   }
   .weekday {
     padding-block: 0.25rem;
@@ -81,8 +93,10 @@
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
-  .day:hover {
-    background-color: var(--ygg-surface-raised-color-hover);
+  @media (hover: hover) {
+    .day:hover {
+      background-color: var(--ygg-surface-raised-color-hover);
+    }
   }
   .rich {
     display: flex;
@@ -95,7 +109,6 @@
     display: flex;
     align-self: stretch;
     width: 100%;
-    box-sizing: border-box;
   }
   .fill .row {
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -134,7 +147,9 @@
     opacity: 0.35;
     cursor: not-allowed;
   }
-  .day[aria-disabled='true']:hover {
-    background: transparent;
+  @media (hover: hover) {
+    .day[aria-disabled='true']:hover {
+      background: transparent;
+    }
   }
 }

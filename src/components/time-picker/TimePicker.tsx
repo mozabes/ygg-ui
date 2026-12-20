@@ -7,6 +7,7 @@ import { ChevronDownIcon } from '../../internal/icons';
 import { OptionList, optionStyles, useOptionList, type ListOption } from '../../internal/OptionList';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
+import touch from '../../internal/touch.module.css';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import styles from './TimePicker.module.css';
@@ -125,7 +126,7 @@ export function TimePicker({
           type="button"
           data-slot={slot('time-picker', 'toggle')}
           ref={pop.triggerProps.ref}
-          className={f.iconButton}
+          className={cx(f.iconButton, touch.target)}
           aria-label="Choose a time"
           aria-haspopup="listbox"
           aria-expanded={open}

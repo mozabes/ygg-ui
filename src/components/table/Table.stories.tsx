@@ -667,3 +667,17 @@ export const TestPlainDate: StoryObj = {
     await expect(time).toHaveAttribute('datetime', '2026-03-10');
   },
 };
+
+const rowPressed = fn();
+export const TestEditInClickableRow: Story = {
+  name: 'Test: Editing is not a row click',
+  render: () => (
+    <Table rowKey="id" rows={[{ id: 1 }]} onRowClick={rowPressed} columns={[{ key: 'id', label: 'Name', render: () => <EditableCell value="Ana" /> }]} />
+  ),
+  play: async ({ canvas }) => {
+    rowPressed.mockClear();
+    await userEvent.click(canvas.getByRole('button', { name: 'Edit: Ana' }));
+    await userEvent.click(canvas.getByRole('textbox'));
+    expect(rowPressed).not.toHaveBeenCalled();
+  },
+};

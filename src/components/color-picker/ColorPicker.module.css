@@ -19,8 +19,10 @@
     cursor: pointer;
     transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard), box-shadow var(--ygg-transition-fast) var(--ygg-easing-standard);
   }
-  .swatch:hover:not(:disabled) {
-    scale: 1.1;
+  @media (hover: hover) {
+    .swatch:hover:not(:disabled) {
+      scale: 1.1;
+    }
   }
   .swatch:focus-visible {
     scale: 1.2;

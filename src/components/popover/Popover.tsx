@@ -66,7 +66,7 @@ export function Popover({
         {...rest}
         {...pop.panelProps}
         ref={mergeRefs(ref, pop.panelProps.ref)}
-        className={cx(overlay.popover, overlay.panel, styles.panel, className)}
+        className={cx(overlay.popover, overlay.panel, overlay.scroll, styles.panel, className)}
         style={{ ...pop.panelProps.style, ...style }}
       >
         {children}

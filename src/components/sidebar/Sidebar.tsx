@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { ChevronLeftIcon, ChevronRightIcon } from '../../internal/icons';
+import { SidebarDrawerContext } from '../../internal/sidebarDrawer';
 import { useControllableState } from '../../hooks/useControllableState';
 import { Divider } from '../divider/Divider';
 import { RoutedLink, useIsLinkActive } from '../link/LinkProvider';
@@ -39,7 +40,9 @@ export function Sidebar({
   className,
   ...rest
 }: SidebarProps) {
-  const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  const [unfolded, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  const inDrawer = useContext(SidebarDrawerContext);
+  const isOpen = unfolded || inDrawer;
   return (
     <SidebarContext.Provider value={isOpen}>
       <aside
@@ -52,7 +55,7 @@ export function Sidebar({
         <nav className={styles.nav}>{children}</nav>
         <div className={styles.bottom}>
           {footer && <div className={styles.footer}>{footer}</div>}
-          {!noToggle && (
+          {!noToggle && !inDrawer && (
             <button
               type="button"
               className={styles.toggle}
