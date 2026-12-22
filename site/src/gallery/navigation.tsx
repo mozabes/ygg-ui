@@ -14,11 +14,11 @@ const ITEMS = [
 ];
 
 export const NAVIGATION: Demo[] = [
-  { id: 'navbar', name: 'Navbar', wide: true, render: () => <Navbar brand="Falcons" linksAlign="end" plainLinks><Link href="#games" variant="muted">Games</Link><Link href="#team" variant="muted">Team</Link></Navbar> },
+  { id: 'navbar', name: 'Navbar', wide: true, render: () => <Navbar navLabel="Falcons" brand="Falcons" linksAlign="end" plainLinks><Link href="#games" variant="muted">Games</Link><Link href="#team" variant="muted">Team</Link></Navbar> },
   { id: 'tabs', name: 'Tabs', render: () => <Tabs label="Team" tabs={[{ value: 'a', label: 'Schedule', content: <Text>Saturday, 10:00</Text> }, { value: 'b', label: 'Roster', content: <Text>11 players</Text> }]} /> },
   { id: 'vertical-tabs', name: 'VerticalTabs', render: () => <VerticalTabs items={[{ value: 'a', label: 'Profile', panel: <Text>Name and photo</Text> }, { value: 'b', label: 'Alerts', panel: <Text>Email and push</Text> }]} /> },
-  { id: 'tab-bar', name: 'TabBar', render: () => <TabBar items={ITEMS} position="static" /> },
-  { id: 'nav-rail', name: 'NavRail', render: () => <NavRail items={ITEMS} style={{ height: '14rem' }} /> },
+  { id: 'tab-bar', name: 'TabBar', render: () => <TabBar aria-label="Tab bar" items={ITEMS} position="static" /> },
+  { id: 'nav-rail', name: 'NavRail', render: () => <NavRail aria-label="Rail" items={ITEMS} style={{ height: '14rem' }} /> },
   { id: 'sidebar', name: 'Sidebar', render: () => <Sidebar header="Falcons" style={{ height: '14rem' }}><SidebarItem label="Home" prefix={<HomeIcon />} active /><SidebarItem label="Team" prefix={<UsersIcon />} /></Sidebar> },
   { id: 'dock', name: 'Dock', render: () => <Dock items={ITEMS.map((i) => ({ key: i.label, icon: i.icon, label: i.label, active: i.active }))} /> },
   { id: 'menubar', name: 'Menubar', render: () => <Menubar menus={[{ label: 'File', items: [{ label: 'New' }, { label: 'Open' }] }, { label: 'Edit', items: [{ label: 'Undo' }, { label: 'Redo' }] }]} /> },

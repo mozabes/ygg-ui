@@ -1,7 +1,7 @@
 import {
-  ActionsCell, Avatar, AvatarGroup, Badge, Button, Carousel, DescriptionList, EditIcon, Grid, Heading, Image, InfiniteScroll, MediaHeader, MediaTile,
-  Lightbox, MediaPlayer, Progress, ScrollArea, SimpleTable, Stack, Stat, StatGroup, StatusCell, Table, Tag, Text,
-  Timeline, TreeView, UserCell, VirtualList,
+  ActionsCell, Avatar, AvatarGroup, Badge, BellIcon, Button, Carousel, CompareSlider, DescriptionList, EditableText, EditIcon, Grid, Heading, Image, InfiniteScroll, MediaHeader, MediaTile,
+  Indicator, Lightbox, MediaPlayer, Message, MessageList, ShowMore, Progress, ScrollArea, SimpleTable, Stack, Stat, StatGroup, StatusCell, Table, Tag, Text,
+  Timeline, TreeView, UserCell, VirtualList, VisuallyHidden,
 } from '@mozabes/ygg-ui';
 import { useState } from 'react';
 import { art, type Demo } from './shared';
@@ -53,6 +53,11 @@ const PEOPLE = [
 ];
 
 export const DATA: Demo[] = [
+  { id: 'message', name: 'Message', render: () => <MessageList aria-label="Team chat" height="18rem"><Message author="Ana Kim" meta="10:02" avatar={<Avatar initials="AK" label="Ana Kim" />}>Is the pitch open on Saturday?</Message><Message from="me" author="You" meta="10:05">Yes, from nine.</Message></MessageList> },
+  { id: 'indicator', name: 'Indicator', render: () => <Stack direction="row" gap="xLarge"><Indicator count={3} label="unread"><Button aria-label="Notifications"><BellIcon /></Button></Indicator><Indicator label="online" variant="success" placement="bottom-end"><Avatar initials="JR" label="Jo Reyes" /></Indicator></Stack> },
+  { id: 'editable-text', name: 'EditableText', render: () => <Heading level={4}><EditableText label="Team name" defaultValue="Falcons" required /></Heading> },
+  { id: 'show-more', name: 'ShowMore', render: () => <ShowMore height="5rem"><Text>The first half was all Otters. Falcons barely left their own third, and Ana kept them in it with two good saves. After the break they moved Mo wide, found room down the left, and scored twice in five minutes. Jo added a third at the end.</Text></ShowMore> },
+  { id: 'compare-slider', name: 'CompareSlider', render: () => <CompareSlider label="Two kits" beforeLabel="Home" afterLabel="Away" before={<img src={SHOTS[0]} alt="Home kit colours" />} after={<img src={SHOTS[1]} alt="Away kit colours" />} /> },
   {
     id: 'table', name: 'Table', wide: true, render: () => (
       <Table
@@ -63,7 +68,7 @@ export const DATA: Demo[] = [
           { key: 'name', label: 'Player', sortable: true, render: (r) => <UserCell name={r.name} /> },
           { key: 'goals', label: 'Goals', sortable: true, align: 'end' },
           { key: 'status', label: 'Status', render: (r) => <StatusCell label={r.status} variant={r.status === 'Fit' ? 'success' : 'danger'} dot /> },
-          { key: 'edit', label: '', align: 'end', render: (r) => <ActionsCell actions={[{ label: `Edit ${r.name}`, icon: <EditIcon />, onClick: () => {} }]} /> },
+          { key: 'edit', label: <VisuallyHidden>Edit</VisuallyHidden>, align: 'end', render: (r) => <ActionsCell actions={[{ label: `Edit ${r.name}`, icon: <EditIcon />, onClick: () => {} }]} /> },
         ]}
       />
     ),

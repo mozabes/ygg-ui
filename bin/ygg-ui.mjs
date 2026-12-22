@@ -16,6 +16,7 @@ const HELP = `ygg-ui <command>
   docs <Name...>       props, types and an example for each name
   search <words...>    find a component by what you are building
   recipe [name]        whole screens to start from
+  layout [name]        which layout piece to use, what each does when narrow, and page shapes to copy
   tokens [filter]      design tokens: dark and light values, and each component's optional overrides
   check [paths...]     catch unknown props and tokens, hand-built controls, raw colours and sizes (default: src)
   adopt [paths...]     how much of the app is on ygg-ui, and what else could be (default: src)
@@ -50,7 +51,8 @@ const ALSO = [
   [/\b(data ?grid|data ?table)\b/, ['Table']],
   [/\b(date range|range picker)\b/, ['DateRangePicker']],
   [/\b(time (picker|input|select)|clock)\b/, ['TimePicker']],
-  [/\b(date ?time)\b/, ['DatePicker', 'TimePicker']],
+  [/\b(date ?time( ?(picker|input|local))?|date and time)\b/, ['DateTimePicker', 'DatePicker', 'TimePicker']],
+  [/\b(month (picker|input|select)|expiry( date)?)\b/, ['MonthPicker']],
   [/\b(date (picker|input|select)|datepicker)\b/, ['DatePicker']],
   [/\b(otp|one time code|verification code)\b/, ['PinInput']],
   [/\b(slider)\b/, ['Range', 'RangeSlider']],
@@ -73,6 +75,19 @@ const ALSO = [
   [/\b(facts|key value|details list)\b/, ['DescriptionList']],
   [/\b(tabular|aligned (numbers|figures|digits)|monospaced (numbers|digits))\b/, ['Text']],
   [/\b(card|boxed|bordered) (list|row)s?\b/, ['RowList', 'Row']],
+  [/\b(bento|12 ?columns?|col ?span|column span)\b/, ['GridItem', 'Grid']],
+  [/\b(cent(er|re)(ed)?|middle)\b/, ['Center', 'Cover', 'Container']],
+  [/\b(full (screen|height|page)|splash|landing screen)\b/, ['Cover']],
+  [/\b((horizontal|sideways) (scroll(er)?|list)|shelf|scroll snap)\b/, ['Reel', 'Carousel']],
+  [/\b(full bleed|edge to edge|negative margin|break ?out)\b/, ['Bleed']],
+  [/\b(hide on (mobile|phones?|desktop)|(mobile|desktop) only|responsive visibility|breakpoints?|media quer(y|ies))\b/, ['Show', 'useMediaQuery']],
+  [/\b(notification (dot|count|badge)|unread( count)?)\b/, ['Indicator', 'Badge']],
+  [/\b(inline edit(ing|or)?|click to edit|rename in place|editable (title|heading|name))\b/, ['EditableText', 'EditableCell']],
+  [/\b(spoiler|read more|see more|expandable text)\b/, ['ShowMore', 'Collapsible']],
+  [/\b(dual list|transfer( list)?|pick ?list)\b/, ['TransferList', 'MultiSelect']],
+  [/\b(mentions?|at mention)\b/, ['MentionInput']],
+  [/\b(chat|conversation|messages?|bubbles?|thread)\b/, ['MessageList', 'Message']],
+  [/\b(before (and )?after|image compar(e|ison))\b/, ['CompareSlider']],
   [/\b(theme|dark mode)\b/, ['defineTheme', 'ThemeToggle', 'accentVars']],
 ];
 
@@ -85,7 +100,7 @@ const NOT_HERE = [
   [/\b(gantt|event calendar|scheduler|week view|agenda)\b/, 'No scheduler. `Calendar fill` with `renderDay` is a month view with marks on days.'],
   [/\b(signature|qr|barcode)\b/, 'Not here.'],
   [/\b(pivot|spreadsheet)\b/, 'No spreadsheet. `Table` sorts, selects, pages and expands rows; `EditableCell` edits one.'],
-  [/\b(tree select|cascader|transfer list|mentions?)\b/, 'Not here. `TreeView`, `MultiSelect` and `Combobox` are the nearest.'],
+  [/\b(tree select|cascader)\b/, 'Not here. `TreeView`, `MultiSelect` and `Combobox` are the nearest.'],
 ];
 
 const words = (text) => text.split(/(?<=[a-z0-9])(?=[A-Z])|[^A-Za-z0-9]+/).filter(Boolean).map((w) => w.toLowerCase());
@@ -156,15 +171,21 @@ function docs(asked) {
   if (missing) process.exitCode = 1;
 }
 
-function recipe(name) {
-  const dir = join(DOCS, 'recipes');
+/** One of a folder of compiled examples, or the list of them. */
+function example(kind, command, name) {
+  const dir = join(DOCS, kind);
   const all = readdirSync(dir).map((f) => f.replace(/\.tsx$/, ''));
   if (name && all.includes(name)) return console.log(read(join(dir, `${name}.tsx`)));
-  if (name) console.error(`No recipe called "${name}".`);
-  // Each recipe starts with a one-line comment saying what it is.
-  console.log(all.map((r) => `${r.padEnd(14)} ${read(join(dir, `${r}.tsx`)).split('\n')[0].replace(/^\/\/ */, '')}`).join('\n'));
-  console.log('\nPrint one with `ygg-ui recipe <name>`.');
+  if (name) console.error(`No ${command} called "${name}".`);
+  // Each one starts with a one-line comment saying what it is.
+  console.log(all.map((r) => `${r.padEnd(16)} ${read(join(dir, `${r}.tsx`)).split('\n')[0].replace(/^\/\/ */, '')}`).join('\n'));
+  console.log(`\nPrint one with \`ygg-ui ${command} <name>\`.`);
   if (name) process.exitCode = 1;
+}
+
+function layout(name) {
+  if (!name) console.log(read(join(ROOT, 'LAYOUT.md')));
+  example('layouts', 'layout', name);
 }
 
 function targetsOf(paths) {
@@ -244,6 +265,7 @@ Build UI with \`@mozabes/ygg-ui\`. Look before you write a component.
 - Find one: \`npx --no-install ygg-ui search <what you're building>\`, or \`... ygg-ui docs\` for all
 - Before using one: \`npx --no-install ygg-ui docs Table Dialog\` (props, types, a compiled example)
 - Starting a screen: \`npx --no-install ygg-ui recipe\`
+- Laying one out, or making it work on a phone: \`npx --no-install ygg-ui layout\`
 - Token names: \`npx --no-install ygg-ui tokens spacing\`
 - After editing UI: \`npx --no-install ${TYPECHECK} && npx --no-install ygg-ui check\`
 - After moving a screen to ygg-ui: \`npx --no-install ygg-ui adopt\` lists what is still hand-made
@@ -284,7 +306,8 @@ const [command, ...args] = process.argv.slice(2);
 const commands = {
   docs: () => docs(args),
   search: () => (args.length ? search(args) || fail('Nothing matches. `ygg-ui docs` lists everything.') : fail('ygg-ui search <words...>')),
-  recipe: () => recipe(args[0]),
+  recipe: () => example('recipes', 'recipe', args[0]),
+  layout: () => layout(args[0]),
   tokens: () => listTokens(args[0]),
   check: () => runCheck(args),
   adopt: () => runAdopt(args),

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, within, waitFor } from 'storybook/test';
 import { Code } from './Code';
 
 const meta: Meta<typeof Code> = {
@@ -190,5 +190,20 @@ export const NotHighlightedWhenPlain: Story = {
   render: () => <Code block language="ts" plain data-testid="p">{'const a = 1;'}</Code>,
   play: async ({ canvasElement }) => {
     expect(within(canvasElement).getByTestId('p').querySelectorAll('pre span').length).toBe(0);
+  },
+};
+
+export const TestTabStop: Story = {
+  name: 'Test: Only a block that scrolls takes a tab stop',
+  render: () => (
+    <div style={{ width: '12rem' }}>
+      <Code block data-testid="long">{'const total = players.reduce((sum, player) => sum + player.goals, 0);'}</Code>
+      <Code block data-testid="short">{'a = 1'}</Code>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const pre = (id: string) => within(canvasElement).getByTestId(id).querySelector('pre')!;
+    await waitFor(() => expect(pre('long').tabIndex).toBe(0));
+    expect(pre('short').tabIndex).toBe(-1);
   },
 };

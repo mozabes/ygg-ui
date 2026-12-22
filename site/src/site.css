@@ -50,3 +50,25 @@ body { margin: 0; }
 }
 @keyframes settle { from { opacity: 0; transform: translateY(-24px); } }
 @media (prefers-reduced-motion: reduce) { .voxels path { animation: none; } }
+
+/* The library's light amber is for marks, not words: too pale to read as the word in the headline. */
+.ygg-theme-light h1 { --ygg-spectrum-amber: #c87e00; }
+
+/* A page shape in a frame, and the shape alone inside it. */
+.shape {
+  max-width: 100%;
+  overflow: hidden;
+}
+.shape iframe {
+  display: block;
+  width: 100%;
+  height: 26rem;
+  border: 0;
+}
+.shapeAlone {
+  padding: var(--ygg-spacing-large);
+}
+/* A Container brings its own gutter. */
+.shapeAlone[data-gutter] {
+  padding-inline: 0;
+}

@@ -1,12 +1,12 @@
 import {
-  AppShell, AspectRatio, Blockquote, Button, Card, Code, Collapsible, Container, Divider, Eyebrow, FeatureCard,
-  FocusTrap, FormatBytes, FormatDate, FormatNumber, Grid, Heading, Hero, Highlight, HomeIcon, Icon, Input, Kbd, Link,
+  AppShell, AspectRatio, Bleed, Blockquote, Button, Card, Center, Code, Cover, GridItem, Masonry, Reel, Show, Switcher, Collapsible, Container, Divider, Eyebrow, FeatureCard,
+  FocusTrap, FormatBytes, FormatDate, FormatNumber, Grid, Heading, Hero, Highlight, HomeIcon, Icon, Image, Input, Kbd, Link,
   DragHandle, List, PageHeader, RelativeTime, Row, RowList, ScrollArea, Section, SiteFooter, Splitter, Stack,
   StarIcon, Swatch, Text, WindowFrame,
   UsersIcon, VisuallyHidden, HeartIcon, BellIcon, CalendarIcon, SearchIcon,
 } from '@mozabes/ygg-ui';
 import { useState } from 'react';
-import type { Demo } from './shared';
+import { art, type Demo } from './shared';
 
 const Box = ({ children }: { children: string }) => <Card variant="dashed" className="fillHeight"><Text size="small" align="center">{children}</Text></Card>;
 
@@ -21,11 +21,19 @@ function Folds() {
 }
 
 export const LAYOUT: Demo[] = [
-  { id: 'app-shell', name: 'AppShell', wide: true, render: () => <ScrollArea height="18rem" aria-label="AppShell demo"><AppShell style={{ minHeight: '18rem' }} header={<PageHeader title="Falcons" size="large" />} nav={[{ label: 'Home', icon: <HomeIcon />, active: true }, { label: 'Team', icon: <UsersIcon /> }]}><Text>Header, navigation and main, in one frame.</Text></AppShell></ScrollArea> },
+  { id: 'app-shell', name: 'AppShell', wide: true, render: () => <ScrollArea height="18rem" aria-label="AppShell demo"><AppShell style={{ minHeight: '18rem' }} header={<PageHeader title="Falcons" size="large" level={3} />} nav={[{ label: 'Home', icon: <HomeIcon />, active: true }, { label: 'Team', icon: <UsersIcon /> }]}><Text>Header, navigation and main, in one frame.</Text></AppShell></ScrollArea> },
   { id: 'page-header', name: 'PageHeader', wide: true, render: () => <PageHeader back={{ label: 'Teams', href: '#teams' }} title="Falcons" subtitle="Under 7s" actions={<Button variant="primary">Add game</Button>} size="xLarge" level={3} /> },
   { id: 'container', name: 'Container', render: () => <Container size="xSmall"><Box>A centred reading column</Box></Container> },
   { id: 'stack', name: 'Stack', render: () => <Stack direction="row" gap="small"><Box>One</Box><Box>Two</Box><Box>Three</Box></Stack> },
   { id: 'grid', name: 'Grid', render: () => <Grid columns={3} gap="small">{['1', '2', '3', '4', '5', '6'].map((n) => <Box key={n}>{n}</Box>)}</Grid> },
+  { id: 'grid', name: 'GridItem', render: () => <Grid columns={4} gap="small"><GridItem span={2} rowSpan={2}><Box>2 by 2</Box></GridItem><GridItem span={2}><Box>2 wide</Box></GridItem><GridItem><Box>1</Box></GridItem><GridItem><Box>1</Box></GridItem></Grid> },
+  { id: 'switcher', name: 'Switcher', render: () => <Switcher threshold="16rem" gap="small"><Box>All in a row</Box><Box>or all</Box><Box>in a stack</Box></Switcher> },
+  { id: 'center', name: 'Center', render: () => <Center minHeight="8rem"><Text>In the middle</Text></Center> },
+  { id: 'cover', name: 'Cover', render: () => <Cover minHeight="14rem" padding="medium" top={<Text size="small">Falcons</Text>} bottom={<Text size="small" tone="muted">Fine print</Text>}><Text align="center">The middle of the screen</Text></Cover> },
+  { id: 'reel', name: 'Reel', render: () => <Reel aria-label="Teams" itemWidth="8rem" gap="small" snap>{['Falcons', 'Otters', 'Herons', 'Terns', 'Seals'].map((n) => <Card key={n}>{n}</Card>)}</Reel> },
+  { id: 'masonry', name: 'Masonry', render: () => <Masonry minColumnWidth="7rem" gap="small">{['Short', 'A note that runs on for a few lines', 'Another', 'Something in between', 'Last one'].map((n) => <Card key={n}><Text size="small">{n}</Text></Card>)}</Masonry> },
+  { id: 'bleed', name: 'Bleed', render: () => <Card><Stack gap="small"><Bleed inline="medium"><Image src={art('#7be0a0', '#4cc9f0')} alt="" ratio={3} width="100%" /></Bleed><Text>The picture reaches the card’s edges.</Text></Stack></Card> },
+  { id: 'show', name: 'Show', render: () => <Stack gap="small"><Show below="40rem"><Text>You’re on a phone.</Text></Show><Show above="40rem"><Text>You’re on something wider than a phone.</Text></Show></Stack> },
   { id: 'drag-handle', name: 'DragHandle', render: () => <Stack gap="small"><Row card end={<DragHandle label="Move Dune" />}>Dune</Row><Row card dragging end={<DragHandle label="Move Emma" />}>Emma</Row></Stack> },
   { id: 'row', name: 'Row', render: () => <RowList><Row start={<StarIcon />} end="7">Ana Kim</Row><Row start={<StarIcon />} end="5">Mo Sato</Row></RowList> },
   { id: 'card', name: 'Card', render: () => <Card header="Saturday" footer={<Button size="small">RSVP</Button>}>Falcons v Otters</Card> },

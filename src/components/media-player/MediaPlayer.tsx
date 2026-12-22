@@ -216,7 +216,7 @@ export function MediaPlayer({ src, type, poster, title, autoPlay = false, loop =
         <button
           type="button"
           className={styles.rate}
-          aria-label={`Playback speed ${rate}x`}
+          aria-label={`Playback speed ${rate}×`}
           onClick={() => {
             const next = [1, 1.25, 1.5, 2, 0.75][([1, 1.25, 1.5, 2, 0.75].indexOf(rate) + 1) % 5];
             setRate(next);

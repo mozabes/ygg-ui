@@ -5,7 +5,7 @@
  * source, so it cannot drift: props through the TypeScript checker, examples from `examples/` and
  * the showcase gallery, both of which `yarn typecheck` compiles.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import * as ast from 'typescript/ast';
 import { API, isNumberLiteralType, isStringLiteralType, isUnionType, JsxEmit, ModuleKind, ModuleResolutionKind, ScriptKind, ScriptTarget, SymbolFlags, TypeFormatFlags, flattenDiagnosticMessage, type Symbol as TsSymbol } from 'typescript/sync';
@@ -284,7 +284,7 @@ function compileExamples(examples: Map<string, string>) {
 // ---- write ---------------------------------------------------------------
 
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(join(OUT, 'recipes'), { recursive: true });
+for (const kind of ['recipes', 'layouts']) mkdirSync(join(OUT, kind), { recursive: true });
 
 const isIcon = (s: TsSymbol) => s.name.endsWith('Icon') && s.name !== 'Icon';
 const values = exported.filter((s) => s.flags & (SymbolFlags.Function | SymbolFlags.Variable) && /^([A-Z][a-z]|use[A-Z]|[a-z]+[A-Z])/.test(s.name));
@@ -342,15 +342,12 @@ for (const symbol of values.filter((s) => !isIcon(s)).sort((a, b) => a.name.toLo
 
 writeFileSync(join(OUT, 'props.json'), `${JSON.stringify({ props, domProps })}\n`);
 
-const recipes = join(EXAMPLES, 'recipes');
-if (existsSync(recipes)) {
-  for (const file of readdirSync(recipes).filter((f) => f.endsWith('.tsx'))) {
-    writeFileSync(join(OUT, 'recipes', file), readFileSync(join(recipes, file), 'utf8'));
+for (const kind of ['recipes', 'layouts']) {
+  for (const file of readdirSync(join(EXAMPLES, kind)).filter((f) => f.endsWith('.tsx'))) {
+    const code = readFileSync(join(EXAMPLES, kind, file), 'utf8');
+    writeFileSync(join(OUT, kind, file), code);
+    printed.set(`${kind}-${basename(file, '.tsx')}`, code);
   }
-}
-
-if (existsSync(recipes)) {
-  for (const file of readdirSync(recipes).filter((f) => f.endsWith('.tsx'))) printed.set(`recipe-${basename(file, '.tsx')}`, readFileSync(join(recipes, file), 'utf8'));
 }
 compileExamples(printed);
 // What `ygg-ui tokens` and `ygg-ui check` know: each token's value per theme, what a component token
@@ -370,5 +367,5 @@ const tokens = {
 };
 writeFileSync(join(OUT, 'tokens.json'), `${JSON.stringify(tokens)}\n`);
 writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ exports: documented, files, summaries, icons })}\n`);
-console.log(`docs: ${documented.length} references, ${icons.length} icons, ${[...printed.keys()].filter((k) => !k.startsWith('recipe-')).length} with a compiled example`);
+console.log(`docs: ${documented.length} references, ${icons.length} icons, ${[...printed.keys()].filter((k) => !/^(recipes|layouts)-/.test(k)).length} with a compiled example`);
 api.close();

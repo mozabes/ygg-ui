@@ -21,6 +21,7 @@ const SHIPS: { file: string; hue: Hue; what: string }[] = [
   { file: 'ygg-ui', hue: 'coral', what: 'The command above. It runs from node_modules and needs nothing else.' },
   { file: 'AGENTS.md', hue: 'amber', what: 'Setup, conventions, styling rules and common mistakes.' },
   { file: 'COMPONENTS.md', hue: 'mint', what: 'One line per component, plus “about to build this? use that”.' },
+  { file: 'LAYOUT.md', hue: 'mint', what: 'Which layout piece to use, and what each does on a narrow screen.' },
   { file: 'types', hue: 'sky', what: 'Typed props and token names, so the compiler catches the rest.' },
   { file: 'llms.txt', hue: 'violet', what: 'The same references at a URL, without installing anything.' },
 ];
@@ -53,9 +54,9 @@ export function Agents() {
         ))}
       </Grid>
 
-      <Section id="results" title="Does it help?" lede="Fresh agents built a roster, a settings page and a dashboard, with the package before this tooling and after it.">
+      <Section id="results" title="Does it help?" lede="18 fresh agents built three screens no recipe covers: a match report form, a message inbox and a billing page. Half had the package from before this tooling. It led to less code, not faster work.">
         <Grid minColumnWidth="28rem" gap="large">
-          <SimpleTable caption="Totals for the three screens">
+          <SimpleTable caption="Average for one screen">
             <thead><tr><th>Measure</th><th data-align="end">Before</th><th data-align="end">After</th></tr></thead>
             <tbody>
               {RESULTS.map((r) => <tr key={r.label}><td>{r.label}</td><td data-align="end">{r.before}</td><td data-align="end">{r.after}</td></tr>)}

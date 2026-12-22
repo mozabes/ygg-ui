@@ -1,7 +1,7 @@
 import {
-  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, Fieldset, FileButton, FileUpload, FilterBar, Form,
-  FormField, FormRow, Input, Label, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
-  SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator,
+  Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, DateTimePicker, Fieldset, FileButton, FileUpload, FilterBar, Form,
+  FormField, FormRow, Input, Label, MentionInput, MonthPicker, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
+  SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList,
 } from '@mozabes/ygg-ui';
 import { options, type Demo } from './shared';
 
@@ -30,6 +30,8 @@ export const FORMS: Demo[] = [
   { id: 'number-input', name: 'NumberInput', render: () => <NumberInput label="Players" defaultValue={7} min={1} max={11} /> },
   { id: 'pin-input', name: 'PinInput', render: () => <PinInput length={4} aria-label="Code" /> },
   { id: 'tags-input', name: 'TagsInput', render: () => <TagsInput label="Positions" defaultValue={['Keeper', 'Wing']} /> },
+  { id: 'mention-input', name: 'MentionInput', render: () => <MentionInput label="Comment" placeholder="Type @ to mention someone" options={options('Ana Kim', 'Jo Reyes', 'Mo Sato')} /> },
+  { id: 'transfer-list', name: 'TransferList', wide: true, render: () => <TransferList label="Squad" fromLabel="Players" toLabel="Starting" searchable height="12rem" defaultValue={['mo sato']} options={options('Ana Kim', 'Jo Reyes', 'Mo Sato', 'Lee Park', 'Ida Berg')} /> },
   { id: 'select', name: 'Select', render: () => <Select label="Season"><option>Spring</option><option>Fall</option></Select> },
   { id: 'combobox', name: 'Combobox', render: () => <Combobox label="City" options={options('Lisbon', 'Oslo', 'Kyoto', 'Quito')} /> },
   { id: 'multi-select', name: 'MultiSelect', render: () => <MultiSelect label="Positions" defaultValue={['wing']} options={options('Keeper', 'Wing', 'Striker', 'Defender')} /> },
@@ -43,6 +45,8 @@ export const FORMS: Demo[] = [
   { id: 'rating', name: 'Rating', render: () => <Rating defaultValue={4} /> },
   { id: 'color-picker', name: 'ColorPicker', render: () => <ColorPicker label="Kit color" defaultValue="#ff5d73" swatches={['#ff5d73', '#ffc53d', '#7be0a0', '#4cc9f0', '#b18cff']} /> },
   { id: 'date-picker', name: 'DatePicker', render: () => <DatePicker label="Match day" editable clearable /> },
+  { id: 'date-time-picker', name: 'DateTimePicker', render: () => <DateTimePicker label="Kick-off" defaultValue="2026-05-09T10:30" clearable /> },
+  { id: 'month-picker', name: 'MonthPicker', render: () => <MonthPicker label="Report month" defaultValue="2026-05" /> },
   { id: 'time-picker', name: 'TimePicker', render: () => <TimePicker label="Kick-off" defaultValue="10:30" /> },
   { id: 'file-button', name: 'FileButton', render: () => <FileButton accept="image/*" onFiles={() => {}}>Add photo</FileButton> },
   { id: 'file-upload', name: 'FileUpload', render: () => <FileUpload label="Team photo" accept="image/*" /> },

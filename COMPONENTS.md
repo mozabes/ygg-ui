@@ -73,7 +73,17 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Solid colour block, accent edge, drop area | `Card variant="solid" / "accent" / "dashed"` (`hue`) |
 | A coloured word or legend key | `Text hue`, `Swatch` |
 | Mock app window around a demo | `WindowFrame` |
-| Reading-width page column, centred form (sign-in) | `Container size="xSmall"` |
+| Reading-width page column, centred form (sign-in) | `Container size="xSmall"`; in a `Cover` for the middle of the screen |
+| Cards of different sizes (bento), a 12-column page | `Grid columns collapse` + `GridItem span rowSpan` |
+| Columns that become a stack by their own width | `Switcher` |
+| Shelf that scrolls sideways | `Reel` |
+| Photo wall, uneven cards | `Masonry` |
+| Something for phones only, or never on them | `Show below="40rem"` / `above="40rem"` |
+| Date and time in one field | `DateTimePicker` |
+| Unread count on a bell | `Indicator` |
+| Title you can rename in place | `EditableText` |
+| "Read more" | `ShowMore` |
+| Chat, comments between people | `MessageList` + `Message`; `MentionInput` to write one |
 
 ## Index
 
@@ -102,6 +112,11 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **DragHandle** — the grip to pick a row up by; `Row` has the lifted look (`dragging`), its own card (`card`) and the grab cursor (`movable`).
 - **FilterBar** — search box, filters, and an `end` slot above a list; wraps. **FormRow** — fields side by side in equal widths; stacks when narrow.
 - **Grid** — fixed `columns`, responsive `minColumnWidth`, or a side column with `aside`; a child with `data-span="full"` takes the row.
+- **GridItem** — a `Grid` cell that takes more columns (`span`, or `full`) or rows (`rowSpan`); `Grid columns collapse` makes one column of it all under 40rem.
+- **Switcher** — equal columns that all stack at once, under a `threshold` of their own width.
+- **Center** — its children in the middle, both ways. **Cover** — the same for a whole screen, with a `top` and `bottom`.
+- **Reel** — one row that scrolls sideways (`itemWidth`, `snap`). **Masonry** — columns of different heights with no holes.
+- **Bleed** — out through the padding around it, to the edge of a card or `Container`. **Show** — only `above` or `below` 40rem or 60rem of screen.
 - **List** — bulleted or numbered `items`.
 - AspectRatio, Divider, Splitter (resizable panes), ScrollArea, Collapsible, Affix (sticky after scroll).
 - **Card** — `header`, `footer`, `image`, `interactive`, `href`; `variant` (`solid`, `accent`, `dashed`, `ghost`), `hue`, `selected`; `fill` lets content grow or centre in a card that shares a row's height; `gap` spaces the body's children; `padded={false}` leaves only the frame.
@@ -113,6 +128,8 @@ at these tools, run `npx --no-install ygg-ui init`.
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
 - Range (`showValue` puts the number beside the label), RangeSlider, Rating, ColorPicker.
 - **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `DatePicker` has month and year menus, `editable` (type the date) and `clearable`. **TimePicker** — `HH:MM`, typed or picked from a list. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
+- **DateTimePicker** — both in one field, `YYYY-MM-DDTHH:MM`; `defaultTime`, `min`, `max`. **MonthPicker** — `YYYY-MM`.
+- **MentionInput** — a text area that offers `options` once you type `@`. **TransferList** — tick and move between two lists; `searchable`.
 - **FileButton** — a Button that opens the file picker. FileUpload — drop zone + list; says which files it refused and why (`accept`, `maxSize`, `onReject`).
 
 ### Data display
@@ -122,12 +139,16 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
 - Timeline, TreeView.
 - **Badge** (counts, dots), **Tag** (status labels, removable).
+- **Indicator** — a count or a dot on the corner of a button, icon or `Avatar`; `label` says what it means.
+- **EditableText** — text edited where it stands; Enter saves, Escape goes back. **ShowMore** — cuts long content to a `height`, with a button for the rest.
+- **MessageList**, **Message** — a conversation: bubbles from `me` or `them`, `continued`; stays at the bottom as new ones arrive.
 - **Avatar**, AvatarGroup — image with initials fallback.
 - Progress (bar or ring; `layout="inline"` + `valueLabel` for labelled meters), VirtualList, InfiniteScroll.
 
 ### Media
 - **MediaTile** — picture with a title under it, as a link or button; the title stands in for a missing picture. **MediaHeader** — a picture beside its title, details and buttons; stacks when narrow.
 - Image (lazy, fade-in, fallback when there's no `src` or it fails, `ratio`, `width`, `rounded` by size or `circle`; `darkSrc` for a dark-theme version of a logo), Lightbox (arrow keys, or a swipe on a phone), Carousel (scroll-snap), MediaPlayer (double tap a side of the video to jump 10 s; `expanded` + `onExpandedChange` add a theater button).
+- **CompareSlider** — two pictures and a divider to drag: before and after.
 
 ### Feedback
 - **Alert** (inline, closable), Banner (page-wide), **Callout** (docs-style block).
@@ -207,7 +228,7 @@ Give nav items absolute hrefs (`/t/${teamId}/schedule`); `end` on index routes.
   `--ygg-border-radius-{small,medium,large,x-large,pill,circle}`, colours from the chrome
   groups (`--ygg-text-muted`, `--ygg-surface-raised-color`, `--ygg-panel-border-color`, tints).
   No raw `px`/`rem` for spacing, font size or radius; no hex colours.
-- **Layout has primitives; don't hand-write it.** `Row`, `Stack`, `Grid`, `FormRow`, `FilterBar`, `MediaHeader`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
+- **Layout has primitives; don't hand-write it.** `LAYOUT.md` (`ygg-ui layout`) says which to use and what each does on a narrow screen. `Row`, `Stack`, `Grid`, `FormRow`, `FilterBar`, `MediaHeader`, `StatGroup`, `Container` and `Text lines` cover the repeated shapes (media rows, space-between headers, equal-cell strips, truncation). If you are about to write `grid-template-columns`, `text-overflow` or a `min-width: 0` for a text child, check the table above first.
 - Check it: `ygg-ui check` needs nothing installed and also catches unknown token names and hand-built
   controls. If the app uses stylelint, `{ "extends": ["@mozabes/ygg-ui/stylelint"] }` enforces the same
   CSS rules in the editor (add `--allow-empty-input` when there may be no `*.module.css` yet).

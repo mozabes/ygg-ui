@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
+import { useScrolls } from '../../internal/useScrolls';
 import styles from './SimpleTable.module.css';
 
 export type SimpleTableProps = PropsOf<
@@ -40,6 +41,7 @@ export type SimpleTableProps = PropsOf<
  * thing focus lands on.
  */
 export function SimpleTable({ density = 'normal', striped = false, bordered = true, caption, header = 'band', verticalAlign = 'top', mono = false, stickyColumn = false, className, children, onClick, ...rest }: SimpleTableProps) {
+  const [frameRef, scrolls] = useScrolls<HTMLDivElement>();
   // A click anywhere in a row with a row link follows the link, keeping modifier keys (new tab etc.).
   const followRowLink = (e: MouseEvent<HTMLTableElement>) => {
     onClick?.(e);
@@ -51,7 +53,7 @@ export function SimpleTable({ density = 'normal', striped = false, bordered = tr
     link.dispatchEvent(new globalThis.MouseEvent('click', { bubbles: true, cancelable: true, view: window, button: e.button, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey }));
   };
   return (
-    <div className={cx(styles.frame, bordered && styles.bordered)}>
+    <div ref={frameRef} tabIndex={scrolls ? 0 : undefined} className={cx(styles.frame, bordered && styles.bordered)}>
       <table {...rest} onClick={followRowLink} className={cx(styles.table, styles[density], striped && styles.striped, header === 'rule' && styles.headerRule, verticalAlign === 'middle' && styles.middle, mono && styles.mono, stickyColumn && styles.sticky, className)}>
         {caption && <caption className={styles.caption}>{caption}</caption>}
         {children}

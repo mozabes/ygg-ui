@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Grid } from './Grid';
+import { expect } from 'storybook/test';
+import { Grid, GridItem } from './Grid';
 
 const meta: Meta<typeof Grid> = {
   title: 'Components/Grid',
@@ -51,4 +52,22 @@ export const Gaps: Story = {
       ))}
     </div>
   ),
+};
+
+export const Spans: Story = {
+  render: () => (
+    <Grid columns={4} gap="small" collapse data-testid="grid">
+      <GridItem span={2} rowSpan={2} data-testid="big"><div style={{ height: '100%', minHeight: '8rem', background: 'var(--ygg-surface-raised-color)' }}>Big</div></GridItem>
+      <GridItem span={2}>Wide</GridItem>
+      <GridItem>One</GridItem>
+      <GridItem>Two</GridItem>
+      <GridItem span="full" data-testid="full">Full</GridItem>
+    </Grid>
+  ),
+  play: async ({ canvas }) => {
+    const width = (id: string) => canvas.getByTestId(id).getBoundingClientRect().width;
+    expect(width('full')).toBe(width('grid'));
+    // Half on a wide screen, all of it on a phone.
+    expect(Math.abs(width('big') - (innerWidth < 640 ? width('grid') : (width('grid') - 12) / 2))).toBeLessThan(8);
+  },
 };

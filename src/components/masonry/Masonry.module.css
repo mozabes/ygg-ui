@@ -1,0 +1,16 @@
+@layer ygg.base {
+  .masonry {
+    column-gap: var(--ygg-masonry-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .masonry > * {
+    break-inside: avoid;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .masonry > :not(:last-child) {
+    margin-block-end: var(--ygg-masonry-gap);
+  }
+}

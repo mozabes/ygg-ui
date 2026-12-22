@@ -1,7 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { CheckIcon } from '../../internal/icons';
+import { useScrolls } from '../../internal/useScrolls';
 import { highlight, languageOf, type TokenType } from './highlight';
 import touch from '../../internal/touch.module.css';
 import styles from './Code.module.css';
@@ -40,7 +41,7 @@ const CopyIcon = () => (
 
 /** Inline code, or a code block with highlighting, line numbers and a copy button. */
 export function Code({ children, block = false, language, plain = false, copyable = false, lineNumbers = false, maxHeight, wrap = false, className, ...rest }: CodeProps) {
-  const preRef = useRef<HTMLPreElement>(null);
+  const [preRef, scrolls] = useScrolls<HTMLPreElement>();
   const [copied, setCopied] = useState(false);
 
   if (!block) return <code className={cx(styles.inline, className)}>{children}</code>;
@@ -75,7 +76,7 @@ export function Code({ children, block = false, language, plain = false, copyabl
         </div>
       )}
       {/* A scrolling region has to be reachable from the keyboard. */}
-      <pre ref={preRef} className={cx(styles.pre, wrap && styles.wrap)} style={maxHeight ? { maxHeight, overflow: 'auto' } : undefined} tabIndex={maxHeight ? 0 : undefined}>
+      <pre ref={preRef} className={cx(styles.pre, wrap && styles.wrap)} style={maxHeight ? { maxHeight, overflow: 'auto' } : undefined} tabIndex={scrolls ? 0 : undefined}>
         <code className={styles.code}>
           {lines
             ? lines.map((line, i) => (

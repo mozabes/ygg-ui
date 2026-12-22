@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { DatePicker, DateRangePicker } from './DatePicker';
 
 const meta: Meta<typeof DatePicker> = {
@@ -135,5 +135,17 @@ export const Editable: StoryObj = {
     await userEvent.clear(input);
     await userEvent.tab();
     await expect(born()).toBe('');
+  },
+};
+
+export const TestOpensOnTheDay: Story = {
+  name: 'Test: Opens with the keyboard on the day',
+  render: () => <DatePicker label="Day" defaultValue="2026-03-10" locale="en-GB" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Day' }));
+    await waitFor(() => expect(canvas.getAllByRole('gridcell', { name: '10' })[0]).toHaveFocus());
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Day' })).toHaveFocus());
+    expect(canvas.getByRole('button', { name: 'Day' })).toHaveTextContent('11 Mar 2026');
   },
 };

@@ -1,0 +1,21 @@
+@layer ygg.base {
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  /* Above the threshold the basis is hugely negative, so 0: equal shares. Below, it is hugely
+     positive, so every child wants a line to itself. */
+  .switcher > * {
+    flex: 1 1 calc((var(--ygg-switcher-threshold) - 100%) * 999);
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@layer ygg.variant {
+  .start { align-items: flex-start; }
+  .center { align-items: center; }
+  .end { align-items: flex-end; }
+  .stretch { align-items: stretch; }
+}

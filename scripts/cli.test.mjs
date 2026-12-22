@@ -1,6 +1,7 @@
 // The command line agents use, run as they run it. `yarn test:cli` (needs `yarn build` first).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
@@ -87,4 +88,37 @@ test('tokens shows values, overrides and no internals', () => {
   assert.match(run('tokens', 'text-muted').out, /--ygg-text-muted +#a2a2b0 {2}\| {2}#55555f/);
   assert.match(run('tokens', 'card-shadow').out, /--ygg-card-shadow +var\(--ygg-shadow-small\)/);
   assert.doesNotMatch(run('tokens').out, /--ygg-filled-bg|--ygg-hi\b/);
+});
+
+test('layout prints the guide, and its shapes', () => {
+  const { out, status } = run('layout');
+  assert.equal(status, 0);
+  assert.match(out, /What happens when it gets narrow/);
+  assert.match(out, /^bento +Cards of different sizes/m);
+  assert.match(run('layout', 'bento').out, /<GridItem span=\{2\} rowSpan=\{2\}>/);
+  assert.equal(run('layout', 'nope').status, 1);
+});
+
+test('the layout guide gives the widths the stylesheets use', () => {
+  const guide = readFileSync(resolve(root, 'LAYOUT.md'), 'utf8');
+  const says = (piece, width) => assert.match(guide, new RegExp(`^\\| \`${piece}\` \\|[^|]*\\| [^|]*\\b${width} `, 'm'), `${piece} ${width}`);
+  const css = (path) => readFileSync(resolve(root, 'src/components', path), 'utf8');
+  const uses = (path, text) => assert.ok(css(path).includes(text), `${path} no longer has "${text}": update LAYOUT.md`);
+  for (const [piece, width, path, text] of [
+    ['Row detail', '40rem', 'row/Row.module.css', '@media (width < 40rem)'],
+    ['Grid columns collapse', '40rem', 'grid/Grid.module.css', '@media (width < 40rem)'],
+    ['Grid aside', '60rem', 'grid/Grid.module.css', '@media (min-width: 60.01rem)'],
+    ['Stepper', '40rem', 'stepper/Stepper.module.css', '@media (max-width: 40rem)'],
+    ['Navbar collapseLinks', '40rem', 'navbar/Navbar.module.css', '@media (max-width: 40rem)'],
+    ['Hero art', '60rem', 'hero/Hero.module.css', '@media (max-width: 60rem)'],
+    ['AppShell', '48rem', 'app-shell/AppShell.tsx', "breakpoint = '48rem'"],
+    ['Switcher', '30rem', 'switcher/Switcher.tsx', "threshold = '30rem'"],
+    ['FormRow', '8rem', 'form-row/FormRow.tsx', "minFieldWidth = '8rem'"],
+    ['StatGroup', '5rem', 'stat-group/StatGroup.tsx', "minCellWidth = '5rem'"],
+    ['MediaHeader', '14rem', 'media-header/MediaHeader.module.css', 'flex: 1 1 14rem'],
+    ['TransferList', '36rem', 'transfer-list/TransferList.module.css', '@container (width < 36rem)'],
+  ]) {
+    says(piece, width);
+    uses(path, text);
+  }
 });

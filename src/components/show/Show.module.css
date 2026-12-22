@@ -1,0 +1,20 @@
+@layer ygg.base {
+  .show {
+    display: contents;
+  }
+}
+
+@layer ygg.state {
+  @media (width < 40rem) {
+    .above40rem { display: none; }
+  }
+  @media (width >= 40rem) {
+    .below40rem { display: none; }
+  }
+  @media (width < 60rem) {
+    .above60rem { display: none; }
+  }
+  @media (width >= 60rem) {
+    .below60rem { display: none; }
+  }
+}

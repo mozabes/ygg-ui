@@ -1,0 +1,48 @@
+@layer ygg.base {
+  .indicator {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  .mark {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3rem;
+    border-radius: var(--ygg-border-radius-pill);
+    /* Cut out of whatever it overlaps. */
+    box-shadow: 0 0 0 2px var(--ygg-indicator-border-color, var(--ygg-body-background-color));
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-2x-small);
+    font-weight: var(--ygg-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .dot {
+    min-width: 0.625rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    padding: 0;
+  }
+  .mark[data-placement^='top'] { inset-block-start: 0; }
+  .mark[data-placement^='bottom'] { inset-block-end: 0; }
+  .mark[data-placement$='start'] { inset-inline-start: 0; }
+  .mark[data-placement$='end'] { inset-inline-end: 0; }
+  .mark[data-placement='top-start'] { translate: -35% -35%; }
+  .mark[data-placement='top-end'] { translate: 35% -35%; }
+  .mark[data-placement='bottom-start'] { translate: -35% 35%; }
+  .mark[data-placement='bottom-end'] { translate: 35% 35%; }
+  .mark.dot { translate: none; }
+}
+
+@layer ygg.variant {
+  .primary { background-color: var(--ygg-fill-primary); color: var(--ygg-fill-primary-label); }
+  .success { background-color: var(--ygg-fill-success); color: var(--ygg-fill-success-label); }
+  .warning { background-color: var(--ygg-fill-warning); color: var(--ygg-fill-warning-label); }
+  .danger { background-color: var(--ygg-fill-danger); color: var(--ygg-fill-danger-label); }
+  .neutral { background-color: var(--ygg-text-muted); color: var(--ygg-body-background-color); }
+}

@@ -1,12 +1,13 @@
 # Spec: layout primitives for ygg-ui
 
-Status: **built, narrowed** (2026-12-06). Done: `lines` on `Text`/`Heading` with `min-width: 0` (no
-separate `truncate` prop), `Row` + `RowList`, `StatGroup` (one `divided` flag, not three variants),
-`Progress` `layout="inline"` + `valueLabel`/`labelWidth`/`valueWidth`, and stylelint warnings for
-hand-written `grid-template-columns` / ellipsis / line-clamp. Dropped: `Split` (covered by `Row` and
-`Stack`), `Center` (use `Container size="xSmall"`), `Spacer`. Deferred: a container-query wrap for
-`Row`'s `end` slot. Re-measure Huddle's flex/grid count after it migrates; part of the original 99
-was agents not reaching for `Grid`/`Stack`. The original proposal follows. Origin: Huddle audit. `Stack` (flex) and `Grid` (columns / minColumnWidth)
+Status: **built** (2026-12-06), **widened** (2026-12-22). First round: `lines` on `Text`/`Heading` with
+`min-width: 0` (no separate `truncate` prop), `Row` + `RowList`, `StatGroup` (one `divided` flag, not three
+variants), `Progress` `layout="inline"` + `valueLabel`/`labelWidth`/`valueWidth`, and stylelint warnings for
+hand-written `grid-template-columns` / ellipsis / line-clamp. Second round, after comparing with Every Layout,
+Mantine, Chakra, Radix Themes and Braid: `Center`, `Cover`, `Switcher`, `Reel`, `Masonry`, `Bleed`, `Show`,
+`GridItem` and `Grid collapse`, plus `LAYOUT.md`. Still left out: `Split` (`Stack` or `Row`), `Spacer` (use
+`gap`), `Box` with style props and utility classes (tokens in a stylesheet do that), a `Sticky` (one line of
+CSS). The original proposal follows. Origin: Huddle audit. `Stack` (flex) and `Grid` (columns / minColumnWidth)
 already exist and are used heavily (77 and 0 JSX uses in Huddle). Huddle still wrote **99
 `display: flex|grid` declarations** in 26 module CSS files, about 220 `className` uses, and 183
 bare `div`/`span` wrappers. Reading them, almost all fall into five repeating shapes that the

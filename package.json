@@ -28,6 +28,7 @@
     "./css/*": "./dist/css/*",
     "./stylelint": "./stylelint/index.js",
     "./COMPONENTS.md": "./COMPONENTS.md",
+    "./LAYOUT.md": "./LAYOUT.md",
     "./tokens": {
       "types": "./dist/tokens/index.d.ts",
       "import": "./dist/tokens/index.js"
@@ -48,6 +49,7 @@
     "test:light": "STORYBOOK_THEME=light vitest run",
     "test:cli": "node --test scripts/cli.test.mjs",
     "test:size": "node --test scripts/size.test.mjs",
+    "test:site": "node --test scripts/site.test.mjs",
     "tokens:build": "tsx scripts/sync-omarchy-theme.ts --if-present && tsx scripts/build-theme.ts && tsx scripts/build-token-vars.ts && tsx scripts/build-dtcg.ts && tsx scripts/validate-dtcg.ts",
     "theme:sync-omarchy": "tsx scripts/sync-omarchy-theme.ts",
     "prepublishOnly": "yarn build",
@@ -71,6 +73,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.13.0",
     "chromatic": "^19.0.3",
     "culori": "^4.0.2",
     "oxlint": "^1.98.0",
@@ -98,6 +101,7 @@
     "stylelint",
     "AGENTS.md",
     "COMPONENTS.md",
+    "LAYOUT.md",
     "THIRD_PARTY_NOTICES.md",
     "README.md",
     "LICENSE"

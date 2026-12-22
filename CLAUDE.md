@@ -49,10 +49,11 @@ src/
   stories/assets.ts      placeholder imagery for stories (never export helpers from a .stories file)
   stories/fakeRouter.tsx in-memory router (LinkProvider) so link stories navigate inside Storybook
 stylelint/index.js       shareable stylelint config for app CSS (`@mozabes/ygg-ui/stylelint`)
+LAYOUT.md                which layout piece for what, and how each narrows; `yarn test:cli` checks its widths against the CSS
 COMPONENTS.md            the component index apps and agents read before building UI
 AGENTS.md                the guide for agents using the library (ships in the package)
 bin/                     the `ygg-ui` command: docs, search, recipe, tokens, check, init (no deps)
-examples/                compiled examples for the references; `recipes/` are whole screens
+examples/                compiled examples for the references; `recipes/` are whole screens, `layouts/` page shapes
 site/                    the public showcase site (see "Showcase site")
 ```
 

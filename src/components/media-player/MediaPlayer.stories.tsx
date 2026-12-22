@@ -56,7 +56,7 @@ export const TestKeyboard: Story = {
     await userEvent.keyboard('{ArrowRight}');
     await waitFor(() => expect(media.currentTime).toBeCloseTo(2, 1));
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Playback speed 1x' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Playback speed 1×' }));
     expect(media.playbackRate).toBe(1.25);
   },
 };

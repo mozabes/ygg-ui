@@ -1,0 +1,13 @@
+@layer ygg.base {
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: var(--ygg-spacing-small);
+    padding: var(--ygg-spacing-small);
+    border-block-start: 1px solid var(--ygg-surface-border-soft-color);
+  }
+  .time {
+    flex: 1;
+    min-width: 0;
+  }
+}

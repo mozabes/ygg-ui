@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, within, waitFor } from 'storybook/test';
 import { CurrentPath, FakeRouter } from '../../stories/fakeRouter';
 import { Link } from '../link/Link';
 import { SimpleTable } from './SimpleTable';
@@ -153,5 +153,24 @@ export const RowMarkers: Story = {
     // The whole row is the link: clicking a number cell follows it.
     await userEvent.click(rows[1]!.querySelectorAll('td')[2]!);
     await expect(c.getByText('path: /teams/panthers')).toBeVisible();
+  },
+};
+
+export const TestTabStop: Story = {
+  name: 'Test: Only a table that scrolls takes a tab stop',
+  render: () => (
+    <div style={{ width: '10rem' }}>
+      <SimpleTable mono>
+        <tbody><tr><td>Falcons</td><td>Otters</td><td>Panthers</td></tr></tbody>
+      </SimpleTable>
+      <SimpleTable>
+        <tbody><tr><td>1</td></tr></tbody>
+      </SimpleTable>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [wide, narrow] = [...canvasElement.querySelectorAll('table')].map((t) => t.parentElement!);
+    await waitFor(() => expect(wide!.tabIndex).toBe(0));
+    expect(narrow!.tabIndex).toBe(-1);
   },
 };

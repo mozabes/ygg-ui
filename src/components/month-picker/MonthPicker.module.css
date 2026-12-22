@@ -1,0 +1,14 @@
+@layer ygg.base {
+  .months {
+    display: grid;
+    grid-template-columns: repeat(3, 4.5rem);
+    gap: var(--ygg-spacing-x-small);
+  }
+  .month {
+    height: 2.75rem;
+  }
+  .month:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,107 @@
+@layer ygg.base {
+  .root {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--ygg-border-radius-large);
+    user-select: none;
+  }
+  .before,
+  .after {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .before {
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--ygg-compare-at)) 0 0);
+  }
+  .before > :first-child,
+  .after > :first-child {
+    display: block;
+    width: 100%;
+  }
+  .after > :first-child {
+    height: 100%;
+    object-fit: cover;
+  }
+  .label {
+    position: absolute;
+    inset-block-end: var(--ygg-spacing-small);
+    left: var(--ygg-spacing-small);
+    padding: 0.35em 0.7em;
+    border-radius: var(--ygg-border-radius-small);
+    background-color: var(--ygg-panel-background-color);
+    color: var(--ygg-text-strong);
+    font-family: var(--ygg-font-sans);
+    font-size: var(--ygg-font-size-small);
+    line-height: 1.2;
+  }
+  .end {
+    left: auto;
+    right: var(--ygg-spacing-small);
+  }
+  /* The slider itself: over everything, unseen. A thumb with no width stays under the pointer. */
+  .input {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+    /* Dragging up or down still scrolls the page. */
+    touch-action: pan-y;
+    cursor: ew-resize;
+    direction: ltr;
+  }
+  .input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 100%;
+  }
+  .input::-moz-range-thumb {
+    width: 1px;
+    height: 100%;
+    border: 0;
+  }
+  .divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--ygg-compare-at);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2px;
+    translate: -50% 0;
+    background-color: var(--ygg-panel-background-color);
+    pointer-events: none;
+  }
+  .knob {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--ygg-border-radius-circle);
+    background-color: var(--ygg-panel-background-color);
+    box-shadow: var(--ygg-shadow-medium);
+    transition: background-color var(--ygg-transition-fast) var(--ygg-easing-standard);
+  }
+  .knob::before {
+    content: '';
+    display: block;
+    width: 0.5rem;
+    height: 0.875rem;
+    margin: 0.6875rem auto;
+    box-sizing: border-box;
+    border-inline: 2px solid var(--ygg-text-muted);
+  }
+}
+
+@layer ygg.state {
+  .input:focus-visible ~ .divider .knob {
+    background-color: var(--ygg-fill-primary);
+  }
+  .input:focus-visible ~ .divider .knob::before {
+    border-color: var(--ygg-fill-primary-label);
+  }
+}

@@ -1,0 +1,7 @@
+@layer ygg.base {
+  /* A flex or grid parent would otherwise size it to its content. */
+  .bleed {
+    align-self: stretch;
+    min-width: 0;
+  }
+}

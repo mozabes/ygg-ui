@@ -4,7 +4,7 @@ import { Code, Container } from '@mozabes/ygg-ui';
 
 export function Page({ children }: { children: ReactNode }) {
   return (
-    <Container as="main" size="large" className="page">
+    <Container size="large" className="page">
       {children}
     </Container>
   );

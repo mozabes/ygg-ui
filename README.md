@@ -23,6 +23,7 @@ npx ygg-ui init                        # add these steps to the project's AGENTS
 npx ygg-ui search delete confirmation  # find a component by what you're building
 npx ygg-ui docs Table Dialog           # props, defaults, types and a compiled example
 npx ygg-ui recipe list                 # a whole screen: sign-in, list, settings or dashboard
+npx ygg-ui layout                      # which layout piece to use, and what each does on a phone
 npx ygg-ui tokens spacing              # design token names
 npx ygg-ui check                       # what the type checker can't catch
 npx ygg-ui adopt                       # how much of the app is on ygg-ui, and what else could be
@@ -46,29 +47,35 @@ Also shipped: [`AGENTS.md`](AGENTS.md) (setup, conventions, common mistakes),
 
 ### Does it help?
 
-A small before-and-after test: fresh agents built the same three screens (a roster, settings and a
-dashboard) with the package as it was and with the tooling above.
+A before-and-after test: 18 fresh agents built three screens that no recipe covers (a match report form, a
+message inbox and a billing page), nine with version 1.2.0 and nine with the tooling above.
 
-| Totals for the three screens | Before | After |
+| Average for one screen | Before | After |
 |---|---|---|
-| Tool calls | 49 | 23 |
-| Tokens | 286k | 178k |
-| Agent time, summed | 382 s | 192 s |
-| Agents that read type definitions or built code | 3 of 3 | 0 of 3 |
+| Lines of code | 230 | 178 |
+| Tokens | 80k | 75k |
+| Tool calls | 7.1 | 7.1 |
+| Time (median) | 46 s | 41 s |
+| Times it read type definitions or built code | 4.7 | 2.4 |
+| Screens that did everything asked | 9 of 9 | 9 of 9 |
+| Screens with an accessibility violation | 6 of 9 | 0 of 9 |
 
-Treat it as a sign, not a benchmark:
+So it led to less code and less digging, not clearly faster work. What to know about the numbers:
 
-- One run per screen.
-- The recipes were written knowing the three tasks, which flatters "after".
-- The command, the doc corrections and some bug fixes arrived together, so it can't say which helped.
-- `check` made no difference: the code was clean under it both times.
-- Every screen type-checked, but none was rendered and looked at.
+- The time difference is within the spread between runs.
+- About 36k of the tokens are the agent's own setup, the same on both sides.
+- "Before" is an older version, so newer components count as well as the tooling.
+- The accessibility gain comes from fixes in the components, not from the agents.
+- Three runs per screen, all with one model.
+- An earlier test showed half the tool calls, on screens the recipes were written for. That didn't repeat here.
+
+The tasks and the script that opened and used every result are in [`docs/agent-test`](docs/agent-test).
 
 ### Not there yet
 
 - No drag-and-drop lists, rich text editor or scheduler. `ygg-ui search` says so when asked for one.
-- `TimePicker` and the date pickers are separate: there is no single date-and-time field.
-- The agent test above was run before the latest round of fixes and has not been repeated.
+- In the test above, agents still opened the built files, mostly to see how a layout behaves on a narrow screen.
+  `ygg-ui layout` now answers that; the test hasn't been run again since.
 
 ## Principles
 
@@ -158,10 +165,10 @@ function Invite() {
 |---|---|
 | Actions | Button, CopyButton, Toggle, ToggleGroup, Toolbar |
 | Typography | Heading, Text, Kbd, Blockquote, Prose, Highlight, Code, Link, Icon (and about 70 named ones), FormatNumber, FormatDate, RelativeTime, FormatBytes |
-| Layout | AppShell, PageHeader, Container, Section, Stack, Grid, Row, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
-| Forms | Form, FormField, FormRow, Fieldset, Label, Input, Textarea, Select, Combobox, MultiSelect, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload, FileButton, FilterBar |
-| Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), SimpleTable, DescriptionList, Stat, StatGroup, Timeline, TreeView, Badge, Tag, Avatar, AvatarGroup, Progress (bar and ring), VirtualList, InfiniteScroll |
-| Media | MediaTile, MediaHeader, Image, Lightbox, Carousel, MediaPlayer (audio + video) |
+| Layout | AppShell, PageHeader, Container, Section, Stack, Row, Grid, GridItem, Switcher, Center, Cover, Reel, Masonry, Bleed, Show, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
+| Forms | Form, FormField, FormRow, Fieldset, Label, Input, Textarea, Select, Combobox, MultiSelect, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, DateTimePicker, MonthPicker, TimePicker, MentionInput, TransferList, FileUpload, FileButton, FilterBar |
+| Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), SimpleTable, DescriptionList, Stat, StatGroup, Timeline, TreeView, Badge, Indicator, Tag, Avatar, AvatarGroup, Progress (bar and ring), EditableText, ShowMore, Message, MessageList, VirtualList, InfiniteScroll |
+| Media | MediaTile, MediaHeader, Image, Lightbox, Carousel, CompareSlider, MediaPlayer (audio + video) |
 | Feedback | Alert, AlertDialog, Banner, Callout, Toast, Spinner, Skeleton, EmptyState, ErrorState |
 | Overlays | Dialog, Drawer, Sheet, Popover, Tooltip, HoverCard, Dropdown, Menu (+ submenus, checkable items), ContextMenu, CommandPalette, Tour |
 | Navigation | Navbar, NavRail, TabBar, Sidebar, NavigationMenu, Menubar, Breadcrumb, Tabs, VerticalTabs, Pagination, Stepper, Accordion, Details, TableOfContents, Dock, BackToTop |
@@ -169,6 +176,12 @@ function Invite() {
 | Utility | VisuallyHidden, FocusTrap, DragHandle, LinkProvider, ThemeToggle, ThemeStyle |
 
 Every component has Storybook stories; run `yarn storybook` to browse them.
+
+## Layout
+
+[`LAYOUT.md`](LAYOUT.md) says which piece to use for what, exactly what each does as the screen narrows, and
+which spacing belongs where. The [layout page](https://ygg-ui.mikeobrien.io/layout) shows the same with whole
+pages you can narrow to a phone. `ygg-ui layout` prints it.
 
 ## Hooks
 
@@ -265,6 +278,7 @@ yarn site             # the showcase site, http://localhost:5192/
 yarn typecheck
 yarn lint
 yarn test             # every story as a test in both themes, then the ygg-ui command and bundle sizes (needs yarn build)
+yarn test:site        # the built site in a browser: styles present, no accessibility violations (needs yarn build-site)
 yarn vitest run       # only the stories, in the dark theme
 yarn build            # tokens:build, then dist/ and the agent references
 yarn build-site       # runs yarn build, then the site
@@ -272,7 +286,7 @@ yarn build-site       # runs yarn build, then the site
 
 Component layout: `src/components/<name>/<Name>.tsx` + `<Name>.module.css` + `<Name>.stories.tsx`.
 The showcase site is `site/`; it is built from the library's own source. The `ygg-ui` command is
-`bin/`, and `examples/` holds the compiled examples and recipes. Shared machinery lives in `src/internal/` (overlays, field shell, roving focus, icons) and
+`bin/`, and `examples/` holds the compiled examples, recipes and page shapes. Shared machinery lives in `src/internal/` (overlays, field shell, roving focus, icons) and
 `src/hooks/`.
 
 ## License

@@ -1,0 +1,24 @@
+@layer ygg.base {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ygg-spacing-x-small);
+  }
+  .box {
+    width: 100%;
+    /* Does nothing here: it is where the component reads the height back in pixels. */
+    scroll-margin-top: var(--ygg-show-more-height);
+  }
+  .limited {
+    max-height: var(--ygg-show-more-height);
+    overflow: hidden;
+  }
+  .cut {
+    mask-image: linear-gradient(to top, transparent, #000 3rem);
+  }
+  /* Its own margins inside, so they count in the height. */
+  .content {
+    display: flow-root;
+  }
+}

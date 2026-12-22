@@ -1,6 +1,15 @@
 @layer ygg.base {
   .grid {
     display: grid;
+    grid-template-columns: var(--ygg-grid-columns);
+  }
+  /* A grid itself, so a card in it fills the cell. */
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: var(--ygg-grid-column);
+    grid-row: var(--ygg-grid-row);
+    min-width: 0;
   }
 }
 
@@ -25,6 +34,16 @@
 }
 
 @layer ygg.variant {
+  @media (width < 40rem) {
+    .collapse {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .collapse > * {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+  }
+
   .asideStart,
   .asideEnd {
     grid-template-columns: minmax(0, 1fr);

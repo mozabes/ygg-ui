@@ -38,6 +38,7 @@ export function Sidebar({
   noToggle = false,
   children,
   className,
+  'aria-label': ariaLabel = 'Sidebar navigation',
   ...rest
 }: SidebarProps) {
   const [unfolded, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
@@ -46,13 +47,13 @@ export function Sidebar({
   return (
     <SidebarContext.Provider value={isOpen}>
       <aside
-        aria-label="Sidebar navigation"
         {...rest}
+        aria-label={ariaLabel}
         className={cx(styles.sidebar, !isOpen && styles.collapsed, className)}
         data-state={isOpen ? 'open' : 'collapsed'}
       >
         {header && <div className={styles.header}>{header}</div>}
-        <nav className={styles.nav}>{children}</nav>
+        <nav aria-label={ariaLabel} className={styles.nav}>{children}</nav>
         <div className={styles.bottom}>
           {footer && <div className={styles.footer}>{footer}</div>}
           {!noToggle && !inDrawer && (

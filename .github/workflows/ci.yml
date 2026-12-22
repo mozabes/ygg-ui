@@ -47,3 +47,6 @@ jobs:
 
       - name: Check bundle sizes
         run: yarn test:size
+
+      - name: Check the site is styled and accessible
+        run: yarn build-site && yarn test:site

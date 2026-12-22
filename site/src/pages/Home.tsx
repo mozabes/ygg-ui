@@ -48,7 +48,7 @@ export function Home() {
             {RESULTS.slice(0, 3).map((r) => <Stat key={r.label} label={r.label} value={`${r.before} → ${r.after}`} />)}
           </StatGroup>
           <Text size="small" tone="muted">
-            Before and after this tooling, three screens, one run each. The recipes were written knowing the tasks, so treat it as a sign, not a benchmark. <Link href="/agents#results">How it was measured</Link>
+            Averages for one screen, before and after this tooling: 18 agents, three screens. Less code, about the same effort. <Link href="/agents#results">How it was measured</Link>
           </Text>
           <Command>npx ygg-ui init</Command>
           <Stack direction="row"><Button href="/agents">See the whole loop</Button></Stack>

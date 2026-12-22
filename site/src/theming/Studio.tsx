@@ -51,17 +51,17 @@ export function Studio() {
         <Card className="controls">
           <Stack gap="large">
             <Stack gap="small">
-              <Heading level={3} size="medium">Mode</Heading>
+              <Heading level={2} size="medium">Mode</Heading>
               <ToggleGroup aria-label="Mode" fill value={settings.mode} onChange={(v) => v && set({ mode: v as Settings['mode'] })} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]} />
             </Stack>
             <Stack gap="medium">
-              <Heading level={3} size="medium">Colors</Heading>
+              <Heading level={2} size="medium">Colors</Heading>
               {COLORS.map(([key, label]) => (
                 <ColorPicker key={key} label={label} swatches={SWATCHES} value={settings[key] ?? SHOWN[settings.mode][key]} onChange={(v) => set({ [key]: v })} />
               ))}
             </Stack>
             <Stack gap="medium">
-              <Heading level={3} size="medium">Type</Heading>
+              <Heading level={2} size="medium">Type</Heading>
               {font('Body font', 'body')}
               {font('Heading font', 'heading')}
               {slider('Type size', 'type', 0.8, 1.3, 0.05, '×')}
@@ -71,7 +71,7 @@ export function Studio() {
               </Stack>
             </Stack>
             <Stack gap="medium">
-              <Heading level={3} size="medium">Shape and space</Heading>
+              <Heading level={2} size="medium">Shape and space</Heading>
               {slider('Spacing', 'space', 0.6, 1.6, 0.05, '×')}
               {slider('Control height', 'height', 0.8, 1.3, 0.05, '×')}
               {slider('Corner radius', 'radius', 0, 28, 1, 'px')}

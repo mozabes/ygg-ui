@@ -13,6 +13,7 @@ The package installs a `ygg-ui` command. Run it with `npx --no-install` (or `yar
 | Find a component | `ygg-ui search <what you're building>`, or `ygg-ui docs` for all of them |
 | Learn its API | `ygg-ui docs Table Dialog` — props, defaults, types and a compiled example |
 | Start a screen | `ygg-ui recipe` — sign-in, list, settings, dashboard |
+| Lay it out | `ygg-ui layout` — which piece to use, **what each does on a narrow screen**, the spacing scale, page shapes to copy |
 | Find a token | `ygg-ui tokens spacing` — names, dark and light values, and what each component override falls back to |
 | Check your work | `tsc --noEmit` (`tsc -b --noEmit` if `tsconfig.json` has `references`, or it checks nothing), then `ygg-ui check` |
 | See what is left | `ygg-ui adopt` — how much of the app is on ygg-ui, and which elements still could be |

@@ -1,0 +1,31 @@
+@layer ygg.base {
+  .reel {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ygg-surface-border-soft-color) transparent;
+  }
+  .reel > * {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+  }
+}
+
+@layer ygg.variant {
+  .sized > * {
+    width: var(--ygg-reel-item-width);
+  }
+  .snap {
+    scroll-snap-type: x proximity;
+  }
+  .snap > * {
+    scroll-snap-align: start;
+  }
+  .bare {
+    scrollbar-width: none;
+  }
+}

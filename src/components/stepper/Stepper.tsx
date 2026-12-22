@@ -24,7 +24,7 @@ export type StepperProps = PropsOf<
     onChange?: (index: number) => void;
     /** In a row, or stacked. */
     orientation?: 'horizontal' | 'vertical';
-    /** Let steps be clicked. Default: only completed steps. */
+    /** Which steps can be clicked. Default `all`, which can skip a step you validate; `completed` only goes back. */
     clickable?: 'all' | 'completed' | 'none';
   }
 >;

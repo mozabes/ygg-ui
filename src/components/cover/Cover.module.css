@@ -1,0 +1,15 @@
+@layer ygg.base {
+  .cover {
+    display: grid;
+    /* Equal rows either side keep the body in the true middle. */
+    grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+  }
+  .body {
+    min-width: 0;
+  }
+  .bottom {
+    align-self: end;
+  }
+}

@@ -1,0 +1,67 @@
+@layer ygg.base {
+  .root {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .button,
+  .sizer {
+    /* The room for the wash reaches outside, so the text lines up with what is above it. */
+    margin: -0.15em -0.35em;
+    padding: 0.15em 0.35em;
+    border: 0;
+    border-radius: var(--ygg-border-radius-small);
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  .button {
+    max-width: calc(100% + 0.7em);
+    background: transparent;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: text;
+  }
+  @media (hover: hover) {
+    .button:hover {
+      background-color: var(--ygg-surface-raised-color);
+    }
+  }
+  .empty {
+    color: var(--ygg-text-muted);
+  }
+  .sizer {
+    display: inline-grid;
+    max-width: calc(100% + 0.7em);
+    box-sizing: border-box;
+    background-color: var(--ygg-surface-raised-color);
+  }
+  .sizer::after {
+    content: attr(data-text);
+    grid-area: 1 / 1;
+    min-width: 2ch;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: pre;
+  }
+  .input {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+}
+
+@layer ygg.state {
+  /* The box around it shows the focus. */
+  .input:focus-visible {
+    box-shadow: none;
+  }
+}

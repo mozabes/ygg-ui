@@ -16,7 +16,9 @@ const staticRoutes = (): Plugin => ({
   closeBundle() {
     const dist = path.join(here, 'dist');
     const shell = path.join(dist, 'index.html');
-    for (const route of ROUTES) {
+    // Each page shape is a page too, shown in a frame on /layout.
+    const shapes = readdirSync(path.join(here, '../examples/layouts')).map((f) => `layout/${f.replace('.tsx', '')}`);
+    for (const route of [...ROUTES, ...shapes]) {
       mkdirSync(path.join(dist, route), { recursive: true });
       copyFileSync(shell, path.join(dist, route, 'index.html'));
     }
