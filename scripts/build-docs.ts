@@ -7,7 +7,8 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
-import ts from 'typescript';
+import * as ast from 'typescript/ast';
+import { API, isNumberLiteralType, isStringLiteralType, isUnionType, JsxEmit, ModuleKind, ModuleResolutionKind, ScriptKind, ScriptTarget, SymbolFlags, TypeFormatFlags, flattenDiagnosticMessage, type Symbol as TsSymbol } from 'typescript/sync';
 import { componentTokens } from './component-tokens';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -16,24 +17,32 @@ const OUT = join(ROOT, 'dist/docs');
 const EXAMPLES = join(ROOT, 'examples');
 const GALLERY = join(ROOT, 'site/src/gallery');
 
-const program = ts.createProgram([join(SRC, 'ygg.ts'), join(SRC, 'css-modules.d.ts')], {
-  jsx: ts.JsxEmit.ReactJSX,
-  module: ts.ModuleKind.ESNext,
-  moduleResolution: ts.ModuleResolutionKind.Bundler,
-  target: ts.ScriptTarget.ES2022,
+// The compiler runs as a process of its own, closed at the end.
+const api = new API({ cwd: ROOT });
+const options = {
+  jsx: JsxEmit.ReactJSX,
+  module: ModuleKind.ESNext,
+  moduleResolution: ModuleResolutionKind.Bundler,
+  target: ScriptTarget.ES2022,
   strict: true,
   skipLibCheck: true,
-});
-const checker = program.getTypeChecker();
+};
+const program = api.createProgram([join(SRC, 'ygg.ts'), join(SRC, 'css-modules.d.ts')], options);
+const { checker } = program.getProject();
 const entry = checker.getSymbolAtLocation(program.getSourceFile(join(SRC, 'ygg.ts'))!)!;
 
-const resolveAlias = (s: ts.Symbol) => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);
-const exported = checker.getExportsOfModule(entry).map(resolveAlias);
+const resolveAlias = (s: TsSymbol) => (s.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);
+/** The syntax a symbol was declared with; the symbol itself holds only a handle to it. */
+const declarationOf = (s: TsSymbol | undefined) => s?.declarations[0]?.resolve();
+const exported = checker.getExportsOfModule(entry).map(resolveAlias).sort((a, b) => {
+  const [x, y] = [declarationOf(a)!, declarationOf(b)!];
+  return x.getSourceFile().fileName.localeCompare(y.getSourceFile().fileName) || x.pos - y.pos;
+});
 const exportedByName = new Map(exported.map((s) => [s.name, s]));
-const ours = (node: ts.Node) => node.getSourceFile().fileName.startsWith(SRC);
+const ours = (node: ast.Node) => node.getSourceFile().fileName.startsWith(SRC);
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
-const docOf = (s: ts.Symbol) => oneLine(ts.displayPartsToString(s.getDocumentationComment(checker)));
-const moduleOf = (s: ts.Symbol) => relative(join(SRC, 'components'), s.declarations![0].getSourceFile().fileName).split('/')[0];
+const docOf = (s: TsSymbol) => oneLine(s.getDocumentationComment(checker));
+const moduleOf = (s: TsSymbol) => relative(join(SRC, 'components'), declarationOf(s)!.getSourceFile().fileName).split('/')[0];
 
 /** The index's one-liner for a name, for exports without a doc comment. */
 const indexLines = readFileSync(join(ROOT, 'COMPONENTS.md'), 'utf8').split('\n').filter((l) => l.startsWith('- '));
@@ -43,10 +52,10 @@ const indexLine = (name: string) => {
 };
 
 /** Defaults written in the destructuring: `function X({ size = 'medium' }: XProps)`. */
-function defaultsOf(fn: ts.SignatureDeclaration): Map<string, string> {
+function defaultsOf(fn: ast.FunctionDeclaration): Map<string, string> {
   const out = new Map<string, string>();
   const first = fn.parameters[0]?.name;
-  if (first && ts.isObjectBindingPattern(first)) {
+  if (first && ast.isObjectBindingPattern(first)) {
     for (const el of first.elements) {
       if (el.initializer) out.set((el.propertyName ?? el.name).getText(), oneLine(el.initializer.getText()));
     }
@@ -54,24 +63,48 @@ function defaultsOf(fn: ts.SignatureDeclaration): Map<string, string> {
   return out;
 }
 
+/** Every type alias in the library by name, exported from the package or not. */
+const aliases = new Map(
+  program
+    .getSourceFileNames()
+    .filter((f) => f.startsWith(SRC))
+    .flatMap((f) => [...program.getSourceFile(f)!.statements])
+    .filter(ast.isTypeAliasDeclaration)
+    .map((a) => [a.name.text, a]),
+);
+
+/** A written type followed by the declarations of the types it names, and theirs. */
+function spelledOut(text: string, seen = new Set<string>()): string {
+  const names = [...text.matchAll(/\b[A-Z]\w+\b/g)].map(([name]) => name).filter((name) => !seen.has(name) && aliases.has(name));
+  for (const name of names) seen.add(name);
+  return [text, ...names.map((name) => spelledOut(aliases.get(name)!.getText(), seen))].join('\n');
+}
+
 /** The type as written, with a local string union spelled out so nobody has to chase its name. */
-function typeText(declaration: ts.Declaration | undefined, symbol: ts.Symbol, at: ts.Node): string {
-  const written = declaration && (ts.isPropertySignature(declaration) || ts.isPropertyDeclaration(declaration)) ? declaration.type : undefined;
+function typeText(declaration: ast.Declaration | undefined, symbol: TsSymbol, at: ast.Node): string {
+  const written = declaration && (ast.isPropertySignatureDeclaration(declaration) || ast.isPropertyDeclaration(declaration)) ? declaration.type : undefined;
   const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, at));
-  if (type.isUnion() && type.types.length <= 20 && type.types.every((t) => t.isStringLiteral() || t.isNumberLiteral())) {
-    return type.types.map((t) => checker.typeToString(t)).join(' | ');
+  const parts = isUnionType(type) ? type.getTypes() : [];
+  if (parts.length && parts.length <= 20 && parts.every((t) => isStringLiteralType(t) || isNumberLiteralType(t))) {
+    // The checker sorts a union by name. Sizes and the like read better in the order they were written.
+    const source = written ? spelledOut(written.getText()) : '';
+    const place = (text: string) => (source.indexOf(text) + 1 || Infinity);
+    return parts
+      .map((t) => checker.typeToString(t))
+      .sort((a, b) => place(a.replaceAll('"', "'")) - place(b.replaceAll('"', "'")) || 0)
+      .join(' | ');
   }
-  return oneLine(written ? written.getText() : checker.typeToString(type, at, ts.TypeFormatFlags.NoTruncation));
+  return oneLine(written ? written.getText() : checker.typeToString(type, at, TypeFormatFlags.NoTruncation));
 }
 
 /** Exported types named in a signature, so their shape can be printed alongside. */
 function mentioned(text: string, seen = new Set<string>()): string[] {
   for (const [name] of text.matchAll(/\b[A-Z]\w+\b/g)) {
     const symbol = exportedByName.get(name);
-    const decl = symbol?.declarations?.[0];
-    if (!decl || seen.has(name) || !(ts.isInterfaceDeclaration(decl) || ts.isTypeAliasDeclaration(decl)) || /Props$/.test(name)) continue;
+    const decl = declarationOf(symbol);
+    if (!decl || seen.has(name) || !(ast.isInterfaceDeclaration(decl) || ast.isTypeAliasDeclaration(decl)) || name.endsWith('Props')) continue;
     // Plain unions are already spelled out in the prop table.
-    if (ts.isTypeAliasDeclaration(decl) && ts.isUnionTypeNode(decl.type) && decl.type.types.every(ts.isLiteralTypeNode)) continue;
+    if (ast.isTypeAliasDeclaration(decl) && ast.isUnionTypeNode(decl.type) && decl.type.types.every(ast.isLiteralTypeNode)) continue;
     seen.add(name);
     mentioned(decl.getText(), seen);
   }
@@ -87,23 +120,24 @@ interface Props {
   dom: string[];
 }
 
-function propsOf(symbol: ts.Symbol): Props | undefined {
-  const decl = symbol.valueDeclaration;
+function propsOf(symbol: TsSymbol): Props | undefined {
+  const decl = symbol.valueDeclaration?.resolve();
   if (!decl) return;
   const signature = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()[0];
-  const param = signature?.parameters[0];
+  const param = signature?.getParameters()[0];
   if (!param) return;
   const paramType = checker.getTypeOfSymbolAtLocation(param, decl);
-  const fn = ts.isFunctionDeclaration(decl) ? decl : undefined;
+  const fn = ast.isFunctionDeclaration(decl) ? decl : undefined;
   const defaults = fn ? defaultsOf(fn) : new Map<string, string>();
 
-  const members = (paramType.isUnion() ? paramType.types : [paramType]).flatMap((t) => checker.getPropertiesOfType(t));
-  const own = new Map<string, ts.Symbol>();
-  for (const p of members) if (p.declarations?.some(ours) && !own.has(p.name)) own.set(p.name, p);
+  const members = (isUnionType(paramType) ? paramType.getTypes() : [paramType]).flatMap((t) => checker.getPropertiesOfType(t));
+  const own = new Map<string, TsSymbol>();
+  const oursOf = (p: TsSymbol) => p.declarations.map((d) => d.resolve()).find((d) => d && ours(d));
+  for (const p of members) if (!own.has(p.name) && oursOf(p)) own.set(p.name, p);
 
   const rows = [...own.values()].map((p) => {
-    const d = p.declarations!.find(ours)!;
-    const optional = !!(p.flags & ts.SymbolFlags.Optional);
+    const d = oursOf(p)!;
+    const optional = !!(p.flags & SymbolFlags.Optional);
     return { name: p.name, optional, type: typeText(d, p, decl), def: defaults.get(p.name), doc: docOf(p) };
   });
   rows.sort((a, b) => Number(a.optional) - Number(b.optional));
@@ -114,11 +148,11 @@ function propsOf(symbol: ts.Symbol): Props | undefined {
   // `PropsOf<'button', …>` in the props type, directly or one alias away.
   const written = fn?.parameters[0]?.type?.getText() ?? '';
   const aliasName = written.match(/^(\w+)/)?.[1];
-  const aliasDecl = aliasName ? exportedByName.get(aliasName)?.declarations?.[0] : undefined;
+  const aliasDecl = aliasName ? declarationOf(exportedByName.get(aliasName)) : undefined;
   const native = `${written} ${aliasDecl?.getText() ?? ''}`.match(/PropsOf<\s*'(\w+)'/)?.[1];
 
   const types = mentioned(rows.map((r) => r.type).join(' '))
-    .map((n) => exportedByName.get(n)!.declarations![0].getText().replace(/^export /, ''))
+    .map((n) => declarationOf(exportedByName.get(n))!.getText().replace(/^export /, ''))
     .join('\n\n');
   const all = new Set(members.map((p) => p.name).filter((n) => !n.startsWith('aria-')));
   return { table, native, types, own: [...own.keys()], dom: [...all].filter((n) => !own.has(n)).sort() };
@@ -142,28 +176,30 @@ interface Demo {
   code: string;
 }
 
+const parseText = (file: string, text: string) => api.createSourceFile(file, text, { scriptKind: ScriptKind.TSX }).sourceFile;
+
 function galleryDemos(): Demo[] {
-  const parse = (file: string) => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
-  const locals = (source: ts.SourceFile) => {
+  const parse = (file: string) => parseText(file, readFileSync(file, 'utf8'));
+  const locals = (source: ast.SourceFile) => {
     const out = new Map<string, string>();
     for (const statement of source.statements) {
-      if (ts.isFunctionDeclaration(statement) && statement.name) out.set(statement.name.text, statement.getText().replace(/^export /, ''));
-      if (ts.isVariableStatement(statement)) {
+      if (ast.isFunctionDeclaration(statement) && statement.name) out.set(statement.name.text, statement.getText().replace(/^export /, ''));
+      if (ast.isVariableStatement(statement)) {
         for (const d of statement.declarationList.declarations) {
-          if (ts.isIdentifier(d.name)) out.set(d.name.text, statement.getText().replace(/^export /, ''));
+          if (ast.isIdentifier(d.name)) out.set(d.name.text, statement.getText().replace(/^export /, ''));
         }
       }
     }
     return out;
   };
   /** Names a piece of code refers to, ignoring strings, property names and attribute names. */
-  const references = (node: ts.Node, out = new Set<string>()) => {
-    if (ts.isIdentifier(node)) {
+  const references = (node: ast.Node, out = new Set<string>()) => {
+    if (ast.isIdentifier(node)) {
       const p = node.parent;
-      const isName = (ts.isPropertyAccessExpression(p) && p.name === node) || ((ts.isPropertyAssignment(p) || ts.isJsxAttribute(p) || ts.isPropertySignature(p)) && p.name === node);
+      const isName = (ast.isPropertyAccessExpression(p) && p.name === node) || ((ast.isPropertyAssignment(p) || ast.isJsxAttribute(p) || ast.isPropertySignatureDeclaration(p)) && p.name === node);
       if (!isName) out.add(node.text);
     }
-    ts.forEachChild(node, (child) => void references(child, out));
+    node.forEachChild((child) => void references(child, out));
     return out;
   };
   const shared = locals(parse(join(GALLERY, 'shared.ts')));
@@ -176,18 +212,18 @@ function galleryDemos(): Demo[] {
       // The demo arrays themselves are not helpers.
       if (!helper || needed.includes(helper) || /: Demo\[\]/.test(helper)) return;
       needed.push(helper);
-      const parsed = ts.createSourceFile('helper.tsx', helper, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
+      const parsed = parseText('helper.tsx', helper);
       for (const other of references(parsed)) if (other !== word) collect(other, needed);
     };
-    const visit = (node: ts.Node) => {
-      if (ts.isObjectLiteralExpression(node)) {
-        const prop = (key: string) => node.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText() === key);
+    const visit = (node: ast.Node) => {
+      if (ast.isObjectLiteralExpression(node)) {
+        const prop = (key: string) => node.properties.find((p): p is ast.PropertyAssignment => ast.isPropertyAssignment(p) && p.name.getText() === key);
         const id = prop('id');
         const name = prop('name');
         const render = prop('render');
         // A tile that only describes a component is no example of it, or of the Text it is written in.
-        const note = render && /^\(\) => <Text tone="muted">/.test(render.initializer.getText());
-        if (id && name && render && !note && ts.isArrowFunction(render.initializer)) {
+        const note = render && render.initializer.getText().startsWith('() => <Text tone="muted">');
+        if (id && name && render && !note && ast.isArrowFunction(render.initializer)) {
           const body = render.initializer.body.getText().replace(SITE_CLASSES, '');
           const needed: string[] = [];
           for (const word of references(render.initializer.body)) collect(word, needed);
@@ -202,12 +238,12 @@ function galleryDemos(): Demo[] {
           ].filter(Boolean);
           const example = `export function Example() {\n  return (\n    ${body.replace(/^\(\s*|\s*\)$/g, '')}\n  );\n}`;
           demos.push({
-            name: (name.initializer as ts.StringLiteral).text,
+            name: (name.initializer as ast.StringLiteral).text,
             code: [imports.join('\n'), ...needed.reverse(), example].filter(Boolean).join('\n\n'),
           });
         }
       }
-      ts.forEachChild(node, visit);
+      node.forEachChild(visit);
     };
     visit(source);
   }
@@ -232,15 +268,14 @@ function compileExamples(examples: Map<string, string>) {
     writeFileSync(file, code);
     return file;
   });
-  const check = ts.createProgram([...files, join(SRC, 'css-modules.d.ts')], {
-    ...program.getCompilerOptions(),
+  const check = api.createProgram([...files, join(SRC, 'css-modules.d.ts')], {
+    ...options,
     noEmit: true,
-    baseUrl: ROOT,
-    paths: { '@mozabes/ygg-ui': ['src/ygg.ts'] },
+    paths: { '@mozabes/ygg-ui': [join(SRC, 'ygg.ts')] },
   });
-  const errors = ts.getPreEmitDiagnostics(check).filter((d) => d.file?.fileName.startsWith(dir));
+  const errors = [...check.getSyntacticDiagnostics(files), ...check.getSemanticDiagnostics(files)];
   if (errors.length) {
-    for (const d of errors) console.error(`${basename(d.file!.fileName)}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`);
+    for (const d of errors) console.error(`${basename(d.fileName ?? '')}: ${flattenDiagnosticMessage(d, ' ')}`);
     throw new Error(`${errors.length} errors in the documentation examples`);
   }
   rmSync(dir, { recursive: true, force: true });
@@ -251,8 +286,8 @@ function compileExamples(examples: Map<string, string>) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'recipes'), { recursive: true });
 
-const isIcon = (s: ts.Symbol) => /Icon$/.test(s.name) && s.name !== 'Icon';
-const values = exported.filter((s) => s.flags & (ts.SymbolFlags.Function | ts.SymbolFlags.Variable) && /^([A-Z][a-z]|use[A-Z]|[a-z]+[A-Z])/.test(s.name));
+const isIcon = (s: TsSymbol) => s.name.endsWith('Icon') && s.name !== 'Icon';
+const values = exported.filter((s) => s.flags & (SymbolFlags.Function | SymbolFlags.Variable) && /^([A-Z][a-z]|use[A-Z]|[a-z]+[A-Z])/.test(s.name));
 const icons = values.filter(isIcon).map((s) => s.name);
 const documented: string[] = [];
 const files: Record<string, string> = {};
@@ -280,10 +315,10 @@ for (const symbol of values.filter((s) => !isIcon(s)).sort((a, b) => a.name.toLo
     if (found?.native) parts.push(`Also takes every native \`<${found.native}>\` prop, including \`ref\`, \`className\` and \`style\`.`);
     if (found?.types) parts.push(`## Types\n\n\`\`\`ts\n${found.types}\n\`\`\``);
   } else {
-    const decl = symbol.valueDeclaration!;
+    const decl = symbol.valueDeclaration!.resolve()!;
     const signature = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()[0];
     if (signature) {
-      const text = checker.signatureToString(signature, decl, ts.TypeFormatFlags.NoTruncation);
+      const text = checker.signatureToString(signature, decl, TypeFormatFlags.NoTruncation);
       parts.push(`## Signature\n\n\`\`\`ts\n${symbol.name}${text}\n\`\`\``);
     }
   }
@@ -336,3 +371,4 @@ const tokens = {
 writeFileSync(join(OUT, 'tokens.json'), `${JSON.stringify(tokens)}\n`);
 writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ exports: documented, files, summaries, icons })}\n`);
 console.log(`docs: ${documented.length} references, ${icons.length} icons, ${[...printed.keys()].filter((k) => !k.startsWith('recipe-')).length} with a compiled example`);
+api.close();

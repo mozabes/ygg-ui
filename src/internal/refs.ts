@@ -14,6 +14,7 @@ export function mergeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
 
 /** `mergeRefs`, stable across renders while the refs themselves don't change. */
 export function useMergedRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // The refs are the dependencies, and how many there are never changes between renders.
+  // oxlint-disable-next-line react/use-memo, react/exhaustive-deps
   return useCallback(mergeRefs(...refs), refs);
 }

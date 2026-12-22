@@ -553,6 +553,6 @@ export function readToken(name: TokenName, el: Element = document.documentElemen
 }
 
 /** Same as `cssVar`, as a lookup object. */
-export const vars = Object.fromEntries(tokenNames.map((n) => [n, `var(--ygg-${n})`])) as {
+export const vars = /* @__PURE__ */ Object.fromEntries(tokenNames.map((n) => [n, `var(--ygg-${n})`])) as {
   readonly [K in TokenName]: `var(--ygg-${K})`;
 };

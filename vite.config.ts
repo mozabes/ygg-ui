@@ -2,10 +2,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const dirname = import.meta.dirname;
 
 export default defineConfig({
   plugins: [react()],
@@ -25,9 +24,12 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
+      // One file per source file, readable: an app's bundler then keeps only what the app imports.
+      output: { preserveModules: true, preserveModulesRoot: 'src' },
     },
     sourcemap: true,
-    minify: true,
+    minify: false,
+    cssMinify: true,
   },
   test: {
     projects: [{
@@ -47,7 +49,6 @@ export default defineConfig({
             browser: 'chromium',
           }],
         },
-        setupFiles: ['.storybook/vitest.setup.ts'],
       },
     }],
   },

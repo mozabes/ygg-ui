@@ -87,6 +87,8 @@ export function matchHref(pathname: string, href: string, end = false): boolean 
 /** Renders the provider's link component (internal links only). */
 export function RoutedLink(props: LinkComponentProps) {
   const C = useLinkComponent();
+  // Not created here: it is the app's own link component, the same one on every render.
+  // oxlint-disable-next-line react/static-components
   return <C {...props} />;
 }
 

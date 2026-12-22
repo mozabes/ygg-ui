@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useInsertionEffect, useRef, useState } from 'react';
 
 interface Options<T> {
   /** Controlled value. When defined, the component never changes it on its own. */
@@ -20,7 +20,9 @@ export function useControllableState<T>({ value, defaultValue, onChange }: Optio
 
   // Read the latest value and callback from refs so `setValue` can stay stable.
   const latest = useRef({ current, rendered: current, isControlled, onChange });
-  latest.current = { current, rendered: current, isControlled, onChange };
+  useInsertionEffect(() => {
+    latest.current = { current, rendered: current, isControlled, onChange };
+  });
 
   const setValue = useCallback((next: T | ((prev: T) => T)) => {
     const state = latest.current;

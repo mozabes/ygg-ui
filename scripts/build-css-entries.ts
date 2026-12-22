@@ -52,4 +52,5 @@ for (const dir of fs.readdirSync(compDir)) {
   index[dir] = files.map(rel);
 }
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 2));
+fs.rmSync(mods, { recursive: true, force: true });
 console.log(`css entries: base + ${Object.keys(index).length} components`);

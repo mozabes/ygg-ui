@@ -1,4 +1,5 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
+import { useLatest } from '../internal/useLatest';
 
 /** Calls `handler` on a pointerdown outside every element in `refs`. */
 export function useClickOutside(
@@ -6,20 +7,16 @@ export function useClickOutside(
   handler: (event: PointerEvent) => void,
   enabled = true,
 ) {
-  const saved = useRef(handler);
-  saved.current = handler;
-  const list = Array.isArray(refs) ? refs : [refs];
-  const listRef = useRef(list);
-  listRef.current = list;
+  const latest = useLatest({ handler, refs: Array.isArray(refs) ? refs : [refs] });
 
   useEffect(() => {
     if (!enabled) return;
     const onDown = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (listRef.current.some((r) => r.current?.contains(target))) return;
-      saved.current(e);
+      if (latest.current.refs.some((r) => r.current?.contains(target))) return;
+      latest.current.handler(e);
     };
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
-  }, [enabled]);
+  }, [enabled, latest]);
 }

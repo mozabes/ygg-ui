@@ -9,6 +9,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { useLatest } from './useLatest';
 import { useControllableState } from '../hooks/useControllableState';
 
 /**
@@ -241,10 +242,8 @@ export function useModal({
   closeOnEscape = true,
 }: UseModalOptions) {
   const ref = useRef<HTMLDialogElement | null>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-  const openRef = useRef(open);
-  openRef.current = open;
+  const onCloseRef = useLatest(onClose);
+  const openRef = useLatest(open);
   // Where the press that became this click started: see onClick below.
   const pressedBackdrop = useRef(false);
 
@@ -279,7 +278,7 @@ export function useModal({
       el.removeEventListener('cancel', onCancel);
       el.removeEventListener('close', onNativeClose);
     };
-  }, [closeOnEscape]);
+  }, [closeOnEscape, onCloseRef, openRef]);
 
   // Trusted Escape arrives as `cancel`; synthetic ones (tests, scripted UIs) don't, so listen
   // for those too. Only the topmost open modal reacts.
@@ -292,7 +291,7 @@ export function useModal({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, closeOnEscape]);
+  }, [open, closeOnEscape, onCloseRef]);
 
   const dialogProps = {
     ref: (el: HTMLDialogElement | null) => {
@@ -340,7 +339,7 @@ export function useWrappedTriggerAria(
     const named = labels?.panel.current?.querySelector<HTMLElement>(`[role="${labels.role}"]`);
     let labelled: HTMLElement | null = null;
     if (named && !named.hasAttribute('aria-label') && !named.hasAttribute('aria-labelledby')) {
-      if (!control.id) control.id = fallbackId;
+      if (!control.id) control.setAttribute('id', fallbackId);
       named.setAttribute('aria-labelledby', control.id);
       labelled = named;
     }

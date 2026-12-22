@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useLatest } from '../../internal/useLatest';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { slot } from '../../internal/slot';
@@ -114,9 +115,8 @@ export function FileUpload({
       // user-event's `upload()` replaces `files` with a getter; tests still see `onChange`.
     }
   };
-  const syncRef = useRef(sync);
-  syncRef.current = sync;
-  useLayoutEffect(() => syncRef.current(), [files]);
+  const syncRef = useLatest(sync);
+  useLayoutEffect(() => syncRef.current(), [files, syncRef]);
 
   const refusedText = refused
     .map(({ file, reason }) => (reason === 'size' ? `${file.name} is larger than ${formatBytes(maxSize ?? 0)}.` : `${file.name} is not an accepted type.`))

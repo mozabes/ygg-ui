@@ -142,7 +142,7 @@ export const FromServer: Story = {
         if (call !== latest.current) return;
         setOptions(cities.filter((c) => c.label.toLowerCase().startsWith(q.toLowerCase())));
         setLoading(false);
-      }, 30);
+      }, 200);
     };
     return <Combobox label="City" options={options} filter={false} loading={loading} onQueryChange={search} value={city} onChange={setCity} emptyText="Type a city" />;
   },

@@ -1,6 +1,5 @@
 import { useEffect, useRef, type TouchEvent } from 'react';
 import { cx } from '../../internal/cx';
-import type { PropsOf } from '../../internal/props';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../../internal/icons';
 import { useModal } from '../../internal/overlay';
 import { useHostedToasts } from '../../internal/toastHost';

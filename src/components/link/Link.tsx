@@ -22,6 +22,8 @@ export function Link({ variant = 'default', external = false, target, rel, child
   const Routed = useLinkComponent();
   const A = isExternal || rest.href === undefined ? 'a' : Routed;
   return (
+    // Not created here: it is the app's own link component, the same one on every render.
+    // oxlint-disable-next-line react/static-components
     <A
       href={rest.href as string}
       {...rest}

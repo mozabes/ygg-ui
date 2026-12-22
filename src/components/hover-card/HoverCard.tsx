@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { compose } from '../../internal/compose';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
 import { mergeRefs } from '../../internal/refs';
@@ -51,8 +50,14 @@ export function HoverCard({ trigger, placement = 'bottom', openDelay = 300, clos
         ref={mergeRefs(ref, pop.panelProps.ref)}
         className={cx(overlay.popover, overlay.panel, styles.card, className)}
         style={{ ...pop.panelProps.style, ...style }}
-        onPointerEnter={compose(onPointerEnter, () => schedule(true))}
-        onPointerLeave={compose(onPointerLeave, () => schedule(false))}
+        onPointerEnter={(e) => {
+          onPointerEnter?.(e);
+          if (!e.defaultPrevented) schedule(true);
+        }}
+        onPointerLeave={(e) => {
+          onPointerLeave?.(e);
+          if (!e.defaultPrevented) schedule(false);
+        }}
       >
         {children}
       </div>

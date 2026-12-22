@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { HiddenValue } from '../../internal/HiddenValue';
 import type { PropsOf } from '../../internal/props';
@@ -7,6 +7,7 @@ import { slot } from '../../internal/slot';
 import { warn } from '../../internal/warn';
 import { ChevronDownIcon, CloseIcon } from '../../internal/icons';
 import { matchLabel, OptionList, optionStyles as styles, useOptionList, type ListOption } from '../../internal/OptionList';
+import { useChanged } from '../../internal/useChanged';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
 import touch from '../../internal/touch.module.css';
@@ -87,10 +88,10 @@ export function Combobox({
 }: ComboboxProps) {
   const [selected, setSelected] = useControllableState({ value, defaultValue, onChange });
   // The chosen option may not be in the next set of results.
-  const known = useRef<ComboboxOption | undefined>(undefined);
   const found = options.find((o) => o.value === selected);
-  if (found) known.current = found;
-  const selectedLabel = found?.label ?? (known.current && known.current.value === selected ? known.current.label : allowCustom ? selected : '');
+  const [known, setKnown] = useState(found);
+  if (found && (found.value !== known?.value || found.label !== known.label)) setKnown(found);
+  const selectedLabel = found?.label ?? (known?.value === selected ? known.label : allowCustom ? selected : '');
   if (selected && !selectedLabel && options.length && !loading && !onQueryChange) {
     warn('Combobox', `value ${JSON.stringify(selected)} matches no option, so the field looks empty. Values: ${options.slice(0, 5).map((o) => o.value).join(', ')}${options.length > 5 ? ', …' : ''}.`);
   }
@@ -105,10 +106,8 @@ export function Combobox({
   const { open, setOpen, panelRef } = pop;
 
   // Follow external value changes.
-  useEffect(() => {
-    if (!typing) setQueryState(selectedLabel);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, selectedLabel]);
+  const changed = [useChanged(selected), useChanged(selectedLabel)].includes(true);
+  if (changed && !typing) setQueryState(selectedLabel);
 
   const setQuery = (q: string) => {
     setQueryState(q);
@@ -123,7 +122,7 @@ export function Combobox({
     list.setActive(-1);
   };
   const pick = (o: ComboboxOption) => {
-    known.current = o;
+    setKnown(o);
     setSelected(o.value);
     finish(o.label);
   };
@@ -192,14 +191,17 @@ export function Combobox({
             const current = open && !loading ? list.shown[list.active] : undefined;
             if (e.key === 'Tab') {
               // Keep going to the next field.
-              if (open) typing && current ? pick(current) : leave();
+              if (open && typing && current) pick(current);
+              else if (open) leave();
               return;
             }
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
               setOpen(true);
               list.move(e.key === 'ArrowDown' ? 1 : -1);
-            } else if (e.key === 'Enter' && open) current ? pick(current) : leave();
-            else if (e.key === 'Escape' && open) finish(selectedLabel);
+            } else if (e.key === 'Enter' && open) {
+              if (current) pick(current);
+              else leave();
+            } else if (e.key === 'Escape' && open) finish(selectedLabel);
             else return;
             e.preventDefault();
           }}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Button, Container, EmptyState, Link, Navbar, SiteFooter, ThemeToggle, ToastProvider } from '@mozabes/ygg-ui';
 import { REPO } from './content';
 import { Agents } from './pages/Agents';
@@ -23,6 +24,14 @@ function NotFound() {
   );
 }
 
+/** The tab's name follows the page. */
+function PageTitle({ title }: { title: string }) {
+  useEffect(() => {
+    document.title = `ygg-ui: ${title}`;
+  }, [title]);
+  return null;
+}
+
 export function App() {
   return (
     <ToastProvider>
@@ -30,9 +39,9 @@ export function App() {
         {(path) => {
           const route = PAGES[path];
           const Current = route?.page ?? NotFound;
-          document.title = `ygg-ui: ${route?.title ?? 'Page not found'}`;
           return (
             <>
+              <PageTitle title={route?.title ?? 'Page not found'} />
               <Navbar
                 collapseLinks
                 contained

@@ -1,4 +1,5 @@
 import { Fragment, isValidElement, useEffect, useId, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
+import { useChanged } from '../../internal/useChanged';
 import { compose } from '../../internal/compose';
 import { cx } from '../../internal/cx';
 import type { PropsOf } from '../../internal/props';
@@ -463,7 +464,8 @@ export function EditableCell({ value, onChange, placeholder = 'Click to edit', d
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => setDraft(value), [value]);
+  const changed = useChanged(value);
+  if (changed) setDraft(value);
   useEffect(() => {
     if (editing) input.current?.select();
   }, [editing]);

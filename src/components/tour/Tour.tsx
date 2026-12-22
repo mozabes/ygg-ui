@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
-import type { PropsOf } from '../../internal/props';
 import { CloseIcon } from '../../internal/icons';
 import type { Placement, StyleWithVars } from '../../internal/overlay';
+import { useChanged } from '../../internal/useChanged';
 import overlay from '../../internal/overlay.module.css';
 import { Button } from '../button/Button';
 import touch from '../../internal/touch.module.css';
@@ -51,9 +51,8 @@ export function Tour({ steps, open, onClose, step: stepProp, onStepChange, label
   const [rect, setRect] = useState<DOMRect | null>(null);
   const current = steps[step];
 
-  useEffect(() => {
-    if (open && stepProp === undefined) setOwn(0);
-  }, [open, stepProp]);
+  const toggled = useChanged(open);
+  if (toggled && open) setOwn(0);
 
   // Anchor the card to the target and track its box for the spotlight.
   useLayoutEffect(() => {

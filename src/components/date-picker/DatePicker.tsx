@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useRef, useState, type ReactNode, type Ref } from 'react';
 import { compose } from '../../internal/compose';
 import { cx } from '../../internal/cx';
 import { HiddenValue } from '../../internal/HiddenValue';
@@ -7,6 +7,7 @@ import { mergeRefs } from '../../internal/refs';
 import { slot } from '../../internal/slot';
 import { warn } from '../../internal/warn';
 import { CalendarIcon, CloseIcon } from '../../internal/icons';
+import { useChanged } from '../../internal/useChanged';
 import { usePopover } from '../../internal/overlay';
 import overlay from '../../internal/overlay.module.css';
 import touch from '../../internal/touch.module.css';
@@ -172,7 +173,8 @@ export function DatePicker({
   const text = formatDate(date, locale, format);
   const allowed = (d: ISODate) => (!min || d >= min) && (!max || d <= max) && !isDateDisabled?.(d);
   const [wrong, setWrong] = useState('');
-  useEffect(() => setWrong(''), [date]);
+  const dateChanged = useChanged(date);
+  if (dateChanged) setWrong('');
 
   return (
     <PickerShell
@@ -239,7 +241,8 @@ export function DatePicker({
 function TypedDate({ text, onCommit, ref, onBlur, onKeyDown, ...rest }: { text: string; onCommit: (typed: string) => boolean } & Omit<PropsOf<'input'>, 'value' | 'onChange'>) {
   const [draft, setDraft] = useState<string | null>(null);
   const own = useRef<HTMLInputElement>(null);
-  useEffect(() => setDraft(null), [text]);
+  const textChanged = useChanged(text);
+  if (textChanged) setDraft(null);
   const commit = () => {
     if (draft !== null && onCommit(draft)) setDraft(null);
   };

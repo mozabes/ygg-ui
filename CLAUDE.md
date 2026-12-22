@@ -14,6 +14,7 @@ test runner). Use `yarn`, never `npm`/`npx`, here.
 yarn storybook          # :6006
 yarn site               # showcase site, :5192/ (`yarn build-site` for site/dist)
 yarn typecheck
+yarn lint             # oxlint, with the React compiler's rules; a disable needs a reason beside it
 yarn vitest run         # every story is a test (headless Chromium via @storybook/addon-vitest)
 yarn vitest run src/components/menu   # one component
 yarn build              # tokens:build -> vite build -> tsc declarations -> css entries -> docs

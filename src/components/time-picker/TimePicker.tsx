@@ -96,7 +96,7 @@ export function TimePicker({
     const after = options.findIndex((o) => toMinutes(o.value, 0) >= at);
     setActive(after < 0 ? options.length - 1 : after);
     requestAnimationFrame(() => box.current?.focus());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [open]);
 
   const pick = (o: ListOption) => {

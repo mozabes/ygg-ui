@@ -47,7 +47,7 @@ export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = fals
       /* storage unavailable */
     }
     onChange?.(theme);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [theme, target]);
 
   return (

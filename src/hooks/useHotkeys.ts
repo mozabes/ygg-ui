@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { useLatest } from '../internal/useLatest';
 
 export type HotkeyMap = Record<string, (event: KeyboardEvent) => void>;
 
@@ -48,8 +49,7 @@ function isTyping({ target, key }: KeyboardEvent) {
  * Ignored while typing in a field (a slider or checkbox only keeps its own keys, such as the arrows) unless `allowInInputs` is set.
  */
 export function useHotkeys(map: HotkeyMap, { enabled = true, allowInInputs = false } = {}) {
-  const saved = useRef(map);
-  saved.current = map;
+  const saved = useLatest(map);
 
   useEffect(() => {
     if (!enabled) return;
@@ -65,5 +65,5 @@ export function useHotkeys(map: HotkeyMap, { enabled = true, allowInInputs = fal
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [enabled, allowInInputs]);
+  }, [enabled, allowInInputs, saved]);
 }

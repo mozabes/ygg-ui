@@ -100,6 +100,9 @@ export function Calendar(props: CalendarProps) {
   const selected = fromISO(mode === 'single' ? single : range?.start);
   const [focus, setFocus] = useState<Date>(() => selected ?? new Date());
   const grid = useRef<HTMLDivElement>(null);
+  const shouldFocus = useRef(autoFocus);
+  // Read on every render on purpose, so a calendar left open overnight marks the right day.
+  // oxlint-disable-next-line react/purity
   const today = new Date();
   const minD = fromISO(min);
   const maxD = fromISO(max);
@@ -132,7 +135,7 @@ export function Calendar(props: CalendarProps) {
     const from = Math.min(minD?.getFullYear() ?? today.getFullYear() - 100, year);
     const to = Math.max(maxD?.getFullYear() ?? today.getFullYear() + 10, year);
     return Array.from({ length: to - from + 1 }, (_, i) => from + i);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [monthYearSelect, focus, min, max]);
   const months = useMemo(() => {
     const fmt = new Intl.DateTimeFormat(locale, { month: 'long' });
@@ -144,7 +147,6 @@ export function Calendar(props: CalendarProps) {
     setFocus(addMonths(focus, (year - focus.getFullYear()) * 12 + month - focus.getMonth()));
   };
 
-  const shouldFocus = useRef(autoFocus);
   useEffect(() => {
     if (!shouldFocus.current) return;
     grid.current?.querySelector<HTMLElement>(`[data-date="${toISO(focus)}"]`)?.focus();

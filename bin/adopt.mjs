@@ -124,7 +124,7 @@ export function adopt(paths, components) {
       else could.push({ ...entry, use: suggestion[0], why: suggestion[1] });
     };
 
-    const mine = [...ours].filter(([, name]) => /^[A-Z]/.test(name) && !/Provider$/.test(name)).map(([as]) => as);
+    const mine = [...ours].filter(([, name]) => /^[A-Z]/.test(name) && !name.endsWith('Provider')).map(([as]) => as);
     for (const { name } of mine.length ? tags(markup, mine.join('|')) : []) used.set(ours.get(name), (used.get(ours.get(name)) ?? 0) + 1);
 
     const modules = new Map();

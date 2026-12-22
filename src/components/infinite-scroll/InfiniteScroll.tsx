@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { useLatest } from '../../internal/useLatest';
 
 export interface InfiniteScrollProps {
   /** Fetch the next items and add them to `children`. */
@@ -18,14 +19,13 @@ export interface InfiniteScrollProps {
 /** Renders a sentinel after `children` and calls `onLoadMore` when it nears the viewport. */
 export function InfiniteScroll({ onLoadMore, hasMore = true, loading = false, rootMargin = '200px', loader, children }: InfiniteScrollProps) {
   const sentinel = useRef<HTMLDivElement>(null);
-  const load = useRef(onLoadMore);
-  load.current = onLoadMore;
+  const load = useLatest(onLoadMore);
   useEffect(() => {
     if (!hasMore || loading || !sentinel.current) return;
     const io = new IntersectionObserver((entries) => entries[0]?.isIntersecting && load.current(), { rootMargin });
     io.observe(sentinel.current);
     return () => io.disconnect();
-  }, [hasMore, loading, rootMargin]);
+  }, [hasMore, loading, rootMargin, load]);
   return (
     <>
       {children}

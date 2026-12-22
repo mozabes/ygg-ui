@@ -6,8 +6,7 @@
     "declarationDir": null,
     "rootDir": "..",
     "types": ["vite/client"],
-    "baseUrl": "..",
-    "paths": { "@mozabes/ygg-ui": ["src/ygg.ts"] }
+    "paths": { "@mozabes/ygg-ui": ["../src/ygg.ts"] }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "../examples/**/*.tsx", "../src/css-modules.d.ts"]
 }

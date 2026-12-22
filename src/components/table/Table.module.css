@@ -134,6 +134,10 @@
   .selected:hover > td {
     background-color: var(--ygg-tint-primary-background);
   }
+  /* The faint text colour is too faint on the tint. */
+  .selected :is(.sub, .muted) {
+    color: var(--ygg-text-muted);
+  }
   .clickable {
     cursor: pointer;
   }

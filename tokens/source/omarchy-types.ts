@@ -1,5 +1,5 @@
 /**
- * Shape of an Omarchy `colors.toml` (~/.config/omarchy/*/theme/colors.toml). This is the
+ * Shape of an Omarchy `colors.toml` (~/.config/omarchy/<name>/theme/colors.toml). This is the
  * theme *contract* — the same 16-color-plus-accent data Omarchy hands to alacritty, waybar,
  * hyprland, etc. Any file in this shape becomes a full ygg-ui theme via `scripts/build-theme.ts`.
  */

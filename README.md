@@ -10,6 +10,8 @@ npm install @mozabes/ygg-ui
 
 **Site:** https://ygg-ui.mikeobrien.io/ · **Storybook:** https://ygg-ui.mikeobrien.io/storybook/
 
+![A small team app built from ygg-ui components, in the dark theme](.github/components.png)
+
 ## For agents
 
 Agents invent buttons when they can't tell one exists, and guess props when they can't read them.
@@ -84,6 +86,11 @@ Treat it as a sign, not a benchmark:
 - **Tokens, not values.** Components only reference `--ygg-*` custom properties, so a theme
   is a stylesheet swap.
 
+## Size
+
+The package ships one readable file per component, so a bundler keeps only what you import. Minified and
+gzipped, without React: `Button` 1.3 KB, `Dialog` 4.6 KB, `Table` and `Dialog` 8 KB. `yarn test:size` checks it.
+
 ## Setup
 
 Import the stylesheet once at your app root. It carries the cascade-layer order, every token,
@@ -150,16 +157,16 @@ function Invite() {
 | Group | Components |
 |---|---|
 | Actions | Button, CopyButton, Toggle, ToggleGroup, Toolbar |
-| Typography | Heading, Text, Kbd, Blockquote, Prose, Highlight, Code, Link, FormatNumber, FormatDate, RelativeTime, FormatBytes |
-| Layout | AppShell, Container, Section, Stack, Grid, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
-| Forms | Form, FormField, Fieldset, Label, Input, Textarea, Select, Combobox, MultiSelect, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload |
-| Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), DescriptionList, Stat, Timeline, TreeView, Badge, Tag, Avatar, AvatarGroup, Progress (bar and ring), VirtualList, InfiniteScroll |
-| Media | Image, Lightbox, Carousel, MediaPlayer (audio + video) |
+| Typography | Heading, Text, Kbd, Blockquote, Prose, Highlight, Code, Link, Icon (and about 70 named ones), FormatNumber, FormatDate, RelativeTime, FormatBytes |
+| Layout | AppShell, PageHeader, Container, Section, Stack, Grid, Row, List, AspectRatio, Divider, Splitter, ScrollArea, Collapsible, Card, Affix |
+| Forms | Form, FormField, FormRow, Fieldset, Label, Input, Textarea, Select, Combobox, MultiSelect, NumberInput, SearchInput, PasswordInput, PinInput, TagsInput, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Range, RangeSlider, Rating, ColorPicker, Calendar, DatePicker, DateRangePicker, TimePicker, FileUpload, FileButton, FilterBar |
+| Data display | Table (+ DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell), SimpleTable, DescriptionList, Stat, StatGroup, Timeline, TreeView, Badge, Tag, Avatar, AvatarGroup, Progress (bar and ring), VirtualList, InfiniteScroll |
+| Media | MediaTile, MediaHeader, Image, Lightbox, Carousel, MediaPlayer (audio + video) |
 | Feedback | Alert, AlertDialog, Banner, Callout, Toast, Spinner, Skeleton, EmptyState, ErrorState |
 | Overlays | Dialog, Drawer, Sheet, Popover, Tooltip, HoverCard, Dropdown, Menu (+ submenus, checkable items), ContextMenu, CommandPalette, Tour |
-| Navigation | Navbar, Sidebar, NavigationMenu, Menubar, Breadcrumb, Tabs, VerticalTabs, Pagination, Stepper, Accordion, Details, TableOfContents, Dock, BackToTop |
+| Navigation | Navbar, NavRail, TabBar, Sidebar, NavigationMenu, Menubar, Breadcrumb, Tabs, VerticalTabs, Pagination, Stepper, Accordion, Details, TableOfContents, Dock, BackToTop |
 | Marketing and docs | Hero, Eyebrow, FeatureCard, StatCard, SiteFooter, PrevNext, WindowFrame, Swatch |
-| Utility | VisuallyHidden, FocusTrap, ThemeToggle, ThemeStyle |
+| Utility | VisuallyHidden, FocusTrap, DragHandle, LinkProvider, ThemeToggle, ThemeStyle |
 
 Every component has Storybook stories; run `yarn storybook` to browse them.
 
@@ -256,7 +263,8 @@ yarn install
 yarn storybook        # http://localhost:6006
 yarn site             # the showcase site, http://localhost:5192/
 yarn typecheck
-yarn test             # every story as a test in both themes, then the ygg-ui command
+yarn lint
+yarn test             # every story as a test in both themes, then the ygg-ui command and bundle sizes (needs yarn build)
 yarn vitest run       # only the stories, in the dark theme
 yarn build            # tokens:build, then dist/ and the agent references
 yarn build-site       # runs yarn build, then the site

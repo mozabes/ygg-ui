@@ -3,7 +3,7 @@ import {
   Lightbox, MediaPlayer, Progress, ScrollArea, SimpleTable, Stack, Stat, StatGroup, StatusCell, Table, Tag, Text,
   Timeline, TreeView, UserCell, VirtualList,
 } from '@mozabes/ygg-ui';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { art, type Demo } from './shared';
 
 const SHOTS = [art('#ff5d73', '#ffc53d'), art('#4cc9f0', '#b18cff'), art('#7be0a0', '#4cc9f0')];
@@ -19,23 +19,21 @@ function Gallery() {
 }
 
 /** One second of silence, so the player has something real to load. */
-function Player() {
-  const [src, setSrc] = useState('');
-  useEffect(() => {
-    const rate = 8000;
-    const bytes = new Uint8Array(44 + rate).fill(128);
-    const view = new DataView(bytes.buffer);
-    const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
-    text(0, 'RIFF'); view.setUint32(4, 36 + rate, true); text(8, 'WAVE'); text(12, 'fmt ');
-    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-    view.setUint32(24, rate, true); view.setUint32(28, rate, true); view.setUint16(32, 1, true); view.setUint16(34, 8, true);
-    text(36, 'data'); view.setUint32(40, rate, true);
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
-    setSrc(url);
-    return () => URL.revokeObjectURL(url);
-  }, []);
-  return src ? <MediaPlayer type="audio" src={src} title="Half-time whistle" /> : null;
+function makeSilence() {
+  const rate = 8000;
+  const bytes = new Uint8Array(44 + rate).fill(128);
+  const view = new DataView(bytes.buffer);
+  const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); view.setUint32(4, 36 + rate, true); text(8, 'WAVE'); text(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate, true); view.setUint16(32, 1, true); view.setUint16(34, 8, true);
+  text(36, 'data'); view.setUint32(40, rate, true);
+  return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
 }
+let silence: string | undefined;
+const silenceUrl = () => (silence ??= makeSilence());
+
+const Player = () => <MediaPlayer type="audio" src={silenceUrl()} title="Half-time whistle" />;
 
 function More() {
   const [count, setCount] = useState(8);

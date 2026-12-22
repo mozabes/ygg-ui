@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { SearchIcon } from '../../internal/icons';
+import { useChanged } from '../../internal/useChanged';
 import { ModalSurface } from '../../internal/ModalSurface';
 import { useControllableState } from '../../hooks/useControllableState';
 import { useHotkeys } from '../../hooks/useHotkeys';
@@ -64,11 +65,14 @@ export function CommandPalette({
 
   useHotkeys(hotkey ? { [hotkey]: () => setOpen(!isOpen) } : {}, { allowInInputs: true, enabled: Boolean(hotkey) });
 
-  useEffect(() => {
-    if (!isOpen) return;
+  // Every opening starts afresh.
+  const toggled = useChanged(isOpen);
+  if (toggled && isOpen) {
     setQuery('');
     setActive(0);
-    requestAnimationFrame(() => input.current?.focus());
+  }
+  useEffect(() => {
+    if (isOpen) requestAnimationFrame(() => input.current?.focus());
   }, [isOpen]);
 
   // Grouped in first-seen group order, filtered.

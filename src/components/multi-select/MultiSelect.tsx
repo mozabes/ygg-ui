@@ -91,8 +91,9 @@ export function MultiSelect({
   const [query, setQueryState] = useState('');
   const ids = useFieldIds({ id, name, helpText, error, missing: !!required && selected.length === 0, 'aria-describedby': describedBy, 'aria-invalid': invalid });
   // A chosen option may not be in the next set of results; its tag keeps the label.
-  const labels = useRef(new Map<string, string>());
-  for (const o of options) labels.current.set(o.value, o.label);
+  const [labels, setLabels] = useState(() => new Map(options.map((o) => [o.value, o.label])));
+  const known = new Map([...labels, ...options.map((o) => [o.value, o.label] as const)]);
+  if (options.some((o) => labels.get(o.value) !== known.get(o.value))) setLabels(known);
   const full = max !== undefined && selected.length >= max;
   const usable = full ? options.map((o) => (selected.includes(o.value) ? o : { ...o, disabled: true })) : options;
   const list = useOptionList({ component: 'MultiSelect', options: usable, query, filter, pickFirst: query !== '' });
@@ -140,7 +141,7 @@ export function MultiSelect({
       >
         <div className={styles.tags}>
           {selected.map((v) => {
-            const text = labels.current.get(v) ?? v;
+            const text = known.get(v) ?? v;
             return (
               <Tag key={v} variant="neutral" removable={!disabled} removeLabel={`Remove ${text}`} onRemove={() => toggle(v)}>
                 {text}
