@@ -253,7 +253,7 @@ Anything filled (checked boxes, current page, selected day, pressed toggle) pain
 Apps should point their CLAUDE.md at `../ygg-ui/COMPONENTS.md` (the index plus the app styling
 rules) and can lint module CSS with `@mozabes/ygg-ui/stylelint`.
 
-YggMe and portfolio (siblings in `~/Yggdrasil/Projects`) depend on the packed tarball
+YggMe and portfolio (sibling folders) depend on the packed tarball
 (`yarn build && npm pack` → `mozabes-ygg-ui-<version>.tgz`, gitignored) via a `file:`
 dependency. To ship a change to them: build, pack, bump the tarball name in their
 `package.json`, reinstall there. Both are on 0.3.0. YggBowl, ygg-drop and mandelbulb link this
