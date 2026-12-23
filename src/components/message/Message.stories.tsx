@@ -41,6 +41,13 @@ export const TestStaysAtTheBottom: Story = {
     await waitFor(() => expect(left()).toBeLessThan(2));
     await userEvent.click(canvas.getByRole('button', { name: 'Add' }));
     await waitFor(() => expect(left()).toBeLessThan(2));
+    // The list's own scroll is reported late: here, once the next message has already made it taller.
+    const before = log.scrollHeight;
+    canvas.getByRole('button', { name: 'Add' }).click();
+    await Promise.resolve();
+    expect(log.scrollHeight).toBeGreaterThan(before);
+    log.dispatchEvent(new Event('scroll'));
+    await waitFor(() => expect(left()).toBeLessThan(2));
     // Reading further up, a new one doesn't pull you down.
     log.scrollTop = 0;
     log.dispatchEvent(new Event('scroll'));

@@ -64,12 +64,15 @@ export function MessageList({ height, children, className, style, ref, onScroll,
   const own = useRef<HTMLDivElement>(null);
   const [box, scrolls] = useScrolls<HTMLDivElement>();
   const atEnd = useRef(true);
+  /** Where it was last scrolled to. */
+  const last = useRef(0);
   const inner = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = own.current;
     if (!el || !inner.current) return;
     const settle = () => {
       if (atEnd.current) el.scrollTop = el.scrollHeight;
+      last.current = el.scrollTop;
     };
     settle();
     // A picture that loads, or a reply that is still being written, makes it taller too.
@@ -89,7 +92,10 @@ export function MessageList({ height, children, className, style, ref, onScroll,
       style={{ height, ...style }}
       onScroll={(e) => {
         const el = e.currentTarget;
-        atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+        // Scroll events come late, so the end may have moved on since. Only going up means someone is reading.
+        if (el.scrollHeight - el.scrollTop - el.clientHeight < 24) atEnd.current = true;
+        else if (el.scrollTop < last.current) atEnd.current = false;
+        last.current = el.scrollTop;
         onScroll?.(e);
       }}
     >
