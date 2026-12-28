@@ -79,6 +79,28 @@
     cursor: not-allowed;
   }
 
+  .field {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--ygg-range-field-width, 4.25rem);
+    height: 1.75rem;
+    margin-inline-start: var(--ygg-spacing-small);
+    padding-inline: var(--ygg-spacing-x-small);
+    border: 1px solid transparent;
+    border-radius: var(--ygg-border-radius-medium);
+    background: var(--ygg-surface-raised-color);
+    color: inherit;
+    font: inherit;
+    font-size: var(--ygg-font-size-small);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .field:hover:not(:disabled) { background: var(--ygg-surface-raised-color-hover); }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--ygg-input-border-color-focus);
+  }
+
   .bubble {
     position: absolute;
     /* Track the thumb centre: offset by half a thumb at each end. */

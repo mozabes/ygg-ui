@@ -102,7 +102,7 @@ const ROLES = {
   checkbox: 'Checkbox',
   radio: 'RadioGroup',
   radiogroup: 'RadioGroup',
-  slider: 'Range or RangeSlider',
+  slider: 'Range, RangeSlider or XYPad',
   combobox: 'Combobox or MultiSelect',
   listbox: 'Select, Combobox or MultiSelect',
   tooltip: 'Tooltip',

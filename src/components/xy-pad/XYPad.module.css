@@ -1,0 +1,47 @@
+@layer ygg.base {
+  .pad {
+    position: relative;
+    height: var(--ygg-xy-pad-height, 10rem);
+    border-radius: var(--ygg-border-radius-large);
+    background:
+      linear-gradient(var(--ygg-panel-border-color), var(--ygg-panel-border-color)) center / 100% 1px no-repeat,
+      linear-gradient(var(--ygg-panel-border-color), var(--ygg-panel-border-color)) center / 1px 100% no-repeat,
+      var(--ygg-xy-pad-background, var(--ygg-surface-raised-color));
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  /* For the keyboard and screen readers. The pad takes the pointer. */
+  .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .handle {
+    position: absolute;
+    left: var(--ygg-x);
+    bottom: var(--ygg-y);
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: -50% 50%;
+    border: 2px solid var(--ygg-color-primary-500);
+    border-radius: 50%;
+    background-color: var(--ygg-color-neutral-50);
+    box-shadow: var(--ygg-shadow-small);
+    pointer-events: none;
+    transition: scale var(--ygg-transition-fast) var(--ygg-easing-standard);
+  }
+}
+
+@layer ygg.state {
+  .input:focus-visible ~ .handle {
+    scale: 1.3;
+  }
+  .pad[data-disabled] {
+    cursor: not-allowed;
+  }
+}

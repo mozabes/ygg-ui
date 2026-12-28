@@ -116,6 +116,12 @@
     padding: 1rem 1.25rem;
     border-block-start: var(--ygg-panel-border-width) solid var(--ygg-panel-border-color);
   }
+  /* The lines set the body apart. Without one, the title and the actions need none between them. */
+  .header:not(:has(+ .body)) { border-block-end: 0; }
+  .panel > .footer:not(.body + .footer) {
+    margin-block-start: auto;
+    border-block-start: 0;
+  }
   .srOnly {
     position: absolute;
     width: 1px;

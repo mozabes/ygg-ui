@@ -1,7 +1,7 @@
 import {
   Button, Calendar, Checkbox, CheckboxGroup, ColorPicker, Combobox, CopyButton, DatePicker, DateTimePicker, Fieldset, FileButton, FileUpload, FilterBar, Form,
   FormField, FormRow, Input, Label, MentionInput, MonthPicker, MultiSelect, NumberInput, PasswordInput, PinInput, Radio, RadioGroup, Range, RangeSlider, Rating,
-  SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList,
+  SearchInput, Select, Stack, Switch, TagsInput, Textarea, TimePicker, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList, XYPad,
 } from '@mozabes/ygg-ui';
 import { options, type Demo } from './shared';
 
@@ -41,6 +41,7 @@ export const FORMS: Demo[] = [
   { id: 'radio-group', name: 'RadioGroup', render: () => <RadioGroup label="Format" defaultValue="5v5" options={options('5v5', '7v7', '9v9')} orientation="horizontal" /> },
   { id: 'switch', name: 'Switch', render: () => <Switch label="Public page" defaultChecked /> },
   { id: 'range', name: 'Range', render: () => <Range label="Volume" defaultValue={60} /> },
+  { id: 'xy-pad', name: 'XYPad', render: () => <XYPad label="Place" defaultValue={[0.4, 0.3]} /> },
   { id: 'range-slider', name: 'RangeSlider', render: () => <RangeSlider label="Age" defaultValue={[20, 70]} /> },
   { id: 'rating', name: 'Rating', render: () => <Rating defaultValue={4} /> },
   { id: 'color-picker', name: 'ColorPicker', render: () => <ColorPicker label="Kit color" defaultValue="#ff5d73" swatches={['#ff5d73', '#ffc53d', '#7be0a0', '#4cc9f0', '#b18cff']} /> },

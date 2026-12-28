@@ -9,7 +9,7 @@ export type DialogProps = Omit<ModalSurfaceProps, 'placement'>;
  * submit button there needs `form={formId}`. Selecting text and releasing outside the panel does not close it.
  *
  * Parts (`data-slot`): `dialog-overlay` (the `<dialog>`), `dialog` (the panel), `dialog-header`,
- * `dialog-title`, `dialog-description`, `dialog-close`, `dialog-body`, `dialog-footer`.
+ * `dialog-title`, `dialog-description`, `dialog-close`, `dialog-body` (only with children), `dialog-footer`.
  */
 export function Dialog(props: DialogProps) {
   return <ModalSurface {...props} placement="center" slotName="dialog" />;

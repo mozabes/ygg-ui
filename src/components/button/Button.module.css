@@ -240,6 +240,10 @@
     border-radius: var(--ygg-border-radius-circle);
     padding: 0;
   }
+  /* As text, an icon would sit on the baseline, a little above the middle. */
+  .circle > .label {
+    display: flex;
+  }
 }
 
 @layer ygg.state {

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within, fn } from 'storybook/test';
 import { Button } from './Button';
+import { PlayIcon } from '../icon/Icon';
 import { CurrentPath, FakeRouter } from '../../stories/fakeRouter';
 
 const meta: Meta<typeof Button> = {
@@ -113,6 +114,15 @@ export const Circle: Story = {
     variant: 'primary',
     circle: true,
     children: '+',
+  },
+};
+
+/** An icon is in the very middle. */
+export const CircleIcon: Story = {
+  args: { variant: 'primary', circle: true, size: 'small', 'aria-label': 'Play', children: <PlayIcon /> },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button'), middle = (it: Element) => { const { top, height } = it.getBoundingClientRect(); return top + height / 2; };
+    await expect(Math.abs(middle(button) - middle(button.querySelector('svg')!))).toBeLessThan(0.1);
   },
 };
 

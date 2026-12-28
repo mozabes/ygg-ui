@@ -161,6 +161,7 @@ export * from './components/back-to-top/BackToTop';
 export * from './components/visually-hidden/VisuallyHidden';
 export * from './components/focus-trap/FocusTrap';
 export * from './components/theme-toggle/ThemeToggle';
+export * from './components/xy-pad/XYPad';
 
 // Hooks
 export * from './hooks';

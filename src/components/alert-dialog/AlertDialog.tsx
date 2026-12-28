@@ -29,7 +29,7 @@ export interface AlertDialogProps {
  *
  * Parts (`data-slot`): `alert-dialog-overlay` (the `<dialog>`), `alert-dialog` (the panel),
  * `alert-dialog-header`, `alert-dialog-title`, `alert-dialog-description`, `alert-dialog-close`,
- * `alert-dialog-body`, `alert-dialog-footer`.
+ * `alert-dialog-footer`.
  */
 export function AlertDialog({
   open,

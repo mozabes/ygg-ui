@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { Children, useId, type ReactNode } from 'react';
 import { cx } from './cx';
 import type { PropsOf } from './props';
 import { CloseIcon } from './icons';
@@ -104,7 +104,9 @@ export function ModalSurface({
             {description}
           </p>
         )}
-        <div data-slot={slot(slotName, 'body')} className={cx(styles.body, flush && styles.flush)}>{children}</div>
+        {Children.toArray(children).length > 0 && (
+          <div data-slot={slot(slotName, 'body')} className={cx(styles.body, flush && styles.flush)}>{children}</div>
+        )}
         {footer && <footer data-slot={slot(slotName, 'footer')} className={styles.footer}>{footer}</footer>}
       </div>
       {toasts}

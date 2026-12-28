@@ -496,6 +496,7 @@ export const componentTokenNames = [
   'navbar-link-hover-color',
   'navbar-padding',
   'navbar-stack-space',
+  'range-field-width',
   'row-padding',
   'section-divider',
   'section-divider-heavy',
@@ -542,6 +543,8 @@ export const componentTokenNames = [
   'toggle-pressed-shadow',
   'toggle-success-label',
   'toggle-warning-label',
+  'xy-pad-background',
+  'xy-pad-height',
 ] as const;
 
 export type ComponentTokenName = (typeof componentTokenNames)[number];

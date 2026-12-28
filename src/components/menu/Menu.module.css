@@ -9,6 +9,8 @@
     color: var(--ygg-body-color);
   }
   .item {
+    /* A link is content-box, so its padding made it wider than the menu. */
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 0.5rem;

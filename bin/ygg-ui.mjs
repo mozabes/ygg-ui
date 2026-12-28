@@ -55,7 +55,7 @@ const ALSO = [
   [/\b(month (picker|input|select)|expiry( date)?)\b/, ['MonthPicker']],
   [/\b(date (picker|input|select)|datepicker)\b/, ['DatePicker']],
   [/\b(otp|one time code|verification code)\b/, ['PinInput']],
-  [/\b(slider)\b/, ['Range', 'RangeSlider']],
+  [/\b(slider)\b/, ['Range', 'RangeSlider', 'XYPad']],
   [/\b(drop ?zone|upload|file picker|drag and drop files?)\b/, ['FileUpload']],
   [/\b(loader|loading|busy)\b/, ['Spinner', 'Skeleton']],
   [/\b(side ?panel|off ?canvas)\b/, ['Drawer', 'Sheet']],

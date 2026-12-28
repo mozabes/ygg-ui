@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { expect, fireEvent, fn, within } from 'storybook/test';
+import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Range } from './Range';
 import { useHotkeys } from '../../hooks/useHotkeys';
@@ -130,6 +130,22 @@ export const TestShortcuts: Story = {
   },
 };
 
+const undo = fn();
+const redo = fn();
+function UndoKeys() {
+  useHotkeys({ 'mod+z': undo, 'mod+shift+z': redo });
+  return <Range label="Volume" />;
+}
+export const TestShiftedShortcuts: Story = {
+  name: 'Test: A letter shortcut without shift ignores the same letter with it',
+  render: () => <UndoKeys />,
+  play: async ({ userEvent }) => {
+    await userEvent.keyboard('{Control>}{Shift>}Z{/Shift}{/Control}');
+    await expect(undo).not.toHaveBeenCalled();
+    await expect(redo).toHaveBeenCalledTimes(1);
+  },
+};
+
 export const TestTouch: Story = {
   name: 'Test: A tap or drag anywhere on the track moves it, a scroll does not',
   args: { label: 'Fog', value: undefined, defaultValue: 0, onChange: fn() },
@@ -153,5 +169,26 @@ export const TestTouch: Story = {
     await expect(slider).toHaveValue('100');
     fireEvent.pointerUp(slider, at(1));
     await expect(args.onChange).toHaveBeenCalledTimes(2);
+  },
+};
+
+/** Drag the track, or type the number. */
+export const Editable: Story = {
+  args: { label: 'Speed', defaultValue: 0.5, min: 0, max: 2, step: 0.01, editable: true, onValueChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByRole('textbox', { name: 'Speed, typed' });
+    await userEvent.click(field);
+    await userEvent.keyboard('1.234{Enter}');
+    expect(args.onValueChange).toHaveBeenLastCalledWith(1.234);
+    expect(field).toHaveValue('1.234');
+    await userEvent.click(field);
+    await userEvent.keyboard('50{Enter}');
+    expect(args.onValueChange).toHaveBeenLastCalledWith(2);
+    fireEvent.change(canvas.getByRole('slider', { name: 'Speed' }), { target: { value: '0.25' } });
+    expect(args.onValueChange).toHaveBeenLastCalledWith(0.25);
+    await userEvent.click(field);
+    await userEvent.keyboard('nonsense{Enter}');
+    expect(field).toHaveValue('0.25');
   },
 };

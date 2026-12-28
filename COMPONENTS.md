@@ -34,6 +34,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Row you drag to reorder | `Row movable dragging`, or `DragHandle` in its `end`; the dragging itself is your library's |
 | Button that opens the file picker | `FileButton`; `FileUpload` for a drop area |
 | Slider with its number showing | `Range showValue format` |
+| Slider whose number can be typed (settings panels) | `Range editable onValueChange` |
 | Figures that line up, a running clock | `Text numeric` |
 | Count / status pill | `Badge` (counts), `Tag` (status) |
 | Key/value facts | `DescriptionList` |
@@ -126,7 +127,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 - **Input**, Textarea, PasswordInput, SearchInput, NumberInput, PinInput, TagsInput — text entry; `label`, `helpText`, `error` built in (PinInput takes only a boolean `error`).
 - **Select** — a native `<select>`. In Chrome 135+/Safari 27+ with a mouse the open list is themed from tokens (`appearance: base-select`); on touch and in Firefox it is the OS picker. `variant="button"` + `inline` for a compact header control. Options must be plain text. **Combobox** — type to filter (use it past ~12 options); `onQueryChange`, `filter={false}` and `loading` for results from a server. **MultiSelect** — the same, for several.
 - Checkbox, CheckboxGroup, Radio, RadioGroup, **Switch** — native inputs, restyled.
-- Range (`showValue` puts the number beside the label), RangeSlider, Rating, ColorPicker.
+- Range (`showValue` puts the number beside the label, `editable` a field after the track to type it in), RangeSlider, XYPad (one handle for two numbers), Rating, ColorPicker.
 - **Calendar**, **DatePicker**, DateRangePicker — `YYYY-MM-DD` strings. `DatePicker` has month and year menus, `editable` (type the date) and `clearable`. **TimePicker** — `HH:MM`, typed or picked from a list. `Calendar` also does month views (`fill`, `renderDay`, `dayLabel`).
 - **DateTimePicker** — both in one field, `YYYY-MM-DDTHH:MM`; `defaultTime`, `min`, `max`. **MonthPicker** — `YYYY-MM`.
 - **MentionInput** — a text area that offers `options` once you type `@`. **TransferList** — tick and move between two lists; `searchable`.

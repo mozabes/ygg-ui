@@ -22,13 +22,13 @@ function matches(combo: string, e: KeyboardEvent): boolean {
   }
   const pressed = e.key.toLowerCase();
   const keyMatches = pressed === key || (key === 'esc' && pressed === 'escape') || (key === 'space' && pressed === ' ');
-  // Shifted symbols ("?") already carry shift in e.key, so only enforce shift when asked for.
+  // Shifted symbols ("?") already carry shift in e.key, so only letters must match without it: "mod+z" isn't Ctrl+Shift+Z.
   return (
     keyMatches &&
     e.ctrlKey === want.ctrl &&
     e.metaKey === want.meta &&
     e.altKey === want.alt &&
-    (!want.shift || e.shiftKey)
+    (want.shift ? e.shiftKey : !(e.shiftKey && /^[a-z]$/.test(key)))
   );
 }
 
