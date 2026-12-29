@@ -122,6 +122,9 @@ site/                    the public showcase site (see "Showcase site")
   Escape for popover light-dismiss and `<dialog>` cancel, so `usePopover` / `useModal` also
   listen for Escape themselves. Keep that when touching them.
 
+- `types-test/api.tsx` uses the main components the way apps do and is checked against `dist` (`yarn test:types`, after
+  `yarn build`). If it stops compiling, the change breaks apps. Add a line, or a `@ts-expect-error`, with a prop apps rely on.
+
 ## Showcase site
 
 `site/` is the GitHub Pages root; Storybook is built into `site/dist/storybook`. Rules:

@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationDir": null,
+    "rootDir": "..",
+    "types": [],
+    "paths": { "@mozabes/ygg-ui": ["../dist/ygg.d.ts"] }
+  },
+  "include": ["*.tsx"],
+  "exclude": []
+}

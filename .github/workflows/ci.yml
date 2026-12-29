@@ -48,6 +48,9 @@ jobs:
       - name: Check every component has a part name
         run: yarn test:parts
 
+      - name: Check the public types
+        run: yarn test:types
+
       - name: Check bundle sizes
         run: yarn test:size
 
