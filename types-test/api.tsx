@@ -1,6 +1,7 @@
 // The public types, used the way apps use them. Nothing here runs: `yarn test:types` checks it against
 // `dist/ygg.d.ts`, which is what an app sees (needs `yarn build` first). If a line here stops compiling, so
 // will an app. If a line marked `@ts-expect-error` starts compiling, a mistake is no longer caught.
+/* oxlint-disable react/jsx-key -- these lists are never rendered */
 import { createRef } from 'react';
 import {
   Button, DatePicker, DateRangePicker, DateTimePicker, Dialog, Form, Input, MonthPicker, Select, Table, Tabs, TimePicker,
@@ -53,7 +54,7 @@ export const tables = [
   <Table rows={rows} columns={columns} rowKey="id" selectable onSelectionChange={(keys: Set<string | number>) => keys.size} />,
   // The row type reaches every callback without being written out.
   <Table rows={rows} rowKey="id" columns={[{ key: 'x', label: 'X', render: (r) => r.goals.toFixed(1) }]} onRowClick={(r) => r.name.trim()} renderExpanded={(r) => r.name} />,
-  <Table rows={rows} columns={columns} sortKey="name" sortDir="desc" onSort={(key: string, dir: SortDir) => [key, dir]} pageSize={10} stickyHeader />,
+  <Table rows={rows} columns={columns} sortKey="name" sortDir="desc" onSort={(key: string, dir: SortDir) => [key, dir]} pageSize={10} stickyHeader stickyColumn />,
   // @ts-expect-error not a field of the row
   <Table rows={rows} columns={columns} rowKey="nope" />,
   // @ts-expect-error not a field of the row
