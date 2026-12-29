@@ -18,7 +18,7 @@ export type EmptyStateProps = PropsOf<
 /** `children` are the actions, rendered in a row under the text. */
 export function EmptyState({ icon, title, description, children, className, ...rest }: EmptyStateProps) {
   return (
-    <div {...rest} className={cx(styles.emptyState, className)}>
+    <div data-slot="empty-state" {...rest} className={cx(styles.emptyState, className)}>
       {icon && (
         <div className={styles.icon} aria-hidden="true">
           {icon}

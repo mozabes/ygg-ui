@@ -27,7 +27,7 @@ export type TabBarProps = PropsOf<
  */
 export function TabBar({ items, position = 'sticky', hideLabels = false, className, 'aria-label': ariaLabel = 'Main', ...rest }: TabBarProps) {
   return (
-    <nav {...rest} aria-label={ariaLabel} className={cx(styles.bar, styles[position], hideLabels && styles.iconsOnly, className)}>
+    <nav data-slot="tab-bar" {...rest} aria-label={ariaLabel} className={cx(styles.bar, styles[position], hideLabels && styles.iconsOnly, className)}>
       {items.map((item) => (
         <NavEntry key={navKey(item)} item={item} classes={styles} />
       ))}

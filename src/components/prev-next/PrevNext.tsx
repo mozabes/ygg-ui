@@ -22,7 +22,7 @@ export type PrevNextProps = PropsOf<'nav', {
 /** Previous / next page links at the foot of a docs page. Routes through the LinkProvider. */
 export function PrevNext({ previous, next, className, ...rest }: PrevNextProps) {
   return (
-    <nav aria-label="Previous and next pages" {...rest} className={cx(styles.nav, className)}>
+    <nav aria-label="Previous and next pages" data-slot="prev-next" {...rest} className={cx(styles.nav, className)}>
       {previous ? (
         <RoutedLink href={previous.href} rel="prev" className={styles.link}>
           <small className={styles.label}>{previous.label ?? 'Previous'}</small>

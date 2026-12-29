@@ -30,6 +30,7 @@ export function Sheet({ open, side = 'end', label, className, ref, ...rest }: Sh
     <div
       role="region"
       aria-label={label}
+      data-slot="sheet"
       {...rest}
       ref={mergeRefs(ref, el)}
       popover="manual"

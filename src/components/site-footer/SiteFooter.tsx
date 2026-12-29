@@ -73,7 +73,7 @@ export function SiteFooter({ brand, columns = [], contained = false, children, e
     </>
   );
   return (
-    <footer {...rest} className={cx(styles.footer, simple && styles.simple, className)}>
+    <footer data-slot="site-footer" {...rest} className={cx(styles.footer, simple && styles.simple, className)}>
       {contained ? (
         <Container size={contained === true ? 'large' : contained} className={styles.inner}>
           {content}

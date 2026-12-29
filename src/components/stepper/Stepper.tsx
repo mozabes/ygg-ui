@@ -42,7 +42,7 @@ export function Stepper({
 }: StepperProps) {
   const [active, setActive] = useControllableState({ value: current, defaultValue: defaultCurrent, onChange });
   return (
-    <ol {...rest} className={cx(styles.stepper, styles[orientation], className)}>
+    <ol data-slot="stepper" {...rest} className={cx(styles.stepper, styles[orientation], className)}>
       {steps.map((step, i) => {
         const state = i < active ? 'complete' : i === active ? 'current' : 'upcoming';
         const canClick = clickable === 'all' || (clickable === 'completed' && i < active);

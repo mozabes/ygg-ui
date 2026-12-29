@@ -54,6 +54,8 @@ export const TestParts: Story = {
       'alert-dialog-description',
       'alert-dialog-close',
       'alert-dialog-footer',
+      'button',
+      'button',
     ]);
     // No body, so no lines around one.
     const edge = (name: string) => getComputedStyle(overlay.querySelector(`[data-slot="alert-dialog-${name}"]`)!);

@@ -15,5 +15,5 @@ export type BadgeProps = PropsOf<
 >;
 
 export function Badge({ variant = 'primary', pill = false, className, ...rest }: BadgeProps) {
-  return <span {...rest} className={cx(styles.badge, styles[variant], pill && styles.pill, className)} />;
+  return <span data-slot="badge" {...rest} className={cx(styles.badge, styles[variant], pill && styles.pill, className)} />;
 }

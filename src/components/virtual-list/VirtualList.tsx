@@ -37,6 +37,7 @@ export function VirtualList<T>({ items, itemHeight, height, overscan = 3, render
     <div
       tabIndex={0}
       role="group"
+      data-slot="virtual-list"
       {...rest}
       ref={mergeRefs(ref, (el: HTMLDivElement | null) => {
         if (el && el.clientHeight && el.clientHeight !== viewport) setViewport(el.clientHeight);

@@ -46,7 +46,7 @@ export function Avatar({
   const [failed, setFailed] = useState<string | null>(null);
   const showImage = image && failed !== image;
   return (
-    <span {...rest} className={cx(styles.avatar, styles[size === '2xLarge' ? 'xxLarge' : size], styles[shape], className)} role="img" aria-label={label}>
+    <span data-slot="avatar" {...rest} className={cx(styles.avatar, styles[size === '2xLarge' ? 'xxLarge' : size], styles[shape], className)} role="img" aria-label={label}>
       {showImage ? (
         <img className={styles.image} src={image} alt="" onError={() => setFailed(image)} />
       ) : (
@@ -72,7 +72,7 @@ export function AvatarGroup({ max, size = 'medium', children, className, ...rest
   const shown = max !== undefined && items.length > max ? items.slice(0, max) : items;
   const extra = items.length - shown.length;
   return (
-    <div role="group" {...rest} className={cx(styles.group, className)}>
+    <div role="group" data-slot="avatar-group" {...rest} className={cx(styles.group, className)}>
       {shown}
       {extra > 0 && <Avatar size={size} initials={`+${extra}`} label={`${extra} more`} />}
     </div>

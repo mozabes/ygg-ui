@@ -10,5 +10,5 @@ export type VisuallyHiddenProps = PropsOf<'span', {
 
 /** Hides content visually while keeping it in the accessibility tree. */
 export function VisuallyHidden({ as: Component = 'span', className, ...rest }: VisuallyHiddenProps) {
-  return <Component {...rest} className={cx(styles.hidden, className)} />;
+  return <Component data-slot="visually-hidden" {...rest} className={cx(styles.hidden, className)} />;
 }

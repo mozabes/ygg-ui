@@ -16,7 +16,7 @@ export type CalloutProps = PropsOf<'div', {
 /** Inline highlighted block for long-form content (a docs-style admonition). */
 export function Callout({ variant = 'neutral', title, icon, children, className, ...rest }: CalloutProps) {
   return (
-    <div {...rest} className={cx(styles.callout, styles[variant], className)}>
+    <div data-slot="callout" {...rest} className={cx(styles.callout, styles[variant], className)}>
       {icon && (
         <span className={styles.icon} aria-hidden="true">
           {icon}

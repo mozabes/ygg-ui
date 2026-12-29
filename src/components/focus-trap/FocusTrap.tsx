@@ -60,7 +60,7 @@ export function FocusTrap({ active = true, autoFocus = true, restoreFocus = true
   }, [active]);
 
   return (
-    <div {...rest} ref={mergeRefs(ref, containerRef)}>
+    <div data-slot="focus-trap" {...rest} ref={mergeRefs(ref, containerRef)}>
       {children}
     </div>
   );

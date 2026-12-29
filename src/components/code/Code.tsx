@@ -44,7 +44,7 @@ export function Code({ children, block = false, language, plain = false, copyabl
   const [preRef, scrolls] = useScrolls<HTMLPreElement>();
   const [copied, setCopied] = useState(false);
 
-  if (!block) return <code className={cx(styles.inline, className)}>{children}</code>;
+  if (!block) return <code data-slot="code" className={cx(styles.inline, className)}>{children}</code>;
 
   const copy = async () => {
     try {
@@ -63,7 +63,7 @@ export function Code({ children, block = false, language, plain = false, copyabl
     line.map((t, k) => (t.type === 'plain' ? t.text : <span key={k} className={styles[t.type]}>{t.text}</span>));
 
   return (
-    <div {...rest} className={cx(styles.block, className)}>
+    <div data-slot="code" {...rest} className={cx(styles.block, className)}>
       {(language || copyable) && (
         <div className={styles.header}>
           <span className={styles.language}>{language}</span>

@@ -120,7 +120,7 @@ export function Navbar({ brand, actions, sticky = false, contained = false, plai
     </>
   );
   return (
-    <header {...rest} ref={setHeaderRef} className={cx(styles.navbar, contained && styles.contained, sticky && styles.sticky, plainLinks && styles.plain, wrapLinks && !collapse && styles.wrap, collapse && styles.collapse, collapse && open && styles.open, stacked && styles.stacked, className)}>
+    <header data-slot="navbar" {...rest} ref={setHeaderRef} className={cx(styles.navbar, contained && styles.contained, sticky && styles.sticky, plainLinks && styles.plain, wrapLinks && !collapse && styles.wrap, collapse && styles.collapse, collapse && open && styles.open, stacked && styles.stacked, className)}>
       {contained ? (
         <Container size={contained === true ? 'large' : contained} className={styles.inner}>
           {content}

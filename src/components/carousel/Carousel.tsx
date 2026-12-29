@@ -58,6 +58,7 @@ export function Carousel({ perView = 1, gap = '1rem', autoplay = 0, showArrows =
     <section
       aria-roledescription="carousel"
       aria-label={label}
+      data-slot="carousel"
       {...rest}
       className={cx(styles.carousel, className)}
       style={{ '--ygg-carousel-per-view': perView, '--ygg-carousel-gap': gap, ...style } as typeof style}

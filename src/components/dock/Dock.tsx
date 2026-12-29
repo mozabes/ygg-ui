@@ -28,7 +28,7 @@ export function Dock({ items, className, ...rest }: DockProps) {
   const roving = useRovingFocus({ itemSelector: 'button, a', orientation: 'horizontal', rovingTabIndex: true });
   const isActive = useIsLinkActive();
   return (
-    <div role="toolbar" {...rest} className={cx(styles.dock, className)} onKeyDown={roving}>
+    <div role="toolbar" data-slot="dock" {...rest} className={cx(styles.dock, className)} onKeyDown={roving}>
       {items.map((item, i) => {
         const active = isActive(item.href, item.end, item.active);
         const shared = {

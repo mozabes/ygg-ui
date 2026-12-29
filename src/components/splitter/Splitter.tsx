@@ -74,6 +74,7 @@ export function Splitter({
 
   return (
     <div
+      data-slot="splitter"
       {...rest}
       ref={mergeRefs(ref, box)}
       className={cx(styles.splitter, styles[orientation], collapsed && styles[`collapsed-${collapsed}`], className)}

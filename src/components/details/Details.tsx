@@ -34,6 +34,7 @@ export function Details({
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
   return (
     <details
+      data-slot="details"
       {...rest}
       className={cx(styles.details, disabled && styles.disabled, className)}
       open={open}

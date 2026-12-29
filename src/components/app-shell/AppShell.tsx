@@ -72,7 +72,7 @@ export function AppShell({
   const side = wide ? (sidebar ?? (nav && <NavRail items={nav} header={navHeader} footer={navFooter} aria-label={navLabel} />)) : undefined;
 
   return (
-    <div {...rest} className={cx(styles.shell, wide ? styles.wide : styles.narrow, className)}>
+    <div data-slot="app-shell" {...rest} className={cx(styles.shell, wide ? styles.wide : styles.narrow, className)}>
       {(header || drawerNav) && (
         <header className={styles.header}>
           {drawerNav && (

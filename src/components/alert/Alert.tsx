@@ -41,7 +41,7 @@ export function Alert({
 }: AlertProps) {
   if (!open) return null;
   return (
-    <div role="alert" {...rest} className={cx(styles.alert, styles[variant], className)}>
+    <div role="alert" data-slot="alert" {...rest} className={cx(styles.alert, styles[variant], className)}>
       {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
       <div className={styles.content}>
         {title && <div className={styles.title}>{title}</div>}

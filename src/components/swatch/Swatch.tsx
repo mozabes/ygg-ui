@@ -12,5 +12,5 @@ export type SwatchProps = PropsOf<'span', {
 
 /** A small square of one spectrum hue: a legend key, or a marker beside a name. Decorative. */
 export function Swatch({ hue, className, ...rest }: SwatchProps) {
-  return <span aria-hidden="true" {...rest} className={cx(styles.swatch, hueClass(hue), className)} />;
+  return <span aria-hidden="true" data-slot="swatch" {...rest} className={cx(styles.swatch, hueClass(hue), className)} />;
 }

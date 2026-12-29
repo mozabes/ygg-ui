@@ -13,5 +13,5 @@ export type FormRowProps = PropsOf<
 
 /** Fields side by side in equal widths (first and last name), one above the other when there isn't room. */
 export function FormRow({ minFieldWidth = '8rem', className, style, ...rest }: FormRowProps) {
-  return <div {...rest} className={cx(styles.row, className)} style={{ '--ygg-form-row-min': minFieldWidth, ...style } as CSSProperties} />;
+  return <div data-slot="form-row" {...rest} className={cx(styles.row, className)} style={{ '--ygg-form-row-min': minFieldWidth, ...style } as CSSProperties} />;
 }

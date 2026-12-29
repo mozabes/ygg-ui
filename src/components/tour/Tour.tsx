@@ -98,6 +98,7 @@ export function Tour({ steps, open, onClose, step: stepProp, onStepChange, label
       {rect && <div className={styles.ring} style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />}
       <div
         ref={card}
+        data-slot="tour"
         popover="manual"
         role="dialog"
         aria-label={typeof current.title === 'string' ? current.title : 'Tour'}

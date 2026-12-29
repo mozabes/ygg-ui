@@ -49,7 +49,7 @@ export function Accordion({
   };
 
   return (
-    <div {...rest} className={cx(styles.accordion, className)} onKeyDown={onKeyDown}>
+    <div data-slot="accordion" {...rest} className={cx(styles.accordion, className)} onKeyDown={onKeyDown}>
       {items.map((item) => {
         const isOpen = open.includes(item.value);
         const headerId = `${baseId}-h-${item.value}`;

@@ -69,6 +69,7 @@ export function ContextMenu({ menu, disabled = false, children, className, onCon
 
   return (
     <div
+      data-slot="context-menu"
       {...rest}
       className={cx(styles.area, !disabled && styles.pressable, className)}
       onContextMenu={(e) => {

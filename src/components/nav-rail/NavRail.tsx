@@ -22,7 +22,7 @@ export type NavRailProps = PropsOf<
  */
 export function NavRail({ items, header, footer, className, style, 'aria-label': ariaLabel = 'Main', ...rest }: NavRailProps) {
   return (
-    <div className={cx(styles.rail, className)} style={style}>
+    <div data-slot="nav-rail" className={cx(styles.rail, className)} style={style}>
       {header !== undefined && <div className={styles.header}>{header}</div>}
       <nav {...rest} aria-label={ariaLabel} className={styles.items}>
         {items.map((item) => (

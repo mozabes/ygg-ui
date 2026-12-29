@@ -17,7 +17,7 @@ export function FileButton({ onFiles, accept, multiple = false, capture, childre
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
-      <Button {...rest} onClick={() => input.current?.click()}>
+      <Button data-slot="file-button" {...rest} onClick={() => input.current?.click()}>
         {children}
       </Button>
       <input

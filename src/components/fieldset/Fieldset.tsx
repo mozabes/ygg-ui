@@ -11,7 +11,7 @@ export type FieldsetProps = PropsOf<'fieldset', {
 /** Groups related controls; `disabled` cascades to every descendant control natively. */
 export function Fieldset({ legend, children, className, ...rest }: FieldsetProps) {
   return (
-    <fieldset {...rest} className={cx(styles.fieldset, className)}>
+    <fieldset data-slot="fieldset" {...rest} className={cx(styles.fieldset, className)}>
       {legend && <legend className={styles.legend}>{legend}</legend>}
       <div className={styles.body}>{children}</div>
     </fieldset>

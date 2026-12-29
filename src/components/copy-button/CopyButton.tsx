@@ -33,6 +33,7 @@ export function CopyButton({
   const text = copied ? copiedLabel : result === 'failed' ? failedLabel : label;
   return (
     <Button
+      data-slot="copy-button"
       {...rest}
       size={size}
       variant={variant}

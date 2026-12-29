@@ -18,7 +18,7 @@ export type BannerProps = PropsOf<'div', {
 /** Full-width message bar, typically pinned to the top of a page or section. */
 export function Banner({ variant = 'primary', actions, onDismiss, children, className, ...rest }: BannerProps) {
   return (
-    <div role="status" {...rest} className={cx(styles.banner, styles[variant], className)}>
+    <div role="status" data-slot="banner" {...rest} className={cx(styles.banner, styles[variant], className)}>
       <span className={styles.content}>{children}</span>
       {actions && <span className={styles.actions}>{actions}</span>}
       {onDismiss && (

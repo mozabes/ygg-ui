@@ -10,7 +10,7 @@ export type CollapsibleProps = PropsOf<'div', {
 /** Expand/collapse container, animated via CSS grid rows (no height measurement). */
 export function Collapsible({ open, children, className, ...rest }: CollapsibleProps) {
   return (
-    <div {...rest} className={cx(styles.collapsible, open && styles.open, className)} inert={!open} aria-hidden={!open}>
+    <div data-slot="collapsible" {...rest} className={cx(styles.collapsible, open && styles.open, className)} inert={!open} aria-hidden={!open}>
       <div className={styles.inner}>{children}</div>
     </div>
   );

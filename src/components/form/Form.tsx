@@ -46,6 +46,7 @@ export function Form({ className, noValidate = false, errors, onSubmit, onInput,
 
   return (
     <form
+      data-slot="form"
       {...rest}
       // The browser's own bubbles stay off; the messages go in the fields.
       noValidate

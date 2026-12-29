@@ -32,7 +32,7 @@ export type SectionProps = Omit<PropsOf<'section'>, 'title'> & {
  */
 export function Section({ title, lede, size = 'large', hue, rule = false, divider = false, children, className, ...rest }: SectionProps) {
   return (
-    <section {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, divider === 'heavy' && styles.dividerHeavy, className)}>
+    <section data-slot="section" {...rest} className={cx(styles.section, styles[size], hueClass(hue), divider && styles.divider, divider === 'heavy' && styles.dividerHeavy, className)}>
       {(title || lede) && (
         <div className={cx(styles.head, (rule || hue) && styles.rule)}>
           {title && <Heading level={2} className={styles.title}>{title}</Heading>}

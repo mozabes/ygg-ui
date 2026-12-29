@@ -45,6 +45,9 @@ jobs:
       - name: Run command line tests
         run: yarn test:cli
 
+      - name: Check every component has a part name
+        run: yarn test:parts
+
       - name: Check bundle sizes
         run: yarn test:size
 

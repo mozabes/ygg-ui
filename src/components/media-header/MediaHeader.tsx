@@ -24,7 +24,7 @@ export type MediaHeaderProps = PropsOf<
  */
 export function MediaHeader({ image, imageWidth, align = 'end', gap = 'small', className, style, children, ...rest }: MediaHeaderProps) {
   return (
-    <div {...rest} className={cx(styles.header, styles[align], className)} style={{ '--ygg-media-header-gap': spacing(gap), ...style } as CSSProperties}>
+    <div data-slot="media-header" {...rest} className={cx(styles.header, styles[align], className)} style={{ '--ygg-media-header-gap': spacing(gap), ...style } as CSSProperties}>
       <div className={styles.image} style={{ width: imageWidth }}>{image}</div>
       <div className={styles.body}>{children}</div>
     </div>

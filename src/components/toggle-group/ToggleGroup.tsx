@@ -67,7 +67,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   };
 
   return (
-    <div role="group" {...rest} className={cx(styles.group, fill && styles.fill, className)} onKeyDown={roving}>
+    <div role="group" data-slot="toggle-group" {...rest} className={cx(styles.group, fill && styles.fill, className)} onKeyDown={roving}>
       {options.map((o, i) => (
         <Toggle
           key={o.value}

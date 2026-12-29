@@ -34,7 +34,7 @@ export function Image({ ratio, fit = 'cover', fallback, rounded = false, width, 
   const missing = !src || failed === src;
   const dark = useDarkScheme(frame, darkSrc !== undefined);
   return (
-    <span ref={frame} className={cx(styles.frame, rounded && styles[rounded === true ? 'large' : rounded], className)} style={{ aspectRatio: ratio, width, ...style }} data-state={missing ? 'error' : state}>
+    <span ref={frame} data-slot="image" className={cx(styles.frame, rounded && styles[rounded === true ? 'large' : rounded], className)} style={{ aspectRatio: ratio, width, ...style }} data-state={missing ? 'error' : state}>
       {missing ? (
         <span className={styles.fallback}>{fallback === undefined ? <span aria-hidden="true">🖼</span> : fallback}</span>
       ) : (

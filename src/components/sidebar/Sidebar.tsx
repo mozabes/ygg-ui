@@ -47,6 +47,7 @@ export function Sidebar({
   return (
     <SidebarContext.Provider value={isOpen}>
       <aside
+        data-slot="sidebar"
         {...rest}
         aria-label={ariaLabel}
         className={cx(styles.sidebar, !isOpen && styles.collapsed, className)}
@@ -107,13 +108,13 @@ export function SidebarItem({ label, href, active: activeProp, end = false, disa
   );
   if (href && !disabled) {
     return (
-      <RoutedLink {...rest} href={href} className={cls} title={title} aria-current={active ? 'page' : undefined} onClick={onClick}>
+      <RoutedLink data-slot="sidebar-item" {...rest} href={href} className={cls} title={title} aria-current={active ? 'page' : undefined} onClick={onClick}>
         {body}
       </RoutedLink>
     );
   }
   return (
-    <button type="button" className={cls} title={title} aria-current={active ? 'page' : undefined} disabled={disabled} onClick={onClick}>
+    <button data-slot="sidebar-item" type="button" className={cls} title={title} aria-current={active ? 'page' : undefined} disabled={disabled} onClick={onClick}>
       {body}
     </button>
   );
@@ -122,7 +123,7 @@ export function SidebarItem({ label, href, active: activeProp, end = false, disa
 /** Heading for a group of items in a Sidebar. */
 export function SidebarLabel({ children, className, ...rest }: PropsOf<'div'>) {
   return (
-    <div {...rest} className={cx(styles.groupLabel, className)}>
+    <div data-slot="sidebar-label" {...rest} className={cx(styles.groupLabel, className)}>
       {children}
     </div>
   );

@@ -9,5 +9,5 @@ export type AspectRatioProps = PropsOf<'div', {
 
 /** Constrains children to a fixed width:height ratio (default 16:9). */
 export function AspectRatio({ ratio = 16 / 9, className, style, ...rest }: AspectRatioProps) {
-  return <div {...rest} className={cx(styles.box, className)} style={{ aspectRatio: ratio, ...style }} />;
+  return <div data-slot="aspect-ratio" {...rest} className={cx(styles.box, className)} style={{ aspectRatio: ratio, ...style }} />;
 }

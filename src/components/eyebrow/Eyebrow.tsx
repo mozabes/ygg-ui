@@ -10,7 +10,7 @@ export type EyebrowProps = PropsOf<'p', {
 /** The small uppercase label above a heading ("Roadmap", "Why"). */
 export function Eyebrow({ marker = true, children, className, ...rest }: EyebrowProps) {
   return (
-    <p {...rest} className={cx(styles.eyebrow, className)}>
+    <p data-slot="eyebrow" {...rest} className={cx(styles.eyebrow, className)}>
       {marker && <i className={styles.marker} aria-hidden="true" />}
       {children}
     </p>

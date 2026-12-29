@@ -28,6 +28,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, size 
   return (
     <button
       type="button"
+      data-slot="toggle"
       {...rest}
       className={cx(styles.toggle, styles[size], styles[tone], on && styles.pressed, disabled && styles.disabled, className)}
       aria-pressed={on}

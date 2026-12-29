@@ -46,6 +46,7 @@ export function Stack({
 }: StackProps) {
   return (
     <Component
+      data-slot="stack"
       {...rest}
       className={cx(
         styles.stack,

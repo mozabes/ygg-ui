@@ -42,7 +42,7 @@ export function FormField({ label, helpText, error, required = false, disabled =
     error,
   });
   return (
-    <div {...rest} className={cx(styles.field, className)}>
+    <div data-slot="form-field" {...rest} className={cx(styles.field, className)}>
       {label && (
         <Label htmlFor={controlId} required={required} disabled={disabled}>
           {label}

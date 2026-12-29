@@ -34,6 +34,7 @@ export function Skeleton({
   return (
     <div
       aria-hidden="true"
+      data-slot="skeleton"
       {...rest}
       className={cx(styles.skeleton, styles[effect], circle && styles.circle, className)}
       style={{ width: circle ? height : width, height, borderRadius, ...style }}

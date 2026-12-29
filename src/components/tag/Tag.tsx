@@ -32,7 +32,7 @@ export function Tag({
   ...rest
 }: TagProps) {
   return (
-    <span {...rest} className={cx(styles.tag, styles[variant], pill && styles.pill, className)}>
+    <span data-slot="tag" {...rest} className={cx(styles.tag, styles[variant], pill && styles.pill, className)}>
       {children}
       {removable && (
         <button type="button" className={cx(styles.remove, touch.target)} onClick={onRemove} aria-label={removeLabel}>

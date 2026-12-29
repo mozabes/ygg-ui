@@ -26,6 +26,7 @@ export function Link({ variant = 'default', external = false, target, rel, child
     // oxlint-disable-next-line react/static-components
     <A
       href={rest.href as string}
+      data-slot="link"
       {...rest}
       target={target ?? (isExternal ? '_blank' : undefined)}
       rel={rel ?? (isExternal ? 'noopener noreferrer' : undefined)}

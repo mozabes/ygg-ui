@@ -55,7 +55,7 @@ export function Pagination({
   const go = (p: number) => p >= 1 && p <= pages && setCurrent(p);
 
   return (
-    <nav aria-label="Pagination" {...rest} className={cx(styles.pagination, styles[size], className)}>
+    <nav aria-label="Pagination" data-slot="pagination" {...rest} className={cx(styles.pagination, styles[size], className)}>
       <button type="button" className={styles.button} disabled={current <= 1} aria-label="Previous page" onClick={() => go(current - 1)}>
         <ChevronLeftIcon />
       </button>

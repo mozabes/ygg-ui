@@ -44,6 +44,7 @@ export function Grid({ columns = 12, minColumnWidth, gap = 'medium', aside, asid
     : `repeat(${columns}, minmax(0, 1fr))`;
   return (
     <Tag
+      data-slot="grid"
       {...rest}
       className={cx(styles.grid, styles[gapClass(gap)], aside && styles[aside === 'start' ? 'asideStart' : 'asideEnd'], aside && stickyAside && styles.sticky, !aside && collapse && styles.collapse, className)}
       style={aside ? ({ '--ygg-aside-width': asideWidth, ...style } as CSSProperties) : ({ '--ygg-grid-columns': template, ...style } as CSSProperties)}

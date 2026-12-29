@@ -54,7 +54,7 @@ export function SimpleTable({ density = 'normal', striped = false, bordered = tr
   };
   return (
     <div ref={frameRef} tabIndex={scrolls ? 0 : undefined} className={cx(styles.frame, bordered && styles.bordered)}>
-      <table {...rest} onClick={followRowLink} className={cx(styles.table, styles[density], striped && styles.striped, header === 'rule' && styles.headerRule, verticalAlign === 'middle' && styles.middle, mono && styles.mono, stickyColumn && styles.sticky, className)}>
+      <table data-slot="simple-table" {...rest} onClick={followRowLink} className={cx(styles.table, styles[density], striped && styles.striped, header === 'rule' && styles.headerRule, verticalAlign === 'middle' && styles.middle, mono && styles.mono, stickyColumn && styles.sticky, className)}>
         {caption && <caption className={styles.caption}>{caption}</caption>}
         {children}
       </table>

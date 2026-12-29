@@ -15,6 +15,7 @@ export function ScrollArea({ height, direction = 'vertical', className, style, .
     <div
       tabIndex={0}
       role="group"
+      data-slot="scroll-area"
       {...rest}
       className={cx(styles.area, styles[direction], className)}
       style={height !== undefined ? { height, ...style } : style}

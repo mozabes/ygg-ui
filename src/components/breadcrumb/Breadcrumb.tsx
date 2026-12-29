@@ -16,13 +16,13 @@ export type BreadcrumbItemProps = PropsOf<
 export function BreadcrumbItem({ href, className, children, ...rest }: BreadcrumbItemProps) {
   if (href) {
     return (
-      <RoutedLink {...rest} href={href} className={cx(styles.link, className)}>
+      <RoutedLink data-slot="breadcrumb-item" {...rest} href={href} className={cx(styles.link, className)}>
         {children}
       </RoutedLink>
     );
   }
   return (
-    <span aria-current="page" className={cx(styles.current, className)}>
+    <span data-slot="breadcrumb-item" aria-current="page" className={cx(styles.current, className)}>
       {children}
     </span>
   );
@@ -46,7 +46,7 @@ const chevron = (
 export function Breadcrumb({ separator = chevron, children, className, ...rest }: BreadcrumbProps) {
   const items = Children.toArray(children);
   return (
-    <nav aria-label="Breadcrumb" {...rest} className={cx(styles.breadcrumb, className)}>
+    <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...rest} className={cx(styles.breadcrumb, className)}>
       <ol className={styles.list}>
         {items.map((item, i) => (
           <li key={i} className={styles.item}>

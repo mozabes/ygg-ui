@@ -17,7 +17,7 @@ export type ListProps = PropsOf<
 export function List({ items, ordered = false, className, ...rest }: ListProps) {
   const Tag = (ordered ? 'ol' : 'ul') as 'ul';
   return (
-    <Tag {...rest} className={cx(styles.list, className)}>
+    <Tag data-slot="list" {...rest} className={cx(styles.list, className)}>
       {items.map((item, i) => (
         <li key={i}>{item}</li>
       ))}

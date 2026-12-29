@@ -66,7 +66,8 @@ site/                    the public showcase site (see "Showcase site")
   `Drawer`, `Tour`, `Alert`), `open` + `onConfirm`/`onCancel` (`AlertDialog`), or just `open` (`Sheet`, `Collapsible`).
 - Part names are `data-slot` via `internal/slot.ts` (a plain string where no name is shared):
   `<component>` on the element that takes `className`, `<component>-<part>` inside, only for parts an
-  app might style or find. State stays in ARIA / native attributes. Shared internals take a
+  app has asked to style or find. Every component needs the outer name (`yarn test:parts` checks). Put it before
+  `{...rest}`, so a component built on this one can pass its own. State stays in ARIA / native attributes. Shared internals take a
   `slotName` so each public component gets its own names. Renaming or removing one is breaking;
   list them in the component's doc comment and cover them with a `Test: Parts` story.
 - Floating UI: `usePopover` + `overlay.module.css`. Trigger gets `overlay.anchor` and

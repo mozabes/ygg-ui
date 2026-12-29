@@ -103,8 +103,9 @@ is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
 
 ## Part names
 
-Components with parts worth styling name them with `data-slot`: every form field, `Table`, `Tabs`,
-`Dialog`, `Drawer`, `Card`, `Menu`, `Popover`, `Toast`, `Progress`, `TreeView` and more.
+Every component names its outer element with `data-slot`: `button`, `page-header`, `simple-table`. Those with
+parts worth styling name them too (`tabs-tab`, `card-body`, `input-control`). `Icon` has no name, and `SearchInput`
+has the names of `Input`. A component built on another has its own name: `CopyButton` is `copy-button`, not `button`.
 The convention is similar to [UI SDK](https://ui-sdk.dev)'s, adopted so agents can look parts up.
 To restyle or find a part, select on it, never on a class name (they are hashed) or on DOM nesting.
 State is the ARIA or native attribute:

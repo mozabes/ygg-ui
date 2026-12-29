@@ -38,7 +38,7 @@ export function StatGroup({ columns, minCellWidth = '5rem', divided = false, ali
     ...style,
   } as CSSProperties;
   return (
-    <div role="group" {...rest} className={cx(styles.group, divided && styles.divided, align === 'center' && styles.center, className)} style={css}>
+    <div role="group" data-slot="stat-group" {...rest} className={cx(styles.group, divided && styles.divided, align === 'center' && styles.center, className)} style={css}>
       {children}
     </div>
   );

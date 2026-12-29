@@ -44,7 +44,7 @@ export function Hero({ title, lede, eyebrow, actions, align = 'start', size = 'd
     </div>
   );
   return (
-    <section {...rest} className={cx(styles.frame, Boolean(art) && styles.withArt, className)}>
+    <section data-slot="hero" {...rest} className={cx(styles.frame, Boolean(art) && styles.withArt, className)}>
       {art && <div className={styles.art}>{art}</div>}
       {contained ? (
         <Container size={contained === true ? 'large' : contained} className={styles.inner}>

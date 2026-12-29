@@ -52,6 +52,7 @@ export function ThemeToggle({ themes: themeList = ['dark', 'light'], auto = fals
 
   return (
     <Button
+      data-slot="theme-toggle"
       size="small"
       variant="neutral"
       circle

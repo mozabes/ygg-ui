@@ -147,6 +147,7 @@ export function Button({
     // A disabled link has no href, so a middle click or the context menu can't open it either.
     return (
       <A
+        data-slot="button"
         {...anchorProps(rest)}
         ref={ref as unknown as Ref<HTMLAnchorElement>}
         className={cls}
@@ -166,6 +167,7 @@ export function Button({
 
   return (
     <button
+      data-slot="button"
       {...rest}
       ref={ref}
       className={cls}

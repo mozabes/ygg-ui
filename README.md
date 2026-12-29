@@ -143,8 +143,8 @@ function Invite() {
 ## Conventions
 
 - `className` and `style` go on the component's outermost element.
-- Components with parts worth styling name them with `data-slot` (`tabs-tab`,
-  `dialog-title`, `select-input`). The names are public API; the DOM nesting between them is not.
+- Every component names its outer element with `data-slot` (`button`, `page-header`), and parts
+  worth styling have names too (`tabs-tab`, `dialog-title`, `select-input`). The names are public API; the DOM nesting between them is not.
   The idea is borrowed from [UI SDK](https://ui-sdk.dev)'s `data-slot` attributes, so agents can
   look parts up. ygg-ui does not depend on UI SDK.
 - `ref` and the remaining native props go on its main element. For form controls that is the

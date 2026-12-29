@@ -82,6 +82,7 @@ export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align 
     const A = saves || isExternalHref(href) ? 'a' : RoutedLink;
     return (
       <A
+        data-slot="row"
         {...(rest as object)}
         href={href}
         download={saves ? (download === true ? '' : download) : undefined}
@@ -109,7 +110,7 @@ export function Row({ start, end, detail, detailWidth = 1, gap = 'small', align 
       }
     : { onKeyDown };
   return (
-    <Tag {...rest} {...pressProps} data-dragging={dragging || undefined} className={cls} style={css}>
+    <Tag data-slot="row" {...rest} {...pressProps} data-dragging={dragging || undefined} className={cls} style={css}>
       {body}
     </Tag>
   );
@@ -128,7 +129,7 @@ export type RowListProps = PropsOf<'ul', {
  */
 export function RowList({ divided = true, cards = false, children, className, ...rest }: RowListProps) {
   return (
-    <ul {...rest} className={cx(styles.list, cards ? styles.cards : divided && styles.divided, className)}>
+    <ul data-slot="row-list" {...rest} className={cx(styles.list, cards ? styles.cards : divided && styles.divided, className)}>
       {Children.toArray(children).map((child, i) => (
         <li key={isValidElement(child) && child.key !== null ? child.key : i} className={styles.item}>
           {child}

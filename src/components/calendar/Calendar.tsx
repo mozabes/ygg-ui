@@ -195,7 +195,7 @@ export function Calendar(props: CalendarProps) {
   const [lo, hi] = rangeStart && rangeEnd && rangeEnd < rangeStart ? [rangeEnd, rangeStart] : [rangeStart, rangeEnd];
 
   return (
-    <div {...rest} className={cx(styles.calendar, fill && styles.fill, className)}>
+    <div data-slot="calendar" {...rest} className={cx(styles.calendar, fill && styles.fill, className)}>
       <div className={styles.header}>
         <button type="button" className={styles.nav} aria-label="Previous month" onClick={() => setFocus(addMonths(focus, -1))}>
           <ChevronLeftIcon />

@@ -27,7 +27,7 @@ export type StatProps = PropsOf<
 export function Stat({ label, value, delta, trend = 'neutral', upIsGood = true, helpText, icon, className, ...rest }: StatProps) {
   const good = trend === 'neutral' ? null : (trend === 'up') === upIsGood;
   return (
-    <div {...rest} className={cx(styles.stat, className)}>
+    <div data-slot="stat" {...rest} className={cx(styles.stat, className)}>
       <div className={styles.top}>
         <span className={styles.label}>{label}</span>
         {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}

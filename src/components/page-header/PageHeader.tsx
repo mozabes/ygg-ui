@@ -42,7 +42,7 @@ export function PageHeader({ title, subtitle, back, actions, eyebrow, level = 1,
     </>
   );
   return (
-    <header {...rest} className={cx(styles.header, className)}>
+    <header data-slot="page-header" {...rest} className={cx(styles.header, className)}>
       {back &&
         (back.href !== undefined ? (
           <RoutedLink href={back.href} className={styles.back} onClick={back.onClick}>

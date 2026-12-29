@@ -102,7 +102,7 @@ export function CommandPalette({
   }, [active, listId]);
 
   return (
-    <ModalSurface open={isOpen} onClose={close} label="Command palette" noHeader flush size="medium" className={cx(styles.palette, className)}>
+    <ModalSurface slotName="command-palette" open={isOpen} onClose={close} label="Command palette" noHeader flush size="medium" className={cx(styles.palette, className)}>
       <div className={styles.search}>
         <SearchIcon className={styles.searchIcon} />
         <input

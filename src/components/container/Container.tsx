@@ -20,5 +20,5 @@ export type ContainerProps = PropsOf<
 
 /** Centred page column with a maximum width and side gutters. */
 export function Container({ size = 'large', centered = true, gutter = true, as: Tag = 'div', className, ...rest }: ContainerProps) {
-  return <Tag {...rest} className={cx(styles.container, styles[size], centered && styles.centered, !gutter && styles.flush, className)} />;
+  return <Tag data-slot="container" {...rest} className={cx(styles.container, styles[size], centered && styles.centered, !gutter && styles.flush, className)} />;
 }

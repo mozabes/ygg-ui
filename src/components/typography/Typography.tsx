@@ -40,6 +40,7 @@ export function Heading({ level = 2, size, tone = 'strong', display = false, lin
   const Tag = `h${level}` as ElementType;
   return (
     <Tag
+      data-slot="heading"
       {...rest}
       className={cx(
         styles.heading,
@@ -90,6 +91,7 @@ export type TextProps = PropsOf<
 export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono = false, display = false, lines, numeric = false, align, className, style, ...rest }: TextProps) {
   return (
     <Tag
+      data-slot="text"
       {...rest}
       className={cx(
         styles.text,
@@ -113,7 +115,7 @@ export function Text({ as: Tag = 'p', size = 'medium', hue, tone, weight, mono =
 
 /** A keyboard key or shortcut: `<Kbd>⌘</Kbd><Kbd>K</Kbd>`. */
 export function Kbd({ className, ...rest }: PropsOf<'kbd'>) {
-  return <kbd {...rest} className={cx(styles.kbd, className)} />;
+  return <kbd data-slot="kbd" {...rest} className={cx(styles.kbd, className)} />;
 }
 
 export type BlockquoteProps = PropsOf<'blockquote', {
@@ -126,7 +128,7 @@ export type BlockquoteProps = PropsOf<'blockquote', {
 /** A quotation, with an optional attribution line. */
 export function Blockquote({ attribution, children, className, ...rest }: BlockquoteProps) {
   return (
-    <figure className={cx(styles.figure, className)}>
+    <figure data-slot="blockquote" className={cx(styles.figure, className)}>
       <blockquote {...rest} className={styles.blockquote}>
         {children}
       </blockquote>
@@ -140,7 +142,7 @@ export function Blockquote({ attribution, children, className, ...rest }: Blockq
  * lists, links, code, quotes, tables, images and rules, with a readable measure.
  */
 export function Prose({ className, ...rest }: PropsOf<'div'>) {
-  return <div {...rest} className={cx(styles.prose, className)} />;
+  return <div data-slot="prose" {...rest} className={cx(styles.prose, className)} />;
 }
 
 export type HighlightProps = Omit<PropsOf<'span'>, 'children'> & {
@@ -155,10 +157,10 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Marks every occurrence of `query` within `children`. */
 export function Highlight({ children, query, className, ...rest }: HighlightProps) {
   const terms = (Array.isArray(query) ? query : [query]).map((q) => q.trim()).filter(Boolean);
-  if (!terms.length) return <span {...rest} className={className}>{children}</span>;
+  if (!terms.length) return <span data-slot="highlight" {...rest} className={className}>{children}</span>;
   const re = new RegExp(`(${terms.map(escape).join('|')})`, 'gi');
   return (
-    <span {...rest} className={className}>
+    <span data-slot="highlight" {...rest} className={className}>
       {children.split(re).map((part, i) =>
         i % 2 ? (
           <mark key={i} className={styles.mark}>

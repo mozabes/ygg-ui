@@ -12,5 +12,5 @@ export type SpinnerProps = PropsOf<
 
 /** Sized by `font-size`: the spinner is 1em square. */
 export function Spinner({ label = 'Loading', className, ...rest }: SpinnerProps) {
-  return <span role="progressbar" aria-label={label} {...rest} className={cx(styles.spinner, className)} />;
+  return <span role="progressbar" aria-label={label} data-slot="spinner" {...rest} className={cx(styles.spinner, className)} />;
 }

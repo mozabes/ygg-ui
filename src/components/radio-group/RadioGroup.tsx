@@ -54,7 +54,7 @@ export function RadioGroup({
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange });
   const generated = useId();
   return (
-    <div role="radiogroup" aria-label={label} {...rest} className={cx(styles.group, styles[orientation], className)}>
+    <div role="radiogroup" aria-label={label} data-slot="radio-group" {...rest} className={cx(styles.group, styles[orientation], className)}>
       {options.map((o) => (
         <Radio
           key={o.value}

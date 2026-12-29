@@ -19,7 +19,7 @@ export type FilterBarProps = PropsOf<
  */
 export function FilterBar({ search, end, children, className, ...rest }: FilterBarProps) {
   return (
-    <div role="group" aria-label="Filters" {...rest} className={cx(styles.bar, className)}>
+    <div role="group" aria-label="Filters" data-slot="filter-bar" {...rest} className={cx(styles.bar, className)}>
       {search !== undefined && <div className={styles.search}>{search}</div>}
       {children}
       {end !== undefined && <div className={styles.end}>{end}</div>}
