@@ -135,6 +135,7 @@ export const Scrub: Story = {
     <>
       <NumberInput label="Radius" scrub defaultValue={1} min={0} max={2} step={0.1} onChange={scrubbed} />
       <NumberInput label="Count" scrub defaultValue={10} />
+      <NumberInput label="Distance" scrub scrubStep={5} step={0.1} defaultValue={2.5} />
     </>
   ),
   play: async ({ canvas }) => {
@@ -163,6 +164,12 @@ export const Scrub: Story = {
     await send(count, 'pointermove', 104, { shiftKey: true });
     await expect(now(count)).toBe(20);
     await send(count, 'pointerup', 104);
+    // A drag can go faster than the arrow keys, and keeps the decimals.
+    const distance = canvas.getByLabelText<HTMLInputElement>('Distance');
+    await send(distance, 'pointerdown', 100);
+    await send(distance, 'pointermove', 108);
+    await expect(now(distance)).toBe(12.5);
+    await send(distance, 'pointerup', 108);
     // A click types, and pressing another field keeps what was typed.
     await send(count, 'pointerdown', 100);
     await send(count, 'pointerup', 100);

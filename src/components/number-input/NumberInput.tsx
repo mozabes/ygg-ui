@@ -36,6 +36,8 @@ export type NumberInputProps = Omit<PropsOf<'input'>, 'value' | 'defaultValue' |
      * types. `onChange` fires at every step of the drag, so an undo history should count them as one change.
      */
     scrub?: boolean;
+    /** What a drag adds every few pixels, if not `step`: more for a wide range, so crossing it doesn't take many drags. */
+    scrubStep?: number;
     /** Height and text size. */
     size?: NumberInputSize;
     /** Form field name. Submits the plain number (`1200`), not the formatted text. */
@@ -71,6 +73,7 @@ export function NumberInput({
   max,
   step = 1,
   scrub = false,
+  scrubStep = step,
   label,
   helpText,
   error,
@@ -116,7 +119,7 @@ export function NumberInput({
   };
   const canScrub = scrub && !disabled && !rest.readOnly;
   const scrubbing = useScrub(rest, num ?? 0, (from, steps) => {
-    const next = clamp(round(from + steps * step));
+    const next = clamp(round(from + steps * scrubStep));
     if (next !== from) commit(next);
     return next;
   });
