@@ -57,3 +57,28 @@ export const TestRef: StoryObj = {
     await expect(canvas.getByTestId('panel')).toHaveAttribute('data-ref', 'yes');
   },
 };
+
+export const TestNested: StoryObj = {
+  name: 'Test: One inside another doesn\u2019t scroll',
+  render: () => (
+    <div style={{ height: 240 }}>
+      <Splitter orientation="vertical" handleLabel="Outer">
+        <Splitter handleLabel="Beside">
+          <div>a</div>
+          <div>b</div>
+        </Splitter>
+        <Splitter orientation="vertical" handleLabel="Below">
+          <div>c</div>
+          <div>d</div>
+        </Splitter>
+      </Splitter>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [top, , bottom] = canvas.getByRole('separator', { name: 'Outer' }).parentElement!.children;
+    for (const pane of [top!, bottom!]) {
+      await expect(pane.scrollHeight).toBe(pane.clientHeight);
+      await expect(pane.scrollWidth).toBe(pane.clientWidth);
+    }
+  },
+};

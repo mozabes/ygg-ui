@@ -31,16 +31,24 @@
     height: 1px;
     cursor: row-resize;
   }
-  /* A wider invisible hit area than the 1px line. */
+  /* A wider invisible hit area than the 1px line. Only across it: past its ends, it would make a pane around this scroll. */
+  .handle {
+    --reach: -4px;
+  }
+  @media (pointer: coarse) {
+    .handle {
+      --reach: -12px;
+    }
+  }
   .handle::before {
     content: '';
     position: absolute;
-    inset: -4px;
   }
-  @media (pointer: coarse) {
-    .handle::before {
-      inset: -12px;
-    }
+  .horizontal > .handle::before {
+    inset: 0 var(--reach);
+  }
+  .vertical > .handle::before {
+    inset: var(--reach) 0;
   }
   .handle:focus-visible,
   .handle:active {
