@@ -44,11 +44,13 @@ at these tools, run `npx --no-install ygg-ui init`.
 | Month view with a mark on certain days | `Calendar fill` with `renderDay` + `dayLabel` |
 | Download link / button | `Button href download`, or `Row href download` |
 | Optional number field | `NumberInput nullable` |
+| Number you drag to change (tool panels) | `NumberInput scrub` |
 | Pick several from a list | `MultiSelect`; `CheckboxGroup` for a handful |
 | Search as you type against a server | `Combobox` or `MultiSelect` with `onQueryChange`, `filter={false}`, `loading` |
 | Birth date, or any far-off date | `DatePicker editable` (type it) and its month and year menus |
 | Time of day | `TimePicker` |
 | Form with validation | `Form`: it checks `required`, types, `min`/`max` and shows each message in its field. `errors` for the server's |
+| Wide table on a phone, with the names kept in view | `Table stickyColumn`, `SimpleTable stickyColumn` |
 | Table in pages | `Table pageSize`; `rowCount` with `onPageChange` when the server pages |
 | Your brand's colours, corners and fonts | `defineTheme({ accent, radius, font })` with `ThemeStyle` |
 | A control ygg-ui lacks | `usePopover`, `useRovingFocus`, `FieldShell` + `useFieldIds` (see "Build your own") |
@@ -135,7 +137,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 
 ### Data display
 - **SimpleTable** — styled native `<table>` you fill with thead/tbody/tr/td; `density`, `striped`, `bordered`, `caption`, `header="rule"` (plain labels over a heavy rule), `verticalAlign="middle"`, `mono` (tabular figures); `data-align="end"` on a cell right-aligns a number; row markers on `<tr>`: `data-highlight` (your row), `data-muted`, `data-break="strong"|"dashed"` (a group or cut line); `<tfoot>` rows are totals; a `Link data-row-link` in a cell makes the whole row a link; `stickyColumn` pins the first column. Use `Table` for sorting/selection.
-- **Table** — columns/rows, sorting, pages (`pageSize`), selection, expandable rows, `rowProps`, column `footer`; cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
+- **Table** — columns/rows, sorting, pages (`pageSize`), selection, `stickyColumn`, expandable rows, `rowProps`, column `footer`; cells: DateCell, EditableCell, StatusCell, NumberCell, UserCell, ActionsCell.
 - **DescriptionList** — key/value pairs.
 - **Stat** — headline number with label and change. **StatGroup** — equal-width row of Stats, optional bordered/divided strip, wraps when narrow.
 - Timeline, TreeView.

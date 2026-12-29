@@ -7,6 +7,7 @@ import { slot } from '../../internal/slot';
 import { FieldShell, fieldStyles as f, useFieldIds, type ControlSize, type FieldProps } from '../../internal/field';
 import { useControllableState } from '../../hooks/useControllableState';
 import { parseNumber } from './parseNumber';
+import { useScrub } from './useScrub';
 import touch from '../../internal/touch.module.css';
 import styles from './NumberInput.module.css';
 
@@ -30,6 +31,11 @@ export type NumberInputProps = Omit<PropsOf<'input'>, 'value' | 'defaultValue' |
     max?: number;
     /** What one press of a button or arrow key adds. Also sets how many decimals stepping keeps. */
     step?: number;
+    /**
+     * Drag sideways on the number to change it, one step every few pixels (Shift for ten). A click still
+     * types. `onChange` fires at every step of the drag, so an undo history should count them as one change.
+     */
+    scrub?: boolean;
     /** Height and text size. */
     size?: NumberInputSize;
     /** Form field name. Submits the plain number (`1200`), not the formatted text. */
@@ -50,7 +56,7 @@ const PlusIcon = () => (
 /**
  * Number field with step buttons. Up/Down step from what is typed, Shift steps ×10; clamps to min/max
  * on commit (blur, Enter or a step). Takes numbers as people type them (`1,200`, `1,5`, `$12`); anything
- * else goes back to the last number.
+ * else goes back to the last number. With `scrub`, a sideways drag changes it too.
  *
  * Parts (`data-slot`): `number-input`, `number-input-label`, `number-input-control` (the box),
  * `number-input-input`, `number-input-decrease`, `number-input-increase`, `number-input-help`, `number-input-error`.
@@ -64,6 +70,7 @@ export function NumberInput({
   min,
   max,
   step = 1,
+  scrub = false,
   label,
   helpText,
   error,
@@ -107,6 +114,12 @@ export function NumberInput({
     if (typed !== undefined) commit(clamp(typed));
     else if (nullable && draft?.trim() === '') commit(null);
   };
+  const canScrub = scrub && !disabled && !rest.readOnly;
+  const scrubbing = useScrub(rest, num ?? 0, (from, steps) => {
+    const next = clamp(round(from + steps * step));
+    if (next !== from) commit(next);
+    return next;
+  });
   useEffect(() => {
     if (own.current !== num) setDraft(null);
     own.current = undefined;
@@ -123,6 +136,7 @@ export function NumberInput({
         <input
           {...rest}
           {...ids.controlAria}
+          {...(canScrub && scrubbing)}
           data-slot={slot('number-input', 'input')}
           role="spinbutton"
           // A phone's number pad has no minus sign.
@@ -130,7 +144,7 @@ export function NumberInput({
           aria-valuenow={num ?? undefined}
           aria-valuemin={min}
           aria-valuemax={max}
-          className={cx(f.native, styles.input)}
+          className={cx(f.native, styles.input, canScrub && styles.scrub)}
           value={shown}
           disabled={disabled}
           required={required}

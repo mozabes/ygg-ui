@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NumberInput } from './NumberInput';
@@ -125,5 +125,51 @@ export const TestKeyboardForNegatives: Story = {
     const canvas = within(canvasElement);
     expect(canvas.getByLabelText('Temperature')).toHaveAttribute('inputmode', 'text');
     expect(canvas.getByLabelText('Players')).toHaveAttribute('inputmode', 'decimal');
+  },
+};
+
+const scrubbed = fn();
+/** Drag sideways on the number. Click to type as usual. */
+export const Scrub: Story = {
+  render: () => (
+    <>
+      <NumberInput label="Radius" scrub defaultValue={1} min={0} max={2} step={0.1} onChange={scrubbed} />
+      <NumberInput label="Count" scrub defaultValue={10} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const radius = canvas.getByLabelText<HTMLInputElement>('Radius');
+    const count = canvas.getByLabelText<HTMLInputElement>('Count');
+    const now = (el: HTMLElement) => Number(el.getAttribute('aria-valuenow'));
+    const send = (el: HTMLElement, type: string, x: number, more = {}) => fireEvent(el, new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 5, pointerType: 'mouse', clientX: x, ...more }));
+    scrubbed.mockClear();
+    await send(radius, 'pointerdown', 100);
+    await send(radius, 'pointermove', 102);
+    await expect(now(radius)).toBe(1);
+    await send(radius, 'pointermove', 112);
+    await expect(now(radius)).toBe(1.3);
+    await send(radius, 'pointermove', 96);
+    await expect(now(radius)).toBe(0.9);
+    // Stops at the end, and comes back from there.
+    await send(radius, 'pointermove', 400);
+    await expect(now(radius)).toBe(2);
+    await send(radius, 'pointerup', 400);
+    await expect(scrubbed).toHaveBeenCalledTimes(3);
+    await expect(radius).not.toHaveFocus();
+    await send(radius, 'pointermove', 100);
+    await expect(now(radius)).toBe(2);
+    // Shift is ten at a time.
+    await send(count, 'pointerdown', 100);
+    await send(count, 'pointermove', 104, { shiftKey: true });
+    await expect(now(count)).toBe(20);
+    await send(count, 'pointerup', 104);
+    // A click types, and pressing another field keeps what was typed.
+    await send(count, 'pointerdown', 100);
+    await send(count, 'pointerup', 100);
+    await expect(count).toHaveFocus();
+    await userEvent.keyboard('42');
+    await send(radius, 'pointerdown', 100);
+    await expect(now(count)).toBe(42);
+    await send(radius, 'pointerup', 100);
   },
 };
