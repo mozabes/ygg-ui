@@ -155,8 +155,8 @@ function Invite() {
 - `size` on controls is `small | medium | large`.
 - Floating panels (Popover, Dropdown, Tooltip) take `placement`: `top | bottom | left | right`, each
   with `-start` / `-end`. `Drawer` takes `start | end | top | bottom`.
-- Open/close state is `open` / `defaultOpen` / `onOpenChange`; values are `value` /
-  `defaultValue` / `onChange`.
+- Values are `value` / `defaultValue` / `onChange`. Open state is `open` / `defaultOpen` /
+  `onOpenChange` for panels and `open` / `onClose` for modals (`AlertDialog`: `onConfirm` / `onCancel`).
 - Dates are plain `YYYY-MM-DD` strings, so they never carry a time zone.
 
 ## Components

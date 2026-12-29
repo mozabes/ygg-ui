@@ -71,7 +71,11 @@ is no preference). `ygg-theme-dark` or `ygg-theme-light` pins one.
 
 - `className` and `style` go on the outermost element. `ref` and native props go on the main
   element (the native control for form fields).
-- State is `value` / `defaultValue` / `onChange`, or `open` / `defaultOpen` / `onOpenChange`.
+- State is `value` / `defaultValue` / `onChange`, or `open` / `defaultOpen` / `onOpenChange` (`Popover`,
+  `Dropdown`, `Details`, `Sidebar`).
+- `Dialog`, `Drawer`, `Tour`, and a closable `Alert` take `open` and `onClose` instead; `AlertDialog` takes `open`,
+  `onConfirm`, and `onCancel`. You own `open`: set it to `false` in the callback. `Sheet` and `Collapsible` take
+  only `open`, because they never close themselves.
 - `size` on controls is `small | medium | large`.
 - Text fields, `Select`, `Combobox`, `MultiSelect` and the date and time pickers take `label`, `helpText` and `error`;
   `Switch`, `Checkbox` and `Radio` take `label` and `helpText`. Others differ (a group's `label` is

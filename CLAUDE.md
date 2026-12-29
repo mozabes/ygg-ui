@@ -62,7 +62,8 @@ site/                    the public showcase site (see "Showcase site")
 - Props are `PropsOf<'element', { ...own }>`. `className`/`style` go on the outermost element;
   `ref` and remaining native props go on the main element (the native control for form fields).
 - Stateful props come in threes via `useControllableState`: `value`/`defaultValue`/`onChange`,
-  `open`/`defaultOpen`/`onOpenChange`.
+  `open`/`defaultOpen`/`onOpenChange`. Modals and the like are controlled only: `open` + `onClose` (`Dialog`,
+  `Drawer`, `Tour`, `Alert`), `open` + `onConfirm`/`onCancel` (`AlertDialog`), or just `open` (`Sheet`, `Collapsible`).
 - Part names are `data-slot` via `internal/slot.ts` (a plain string where no name is shared):
   `<component>` on the element that takes `className`, `<component>-<part>` inside, only for parts an
   app might style or find. State stays in ARIA / native attributes. Shared internals take a
@@ -253,11 +254,11 @@ Anything filled (checked boxes, current page, selected day, pressed toggle) pain
 Apps should point their CLAUDE.md at `../ygg-ui/COMPONENTS.md` (the index plus the app styling
 rules) and can lint module CSS with `@mozabes/ygg-ui/stylelint`.
 
-YggMe and portfolio (sibling folders) depend on the packed tarball
-(`yarn build && npm pack` → `mozabes-ygg-ui-<version>.tgz`, gitignored) via a `file:`
-dependency. To ship a change to them: build, pack, bump the tarball name in their
-`package.json`, reinstall there. Both are on 0.3.0. YggBowl, ygg-drop and mandelbulb link this
-directory instead, so they see changes after `yarn build`, without a pack.
+Some apps (YggMe, ygg-flow) install the packed tarball (`yarn build && npm pack` →
+`mozabes-ygg-ui-<version>.tgz`, gitignored) via a `file:` dependency. To ship a change to them: build, pack,
+bump the tarball name in their `package.json`, reinstall there. The rest (portfolio, Huddle, the sports apps,
+most others) link this directory, so they see changes after `yarn build`, without a pack. Each app's
+`package.json` says which it does.
 
 ## Browser support
 
