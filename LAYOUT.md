@@ -63,7 +63,8 @@ These never change by themselves:
 - `Stack direction="row"` stays a row. Add `wrap`, or use `Switcher`.
 - `Grid columns={3}` stays three columns. Add `collapse`, or use `minColumnWidth`.
 - `Container` keeps the same gutter, `--ygg-container-gutter` (1rem).
-- `Table` and `Reel` scroll sideways inside themselves, so the page never does.
+- `Table` and `Reel` scroll sideways inside themselves, so the page never does. `stickyColumn` keeps a table's first
+  column in view.
 
 ## Space
 

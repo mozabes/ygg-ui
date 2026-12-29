@@ -99,6 +99,8 @@ export type TableProps<T extends object = Record<string, unknown>> = Omit<PropsO
   striped?: boolean;
   /** Keep the header visible while the table scrolls (set a height or max-height). */
   stickyHeader?: boolean;
+  /** Keep the first column in place while the rest scrolls sideways: the name column of a wide table on a phone. */
+  stickyColumn?: boolean;
   /** Visible title above the header, which also names the table. */
   caption?: ReactNode;
 };
@@ -147,6 +149,7 @@ export function Table<T extends object>({
   density = 'normal',
   striped = false,
   stickyHeader = false,
+  stickyColumn = false,
   caption,
   className,
   ...rest
@@ -266,14 +269,14 @@ export function Table<T extends object>({
                 />
               </th>
             )}
-            {columns.map((col) => {
+            {columns.map((col, c) => {
               const active = sort.key === col.key;
               return (
                 <th
                   key={col.key}
                   scope="col"
                   style={col.width ? { width: col.width } : undefined}
-                  className={cx(styles.th, col.align && styles[col.align], active && styles.activeSort, col.className)}
+                  className={cx(styles.th, col.align && styles[col.align], active && styles.activeSort, c === 0 && stickyColumn && styles.pinned, col.className)}
                   aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}
                 >
                   {col.sortable ? (
@@ -351,8 +354,8 @@ export function Table<T extends object>({
                       />
                     </td>
                   )}
-                  {columns.map((col) => (
-                    <td key={col.key} data-slot={slot('table', 'cell')} className={cx(styles.td, col.align && styles[col.align], col.className)}>
+                  {columns.map((col, c) => (
+                    <td key={col.key} data-slot={slot('table', 'cell')} className={cx(styles.td, col.align && styles[col.align], c === 0 && stickyColumn && styles.pinned, col.className)}>
                       {col.render ? col.render(row, i) : ((row as Record<string, unknown>)[col.key] as ReactNode)}
                     </td>
                   ))}
@@ -373,8 +376,8 @@ export function Table<T extends object>({
           <tfoot>
             <tr data-slot={slot('table', 'footer')}>
               {span > columns.length && <td colSpan={span - columns.length} className={styles.foot} />}
-              {columns.map((col) => (
-                <td key={col.key} className={cx(styles.td, styles.foot, col.align && styles[col.align], col.className)}>
+              {columns.map((col, c) => (
+                <td key={col.key} className={cx(styles.td, styles.foot, col.align && styles[col.align], c === 0 && stickyColumn && styles.pinned, col.className)}>
                   {col.footer}
                 </td>
               ))}

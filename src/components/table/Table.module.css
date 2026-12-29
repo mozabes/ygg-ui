@@ -267,3 +267,44 @@
   .normal { --ygg-table-pad-y: calc(0.7rem * var(--ygg-density, 1)); }
   .relaxed { --ygg-table-pad-y: calc(1rem * var(--ygg-density, 1)); }
 }
+
+@layer ygg.variant {
+  /* The first column stays put while the rest scrolls under it, so its background has to be solid: the row's
+     own colour is laid over the page's. */
+  .pinned {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    white-space: nowrap;
+  }
+  td.pinned {
+    background-color: var(--ygg-table-sticky-background, var(--ygg-panel-background-color));
+    background-image: linear-gradient(var(--row-color, transparent), var(--row-color, transparent));
+  }
+  .plain td.pinned {
+    background-color: var(--ygg-table-sticky-background, var(--ygg-body-background-color));
+  }
+  /* In the same order as the rules for the other cells. */
+  @media (hover: hover) {
+    .tr:hover {
+      --row-color: var(--ygg-surface-raised-color);
+    }
+  }
+  .striped .even {
+    --row-color: color-mix(in srgb, var(--ygg-surface-raised-color) 50%, transparent);
+  }
+  .selected,
+  .selected:hover {
+    --row-color: var(--ygg-tint-primary-background);
+  }
+  .clickable:focus-visible {
+    --row-color: var(--ygg-surface-raised-color-hover);
+  }
+  /* Over the pinned cells that scroll up beneath it. */
+  .sticky .th {
+    z-index: 2;
+  }
+  .sticky .th.pinned {
+    z-index: 3;
+  }
+}

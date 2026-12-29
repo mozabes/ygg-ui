@@ -681,3 +681,37 @@ export const TestEditInClickableRow: Story = {
     expect(rowPressed).not.toHaveBeenCalled();
   },
 };
+
+/** On a phone the names stay put while the numbers scroll under them. */
+export const StickyColumn: Story = {
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <Table
+        stickyColumn
+        stickyHeader
+        striped
+        selectable
+        rowKey="id"
+        rows={[{ id: 1, name: 'Ana Torres' }, { id: 2, name: 'Ben Okafor' }, { id: 3, name: 'Cleo Park' }]}
+        columns={[
+          { key: 'name', label: 'Player', sortable: true, footer: 'Total' },
+          ...['Games', 'Minutes', 'Goals', 'Assists', 'Saves'].map((label, i) => ({ key: label, label, align: 'end' as const, render: () => i * 12, footer: i * 36 })),
+        ]}
+      />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const wrap = canvasElement.querySelector('[data-slot="table"]')!;
+    wrap.scrollLeft = 200;
+    const left = wrap.getBoundingClientRect().left + 1;
+    for (const cell of [canvas.getByRole('columnheader', { name: 'Player' }), canvas.getByRole('cell', { name: 'Ana Torres' }), canvas.getByRole('cell', { name: 'Total' })]) {
+      const box = cell.getBoundingClientRect();
+      await expect(Math.abs(box.left - left)).toBeLessThanOrEqual(1);
+      // On top, and solid, so nothing scrolls through it.
+      const top = document.elementFromPoint(box.left + 6, box.top + box.height / 2);
+      await expect(cell.contains(top)).toBe(true);
+      await expect(getComputedStyle(cell).backgroundColor).toMatch(/^rgb\(|^color\(srgb [^/]*\)$/);
+    }
+    wrap.scrollLeft = 0;
+  },
+};
