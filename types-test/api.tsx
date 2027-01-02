@@ -14,6 +14,7 @@ export const buttons = [
   <Button variant="primary" size="small" loading onClick={(e) => e.currentTarget.blur()}>Save</Button>,
   <Button ref={createRef<HTMLButtonElement>()} type="submit" form="f" className="c" data-id="1" aria-expanded>Save</Button>,
   <Button href="/x" target="_blank" download="file.txt" prefix={<i />}>Open</Button>,
+  <Button square aria-label="Add" size="small"><i /></Button>,
   // @ts-expect-error not a variant
   <Button variant="secondary">Save</Button>,
   // @ts-expect-error sizes are words

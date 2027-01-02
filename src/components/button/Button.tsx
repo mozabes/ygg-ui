@@ -19,6 +19,8 @@ export type ButtonProps = PropsOf<
     pill?: boolean;
     /** Round, for a single icon. Give it an `aria-label`. */
     circle?: boolean;
+    /** As wide as it is tall, with a button's usual corners, for a single icon. Give it an `aria-label`. */
+    square?: boolean;
     /** Trailing dropdown chevron. */
     caret?: boolean;
     /** Show a spinner in place of the label and block clicks. The width stays the same. */
@@ -65,10 +67,10 @@ const sizeStyles: Record<ButtonSize, string> = {
   large: styles.large,
 };
 
-const circleSizeStyles: Record<ButtonSize, string> = {
-  small: styles.circleSmall,
-  medium: styles.circleMedium,
-  large: styles.circleLarge,
+const iconSizeStyles: Record<ButtonSize, string> = {
+  small: styles.iconSmall,
+  medium: styles.iconMedium,
+  large: styles.iconLarge,
 };
 
 /** Button in filled, outline or ghost variants, with icons, loading state and `href` to act as a link. */
@@ -77,6 +79,7 @@ export function Button({
   size = 'medium',
   pill = false,
   circle = false,
+  square = false,
   caret = false,
   loading = false,
   disabled = false,
@@ -132,7 +135,8 @@ export function Button({
     variantStyles[variant],
     pill && styles.pill,
     circle && styles.circle,
-    circle && circleSizeStyles[size],
+    square && styles.square,
+    (circle || square) && iconSizeStyles[size],
     isDisabled && !loading && styles.disabled,
     loading && styles.loading,
     block && styles.block,

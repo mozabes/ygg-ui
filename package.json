@@ -1,6 +1,6 @@
 {
   "name": "@mozabes/ygg-ui",
-  "version": "1.15.1",
+  "version": "1.16.0",
   "description": "React components for people and their agents, with no dependencies beyond React.",
   "homepage": "https://ygg-ui.mikeobrien.io/",
   "keywords": [

@@ -18,6 +18,7 @@ const meta: Meta<typeof Button> = {
     },
     pill: { control: 'boolean' },
     circle: { control: 'boolean' },
+    square: { control: 'boolean' },
     caret: { control: 'boolean' },
     loading: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -123,6 +124,18 @@ export const CircleIcon: Story = {
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button'), middle = (it: Element) => { const { top, height } = it.getBoundingClientRect(); return top + height / 2; };
     await expect(Math.abs(middle(button) - middle(button.querySelector('svg')!))).toBeLessThan(0.1);
+  },
+};
+
+/** As wide as it is tall, with the icon in the very middle. */
+export const SquareIcon: Story = {
+  args: { square: true, 'aria-label': 'Play', children: <PlayIcon /> },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button');
+    const box = button.getBoundingClientRect(), icon = button.querySelector('svg')!.getBoundingClientRect();
+    await expect(Math.abs(box.width - box.height)).toBeLessThan(0.1);
+    await expect(Math.abs(box.top + box.height / 2 - (icon.top + icon.height / 2))).toBeLessThan(0.1);
+    await expect(Math.abs(box.left + box.width / 2 - (icon.left + icon.width / 2))).toBeLessThan(0.1);
   },
 };
 

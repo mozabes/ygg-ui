@@ -97,13 +97,13 @@
     padding: 0 var(--ygg-spacing-large);
   }
 
-  .circleSmall {
+  .iconSmall {
     width: calc(var(--ygg-input-height-small) * var(--ygg-density, 1));
   }
-  .circleMedium {
+  .iconMedium {
     width: calc(var(--ygg-input-height-medium) * var(--ygg-density, 1));
   }
-  .circleLarge {
+  .iconLarge {
     width: calc(var(--ygg-input-height-large) * var(--ygg-density, 1));
   }
 }
@@ -238,10 +238,14 @@
 
   .circle {
     border-radius: var(--ygg-border-radius-circle);
+  }
+  .circle,
+  .square {
     padding: 0;
   }
   /* As text, an icon would sit on the baseline, a little above the middle. */
-  .circle > .label {
+  .circle > .label,
+  .square > .label {
     display: flex;
   }
 }

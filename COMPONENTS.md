@@ -91,7 +91,7 @@ at these tools, run `npx --no-install ygg-ui init`.
 ## Index
 
 ### Actions
-- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`. With `href` it is a link: routes go through the router (LinkProvider), absolute URLs and `target` stay plain anchors; native props such as `aria-current` carry over.
+- **Button** — filled / outline / ghost variants, `prefix`/`suffix`, `loading`, `dashed`; `circle` or `square` for a single icon. With `href` it is a link: routes go through the router (LinkProvider), absolute URLs and `target` stay plain anchors; native props such as `aria-current` carry over.
 - **CopyButton** — copies `value`, shows a tick.
 - **Toggle** — two-state button (`aria-pressed`), `tone` for the pressed colour.
 - **ToggleGroup** — segmented control; `single` like radios, `multiple` like checkboxes; per-option `tone`; `fill`.
